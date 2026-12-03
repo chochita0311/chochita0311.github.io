@@ -37,7 +37,7 @@ This directory holds the repository's durable policy docs and active planning ar
 - `docs/policies/system/`: cross-cutting shared system policy such as icon governance
 - `docs/policies/harness/prd-feature-management.md`: durable planning-governance rule for PRD and feature traceability
 - `docs/plans/prd/`: bounded PRD documents and PRD template
-- The Design archive response-time plan records the original GitHub Pages timings and proposed targets by page. The evaluation compares opening flows on a matched local server and records search behavior, usability and release compatibility. [PRD-0011](plans/prd/prd-0011-design-archive-response-time.md) · [Performance and usability results](plans/evaluation/eval-0032-functional-design-entry-loading.md)
+- The Design archive response-time plan records the original GitHub Pages timings and proposed targets by page. The evaluation reports public mobile-emulated first visits for Design home, Switch and Accordion, alongside local comparisons, search behavior, usability and release compatibility. [PRD-0011](plans/prd/prd-0011-design-archive-response-time.md) · [Performance and usability results](plans/evaluation/eval-0032-functional-design-entry-loading.md)
 - `docs/plans/feature/`: loop-sized feature documents and feature template
 - `docs/plans/spec/`: implementation-facing spec documents and spec template
 - `docs/plans/run/`: active run records and run template

@@ -81,10 +81,10 @@ GitHub Pages에 배포한 뒤 Design 화면과 개별 요소가 로컬보다 늦
 
 배포 대상은 GitHub Pages의 정적 HTML·CSS·JS다. 카탈로그 전체의 접근성, 실행 예제의 격리, 원본 코드·라이선스, 로컬 저장 북마크와 테마를 유지한다. Form Archive가 생성하는 색인·예제 변경은 생성 원본 또는 이 저장소의 가져오기 과정에 반영해 다음 가져오기에서도 재현되어야 한다. 사이트는 진입 HTML과 공통 셸을 소유한다. 호스팅 이전, 서버 신설, 시각 개편, 콘텐츠 삭제는 이번 범위 밖이다. [카탈로그 소유권과 경로](../../policies/project/architecture.md#design-collection-runtime) · [가져오기 스크립트](../../../scripts/import-design-catalog.mjs) · [사이트 디자인 기준](../../policies/design/design-constitution.md)
 
-소유자가 기존 사용성을 보존하면서 개선을 진행하도록 요청했다. 첫 실행 범위는 Design 첫 진입에서 선택한 요소를 열어 조작하기까지다. 제안 시간은 측정 기준으로 사용한다. 실제 배포에서의 도달 여부와 실물 기기의 지연은 별도로 확인한다. [첫 화면과 예제 열기 기능 범위](../feature/feat-0032-design-entry-and-specimen-loading.md)
+소유자가 기존 사용성을 보존하면서 개선을 진행하도록 요청했다. 첫 실행 범위는 Design 첫 진입에서 선택한 요소를 열어 조작하기까지다. 제안 시간은 측정 기준으로 사용한다. 공개 배포에서는 모바일 첫 방문을 모의해 Design 홈·Switch·Accordion 세 경로를 변경 전후로 측정했다. 나머지 경로의 배포 전후 시간과 실물 기기에서의 지연은 후속 확인 대상으로 남는다. [첫 화면과 예제 열기 기능 범위](../feature/feat-0032-design-entry-and-specimen-loading.md)
 
 ## 근거와 변경 기록
 
 - 대표 재현 경로는 같은 Switch를 홈에서 여는 경우와 새 탭에서 직접 여는 경우, Components에서 Accordion을 열고 돌아오는 경우다. [Switch 직접 링크](https://chochita0311.github.io/archive/design/#/asset/component-switch) · [Switch Description](https://chochita0311.github.io/archive/design/#/asset/component-switch?impl=shadcn%2Fbase&example=switch-description) · [Components](https://chochita0311.github.io/archive/design/#/browse/component)
 - 2026-12-03 초안. 이전 배포 점검은 두 테마의 Design 디렉터리 46곳과 일부 표본의 동작을 확인했다. 이번 기준선은 위 표에 명시한 방문 경로의 시간 표본이다. 공개 배포본의 Design 진입 HTML·색인·카탈로그 라우터·앱·프레임 로더·공통 예제 런타임 6개는 체크아웃 `f566b9d9`와 내용 해시가 일치했다. [이전 배포 점검](../design/design-plan.md#library-pair-adoption) · [공유 링크 복원](../../../assets/js/design/archive-controller.js) · [Notes 검색 동작](../../policies/archive/note/archive-search-contract.md)
-- 2026-12-03 첫 진입과 예제 열기 개선을 구현했다. 변경 전후 비교에는 동일한 로컬 HTTPS 서버와 회선 제한을 사용했다. [실측 결과와 남은 지연](../evaluation/eval-0032-functional-design-entry-loading.md)
+- 2026-12-03 첫 진입과 예제 열기 개선을 구현하고 `eed82747`을 GitHub Pages에 배포했다. 페이지별 로컬 비교와 공개 사이트의 모바일 모의 첫 방문 결과는 평가 문서에서 확인할 수 있다. [실측 결과와 남은 지연](../evaluation/eval-0032-functional-design-entry-loading.md)
