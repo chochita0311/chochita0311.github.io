@@ -13,6 +13,7 @@
 - `archive/index.html` is the canonical archive browse shell.
 - `archive/note/index.html` is the canonical note-list and note-detail shell.
 - `archive/design/index.html` owns the `Design` collection archive surface at `/archive/design/`.
+- The four entry pages share a 25-pixel cheetah mark. The served SVG keeps the original 256-pixel photograph, circular crop and geometry, with a quality-88 JPEG inside. The original SVG contains the PNG master. [Served mark](../../../assets/cheetah-mark.svg) · [Image master](../../../assets/favicon.svg)
 - `.nojekyll` keeps GitHub Pages from transforming note Markdown into `.html`, which preserves runtime fetches to `NOTES/**/*.md`.
 - The published shell no longer depends on Tailwind runtime output.
 
@@ -45,8 +46,8 @@
   - `assets/js/note/detail-renderer.js` owns note Markdown parsing and rendered body construction.
   - `assets/js/note/detail-controller.js` owns note-detail utility interactions such as breadcrumb handoff, copy-body action wiring, and table-of-contents focus behavior and reference disclosures.
 - Design:
-  - `archive/design/elements/app.js` routes the Form Archive workspace, handles search submission and stores bookmarks. Its companion `archive/design/elements/library/catalog.js` renders the directory, search results, specimen variants and code views.
-  - `assets/js/design/archive-controller.js` resolves legacy atlas links, synchronizes specimen appearance and positions the active directory rule.
+  - `archive/design/elements/library/route-app.js` routes the Form Archive workspace, handles search submission and stores bookmarks. Its companion `route-catalog.js` renders the directory, search results, specimen variants and code views.
+  - `assets/js/design/catalog-data.js` loads and caches the data needed for the selected route. `assets/js/design/archive-controller.js` owns pending and failed navigation, keyboard focus during loading, legacy atlas links, specimen appearance and the active directory marker.
 - Shared:
   - `assets/js/shared/icons.js` owns the shared icon registry and Material Symbols rendering helper used by the runtime.
 
@@ -68,6 +69,11 @@
 - The snapshot’s native hash routes identify the home, collection, search, topic, page and specimen variant. The code reader selects files within that specimen. The catalog owns navigation and focus restoration. Direct links to the former elements entry and atlas hashes resolve to the library.
 - `scripts/import-design-catalog.mjs` imports the sibling Form Archive build, including its working examples, external reference entries, code and notices. Resource URLs in the shell point to the snapshot under `archive/design/elements/`. Example documents retain their original relative assets and execute in their own preview frames.
 - The site shell stores an explicit appearance in `chocheetah:appearance`. The catalog stores bookmarks in `chocheetah:design:saved`. Both use browser-local storage when available.
+- The entry index contains item IDs grouped by category, component titles and the two records needed by the home samples (Switch and Orbit). The loader derives category counts from the ID lists. Category files retain the original positions, and each multi-provider item file contains all of that item's records in source order so the complete chooser can open in one request. The full upstream index remains in the snapshot. [Route data generator](../../../scripts/build-design-routes.mjs) · [Browser loader](../../../assets/js/design/catalog-data.js)
+- While an unfiltered All items search is loading, it offers up to eight links matched by title, item ID or supported Korean aliases. Full-text results, counts and filters follow when their records arrive. The other titles can load on search focus or after the home Switch sample signals readiness while the page is visible and Data Saver is off. Palette creation and conversion load their editor on entry. The latest navigation owns the loading state, retry action and keyboard focus. [Design route controller](../../../assets/js/design/archive-controller.js)
+- Catalog links are rendered for the full page. Generic preview tiles request their provider records when the tile is visible or within 160 pixels of the viewport. Component posters and their motion controls continue to use the component gallery.
+- Official preview frames load common modules in one file. Each registration keeps its URL and module identity so example-specific imports can reuse it. If the combined file fails to load, the frame imports the standalone modules. The snapshot retains those modules and their notices. [Preview runtime generator](../../../scripts/build-design-runtime.mjs)
+- The current archive and preview documents request their own entry scripts (`route-app.js`, `route-catalog.js` and `preview-entry.js`). The importer also keeps the scripts used by the previous HTML at their original URLs (`elements/app.js`, `library/catalog.js` and `library/preview.js`). A cached document can still render the directory and run its examples when GitHub Pages serves fresh scripts. [Catalog importer](../../../scripts/import-design-catalog.mjs)
 
 ## Content Shape
 

@@ -11,6 +11,15 @@
   font-display: swap;
 }
 @font-face {
+  font-family: "Archive Latin";
+  src: url("../fonts/archive-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range:
+    U+0000-024F, U+0300-036F, U+1E00-1EFF, U+2000-206F, U+20A0-20CF, U+2100-21FF, U+2212, U+FEFF,
+    U+FFFD;
+}
+@font-face {
   font-family: Pretendard;
   src: url("../fonts/PretendardVariable.woff2") format("woff2");
   font-weight: 100 900;
@@ -18,7 +27,7 @@
 }
 @font-face {
   font-family: "Material Symbols Outlined";
-  src: url("../fonts/material-symbols.woff2") format("woff2");
+  src: url("../fonts/shell-symbols.woff2") format("woff2");
   font-display: block;
 }
 :root {
@@ -34,7 +43,7 @@
   --carbon-wash: #1d1f24;
   --carbon-rail: #15171c;
   --carbon-panel: #191b21;
-  --font-family-base: Pretendard, "Apple SD Gothic Neo", system-ui, sans-serif;
+  --font-family-base: "Archive Latin", Pretendard, "Apple SD Gothic Neo", system-ui, sans-serif;
   --font-family-display: Satoshi, var(--font-family-base);
   --font-family-code: ui-monospace, SFMono-Regular, Consolas, monospace;
   --text-micro: 0.75rem;

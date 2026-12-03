@@ -31,9 +31,10 @@ The [design library](archive/design/index.html) ships with its examples, code an
 
 ```sh
 node scripts/import-design-catalog.mjs ../form-archive/dist
+node scripts/check-design-loading.mjs
 ```
 
-The importer copies the complete catalog, specimens, code and notices. The desktop directory and right workspace share the site header and appearance. On small screens the Library button opens the same directory. Previously shared atlas and element links resolve in the library.
+The importer copies the catalog, specimens, code and notices, then builds the files used to open individual categories and examples. The check compares the generated data with the imported catalog. The desktop directory and right workspace share the site header and appearance. On small screens the Library button opens the same directory. Previously shared atlas and element links resolve in the library.
 
 ### Lint And Format
 This repo uses lightweight frontend tooling for the site source:

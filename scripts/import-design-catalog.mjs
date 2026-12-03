@@ -1,6 +1,8 @@
 import { cp, mkdir, mkdtemp, readdir, readFile, rename, rm, writeFile } from "node:fs/promises";
 import { dirname, resolve, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { buildDesignRoutes } from "./build-design-routes.mjs";
+import { buildDesignRuntime } from "./build-design-runtime.mjs";
 
 const project = fileURLToPath(new URL("../", import.meta.url));
 const source = resolve(process.argv[2] || join(project, "../form-archive/dist"));
@@ -70,6 +72,20 @@ app = replaceRequired(
   "Try a control, choose a color, or take the code with you.",
   "Interactive studies with editable previews and source code.",
 );
+// Cached HTML can still reference the full-index entries after a Pages release.
+// Keep those URLs usable and publish the route-aware entries at their own paths.
+const fullIndexApp = siteResources(app);
+app = replaceRequired(app, "FACollection.index.has(id)", "window.DesignCatalogData.has(id)");
+app = replaceRequired(
+  app,
+  "FAPaletteTools.render(id,current.params);",
+  "window.renderDesignCollection(current,saved,{},()=>window.FAPaletteTools.render(id,current.params),FACollection.navigation);",
+);
+app = replaceRequired(
+  app,
+  "function renderRoute() {",
+  "function renderRoute() {\n  window.beginDesignRoute();",
+);
 
 let gallery = await readFile(join(source, "library/catalog.js"), "utf8");
 gallery = replaceRequired(gallery, "<h1>Form Archive</h1>", "<h1>Design library</h1>");
@@ -84,6 +100,87 @@ gallery = replaceRequired(
   'document.querySelector(".topbar").getBoundingClientRect()',
 );
 gallery = gallery.replaceAll(" · Form Archive", " · Chocheetah");
+const fullIndexCatalog = siteResources(gallery);
+gallery = replaceRequired(
+  gallery,
+  "directory.innerHTML='<div class=\"nav-group\">'",
+  "window.updateDesignDirectory('<div class=\"nav-group\">'",
+);
+gallery = replaceRequired(gallery, "+studioNav;", "+studioNav);");
+gallery = replaceRequired(
+  gallery,
+  'document.querySelectorAll("[data-thumb]").forEach(async el=>{',
+  "window.observeDesignTiles(async el=>{",
+);
+gallery = replaceRequired(
+  gallery,
+  "const {list:catalog,providers,stories}=window.FAIndex;\n  const index=new Map(catalog.map(r=>[r.id,r]));",
+  "const {providers,stories}=window.FAIndex;\n  const {catalog,index,counts}=window.DesignCatalogData;",
+);
+gallery = replaceRequired(
+  gallery,
+  "  const counts=Object.fromEntries(Object.keys(kinds).map(k=>[k,catalog.filter(r=>r.kind===k).length]));\n",
+  "",
+);
+gallery = replaceRequired(
+  gallery,
+  "const search=new Map(catalog.map(r=>{",
+  "const search=new Map();\n  function searchText(r){\n    if(search.has(r.id))return search.get(r.id);",
+);
+gallery = replaceRequired(
+  gallery,
+  'return [r.id,keyText(r)+" "+terms.toLowerCase()];\n  }));',
+  'const text=keyText(r)+" "+terms.toLowerCase();\n    search.set(r.id,text);return text;\n  }',
+);
+gallery = replaceRequired(
+  gallery,
+  "search.get(row.id).includes(term)",
+  "searchText(row).includes(term)",
+);
+gallery = replaceRequired(
+  gallery,
+  "const rows=await Promise.all(group.refs.map(record));",
+  "const rows=window.DesignCatalogData.records.get(id) || await Promise.all(group.refs.map(record));",
+);
+gallery = replaceRequired(
+  gallery,
+  "const {p,r,imp}=variant, examples=imp?.examples || [];",
+  "const {p,r,imp}=variant, examples=imp?.examples || [];\n    const relatedRows=window.DesignCatalogData.related(r);\n    if(relatedRows){await relatedRows;if(token!==location.hash)return;}",
+);
+gallery = replaceRequired(
+  gallery,
+  'if(imp?.parent && index.has("component-"+imp.parent))',
+  'const parentTitle=imp?.parent && window.DesignCatalogData.title("component-"+imp.parent);\n    if(parentTitle)',
+);
+gallery = replaceRequired(gallery, 'index.get("component-"+imp.parent).title', "parentTitle");
+gallery = replaceRequired(
+  gallery,
+  "const token=location.hash;const rows=",
+  "let token=location.hash;const stillSelected=()=>isCurrent() && token===location.hash;const rows=",
+);
+gallery = replaceRequired(
+  gallery,
+  "async function asset(id)",
+  "async function asset(id,isCurrent)",
+);
+gallery = gallery.replaceAll("displayAsset(html,id,token)", "displayAsset(html,id,stillSelected)");
+gallery = gallery.replaceAll("token!==location.hash", "!stillSelected()");
+gallery = replaceRequired(
+  gallery,
+  'if(invalid || (from && from!==p))history.replaceState(null,"",exampleHref(id,variant,example));',
+  'if(invalid || (from && from!==p)){history.replaceState(null,"",exampleHref(id,variant,example));token=location.hash;}',
+);
+gallery = replaceRequired(
+  gallery,
+  'const action=current.view==="asset"?',
+  'const show=isCurrent=>current.view==="asset"?',
+);
+gallery = replaceRequired(gallery, "?asset(current.id):", "?asset(current.id,isCurrent):");
+gallery = replaceRequired(
+  gallery,
+  "Promise.resolve(action).catch(e=>{main.innerHTML='<p role=\"alert\">'+esc(e.message)+'</p>';});",
+  "window.renderDesignCollection(current,saved,familyKeys,show,navigation,translations);",
+);
 
 // Build a complete, matched runtime and index before making the new shelf available.
 const staging = await mkdtemp(join(dirname(target), ".catalog-import-"));
@@ -94,8 +191,12 @@ try {
   await mkdir(next);
   for (const name of assets)
     await cp(join(source, name), join(next, name), { recursive: true, force: true });
-  await writeFile(join(next, "app.js"), siteResources(app));
-  await writeFile(join(next, "library/catalog.js"), siteResources(gallery));
+  await buildDesignRoutes(join(next, "library"));
+  await buildDesignRuntime(join(next, "library"));
+  await writeFile(join(next, "app.js"), fullIndexApp);
+  await writeFile(join(next, "library/catalog.js"), fullIndexCatalog);
+  await writeFile(join(next, "library/route-app.js"), siteResources(app));
+  await writeFile(join(next, "library/route-catalog.js"), siteResources(gallery));
   for (const file of ["library/readings.js", "library/topics.js"]) {
     await writeFile(join(next, file), siteResources(await readFile(join(source, file), "utf8")));
   }

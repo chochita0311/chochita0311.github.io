@@ -44,6 +44,7 @@
 
 ## Change Workflow
 - Add or change the icon in `assets/js/shared/icons.js`.
+- Regenerate the [shell font subset](../../../assets/fonts/README.md) so the newly registered name renders its glyph.
 - Update any touched static markup to the canonical class and accessibility pattern.
 - Run `node scripts/check-icon-control.mjs`.
 - Update this doc and any design-system rule that changed in the same turn.
