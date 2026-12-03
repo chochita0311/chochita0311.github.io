@@ -29,7 +29,8 @@ with their actual execution limits. Remove inapplicable rows with reasons; use
 - Observed behavior and original evidence:
 - Cause: `skill/resource / model/execution / tool/environment / input/evidence / surrounding workflow / mixed / uncertain`
 - Why that cause and owner; alternative explanations:
-- Existing task route: `fix / spec-review / planning-review / continue`; reason:
+- Existing task route and governing contract, including applicable stop/return
+  rules; delivery routes include `fix / spec-review / planning-review / continue`; reason:
 - Falsifiable hypothesis and authorized change:
 - Success checks and falsification checks:
 - Applicable conditions and exclusions:
@@ -90,6 +91,12 @@ Repeat for each relevant component; do not collapse the identities of siblings.
 - Actual monetary cost and recording effort, or unknown with reason:
 
 ## Comparison And Evaluation
+
+For a deciding check, link its criterion and grader revision or procedure to
+the first delivery or resulting state for that attempt. Include an artifact
+fingerprint when available, the observed value and the judgment. If rescored,
+append the new judgment and reason against the same delivery. Keep a later
+delivery after the agreed endpoint under its own attempt.
 
 | Check / case | Baseline evidence and result | Candidate evidence and result | Counterexample or difference in conditions |
 |---|---|---|---|

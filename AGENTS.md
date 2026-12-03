@@ -70,6 +70,7 @@
 
 ## Harness Context And Experience
 
+- When selecting a harness flow, use the [Orchestrator](docs/agents/roles/orchestrator.md) and [Workflow Governance](docs/policies/harness/workflow-governance.md) to check the task, approvals and resource limits. The [Delivery Flow](docs/agents/flows/delivery.md) owns the planning and approved-feature sequence.
 - When a canonical target starts or resumes and prior context materially affects understanding or execution, apply `docs/policies/harness/operator-briefing-and-review-receipts.md`; otherwise preserve the normal response shape.
 
 When Harness Improvement is selected, follow
@@ -78,9 +79,11 @@ component use, and closing reflection. Find the default local store at
 docs/evidence/STORE.md or an existing override through this consumer's approved
 private context. Follow the configuration procedure for first setup; preserve
 existing records and report unresolved conflicts without resetting them. With a
-ready binding, retrieve relevant experience and retain knowledge and improvement work in common records as
-part of the normal PRD/feature/spec/build/evaluate/fix flow without a separate
-user command. Otherwise report the persistence gap and keep observations
+ready binding, retrieve relevant experience and retain knowledge and improvement
+work in common records during the current task or selected flow without a separate
+user command. Delivery covers PRD, feature, spec, build, evaluation and fix.
+Improvement-only work follows its own stage and artifact rules. If the binding is
+unresolved or unavailable, report the persistence gap and keep observations
 session-only. Preserve existing approvals; export common experience only
 within its separately applicable source-edit and disclosure authority.
 In established ai-assets commonization context, recognize short export requests

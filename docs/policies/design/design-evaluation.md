@@ -54,7 +54,9 @@
 - Vertical scrolling should normally belong to an inner content region so scrollbars and overflowing children do not erase, split, or square off the visible frame.
 - Treat the outer-frame inset and the visible separation between content and the scrollbar as different relationships. When a scrollbar is present, measure the end edges of text, truncation boundaries, dividers, and focus surfaces against the scrollbar track rather than inferring breathing room from the panel edge alone.
 - Preserve the approved content-to-scrollbar separation without inflating the opposite inset merely to create coordinate symmetry. The implementation may use a content-owned inner wrapper or another layout mechanism as long as the visible result and overflow ownership remain stable.
+- For horizontal charts or grids with an intrinsic minimum width, inspect both leading and trailing content insets at the overflow threshold and at each reachable scroll end. Outside-frame padding alone does not establish space after the final bar, label or focus surface; verify the inset in the scrollable content's actual extent.
 - Evaluators should inspect short, threshold, and long-list states, plus the breakpoint where nested scrolling becomes normal document flow. Compare all four edges, corner radii, overflow behavior, and active-scrollbar end insets, and confirm that scrollbar-specific compensation does not leave an unexplained gap after the scrollbar lane disappears.
+- When a page scrolls beyond its visible content, inspect positioned, transformed, and visually hidden accessibility descendants as possible contributors to scroll extent. Verify their containing blocks and compare the last visible item with the actual document end on short and long lists. Removing accessible labels or clipping reachable content is not a valid containment repair.
 
 #### Parallel Reading Region Scroll Ownership
 
@@ -162,6 +164,7 @@
 
 - Persistent helper or explanatory copy should earn its place by adding a consequence, decision boundary, validation rule, recovery path, or other information not already conveyed by the field label, status, control state, bounded preview, or nearby feedback.
 - When a heading, badge, helper, preview, and validation region repeat the same fact, keep one clear owning explanation instead of distributing near-equivalent prose across the task. Optional setup should not appear required merely because its explanation is louder or repeated more often than the primary action; when Interaction Evaluation is installed, use its `Optional Setup Must Not Become A Prerequisite` section as the canonical interaction contract for required fields, validation, submission, and success conditions.
+- For a submitted search or lookup, evaluate the result state separately from its queryless setup entry. Healthy readiness, installation promotion and repeated instructions should not displace the requested results when they add no decision or recovery value. Keep preparation, partial coverage, query failure and relevant recovery actions explicit under the product contract.
 - When copy is removed, evaluators should confirm that required labels, errors, recovery guidance, and accessibility semantics remain discoverable and that the layout closes the vacated space without leaving a dead band or breaking responsive rhythm.
 
 #### Adjacent Metric Denominator Clarity
@@ -238,6 +241,8 @@
 - A region title, semantic group, subgroup or kind, and repeated item should not collapse into one undifferentiated typographic tone. Use role-appropriate combinations of size, weight, spacing, and boundary strength so hierarchy remains legible without relying on color alone.
 - When one category applies to a contiguous run of items, prefer one owning group heading over repeating the same category label in every row. Group boundaries should read more strongly than item separation; repeated row rules should remain lighter or give way to spacing so they do not compete with the semantic grouping. Apply [Single Boundary Ownership](#single-boundary-ownership) where adjacent regions meet.
 - Define ordering independently at each hierarchy level. A stable categorical order may support predictable scanning while source occurrence, chronology, priority, or task order may better preserve meaning within a group; one global sort rule should not be assumed to serve both.
+- When the contract promises name or path ordering, compare the actual comparator with the meaning displayed to the user. Shortened paths, aliases, and cached labels must not silently substitute a different sorting key; test mixed old/new or partially refreshed records, missing-value fallbacks, and stable tie-breaking by the approved identity.
+- Label, path, or formatting changes should preserve a separately configured manual, chronological, priority, or per-group order unless the approved change includes reordering. Verify order after refresh and across consumers that promise to share it, while keeping the selected record tied to its identity.
 - Evaluators should compare single- and multi-group states, single- and multi-item groups, intentional empty orientation groups, retained overflow, and narrow layouts. Confirm that pagination or disclosure does not duplicate headings, split boundaries ambiguously, or reorder items against the approved per-level contract.
 - Derive ordinary headings from meaningful eligible grouping values. Sentinel, reference-only, or unknown values should not create a ghost category outside their declared presentation role. Compare all-known, all-unknown, and mixed states so retained ungrouped items are not mistaken for an empty collection. Keep intentionally empty orientation groups only under their approved role; source-specific value recognition follows [Presentation Eligibility Is A Separate Contract](#presentation-eligibility-is-a-separate-contract), while ordering and layout remain governed by the per-level contract.
 
@@ -253,6 +258,8 @@
 - Content coverage, freshness, availability, attention, classification, and work organization are independent when the product contract says they can change separately. Do not compress them into one vague tracked, active, or synchronized treatment.
 - Labels, badges, filters, and metadata order should let users distinguish meaningful combinations such as current reference-only content, stale indexed content, archived but recoverable content, or locally classified content with no work grouping.
 - Evaluators should exercise cross-axis combinations and repeated visible identifiers from different source or tenant boundaries. Source identity and text labels must keep records distinguishable without assuming that one key, color, or status owns the whole record.
+- When borrowing a state cue from a reference application, establish what supplies the signal and which conditions it represents before adopting its meaning. Compare selection, visibility, process or command activity, and program-reported title or progress signals separately where they can vary independently; a similar glyph or one static menu observation does not establish equivalent semantics. Retain version, setting and observation limits instead of turning a local reference into a universal convention.
+- For a cue that reduces several states, define precedence, unknown handling and group aggregation against the approved product contract, and compare both the visible cue and its accessible explanation. Missing command telemetry must not become confirmed idle, and a live process or animated title must not become a claim about agent-internal work. Tests built around an assumed legend do not validate that interpretation; reconcile it with the requested meaning first. Exact glyphs and the choice to combine or separate indicators remain product decisions.
 
 ### Boundary And Scope Discipline
 
@@ -261,6 +268,12 @@
 - Visual inspiration from a source artifact must not override the current approved shell boundaries.
 - When a feature is scoped to one surface, unchanged shell regions must remain visually intact unless the approved feature explicitly includes them.
 - Local surface redesign must not quietly restyle the left, top, or bottom shell.
+
+#### Requested Control Preservation
+
+- A placement, size, or overlap correction preserves the requested control type and task flow unless the approved task explicitly changes the interaction. Replacing a dropdown with radio choices does not establish that the dropdown defect is fixed.
+- Turn the reported relationship into an observable comparison: for a menu requested below its control, inspect the expanded top edge, width relationship, trigger visibility, clipping, and selected-item states at the supported viewport boundaries.
+- A passing layout test for a substituted interaction is evidence for that implementation only. Correct the acceptance target and repeat rendered evaluation before reporting the requested fix complete.
 
 #### Shell Handoff Visual Continuity
 
@@ -289,6 +302,9 @@
 - When a feature changes a webfont or type stack, evaluators should confirm both the declared CSS stack and the actual loaded font assets.
 - Self-hosted display fonts should include source and license evidence near the committed assets; missing evidence is a design-system risk, not only a repository hygiene issue.
 - Fallback stacks should be intentionally short enough to maintain readability while still covering expected language scripts and failed webfont loading.
+- For required language or symbol coverage, distinguish byte decoding, glyph availability and cell or advance width. Inspect the actual painted font and representative characters; a configured family, successful UTF-8 round trip or visible Latin text does not establish coverage. Do not infer an encoding defect from a missing-glyph box alone.
+- When a measured surface depends on a webfont, compare first use without the corresponding OS font, all required faces becoming ready, and delayed or failed font loading before accepting fitted geometry. Follow the approved fallback or feature-local recovery contract; another user's installed font must not silently become an undeclared prerequisite.
+- Font source/license/provenance and inclusion in the delivered asset package are separate from glyph and width checks. A bundled font's coverage does not establish every private-use symbol, emoji sequence or shaping behavior; scope those claims to observed characters and supported renderers.
 
 #### Font Weight Token Semantics
 
@@ -306,6 +322,8 @@
 
 - When a control must match a reference, compare text-relative padding, content width, selected-surface bounds, and indicator position in addition to the outer width and height.
 - Equal outer tracks can still fail parity when labels have different lengths or the reference sizes segments from their content.
+- Distinguish the outer frame, painted glyph or shape, and interactive hit area. A transformed icon or inset SVG path can have different visible edges despite equal CSS boxes; measure the painted relationship named by the request as well as its container.
+- Compact visible geometry must preserve the approved hit area, keyboard focus visibility, and accessible control identity. Do not shrink the hit area merely to make icon bounds match; inspect closed, expanded, hover, selected, and focus states at the applicable narrow and scroll boundaries.
 - Evaluators should test short and long labels and measure the selected geometry rather than inferring parity from one shared minimum width.
 - For controls with a disclosure indicator, including native selects, measure the selected-text reserve, indicator bounds, and indicator-to-edge inset as separate relationships. Verify that one indicator remains legible without duplication and that focus, disabled, invalid, compact, narrow, and touch states preserve the intended alignment.
 
@@ -392,7 +410,9 @@
 - Broad screen-family work should sample the consuming product's supported viewport boundaries and representative long-content, empty, unavailable, error, and active-interaction states. Exact widths and required states belong to the consuming product's contract.
 - Record the effective viewport rendered by the page rather than assuming that a requested window size was applied exactly. Browser minimum-window constraints, device-pixel ratio, zoom, or tool clamping can change the observed width; use viewport or device emulation when needed to reach a required minimum boundary.
 - At the supported minimum width, include a classic vertical scrollbar where the supported environment reserves space for one, and inspect expanded disclosures as well as the initial state. Record viewport width, document client width and scroll width: a page can fit the requested viewport while still exceeding the usable width after the scrollbar consumes space. Confirm that root minimum widths do not widen the document and that any intentional local scrolling remains reachable; clipping overflow is not evidence of containment.
+- For changed initialization or refresh, compare the phases required by the active contract, using the [initialization and recovery check sequence](../experience/interaction-evaluation.md#initialization-and-recovery-check-sequence) when that review asset is installed. Compare relevant early, pending, settled and recovery frames, their content and shell anchors using actual rendered evidence, and retain missing phase coverage explicitly.
 - Use synthetic or explicitly approved content when captures, fixtures, or audit artifacts could otherwise expose private runtime data.
+- Attribute rendered error copy to its actual author: an injected response, a backend message or a frontend wrapper. An authored failure fixture is evidence for that controlled rendering, not the product's natural error wording or failure conditions. Inspect the actual error path before treating test text as a copy requirement, and evaluate dismissal/retry separately.
 - If the required rendered evidence cannot be collected, record the evidence gap explicitly and do not describe unobserved runtime behavior as a verified pass. The owning feature, active spec, or selected profile decides whether that gap blocks acceptance.
 
 #### Shared Owner And Propagation Evidence

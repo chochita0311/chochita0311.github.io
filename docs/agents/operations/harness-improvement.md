@@ -18,7 +18,11 @@ private dependency into a public case.
 
 ## Select The Work
 
-Choose the requested work and reuse authorization that already applies:
+Choose the requested work and reuse authorization that already applies.
+When revisiting a comparison, start with the last decision and apply the
+[stopping and reopening conditions](../../policies/harness/harness-improvement.md#cost-stopping-and-compatibility)
+before scheduling a trial. Use retained evidence for checks it can settle
+and honor the scope of any explicitly requested replay.
 
 - **Ordinary stage work:** when the capability and private binding are ready,
   run entry/use/exit hooks as part of the active task without another command.
@@ -33,9 +37,10 @@ Choose the requested work and reuse authorization that already applies:
   before dependent execution.
 - **Prepare a public case:** construct and review a standalone candidate from
   supported experience. Saving a candidate locally does not publish it.
-- **Export common experience:** reconcile a reviewed public improvement record
-  or authorized normative change into the resolved canonical shared source, following the
-  export procedure below. It does not imply commit, push or consumer refresh.
+- **Export common experience:** use the procedure below to reconcile a reviewed
+  public improvement record or an authorized change to an existing shared asset,
+  including a skill resource, at its canonical source. Commit, push and consumer
+  refresh require their own authorization.
 
 These can form one authorized task. Observation alone does not authorize live
 replays, source edits, publication or installation. Optional unavailable tooling
@@ -101,13 +106,14 @@ interrupted agent can leave a gap; retain that distinction in the result.
 
 ## Ordinary Stage Work
 
-The workflow/runner or direct stage performer invokes this procedure for each
-actual stage/attempt. The coordinator owns the resulting record and index.
+The selected flow/runner, current task coordinator or direct stage performer
+invokes this procedure for each actual stage/attempt. The coordinator owns the
+resulting record and index.
 
 1. **Find the current stage.** Resolve the real target and role, available
-   run/attempt identity and private binding. Before a run exists, use the
-   planning artifact/session and stage identity. Find the existing target
-   pointer on continuation; duplicate wrapper entry is the same stage.
+   run/attempt identity and private binding. When no run exists, use the
+   planning artifact or current task/session and stage identity. Find the
+   existing target pointer on continuation; duplicate wrapper entry is the same stage.
    If the pointer is missing, use a bounded lookup of identifiable saved stage
    evidence to recover it; do not create another identity for that stage.
    With a ready binding, reuse the existing stage or save a new active stage,
@@ -149,8 +155,9 @@ actual stage/attempt. The coordinator owns the resulting record and index.
    to update its knowledge and work independently. Link original evidence/tasks;
    a hypothesis needs no lesson, and a completed stage need not create a record.
    Save the Improvement Record, then its index; avoid duplicate support.
-6. **Return through the existing workflow.** Keep normal bug/spec/planning routes
-   and human approvals. Surface qualified common candidates at the existing
+6. **Return through the current task or selected flow.** Keep its governing
+   return routes and human approvals; delivery retains normal bug/spec/planning
+   routes. Surface qualified common candidates at the existing
    closing review, grouping design/interaction candidates with their owner
    review. An actual comparison and a shared export each retain their own
    authority and evidence requirements; neither starts from ordinary success.
@@ -220,8 +227,9 @@ directory is not a substitute for the configured owner.
 
 ## Procedure
 
-1. **Resolve and route.** Identify the task boundary and actual component owner.
-   Apply the policy's diagnosis and existing bug/spec/planning return routes.
+1. **Resolve and route.** [Select the work](#select-the-work) and identify the task boundary and actual component owner.
+   Apply the policy's diagnosis and the current task or selected flow's return
+   routes, including delivery's bug/spec/planning routes when selected.
    Keep the task's acceptance criteria fixed.
 2. **Capture the baseline.** Read the minimum original inputs, outputs and
    relevant events. Distinguish current source, installed content, declared
@@ -240,27 +248,44 @@ directory is not a substitute for the configured owner.
    [comparison contract](../templates/harness-experiment.md#comparison-contract--before-execution)
    at that private task/stage owner. Fill hypothesis, candidates, inputs, checks,
    successful and contrary controls, producer/evaluator evidence, isolation,
-   budgets and side effects before launching. Keep no change selectable.
-5. **Run and retain.** Execute the baseline and candidates within the contract.
+   budgets and side effects before launching. For repeated trials, assign each
+   planned attempt an ID, case and revision. Keep no change selectable.
+5. **Run and retain.** When the comparison calls for execution, run the selected baseline and candidate trials within the contract.
    When the first authorized trial actually starts, create the
    [experiment record](../templates/harness-experiment.md) at the resolved private
    comparison owner, retaining the prepared contract and its original timing.
    If cancelled before any trial starts, retain the unexecuted proposal at its
    preparation owner without creating an experiment. Record an interrupted or
    incomplete comparison with the actual trials and missing evidence.
-   Capture the first outputs and relevant actions; append attempts and
-   interventions. Explicitly label author checks and contamination. If a
-   required condition is missing, stop or narrow the claim without fabricating
+   At capture time, bind each attempt ID to its actual run and first output
+   or resulting files, recording fingerprints when available. Capture relevant
+   actions and append further attempts and interventions. When a handoff source
+   is replaced in place, retain a retrievable version of the deciding input at
+   its authorized owner and link it from the comparison while those bytes are available.
+   On resumption, reconcile event IDs and the deliveries they concern with
+   the saved history. Repeated older evidence leaves the latest supported
+   status, grades and attempt counts in place. Append a genuine correction
+   to the affected delivery. If an event ID is reused with conflicting
+   facts and supersession is unclear, retain both observations and mark the
+   disputed judgment unresolved. Explicitly label author checks and contamination.
+   If a required condition is missing, stop or narrow the claim without fabricating
    execution. Reading the package is not a behavioral rerun of its domain task.
 6. **Compare edits.** Inspect every candidate, including rejected ones. Fill the
    per-edit effect table, keep original results and counterexamples, and state
    attribution limits. Record execution Result, Coverage and acceptance impact
    separately from effect and disposition.
 7. **Close the comparison.** Stop at the declared boundary and record actual
-   overhead and unknown measurements. Keep baseline, apply locally, propose
-   promotion, hold or discard. Update record knowledge only when supported; otherwise
+   overhead and unknown measurements. Keep baseline,
+   apply locally, propose promotion, hold or discard. Update record knowledge only when supported; otherwise
    state that no durable lesson was established. Route any domain-task
-   acceptance back to its existing run/spec owner.
+   acceptance back to its existing task or selected-flow owner (the run/spec
+   owner for delivery). On a status handoff, report which candidate meets the
+   criterion and who owns the decision. Record a selection only when the
+   deciding owner made it or authorized the reconciler to make it. Reconcile
+   any existing current-status summary in the preparation, experiment and
+   audience-authorized handoff documents with that decision. Preserve the
+   dated comparison contract and earlier observations. Distinguish selection
+   for this comparison from acceptance or wider adoption still awaiting a decision.
 8. **Prepare a public candidate when in scope.** Follow the reconstruction and
    review steps in [Export Common Experience](#export-common-experience), using
    the [common record template](../templates/harness-improvement-record.md) when a public case is
@@ -282,6 +307,9 @@ This direction is consumer to common source, independent of Git ignore rules.
 1. **Resolve scope and source.** Apply the request mode/category/time limits and
    resolve the actual ai-assets checkout. Select relevant records, observations, comparisons
    or scattered improvement notes from available current-project evidence.
+   For an unrestricted export, include useful references already inspected in
+   the project or session. When a skill maintains a collection for those
+   references, follow its contribution instructions as part of the same export.
    Include new support, counterevidence and changed conditions; do not scan all
    raw history or unrelated environments. Report missing history and retain
    local/hold candidates when scope, source or evidence is unresolved. For a
@@ -296,14 +324,16 @@ This direction is consumer to common source, independent of Git ignore rules.
    any publishable common-source write. Keep credentials, identifying details, original
    private paths/IDs/hashes and revealing context private. Resolve stable public
    identity and expected revision/hash across the public evidence layer;
-   resolve the [subject-owned location](../../policies/harness/improvement-record-contract.md#public-record-placement)
+   resolve the [current owner location](../../policies/harness/improvement-record-contract.md#public-record-placement)
    and match subjects/problem/predicates and
    independent events. Hold privately if meaning or public fitness is unresolved.
    Validate the format and approval state; same-revision changed bytes or a
    concurrent source update require reconciliation, not a blind overwrite.
-4. **Write the common result.** Write the normalized record to the resolved
-   `evidence/agents/<component>/` or `evidence/skills/<component>/` source location,
-   incrementing content revision for an update. Preserve original observations,
+4. **Write the common result.** Write each eligible, normalized improvement
+   record to its resolved `evidence/<domain>/<component>/` source location,
+   using one of the four owner domains defined by [Public Record Placement](../../policies/harness/improvement-record-contract.md#public-record-placement).
+   Increment content revision for changed record content; a path-only move with
+   identical bytes retains it. Preserve original observations,
    contrary evidence and history. Reconcile the common catalog/index
    after the record; a move also removes its old entry and copy after references
    are resolved. Generic commonization may retain grounded remaining work and
@@ -325,26 +355,45 @@ This direction is consumer to common source, independent of Git ignore rules.
 ## Import Improvement Records
 
 Use [record admission and local use](../../policies/harness/improvement-record-contract.md#import-and-local-use)
-with the adoption guide's complete capability and mapping v8. An installed
-record is a source snapshot, not a local task or silently adopted instruction.
+with the complete capability. For authorized import/refresh administration,
+use the **SOURCE-ONLY** Harness Adoption Guide (current export mapping v10)
+in the actual selected shared-source snapshot. This administrative reference is
+not an ordinary runtime dependency or an additional selected payload file.
+The installed manifest describes its accepted mapping baseline, not the current
+source mapping. An installed record is a source snapshot, not a local task or
+silently adopted instruction.
 
-1. Resolve exact record IDs across evidence domains and purpose: reference
-   or work-candidate. Resolve
-   an older selection by its stable identity and actual content before rendering;
-   reconcile ambiguity without recreating source aliases. Do not select all work by default.
+1. Resolve exact record IDs across the four current owner domains in
+   [Public Record Placement](../../policies/harness/improvement-record-contract.md#public-record-placement)
+   and purpose: reference or work-candidate. Resolve an older selection by its
+   stable identity and actual content before rendering;
+   missing or ambiguous identity blocks the dependent write. Reconcile it without
+   recreating source aliases. Do not select all work by default.
 2. Admit only supported format/schema, unique public identity/revision, approved
-   public fitness and attributable committed source/hash. Compare record revision
-   and current installed baseline; stop unknown-version, same-revision/different-
+   public fitness and attributable committed source/hash, checking exact raw
+   source bytes before rendering. Compare record revision and current installed
+   baseline; stop unknown-version, same-revision/different-
    hash, stale-revision-without-rollback or managed-drift conflicts. Preserve local
    ownership and invalid-manifest recovery rules before dependent writes.
-3. Render only selected records and their common catalog rows, retaining
-   repository-relative source locators, source/rendered provenance and safe
-   references to omitted evidence. Normalize an older manifest's package-root
+   The same ID/revision/raw-source hash means unchanged record content after a
+   path-only move; continue through the mapping and retirement checks in step 3.
+   A higher revision is only an update candidate.
+3. Render only selected records under `docs/evidence/<domain>/<component>/`,
+   retaining the source domain, and their common catalog rows at
+   `docs/evidence/README.md`. Retain repository-relative source locators,
+   source/rendered provenance and safe references to omitted evidence. Normalize an older manifest's package-root
    locators without changing their effective baseline paths or detached local
-   baselines. Complete checks before
-   the final manifest write. Reconcile superseded installed content and inbound
-   references, then retire old managed targets when covered by the authorized
-   refresh. Preserve local ownership or unresolved drift; do not recreate aliases.
+   baselines. Historical `evidence/agents/` source locators and
+   `docs/evidence/agents/` target locators remain accepted provenance until
+   controlled refresh succeeds. Preserve every entry's source,
+   target, baseline source revision, mapping version, source/rendered hashes and
+   ownership until that accepted managed update. Reconcile superseded installed content and inbound
+   references and destination collisions; conflicting targets block dependent
+   writes. Retire old managed targets only after explicit retirement review under
+   the authorized refresh. Preserve local ownership or unresolved drift; do not recreate aliases.
+   Only after the accepted managed update and content/link/conflict checks,
+   advance its source/target and baseline fields together. Save the installed
+   manifest as the final successful write.
 4. At the authorized private owner, retain the receipt: selected ID/revision,
    source commit/hash and rendered baseline reference, purpose, local applicability
    decision and any actual task/evaluation. If unavailable, report session-only
@@ -367,7 +416,9 @@ knowledge or promotion decisions; do not narrate every bookkeeping action. Keep 
 safe stage/improvement reference in existing artifacts only when their audience may
 see it. Private recording may proceed without putting a link in a public PRD,
 run or evaluation. Do not copy an experiment's effect table into several owners.
-The existing design/interaction review and human acceptance sequence remains.
+The current task or selected flow's human acceptance sequence remains. For
+delivery, this includes its existing design/interaction review and human
+acceptance sequence.
 
 For improvement maintenance, report the selected work and why it was eligible,
 actual results and closure evidence, unmet conditions or remaining work, and

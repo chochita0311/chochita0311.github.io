@@ -7,21 +7,26 @@
 
 ## Import Baseline
 
-- The [harness import manifest](harness-import-manifest.json) records the accepted committed source, mapping version, and per-file source/rendered hashes for all 43 selected harness-origin files.
-- Ownership is `managed` for 33 shared files and `local` for 10 files with intentional consumer wording. These ten files require explicit ownership review for later upstream changes.
+- The [harness import manifest](harness-import-manifest.json) records the committed source, mapping v10 and per-file baselines for 44 selected harness assets. The frontend and docs installation includes delivery, design and interaction evaluation, and Harness Improvement. It omits the optional research flow and method.
+- Ownership is `managed` for 34 shared files and `local` for 10 project-owned files. Five local entries retain their mapping v8 detachment baselines. The delivery flow, delivery runner, Orchestrator, execution policy and PRD/feature policy use reviewed local v10 baselines.
 - Before refreshing a `managed` file, compare its current bytes with the manifest's `rendered_sha256`; resolve a mismatch before replacing it. Advance its source revision, mapping version and both hashes together only after an accepted refresh.
-- Preserve `local` files and their recorded source revision, mapping version and both detachment hashes during ordinary refresh. Rebase or reattach them only through an explicit ownership decision.
+- For an authorized refresh, read `harness/ADOPTION-GUIDE.md` at the selected ai-assets revision for rename, conflict and retirement procedures.
+- During an ordinary refresh, preserve the `local` files and their source and target paths, source revisions, mapping versions and both detachment hashes. Rebase or reattach them only through an explicit ownership decision.
 - Keep repository entrance docs, product artifacts and private experience with their existing local owners. Save the manifest only after the selected content, ownership, provenance and links pass validation.
 
 ## Roles Package
+
+### Shared Primary Role
+
+- The [Orchestrator](roles/orchestrator.md) selects and coordinates work under [Workflow Governance](../policies/harness/workflow-governance.md). For an approved feature, it applies the [delivery control contract](../policies/harness/execution-loop-governance.md#delivery-control-contract).
+
 ### Planning Roles
 - `docs/agents/roles/prd-normalizer.md`: normalize chaotic product inputs into a bounded PRD package
 - `docs/agents/roles/feature-planner.md`: decompose a normalized PRD into loop-sized product and foundation features
 
 ### Execution Roles
-- `docs/agents/roles/orchestrator.md`: control one bounded execution loop, select the execution profile, and route failures to the right layer
 - `docs/agents/roles/spec-agent.md`: translate one approved feature into an implementation-facing spec
-- `docs/agents/roles/builder.md`: implement one approved spec without expanding scope
+- The [Builder](roles/builder.md) implements the approved feature from its active spec or designated [docs-content writing contract](../policies/harness/execution-loop-governance.md#docs-content-writing-contract).
 - `docs/agents/roles/contract-evaluator.md`: evaluate APIs, schemas, generated artifacts, source-of-truth ownership, and integration boundaries
 - `docs/agents/roles/design-evaluator.md`: evaluate visual and design-surface correctness against sources and spec
 - `docs/agents/roles/functional-evaluator.md`: evaluate runtime behavior, state handling, workflows, and regressions
@@ -29,10 +34,10 @@
 - `docs/agents/roles/fix-agent.md`: apply targeted corrections from approved evaluator findings
 
 ## Flows Package
-- `docs/agents/flows/workflow.md`: define baton flow, stop points, and role composition options
+- The [Delivery Flow](flows/delivery.md) orders planning, human approval, execution handoffs and stop points.
 
 ## Operations Package
-- `docs/agents/operations/runner.md`: define how a human or harness starts and continues one run using prompts
+- The [Delivery Runner](operations/delivery-runner.md) provides the prompts to start or continue one approved feature run.
 
 - [Harness Improvement](operations/harness-improvement.md): configured stage entry/closing, bounded investigation and authorized common export
 
@@ -82,7 +87,7 @@
 - Keep the rules for those artifacts in `docs/policies/harness/prd-feature-management.md` instead of repeating them in folder README files.
 
 ## Workflow Variation
-- Treat `docs/agents/flows/workflow.md` as a strong default example, not the only valid orchestration shape.
+- Use the delivery flow as the default sequence for this repository’s planning and approved-feature work.
 - This repo may use smaller or larger workflows from the same role set depending on product scope, stack shape, and approval needs.
 - When the workflow expands, keep the role contracts stable and add profiles, lanes, or flow docs through composition rather than rewriting every role.
 
@@ -92,5 +97,5 @@
 
 ## Packaging Rule
 - Treat `docs/agents/` as this repo's installed copy for stable roles, flows, operations, and profiles.
-- Promote stable general-purpose improvements into `../ai-assets/agents/` only when they are reusable beyond this repo.
+- For an authorized promotion of stable improvements reusable beyond this repository, follow the [common export procedure](operations/harness-improvement.md#export-common-experience). In ai-assets, portable roles, flows, operations, profiles, templates and workflow governance belong under `harness/`. Shared delegation and review policies belong under `policies/`.
 - Keep repo-specific operating rules in `AGENTS.md` or `docs/policies/`; do not hide them inside reusable role definitions.

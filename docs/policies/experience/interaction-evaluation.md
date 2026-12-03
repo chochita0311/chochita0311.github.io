@@ -55,6 +55,46 @@
 - Temporary copy, debug-facing labels, or source-oriented state descriptions should not leak into the user-visible surface.
 - If loading or recovery states are required, they should appear intentional and bounded rather than as raw implementation leakage.
 
+#### Initialization And Recovery Check Sequence
+
+For an affected surface whose presentation or action readiness changes through
+asynchronous initialization or refresh, apply the existing state, continuity and
+evidence rules through the following checks. Select the phases relevant to the
+approved change; a settled screenshot alone does not cover earlier phases.
+
+- Begin observation before the initialization or interaction under review.
+  Compare applicable initial, pending, ready, failed and recovered states on a
+  first visit and revisit. Keep normal-speed observations distinct from injected
+  delay or failure, and identify the surface and state owner being compared.
+- Keep confirmed empty, unreadable or unavailable data, and not-yet-known action
+  readiness distinct. Exercise relevant category or scope changes, retry and
+  refresh: a navigation or transient message clear must not silently erase an
+  unresolved read failure. Gate each action by its actual confirmed prerequisites;
+  one unknown dependency does not automatically disable unrelated actions.
+- When initialization assets and data requests can fail independently, test both
+  boundaries. If an initial gate isolates the background, verify that an approved
+  active surface or recovery path remains usable when the controller cannot
+  initialize, while preserving isolation and relevant URL scope. This is not a
+  requirement for whole-application no-script support or a universal timeout.
+- When a completion notice is hidden, verify that required rerun or recovery actions remain reachable outside any hidden ancestor. Check actual rendered visibility, including CSS that can override hidden attributes, and exercise the action after preparation completes. A healthy aggregate status must not swallow a query failure or erase existing results during a polling failure.
+- Compare initial rendering and subsequent updates that represent the same
+  lifecycle state. A missing artifact or empty output must not imply an earlier
+  lifecycle state or silently replace confirmed content contrary to the approved
+  preservation rule. Check the relevant polling, category or retry consumer as
+  well as the first rendered page.
+- When layout-dependent behavior can initialize before styles, fonts or asynchronous content settle, exercise the affected delayed or failed readiness path. Check usable current measurements, the final anchor relationship and readable bounds after layout settles, and absence of exposed measurement positions. Visibility or an error-free console alone does not establish correct geometry; compare the property actually claimed.
+- A claim of stability across phases needs actual observations from the phases
+  being compared. Empty evidence, one instant, or repeated observations from only
+  one phase cannot establish that transition. Validate the sampling/oracle path;
+  collect the missing evidence or mark it unverified under the coverage rules.
+  Keep captured sample counts, phase coverage and actual rendered observations
+  distinct from independent scenario counts or compositor-paint measurements.
+- For transient state observed through polling or another sampled path, establish the producer duration, observation cadence and relevant delivery delay before interpreting an absent signal. Use a controlled witness that spans the required observation window or coordinate an observed transition, while assessing the product's freshness contract separately. A longer assertion timeout cannot recover a pulse that already fell between samples; do not silently change production timing or infer continuous visibility from the longer witness.
+
+Fixture values, viewport boundaries, skeleton use, motion and persistence rules
+remain with the consuming product. Do not turn this sequence into an exhaustive
+screen/state cross-product or infer guidance effectiveness from a passing run.
+
 #### Staged Handoff Timing
 
 - Outgoing surface exit, incoming surface entry, and persistent-shell state changes should be timed as separate parts of one handoff.
@@ -108,6 +148,17 @@
 - Endpoint success alone is insufficient evidence for a click-driven action because stale assets can leave new markup visible but inert.
 - When progressive enhancement is part of the approved contract, the underlying form or link should remain a safe executable path and preserve the relevant user scope.
 
+#### Native Host And End-To-End Action Evidence
+
+- For packaged or embedded clients, startup evidence should reach the first meaningful rendered page and its required routes. A running process, open window, or successful health endpoint does not establish a usable or authenticated UI. Include fresh and retained launch state when the changed startup contract depends on it.
+- For a native chooser or other operating-system action, exercise the rendered control through the actual supported host, the native interaction, and the resulting application state. A mocked bridge, admitted API request, or visible helper panel establishes only that checked segment. Verify a valid selection, cancellation, and relevant failure paths; cancellation must preserve the prior draft when the contract promises it.
+- Keep diagnostic changes to asset delivery, readiness timing, focus, activation and input routing explicit. A fixture that changes those conditions can miss a delivered-host defect; compare the relevant original delivery path before treating its pass as equivalent. Match the layers actually claimed: executable-code parity after re-signing is different from whole-file byte identity.
+- Identify the source revision, served or bundled assets, backend, and native host actually exercised, including unchanged or reused layers. A browser check, isolated embedded-view probe, and running packaged app are distinct targets; apply [Active Runtime And Mixed-Version Evidence](#active-runtime-and-mixed-version-evidence) when those layers can refresh independently.
+- State the input mechanism with the observation: script-dispatched events, browser automation, operating-system events injected into an isolated view, or physical input in the target app. An event reported as trusted does not by itself establish physical input or execution in the target host.
+- When observing a native reference, distinguish the reference application's behavior from delivery of the product being changed. Record the permission scope and helper actually exercised; screen capture, application automation and Accessibility access do not establish one another. A semantic accessibility press does not prove a coordinate-dependent pointer result. Keep observation within the approved action and protect pre-existing drafts; report later recovery without erasing earlier failures.
+- For automated native input, identify and guard the intended window, focus, input source and target readiness before delivery. Stop or classify lost activation, concurrent-driver interference and unmet readiness as probe failures; do not send the remaining sequence to an unintended window. Restore temporary global input/focus changes when safe and record restoration. An isolated OS-input-method pass remains distinct from physical input or execution in a packaged target.
+- Check the hosts and input paths required by the affected product contract. Mark missing host or end-to-end evidence as unverified rather than promoting a partial probe to full acceptance; the owning acceptance contract decides whether the gap blocks delivery.
+
 #### Scope Transition State Contract
 
 - When a scope change redefines the result set, define preservation or reset per state owner instead of treating the whole page as one state. Query, filter, selection, disclosure, pane geometry, outer page scroll, and nested result or tree scroll may need different outcomes.
@@ -122,6 +173,9 @@
 - Evaluate the promise across applicable refresh, new-tab, browser reopen, application or service restart, site-data removal, and cross-client cases. A preference scoped to one browser need not follow another client; an account-wide promise needs evidence at that boundary.
 - Keep an absent preference distinct from an explicitly empty or cleared choice when they have different meanings. Defaults, migration, and precedence between saved values, current input, and legacy state should follow the approved contract without silently restoring a choice the user removed.
 - Confirmation should distinguish pending, saved, and failed persistence. A queued request is still pending until the owning storage boundary confirms success; failure should preserve correctable intent and offer the approved retry, rollback, or reset path.
+- For autosaved preferences, exercise rapid successive edits, delayed or out-of-order responses, concurrent changes, and closing or reopening while a write is pending. The latest accepted intent and confirmed storage must agree under the product's conflict and close behavior; stale responses must not overwrite newer choices or unrelated settings.
+- A failed or lost response may leave persistence unknown rather than prove that storage rejected the change. Reconcile with the owning storage boundary before claiming saved or rolled back. If confirmation or readback also fails, preserve that uncertainty and the approved recovery path instead of presenting an unconfirmed value as durable.
+- These checks follow the approved save model. They do not require autosave or remove an explicit-save form's separate draft, Save, and Cancel boundaries.
 - Evaluators should observe the remembered value after the claimed lifecycle boundary and compare absent, explicit-empty, migrated, pending, failed, and recovered states. A fresh browser context establishes client isolation; it does not establish an actual browser-process restart or an application or service restart. Storage may be local or shared according to the product contract; these checks do not require a server database.
 
 #### Equivalent Scope Consistency
@@ -147,6 +201,9 @@
 - Direct entry into a detail route should restore enough surrounding navigation context for the user to understand where the item belongs.
 - If the same detail item reached from a list expands or highlights a category, collection, or parent group, a direct URL entry should produce the same orientation state.
 - Evaluators should compare list-driven entry and direct-link entry for active navigation state, expanded groups, and visible parent labels.
+- When restoration depends on asynchronous rendering, check pending and settled content, background suspension and resumed callbacks where supported. An early page lifecycle event or an intact stored snapshot does not establish restored scroll, selection or view state; verify the result after relevant late callbacks, and ensure superseded work cannot overwrite the current entry.
+- If application-owned history is bounded separately from host history, exercise replacement, reload, branch creation and retained or unknown-entry boundaries. Available traversal must agree with the approved reachable history, without re-admitting an evicted entry merely because the host still retains it. The capacity and boundary recovery remain product decisions.
+- Distinguish entry-owned restoration from current window or user preferences. A back/forward cache restore must follow each owner's approved lifetime rather than silently restoring an obsolete preference with the document.
 
 #### Hierarchical Browse-To-Preview Continuity
 
@@ -162,6 +219,7 @@
 - When a nested selection reveals or replaces a meaningful content region, focus and scroll should move to the most specific newly selected destination that establishes context, not to a generic page heading or shared ancestor.
 - The destination should remain visible below sticky shell regions and use the nearest reachable document position when the exact offset cannot be attained near a scroll boundary.
 - Click-driven selection, back or forward restoration, and initial direct entry should have explicit, separately tested focus and scroll behavior rather than sharing one unconditional jump routine.
+- Repeated keyboard navigation must retain its intended control owner after relevant animation-frame or delayed focus callbacks. Compare two successive navigation keys with pointer activation; a pointer-appropriate editor or canvas focus must not silently consume the next key intended for a tablist or selector.
 
 #### Temporary Inspection And Committed Selection
 
@@ -181,6 +239,20 @@
 - Component-level interaction code should own local affordances, visible state, and emitted intents; route delays, shell classes, global storage, and cross-surface animation timing should belong to an explicit shell or navigation coordinator.
 - If a component accumulates route-specific timers, body classes, storage markers, and unrelated surface checks, evaluators should flag the ownership drift even when the visible behavior currently passes.
 - A component may expose a small controller or event surface for orchestration, but evaluators should confirm that the component can still be understood as the owner of its own interaction contract rather than the owner of the page transition.
+
+#### Deferred Input And Restored View Ownership
+
+- When input authority, connection or view lifetime can change, exercise pending composition, deferred callbacks and queued input through loss and reacquisition. Cancelled work must not regain authority merely because a new lease or connection becomes writable. Verify that fresh input still commits once afterward; cancellation alone does not establish recovery.
+- Compare accepted and rejected paste or confirmation paths through keyboard and menu entry. A rejected action must retain or cancel the pending draft according to its contract; an earlier shortcut handler must not commit it before that decision. Preserve platform-specific literal-input and control-chord behavior.
+- Distinguish per-packet admission from completion of the larger user action. After a rejected fragment, verify whether later fragments can still execute, what accepted prefix may already have reached the program, and whether unsent work is discarded or retried under the approved rule. Keep partial-input feedback through unrelated output or reconnect until its defined recovery or dismissal.
+- Restored logical content must not blindly replace receiver-local focus, cursor initialization, input authority or current presentation preferences. Exercise a fresh and reused renderer after resize/reconnect, including a focused cursor and non-origin input-method anchor; cell equality alone does not establish the browser's final geometry.
+- Cancellation should not repeatedly blur an idle read-only observer. Check observation/copy focus through later output as well as the writable input path. Propagate an actionable failure to its affected background-management consumers without implying that a healthy peer or service-wide state resolves it.
+
+#### Shell And Local Keyboard Ownership
+
+- Exercise shared commands from affected local controls that also consume the same keys. Recognized shell commands should reach their approved owner while ordinary local input remains local; compare modifier combinations, editable controls and composition rather than inferring behavior from a handler in isolation.
+- Dismissal and global shortcuts must preserve active text composition under the supported input contract. Scripted composition events check event routing, while actual operating-system IME behavior remains a separate observation.
+- Test commands while each affected native or custom modal or inert region owns interaction. A guard for one dialog implementation does not establish isolation for another; shell navigation and focus changes must respect the actual active owner.
 
 ### Execution Confirmation And Action Ownership
 
@@ -280,6 +352,7 @@
 - If a grace period bridges the gap, keep it finite and cancel obsolete dismissal on reentry or supersession by another inspection. Test slow traversal, leaving both regions, rapid reentry, and switching triggers. Timing and gap geometry follow the approved interaction rather than a universal delay or corridor shape.
 - Test genuine keyboard entry, focus transfer, and release separately from incidental focus retained after a mouse click. Focus should retain or release the panel according to its actual input ownership and approved reading contract.
 - Users should be able to read, select text, and scroll inside the panel without an invisible gap overlay stealing canvas drag, zoom, or other surrounding input. Verify full approved access through keyboard and touch as well as pointer traversal.
+- When keyboard focus scrolls an offscreen trigger into view, distinguish that focus-owned scroll from a dismissal gesture. Check the resulting anchor and the approved ownership on scroll, blur, resize and explicit dismissal, including the last reachable controls in a short viewport.
 
 #### Compact Control Menu Placement
 
@@ -303,6 +376,22 @@
 
 ### Repeated Controls And State Anchoring
 
+#### Sequential Control Input And Focus
+
+- Exercise repeated controls as a sequence: open one, dismiss it through supported outside-click or Escape paths, open a peer, then return. Transient open, hover, and focus states must not alter another record's committed selection or leave obsolete menus active.
+- Compare activation on the painted icon, text, and surrounding hit area rather than only the button center. Child event targets and host focus behavior can make visually equivalent parts behave differently; observe the reported path in each affected supported host or state the missing evidence.
+- When asynchronous updates can change a control while the user targets it, compare DOM identity and painted hit bounds from pointer targeting through press and release. Exercise relevant badge removal, result acknowledgement or metadata refresh during that interval, and retain the intended activation or approved cancellation outcome. Keeping the same node does not preserve its position; a direct handler call or always reacquiring coordinates after updates does not exercise this race. Do not hide a missed hit with a retry that omits the intervening update.
+- Distinguish the selected value from incidental focus retained after pointer activation. Test pointer-to-keyboard handoff and genuine keyboard navigation so selection, accessible state, and the focus indicator remain coherent without stale or doubled emphasis.
+- A pointer-focus correction must preserve visible keyboard focus and the control's accessible meaning. Blanket focus suppression is not evidence that the interaction is fixed.
+
+#### List Reordering Feedback And Commit
+
+- A drag handle alone does not establish usable reordering. During manipulation, make the moving item and proposed destination legible through the approved lift, insertion marker, neighbor movement, or equivalent feedback; the settled order should clearly reflect the completed action.
+- Distinguish preview, commit, and cancellation using the product's persistence contract. Under a commit-on-drop contract, cancellation, an unchanged drop, or release outside any valid destination must not write a new order. A drag must not accidentally activate the row's other action.
+- Exercise supported pointer and keyboard reorder paths, edge scrolling, first/last-item moves, and interruption. Where motion is used, verify the reduced-motion branch without losing destination or completion feedback.
+- Check persistence failure, concurrent order changes, and readback after refresh under [Preference Scope And Lifetime](#preference-scope-and-lifetime). Do not report an optimistic preview as saved; retain the approved recovery path and a meaningful focus target.
+- Where several surfaces share a configured order, confirm propagation while preserving record identity, active selection, and independent filters. When Design Evaluation is installed, its `Nested Collection Hierarchy And Ordering` section owns display and per-level sort semantics; reordering does not authorize changing those contracts.
+
 #### Technical Canvas Input Ownership
 
 - Gesture shortcuts for a diagram or technical canvas should supplement visible controls rather than replace them. Users need a deterministic way to inspect the current scale, reach supported bounds, reset to a known baseline, and fit the canvas when that behavior is offered.
@@ -317,10 +406,13 @@
 #### In-Place Utility Action Continuity
 
 - An auxiliary action inside a repeated record or detail heading should update only the state it owns and must not activate the surrounding destination link or unrelated row action.
+- For inline text editing, compare pointer and keyboard entry with the approved caret or selection contract. A pointer-position contract needs a collapsed caret at the clicked text point rather than unconditional whole-value selection; check relevant text positions, padding, long or truncated values and supported engine fallbacks. Keyboard entry may follow a separately approved selection rule.
+- The apparent editing field and actual editable hit area should agree. Check outline, surface and padded edges as well as text clicks; preserve the approved row/heading geometry and independent utility positions. Exercise save, clear/fallback, cancel, composition, pending and failure/retry paths according to the product's persistence contract.
 - Successful in-place mutation should preserve the current query, filter, page, outer and nested scroll positions, and a meaningful focus target. Replacing state must not resize the control box, shift sibling metadata, or reorder the record unless ordering is an explicit consequence.
 - Failure should preserve or restore the prior visible state and place bounded feedback beside the owning action without replacing the primary task.
 - Evaluators should test rows with and without optional child controls, list and detail entry points, parent-link isolation, idle/hover/focus/pressed presentation, mutation failure, and the exact scroll and focus positions before and after activation.
 - When a utility shows help or result feedback, evaluate its declared anchor independently of pointer position. Small movement within the control should not move control-anchored feedback; parent clipping, usable viewport bounds, and approved alternate placement should keep it readable. Native and custom tooltips on the same control should not compete or duplicate the explanation.
+- Evaluate action availability, help visibility, accessible identity and the hit cursor separately. A disabled action may retain approved hover help; removal of unavailable-state copy does not by itself remove that help. If a wrapper receives pointer events for a disabled control, test the actual hit surface, no activation and no unintended parent or native window-drag action. Preserve the approved accessible explanation; retaining hover help does not by itself require making a disabled control focusable.
 - Base success feedback on the confirmed action result and keep pending, successful, and failed outcomes truthful. Verify the product-approved recovery path; for a copy action this may include inspecting and selecting the intended complete value for manual copying. Inspection or recovery should preserve the primary task's identity and context.
 - Define the lifetimes of the operation outcome, feedback visibility, and hover/focus ownership separately. Exit, blur, explicit dismissal, and timeout should follow that contract rather than accidentally cancel or prolong one another. Reentry and repeat activation should preserve or restart the declared deadline coherently; superseded asynchronous results and callbacks must not overwrite the latest action.
 - Check that the glyph, visible message, and accessible state remain coherent through confirmation and reset. Keep help presentation distinct from outcome announcements so incidental pointer movement does not cause repeated unnecessary announcements. Duration, anchor direction, and glyph styling remain product choices.

@@ -28,7 +28,8 @@ This directory holds the repository's durable policy docs and active planning ar
 - `docs/policies/archive/`: archive-domain workflow, contracts, search rules, and rendering rules
 - `docs/policies/archive/note/note-maintenance-workflow.md`: single workflow for adding, importing, moving, and regrouping notes
 - `docs/policies/archive/note/note-data-contract.md`: note schema, `id` rules, and generated-data contract
-- `docs/policies/harness/execution-loop-governance.md`: execution-loop rules, fail routing, and execution artifact ownership
+- [Workflow Governance](policies/harness/workflow-governance.md) defines how to select and switch flows, check authority and account for resource use.
+- `docs/policies/harness/execution-loop-governance.md`: delivery control, failure and return routing, and execution artifact ownership
 - `docs/policies/harness/execution-profiles.md`: profile selection, surface-lane, and evaluator routing rules
 - `docs/policies/harness/traceability-and-link-hygiene.md`: portable path, link, and source-of-truth reference rules
 - `docs/policies/design/`: durable design rules, reusable design-evaluation assets, and design-document governance
@@ -56,7 +57,7 @@ This directory holds the repository's durable policy docs and active planning ar
 - [Operator context](policies/harness/operator-briefing-and-review-receipts.md) and [delegation policy](policies/harness/competence-first-delegation.md): conditional continuity and worker routing.
 
 - Use `docs/agents/` when you are refining reusable agent packages and execution docs.
-- Use `docs/agents/operations/runner.md` when you need execution startup prompts and run-continuation rules.
+- Follow the [Delivery Flow](agents/flows/delivery.md) for planning and approval. Use the [Delivery Runner](agents/operations/delivery-runner.md) to start or continue an approved feature run.
 - Use `docs/policies/` when you need source-of-truth rules.
 - Use `docs/policies/harness/prd-feature-management.md` when you need the operating rules for PRD and feature traceability.
 - Use `docs/policies/harness/execution-loop-governance.md` when you need execution-loop routing, fail classification, heuristic handling, or the explicit return model for local fix, return-to-spec, return-to-planning, and re-entry.
