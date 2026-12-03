@@ -16,7 +16,7 @@ Follow the local run instructions in `README.md`.
 ## Icon Changes
 - Use `assets/js/shared/icons.js` as the canonical runtime owner for approved icon names.
 - Add new icons to the shared registry before using them in JavaScript-rendered markup.
-- Keep the published runtime on Material Symbols Outlined unless the design docs explicitly approve another family.
+- Follow [Icon Control](../system/icon.md#approved-source) for the shared shell and the scope of the imported Design library.
 - Static HTML should follow the shared `icon icon--material material-symbols-outlined` class pattern.
 - Decorative icons should be hidden from assistive technology by default, and icon-only buttons must carry an `aria-label`.
 - Use `docs/policies/system/icon.md` for the detailed policy and approved inventory.

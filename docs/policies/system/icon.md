@@ -5,7 +5,8 @@
 - Centralize icon decisions so future AI-generated screens do not introduce uncontrolled icon drift.
 
 ## Approved Source
-- The current approved icon source is Google Material Symbols Outlined.
+- These rules cover site-owned controls, including the header shared with Design. The imported Form Archive directory and specimens keep their own controls and glyphs.
+- The archive self-hosts Google Material Symbols Outlined with its [font license](../../../assets/fonts/material-symbols-LICENSE.txt).
 - Official icon browser and source reference: `https://fonts.google.com/icons`
 - Do not mix Rounded or Sharp variants into the published runtime unless the design constitution is updated first.
 - Do not add image-based PNG icon assets for normal UI controls.
@@ -37,9 +38,9 @@
   - the icon shape must deviate from the Material Symbols family
 
 ## Current Approved Inventory
-- Navigation: `expand_more`, `chevron_left`, `chevron_right`, `search`
-- Actions: `content_copy`, `ios_share`, `bookmark`, `more_horiz`, `sell`
-- Categories: `menu_book`, `memory`, `folder`
+- Navigation uses collection, library, close, previous, next, list, grid, search and reading-link glyphs.
+- Actions cover light and dark appearance, copy feedback, home film playback and bookmarks. The [semantic registry](../../../assets/js/shared/icons.js) lists the complete set.
+- Notes category disclosure uses a rotating chevron.
 
 ## Change Workflow
 - Add or change the icon in `assets/js/shared/icons.js`.

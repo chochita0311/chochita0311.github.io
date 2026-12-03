@@ -1,0 +1,1 @@
+System.register(["./BNGU2TVS.js","./53KZA6TG.js"],function(_export,_context){"use strict";var a;_export("default",void 0);return{setters:[function(_BNGU2TVS_ns){a=_BNGU2TVS_ns.a;_export("default",a)},function(){}],execute:function(){}}});

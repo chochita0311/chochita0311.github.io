@@ -1,0 +1,1 @@
+System.register([],function(_export,_context){"use strict";function r(t,n){return t.getAnimations(n).filter(e=>{let i=e.effect?.getTiming();return i?.duration!==1/0&&i?.iterations!==1/0})}_export("a",r);return{setters:[],execute:function(){}}});

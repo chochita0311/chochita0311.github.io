@@ -1,0 +1,1 @@
+System.register([],function(_export,_context){"use strict";function n(r,e,t){return(r-e)*100/(t-e)}_export("a",n);return{setters:[],execute:function(){}}});

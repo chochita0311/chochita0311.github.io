@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en" id="thumbnail">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radix: Checkbox · Form Archive study</title>
+<style>
+* { box-sizing: border-box; }
+:root {
+  color-scheme: light dark;
+  --ground: light-dark(#f7f7f5, #191a19);
+  --paper: light-dark(#fff, #242624);
+  --ink: light-dark(#202320, #f1f2ec);
+  --muted: light-dark(#575e56, #b6bcb3);
+  --rule: light-dark(#d5d9d1, #444943);
+  --accent: light-dark(#326049, #a4d5ad);
+  font: 15px/1.45 system-ui, sans-serif;
+}
+body { margin: 0; padding: 16px; min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; background: var(--ground); color: var(--ink); }
+main { width: min(100%, 24rem); }
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+
+body {background:#0a1211;color:#f5faf8;color-scheme:dark}
+main {--tint:#a4f1ce;--surface:#15201e;--border:#374340;--accent:var(--tint);min-height:10rem;width:min(100%,24rem);display:grid;align-content:center;justify-items:center;position:relative}
+main[data-pattern^="radix-"] {--tint:#ff398b}
+button,select,input {font:inherit}
+button,select {background:var(--surface);color:inherit;border:1px solid var(--border);border-radius:6px;padding:.48rem .8rem}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,[tabindex]:focus-visible {outline:2px solid var(--tint);outline-offset:3px}
+button:active {translate:0 1px}
+.primary {background:var(--tint);border-color:transparent;color:#111b17;font-weight:600}
+[hidden] {display:none!important}
+@keyframes appear {from{opacity:0;transform:translateY(4px) scale(.98)}to{opacity:1;transform:none}}
+
+
+  label {display:grid;place-items:center;position:relative;width:46px;height:46px;cursor:pointer}
+  input {appearance:none;width:32px;height:32px;margin:0;border:1px solid var(--border);border-radius:7px;background:var(--surface);cursor:pointer;transition:background .18s,scale .18s}
+  input:checked {background:var(--tint);scale:1.05}
+  svg {pointer-events:none;position:absolute;width:22px;color:#102018}
+  path {stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .24s ease}
+  input:checked+svg path {stroke-dashoffset:0}
+</style>
+</head>
+<body>
+<main data-pattern="radix-checkbox"><label><input type="checkbox" aria-label="Mark complete"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m3 12 6 6L21 5" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></label></main>
+<script>
+
+if (window.parent !== window) {
+  window.addEventListener("message", event => {
+    if (event.source === window.parent && event.data?.type === "form-archive:appearance") {
+      document.documentElement.style.colorScheme = event.data.dark ? "dark" : "light";
+    }
+  });
+  if (!location.hash) {
+    const content = document.querySelector("main");
+    new ResizeObserver(() => {
+      const style = getComputedStyle(document.body);
+      const height = content.getBoundingClientRect().height + parseFloat(style.paddingTop) + parseFloat(style.paddingBottom);
+      window.parent.postMessage({type: "form-archive:study-height", height: Math.ceil(height)}, "*");
+    }).observe(content);
+  }
+}
+</script>
+</body>
+</html>

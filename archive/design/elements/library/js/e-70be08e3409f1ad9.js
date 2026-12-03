@@ -1,0 +1,18 @@
+System.register(["./chunks/EQEXSOZT.js","./chunks/HFLLNSUG.js","./chunks/J4PQ7VWX.js","./chunks/5II2DNYM.js","./chunks/AUKXAVSG.js","./chunks/BDTCESIY.js","./chunks/LORAHBPU.js","./chunks/3T4YTMRJ.js","./chunks/WUSVD46I.js","./chunks/NMCSNBFS.js","./chunks/MEQ2B6H7.js","./chunks/K2MHMVQI.js","./chunks/KCMJYDPO.js","./chunks/O6CVZGYT.js","./chunks/GSZA3TBD.js","./chunks/5SXJ2DPS.js","./chunks/SE4NTFJN.js","./chunks/AEC73SME.js","./chunks/SKT36UUW.js","./chunks/PF5VH5PJ.js","./chunks/AOSQJ64Q.js","./chunks/AZRIKGQN.js","./chunks/QFXMCCSE.js","./chunks/PFHRPJ25.js","./chunks/J7NQNS62.js","./chunks/JJRQSFQR.js","./chunks/UPJJRUBC.js","./chunks/WKMTWH4D.js","./chunks/53KZA6TG.js"],function(_export,_context){"use strict";var B,C,D,I,L,S,T,W,a,b,c,e,f,g,h,i,k,l,m,n,o,p,s,u,x;function N({diff:t}){return t.split(`
+`).map((r,d)=>r.startsWith("@@")?(0,e.jsx)(a,{className:"text-muted-foreground",children:r},d):(0,e.jsx)(a,{variant:r.startsWith("+")?"added":r.startsWith("-")?"removed":"default",children:r.slice(1)},d))}function w(){return(0,e.jsx)(n,{className:"max-w-sm",children:(0,e.jsxs)(g,{defaultOpen:!0,children:[(0,e.jsx)(x,{children:(0,e.jsxs)(i,{children:[(0,e.jsx)(o,{children:(0,e.jsx)(p,{})}),(0,e.jsx)(c,{children:"Committed a1b2c3: Fix the login redirect"})]})}),(0,e.jsx)(S,{children:(0,e.jsx)(n,{children:D.map(t=>(0,e.jsxs)(k,{children:[(0,e.jsx)(b,{children:(0,e.jsxs)(i,{children:[(0,e.jsx)(o,{children:t.added?(0,e.jsx)(h,{}):(0,e.jsx)(m,{})}),(0,e.jsxs)(c,{children:[t.added?"Added":"Edited"," ",t.path]}),(0,e.jsxs)(u,{className:"font-mono",children:["+",t.additions," −",t.deletions]}),(0,e.jsx)(o,{children:(0,e.jsx)(T,{})})]})}),(0,e.jsxs)(L,{children:[(0,e.jsxs)(I,{children:[(0,e.jsx)(B,{className:"font-mono",children:t.path}),(0,e.jsxs)(W,{children:[t.additions," additions, ",t.deletions," deletions"]})]}),(0,e.jsx)(f,{className:"mx-6 mb-6 w-auto",children:(0,e.jsx)(C,{children:(0,e.jsx)(N,{diff:t.diff})})})]})]},t.path))})})]})})}_export("TraceCommit",w);return{setters:[function(_EQEXSOZT_ns){B=_EQEXSOZT_ns.e;I=_EQEXSOZT_ns.d;L=_EQEXSOZT_ns.c;W=_EQEXSOZT_ns.f;b=_EQEXSOZT_ns.b;k=_EQEXSOZT_ns.a},function(_HFLLNSUG_ns){S=_HFLLNSUG_ns.h;c=_HFLLNSUG_ns.d;g=_HFLLNSUG_ns.f;i=_HFLLNSUG_ns.b;n=_HFLLNSUG_ns.a;o=_HFLLNSUG_ns.c;u=_HFLLNSUG_ns.e;x=_HFLLNSUG_ns.g},function(_J4PQ7VWX_ns){C=_J4PQ7VWX_ns.f;a=_J4PQ7VWX_ns.g;f=_J4PQ7VWX_ns.a},function(){},function(){},function(){},function(_LORAHBPU_ns){T=_LORAHBPU_ns.N;h=_LORAHBPU_ns.Fa;m=_LORAHBPU_ns.Ea;p=_LORAHBPU_ns.Xa},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(_WKMTWH4D_ns){l=_WKMTWH4D_ns.a},function(_53KZA6TG_ns){s=_53KZA6TG_ns.d}],execute:function(){e=s(l());D=[{path:"app/login/page.tsx",added:!1,additions:2,deletions:2,diff:`@@ -14,7 +14,7 @@ export default async function LoginPage({
+   searchParams,
+ }) {
+   const { next } = await searchParams
+-  const redirectTo =
+-    next && next.startsWith("/") ? next : "/"
++  const redirectTo = safeRedirect(next)
++
+   return <LoginForm redirectTo={redirectTo} />
+ }`},{path:"lib/auth/redirect.ts",added:!0,additions:7,deletions:0,diff:`@@ -0,0 +1,7 @@
++export function safeRedirect(next: string | undefined) {
++  if (!next || !next.startsWith("/") || next.startsWith("//")) {
++    return "/"
++  }
++
++  return next
++}`}]}}});

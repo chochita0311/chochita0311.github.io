@@ -3,16 +3,14 @@
 ## Current Direction
 - Clean up the repository around a clear notes-first product shape.
 - Keep the static app easy to browse, search, read, and maintain.
+- The [December rollout](../design/design-plan.md#library-pair-adoption) delivered the home entry, responsive shared navigation, reader refinements and the Design specimen library. Notes search uses title, tags and body text with optional category and collection scope. The [search contract](../../policies/archive/note/archive-search-contract.md) owns the indexed fields.
 
 ## Near-Term Priorities
-- Polish note-detail reading behavior so utility actions, breadcrumb handoff, and section navigation feel deliberate.
-- Define a landing-first entry experience before archive browsing begins.
-- Rebalance the sidebar-to-content spacing on large monitors so the archive shell reads less left-weighted.
-- Defer the route-boot stabilization pass until after the current note-detail polish work lands.
+- The separately deferred route-boot stabilization pass has no date recorded here.
 - Reduce ambiguity between Markdown archive content and UI preview data.
 - Keep the generated note index simple for now while preparing the runtime for future archive growth.
 - Keep the generated archive index field set under review so it stays lean for current browse needs without blocking future features such as bookmarks, tag search, and richer sorting.
-- Wire the existing topbar search UI to client-side archive index search for title, summary, tags, and archive taxonomy without introducing a server dependency.
+- Evaluate whether indexing summaries or taxonomy terms would add useful searches beyond the current fields and scope filters.
 - Keep repository docs clean, separated, and easy to navigate.
 - Continue simplifying the app toward a clearer personal notes experience.
 

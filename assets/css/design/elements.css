@@ -1,0 +1,168 @@
+:root[data-theme] {
+  --paper: var(--page-background);
+  --catalog-ink: var(--page-text);
+  --sub: var(--page-body);
+  --quiet: var(--page-text-muted);
+  --rail: var(--surface-rail);
+  --soft: var(--surface-chip);
+  --stage: var(--surface-rail);
+  --hover: var(--surface-hover);
+  --rule: var(--surface-divider);
+  --catalog-edge: var(--edge-strong);
+  --link: var(--link-ink);
+  --selected: var(--surface-selected);
+  --selected-ink: var(--link-ink);
+  --inverse: var(--page-background);
+  --code-bg: var(--surface-chip);
+  --focus: var(--focus-color);
+  --sans: var(--font-family-base);
+  --mono: var(--font-family-code);
+  --header: var(--shell-topbar-height);
+  --rail-w: var(--shell-sidebar-width);
+  --gutter: var(--shell-gutter);
+}
+.design-directory {
+  position: relative;
+}
+.directory-marker {
+  position: absolute;
+  inset: var(--rail-marker-inset) auto auto 0;
+  height: calc(var(--selected-row-height) - 2 * var(--rail-marker-inset));
+  width: var(--focus-size);
+  background: var(--accent);
+  border-radius: var(--radius-tag);
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .directory-marker {
+    transition:
+      transform var(--motion-travel) var(--ease-out),
+      height var(--motion-fast) var(--ease-out);
+  }
+}
+.design-workspace {
+  max-width: var(--shell-content-max);
+  margin-inline: auto;
+}
+.design-workspace #content {
+  min-width: 0;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+.design-workspace .breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  white-space: normal;
+  gap: var(--space-2);
+  margin-bottom: var(--space-5);
+  color: var(--page-text-muted);
+  font-size: var(--text-label);
+}
+.design-workspace .breadcrumbs a:hover {
+  color: var(--link-ink);
+}
+.design-workspace:has(.archive-intro) .breadcrumbs,
+.design-workspace .asset-trail {
+  display: none;
+}
+.design-workspace :is(h1, h2, h3) {
+  font-family: var(--font-family-display);
+}
+.design-workspace :is(.archive-intro, .catalog-heading, .lead, .detail-head) h1,
+.design-workspace #content > h1 {
+  font: var(--lead-weight) var(--text-scope)/var(--leading-display) var(--font-family-display);
+  letter-spacing: var(--tracking-display);
+  overflow-wrap: anywhere;
+}
+.design-workspace .archive-intro h1 {
+  font-size: clamp(2.8rem, 5.4vw, 4.75rem);
+}
+.design-workspace .archive-intro p {
+  max-width: 40ch;
+  font-size: clamp(1.0625rem, 1rem + 0.2vw, 1.125rem);
+  line-height: 1.52;
+  color: var(--page-body);
+}
+.design-workspace .archive-enter {
+  min-height: var(--control-md);
+  padding: var(--space-1) var(--space-4);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--page-text);
+  color: var(--page-background);
+  font-weight: var(--weight-semibold);
+}
+:root[data-theme="dark"] .design-workspace .archive-enter {
+  padding-inline: 0;
+  border-bottom: var(--edge) solid currentColor;
+  border-radius: 0;
+  background: transparent;
+  color: var(--link-ink);
+}
+.design-workspace .directory-heading {
+  display: grid;
+  gap: var(--space-2);
+}
+.design-workspace .directory-heading > p {
+  margin: 0;
+  max-width: 58ch;
+}
+.design-workspace .asset-card {
+  background: var(--card-surface);
+}
+@media (min-width: 1060px) {
+  :root[data-theme="dark"] .design-workspace {
+    :where(.directory-heading, header.lead, .asset-heading, .detail-head > div):has(> p) {
+      display: grid;
+      grid-template-columns: var(--index-columns);
+      align-items: baseline;
+      gap: var(--space-1) var(--space-8);
+
+      > p {
+        margin: 0;
+      }
+    }
+    .detail-head > div {
+      flex: 1;
+      min-width: 0;
+    }
+    .detail-head .eyeline {
+      grid-column: 1 / -1;
+    }
+    .asset-heading:has(> p) {
+      grid-template-columns: var(--index-columns) auto;
+      .asset-title {
+        display: contents;
+      }
+      .asset-title > button {
+        grid-area: 1 / 3;
+        align-self: start;
+      }
+    }
+  }
+}
+.design-workspace :is(.asset-card, .official-frame, .detail-art, .topic-card, .live, .strips) {
+  border-radius: var(--radius-group);
+}
+.design-workspace #content .asset-card:focus-within {
+  border-color: var(--focus-color);
+}
+.design-page #shell-search kbd {
+  border: var(--edge) solid var(--surface-divider);
+  padding: 0 var(--space-1);
+  border-radius: var(--radius-inner);
+  color: var(--page-text-muted);
+  font: var(--text-micro)/1.35 var(--font-family-code);
+}
+@media (max-width: 860px) {
+  .design-workspace .breadcrumbs {
+    margin-bottom: var(--space-3);
+  }
+  .library-drawer .design-rail {
+    margin-top: var(--space-3);
+  }
+  .library-drawer .design-directory :is(.nav-group a, summary) {
+    min-height: var(--control-touch);
+  }
+}

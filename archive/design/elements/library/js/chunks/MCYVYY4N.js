@@ -1,0 +1,1 @@
+System.register(["./7XWPR2XB.js","./UPJJRUBC.js","./53KZA6TG.js"],function(_export,_context){"use strict";var e,o,r,u;function i({containerRef:t}){return(0,r.useMemo)(()=>e(()=>t.current),[t])}_export("a",i);return{setters:[function(_7XWPR2XB_ns){e=_7XWPR2XB_ns.i},function(_UPJJRUBC_ns){u=_UPJJRUBC_ns.a},function(_53KZA6TG_ns){o=_53KZA6TG_ns.d}],execute:function(){r=o(u(),1)}}});

@@ -1,0 +1,1 @@
+System.register([],function(_export,_context){"use strict";var e;function r(t){return t?{[e]:""}:{}}function n(t,o){o?t.setAttribute(e,""):t.removeAttribute(e)}function u(t){return t?.closest?.(`[${e}]`)!=null}_export({a:r,b:n,c:u});return{setters:[],execute:function(){e="data-astryx-reduced-motion"}}});

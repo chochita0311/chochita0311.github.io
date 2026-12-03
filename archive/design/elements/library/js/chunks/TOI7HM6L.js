@@ -1,0 +1,1 @@
+System.register(["./3BH4AT5B.js"],function(_export,_context){"use strict";var e;function r(u){return e(u,"base-ui")}_export("a",r);return{setters:[function(_3BH4AT5B_ns){e=_3BH4AT5B_ns.b}],execute:function(){}}});

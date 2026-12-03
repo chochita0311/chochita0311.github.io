@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en" id="thumbnail">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Curtains: Mixed effects · Form Archive study</title>
+<style>
+* { box-sizing: border-box; }
+:root {
+  color-scheme: light dark;
+  --ground: light-dark(#f7f7f5, #191a19);
+  --paper: light-dark(#fff, #242624);
+  --ink: light-dark(#202320, #f1f2ec);
+  --muted: light-dark(#575e56, #b6bcb3);
+  --rule: light-dark(#d5d9d1, #444943);
+  --accent: light-dark(#326049, #a4d5ad);
+  font: 15px/1.45 system-ui, sans-serif;
+}
+body { margin: 0; padding: 16px; min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; background: var(--ground); color: var(--ink); }
+main { width: min(100%, 24rem); }
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+
+main {width:min(100%,32rem);text-align:center}
+.scene {position:relative;display:grid;place-items:center;overflow:hidden;min-height:9.5rem;background:#191820;color:#d1bfff;font:650 clamp(1.6rem,7vw,3.4rem)/1 system-ui;isolation:isolate}
+.scene i {position:absolute;pointer-events:none;background:var(--curtain);z-index:1}
+nav {display:flex;justify-content:center;gap:12px;margin-top:10px}
+nav button {border:0;background:none;padding:5px;color:var(--muted)}nav [aria-current] {text-decoration:underline;color:var(--ink);text-underline-offset:4px}
+</style>
+</head>
+<body>
+<main data-pattern="curtains-mixed"><div class="scene" aria-live="polite">Index</div><nav aria-label="Pages"><button aria-current="page">Index</button><button>Work</button><button>Notes</button></nav></main>
+<script>
+  const scene = document.querySelector(".scene"), pages = [...document.querySelectorAll("nav button")];
+  const pattern = document.querySelector("main").dataset.pattern.replace("curtains-", "");
+  const colors = ["#191820", "#253e35", "#513047"];
+  function turn(page, event) {
+    if (page.hasAttribute("aria-current")) return;
+    const index = pages.indexOf(page), old = getComputedStyle(scene).backgroundColor;
+    pages.forEach(p => p.removeAttribute("aria-current")); page.setAttribute("aria-current", "page");
+    scene.replaceChildren(page.textContent); scene.style.background = colors[index]; scene.style.setProperty("--curtain", old);
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const mode = ["showcase","mixed"].includes(pattern) ? ["doors","blinds","iris"][index] : pattern;
+    const blocks = mode === "pixels" ? 48 : ["blinds","shutter","stagger-wipe"].includes(mode) ? 8 : mode === "doors" ? 2 : 1;
+    for (let i = 0; i < blocks; i++) {
+      const panel = document.createElement("i");
+      const columns = mode === "pixels" ? 8 : mode === "blinds" ? 1 : blocks;
+      const rows = blocks / columns;
+      Object.assign(panel.style, { left: (i % columns / columns*100)+"%", top: (Math.floor(i/columns)/rows*100)+"%", width: (100/columns+.2)+"%", height: (100/rows+.2)+"%" });
+      scene.append(panel);
+      let end = {transform:"translateX(101%)"};
+      if (mode === "doors") end.transform = "translateX("+ (i ? "101%" : "-101%") +")";
+      if (mode === "blinds" || mode === "shutter") end.transform = mode === "blinds" ? "scaleY(0)" : "scaleX(0)";
+      if (mode === "stagger-wipe") end.transform = "translateY(-101%)";
+      if (mode === "pixels") end.transform = "scale(0)";
+      if (mode === "fade") end = {opacity:0};
+      let start = {};
+      if (mode.startsWith("iris")) {
+        const origin = mode === "iris-click" && event.detail ? (index*35+15)+"% 75%" : "50% 50%";
+        start = {clipPath:"circle(140% at "+origin+")"}; end = {clipPath:"circle(0% at "+origin+")"};
+      }
+      if (["scope","clip-wipe"].includes(mode)) {start={clipPath:"inset(0)"};end={clipPath:mode==="scope"?"inset(50%)":"inset(0 0 0 100%)"};}
+      const cover=panel.animate([start,end], {duration:420,delay:mode==="pixels"?((i*17)%48)*4:i*22,easing:"cubic-bezier(.4,0,.2,1)",fill:"both"});
+      cover.onfinish=()=>panel.remove();
+    }
+  }
+  pages.forEach(page => page.addEventListener("click", event => turn(page,event)));
+</script>
+<script>
+
+if (window.parent !== window) {
+  window.addEventListener("message", event => {
+    if (event.source === window.parent && event.data?.type === "form-archive:appearance") {
+      document.documentElement.style.colorScheme = event.data.dark ? "dark" : "light";
+    }
+  });
+  if (!location.hash) {
+    const content = document.querySelector("main");
+    new ResizeObserver(() => {
+      const style = getComputedStyle(document.body);
+      const height = content.getBoundingClientRect().height + parseFloat(style.paddingTop) + parseFloat(style.paddingBottom);
+      window.parent.postMessage({type: "form-archive:study-height", height: Math.ceil(height)}, "*");
+    }).observe(content);
+  }
+}
+</script>
+</body>
+</html>

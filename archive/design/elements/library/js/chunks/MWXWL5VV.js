@@ -1,0 +1,1 @@
+System.register([],function(_export,_context){"use strict";var t;function s(n,e){if(n!=="_blank")return{target:n,rel:e};let o=e?.split(/\s+/).filter(Boolean)??[];for(let r of t)o.includes(r)||o.push(r);return{target:n,rel:o.join(" ")}}_export("a",s);return{setters:[],execute:function(){t=["noopener","noreferrer"]}}});

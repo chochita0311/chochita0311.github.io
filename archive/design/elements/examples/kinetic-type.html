@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kinetic type · Form Archive</title>
+<style>
+* { box-sizing: border-box; }
+:root {
+  color-scheme: light;
+  --paper: #f1f0eb;
+  --ink: #202120;
+  --muted: #5d605a;
+  --line: #bbbdb4;
+  font: 16px/1.45 "Helvetica Neue", "Apple SD Gothic Neo", system-ui, sans-serif;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 20px;
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+  background: var(--paper);
+}
+button, input, select { font: inherit; color: inherit; }
+button, select { cursor: pointer; }
+button, select, .chip {
+  background: transparent;
+  border: 1px solid currentColor;
+  border-radius: 5px;
+  padding: 5px 10px;
+  font-size: .84rem;
+}
+button:disabled { opacity: .55; cursor: default; }
+button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focus-visible, summary:focus-visible {
+  outline: 3px solid #3563ed;
+  outline-offset: 3px;
+}
+select { background: var(--paper); }
+label { font-size: .84rem; }
+input[type=range] { max-width: 100%; accent-color: currentColor; }
+.study { width: min(100%, 420px); display: grid; justify-items: center; gap: 18px; }
+.controls { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; }
+.controls label { display: inline-flex; align-items: center; gap: 5px; }
+output, .mono { font: .78rem/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; }
+output { overflow-wrap: anywhere; text-align: center; }
+[hidden] { display: none !important; }
+@media (max-width: 350px) { body { padding: 12px; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+
+@media (max-height:240px) {
+  body {padding:9px 12px}
+  .study {gap:10px}
+  .controls {gap:5px}
+}
+</style>
+</head>
+<body>
+<style>
+  :root { --paper: #ede4ef; --ink: #523b5b; }
+  .word { font: 600 clamp(28px, 9vw, 48px)/1.2 Georgia, "Apple SD Gothic Neo", serif; letter-spacing: -.055em; margin: 0; }
+  .word span span { display: inline-block; white-space: pre; }
+</style>
+<div class="study"><p class="word" data-part="word" aria-label="Summer Ink"><span aria-hidden="true">Summer Ink</span></p><div class="controls" data-part="modes"><select data-preset="" aria-label="Text effect"><option>Typewriter</option><option>Text Scramble</option><option>Split Text</option></select><button>Play</button></div></div>
+<script>
+  const label = document.querySelector(".word"), target = label.firstElementChild;
+  const text = label.getAttribute("aria-label");
+  const letters = [...new Intl.Segmenter("ko", {granularity:"grapheme"}).segment(text)].map(item => item.segment);
+  const symbols = "◇○□△";
+  let frame;
+  function play() {
+    cancelAnimationFrame(frame);
+    const mode = document.querySelector("select").value;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) { target.textContent = text; return; }
+    if (mode === "Split Text") {
+      target.replaceChildren(...letters.map((letter, i) => {
+        const span = document.createElement("span"); span.textContent = letter;
+        span.animate([{transform:"translateY(12px)",opacity:0},{transform:"translateY(0)",opacity:1}], {duration:280,delay:i*65,fill:"backwards"});
+        return span;
+      }));
+      return;
+    }
+    const start = performance.now();
+    function tick(now) {
+      const count = Math.min(letters.length, Math.floor((now-start)/95));
+      target.textContent = letters.map((letter,i) => i<count ? letter : mode==="Typewriter" ? "" : symbols[(i+Math.floor((now-start)/65))%symbols.length]).join("");
+      if (count < letters.length) frame = requestAnimationFrame(tick);
+    }
+    frame = requestAnimationFrame(tick);
+  }
+  document.querySelector("button").onclick = play; document.querySelector("select").onchange = play;
+</script>
+
+<script>
+// Both a shared standalone URL and the inspector can restore the same example state.
+(() => {
+  let pendingObserver;
+  function restore(mode, role) {
+    pendingObserver?.disconnect();
+    if (typeof mode !== "string" || !mode) return;
+    function apply() {
+      const select = document.querySelector("select[data-preset]");
+      const buttons = document.querySelectorAll("button[data-mode]");
+      if (!select && !buttons.length) return false;
+      pendingObserver?.disconnect();
+      if (select) {
+        if (![...select.options].some(option => option.value === mode)) return true;
+        select.value = mode;
+        select.dispatchEvent(new Event("input",{bubbles:true}));
+        select.dispatchEvent(new Event("change",{bubbles:true}));
+      } else {
+        const button = [...buttons].find(node => node.dataset.mode === mode);
+        if (!button) return true;
+        button.click();
+      }
+      const roleSelect = document.querySelector("select[data-part=role]");
+      if (role && roleSelect && [...roleSelect.options].some(option => option.value === role)) {
+        roleSelect.value = role;
+        roleSelect.dispatchEvent(new Event("change",{bubbles:true}));
+      }
+      const opener = document.querySelector("[data-preset-open]");
+      if (opener) requestAnimationFrame(() => opener.click());
+      return true;
+    }
+    if (!apply()) {
+      // A bundled React example may mount just after the containing document becomes ready.
+      pendingObserver = new MutationObserver(apply);
+      pendingObserver.observe(document.body,{childList:true,subtree:true});
+    }
+  }
+  window.formArchivePreset = restore;
+  const state = new URLSearchParams(location.hash.slice(1));
+  restore(state.get("mode"),state.get("role"));
+})();
+
+</script>
+</body>
+</html>

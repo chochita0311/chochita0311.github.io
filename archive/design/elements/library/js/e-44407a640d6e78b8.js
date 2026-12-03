@@ -1,0 +1,7 @@
+System.register(["./chunks/AYQ5PLZS.js","./chunks/QV3V2WNV.js","./chunks/ORBF3G5J.js","./chunks/M7K6X7JT.js","./chunks/REUWY3JK.js","./chunks/QTK3Y56A.js","./chunks/6V4KEXI4.js","./chunks/BDTCESIY.js","./chunks/LORAHBPU.js","./chunks/3T4YTMRJ.js","./chunks/WUSVD46I.js","./chunks/J7NQNS62.js","./chunks/UPJJRUBC.js","./chunks/WKMTWH4D.js","./chunks/53KZA6TG.js"],function(_export,_context){"use strict";var C,a,c,d,e,i,l,n,r,s,t;function B(o){return o.startsWith("+")?"added":o.startsWith("-")?"removed":"default"}function u(){return(0,e.jsx)("div",{className:"w-full max-w-md",children:(0,e.jsxs)(r,{children:[(0,e.jsxs)(d,{children:[(0,e.jsx)(l,{children:"components/greeting.tsx"}),(0,e.jsx)(c,{children:(0,e.jsx)(i,{value:C})})]}),(0,e.jsx)(a,{children:C.split(`
+`).map((o,k)=>(0,e.jsx)(s,{variant:B(o),children:o.slice(1)},k))})]})})}_export("CodeBlockDiff",u);return{setters:[function(_AYQ5PLZS_ns){a=_AYQ5PLZS_ns.f;c=_AYQ5PLZS_ns.d;d=_AYQ5PLZS_ns.b;i=_AYQ5PLZS_ns.e;l=_AYQ5PLZS_ns.c;r=_AYQ5PLZS_ns.a;s=_AYQ5PLZS_ns.g},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(_WKMTWH4D_ns){n=_WKMTWH4D_ns.a},function(_53KZA6TG_ns){t=_53KZA6TG_ns.d}],execute:function(){e=t(n());C=` export function Greeting({ name }: { name: string }) {
+-  return <p>Hello, {name}</p>
++  return <p className="text-sm text-muted-foreground">
++    Hello, {name}!
++  </p>
+ }`}}});

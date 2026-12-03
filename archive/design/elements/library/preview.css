@@ -1,0 +1,64 @@
+@import url("astryx-fonts.css");
+html,body {margin:0;min-height:100%;font:14px/1.5 system-ui,sans-serif}
+body {box-sizing:border-box}
+html[data-provider="vaul"] :is([data-testid="drawer-close"],[data-testid="controlled-close"]) {align-self:flex-end;min-height:32px;margin:4px 8px;padding:4px 8px;color:#3f3f46;font:500 14px/1.5 system-ui;cursor:pointer}
+#demo {box-sizing:border-box; min-height:100vh; display:grid; align-content:safe center; justify-items:center; padding:28px 18px; isolation:isolate}
+#demo:has(>[data-slot=sidebar-wrapper]),#demo:has(>main){display:block}
+#demo > div {max-width:100%}
+.compact #demo {padding:12px;pointer-events:none;}
+.dark {color-scheme:dark}
+[data-preview-error] {padding:16px;color:#9a3130;font:14px/1.45 system-ui}
+@media(prefers-reduced-motion:reduce){html {scroll-behavior:auto}}
+
+[data-paused] *,[data-paused] *::before,[data-paused] *::after{animation-play-state:paused!important}
+
+body.compact{height:100vh;overflow:hidden}body.compact #demo{position:absolute;top:50%;left:50%;height:max-content;min-height:0;max-width:none;padding:8px;transform:translate(-50%,-50%) scale(var(--thumb-scale,1));transform-origin:center;align-content:center;visibility:visible}
+
+/* Unthemed upstream assets keep their authored light canvas. */
+html:not([data-appearance]) {color-scheme:light;background:#fff;color:#171717}
+html[data-appearance=dark]{color-scheme:dark;background:#181818;color:#f4f4f4}
+html[data-appearance=light]{color-scheme:light;background:#fafafa;color:#171717}
+/* Base UI's documentation sizes fields and type in browser-root rems. */
+html[data-provider="base-ui"] {font-size:100%}
+
+/* These percentage-sized Radix samples need a containing block in the centered preview. */
+#demo > .radix-themes {min-height:0}
+#demo > .radix-themes:has(.rt-SliderRoot,.rt-ProgressRoot,[data-radix-aspect-ratio-wrapper]),
+#demo > .radix-themes:has(> .rt-Flex > .rt-Separator.rt-r-size-4.rt-r-orientation-horizontal),
+#demo > .radix-themes:has(> img.rt-reset) {width:min(100%,360px)}
+html[data-canvas=contrast] {background:#383838;color:#fff}
+
+/* Give intrinsic grids a real viewport. Wide tables and desktop layouts can still scroll. */
+:where(body:not(.compact)) #demo {
+  grid-template-columns:minmax(0,1fr);
+  justify-items:safe center;
+}
+body:not(.compact) #demo > div {min-inline-size:0}
+
+/* A compact resting stage keeps its anchor in place when the menu opens below. */
+:where(body:not(.compact)) #demo:where([data-layout="field"],[data-layout="control"],[data-layout="suggestions"],[data-layout="chart"]) {
+  min-height:0;
+  padding:2rem 1rem;
+}
+#demo:is([data-layout="field"],[data-layout="suggestions"]) {min-block-size:9rem;align-content:center}
+#demo[data-layout="chart"] > :is([data-slot="card"],[data-slot="chart"]) {width:min(100%,54rem)}
+@media(max-width:30rem){#demo[data-layout="chart"] {padding:12px 8px}}
+/* The standalone lazy renderer fills its host; the publisher demo supplies its own. */
+html[data-provider="rareui"] #demo:has(> .liquid-ether-container) {
+  height:100vh;
+  grid-template-rows:minmax(0,1fr);
+}
+
+/* The two publishers use the browser root size for their rem-based dimensions. */
+html:is([data-provider="astryx"],[data-provider="shadcn"]):has(body:not(.compact)) {font-size:100%}
+
+/* Let the component's Tailwind layer set its own maximum, including Carousel and Card. */
+html[data-provider="shadcn"] body:not(.compact) #demo > div {max-width:revert-layer}
+.hosted-video {display:grid;place-items:center;position:absolute;inset:0;margin:0;color:#f5f5f5;background:#171717;font:14px/1.5 system-ui,sans-serif}
+.command-study {width:min(100%,20rem);border:1px solid #c5c5c5;border-radius:7px;overflow:hidden}
+.command-study input {width:100%;box-sizing:border-box;padding:12px;border:0;border-bottom:1px solid #ccc;font:inherit}
+.command-study [cmdk-list] {padding:5px;min-height:6rem}
+.command-study :is([cmdk-item],[cmdk-empty],output) {display:block;padding:6px 9px}
+.command-study [cmdk-item] {cursor:pointer}
+.command-study [cmdk-item][aria-selected="true"] {background:#ececec;border-radius:3px;color:#171717}
+.command-study output {font-size:12px}

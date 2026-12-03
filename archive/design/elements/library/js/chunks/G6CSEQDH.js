@@ -1,0 +1,1 @@
+System.register(["./6V4KEXI4.js"],function(_export,_context){"use strict";var n;function r(e){return n(e.defaultTagName??"div",e,e)}_export("a",r);return{setters:[function(_6V4KEXI4_ns){n=_6V4KEXI4_ns.k}],execute:function(){}}});

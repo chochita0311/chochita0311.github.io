@@ -9,20 +9,14 @@
 
   function createController({
     beginRenderRequest,
-    clearActiveTag,
     clearSidebarSelection,
-    completeLanding,
-    dismissLandingImmediately,
+    ensureSearchIndex,
     ensureArchiveReady,
     fallbackSearchFilters,
     fallbackSearchPattern,
-    getArchiveState,
-    getLandingInput,
-    getLandingSubmit,
+    state: archiveState,
+    isCurrentRequest,
     getTopbarInput,
-    isLandingActive,
-    onLandingSearchActive,
-    onLandingSearchPending,
     renderArchiveEmptyState,
     renderArchivePage,
     renderPopularTags,
@@ -35,12 +29,10 @@
     let debounceTimer = null;
 
     function searchPattern() {
-      const archiveState = getArchiveState();
       return archiveState.searchIndex.tokenizer?.pattern || fallbackSearchPattern;
     }
 
     function tokenizeSearchQuery(value) {
-      const archiveState = getArchiveState();
       const normalized = normalizeSearchText(value);
       const matches = normalized.match(searchPattern()) || [];
       const filters = archiveState.searchIndex.tokenizer?.filters || fallbackSearchFilters;
@@ -64,7 +56,6 @@
     }
 
     function matchingNoteIdsForQuery(query) {
-      const archiveState = getArchiveState();
       const tokens = tokenizeSearchQuery(query);
       const matchedIds = new Set();
 
@@ -83,7 +74,6 @@
     }
 
     function searchNotesForSelection(query, category, collection) {
-      const archiveState = getArchiveState();
       const { matchedIds, tokens } = matchingNoteIdsForQuery(query);
 
       if (tokens.length === 0) {
@@ -120,7 +110,6 @@
     }
 
     async function renderSearchResults(query) {
-      const archiveState = getArchiveState();
       const trimmedQuery = query.trim();
       const requestId = beginRenderRequest();
 
@@ -128,10 +117,12 @@
       archiveState.activeTag = null;
       renderPopularTags();
 
+      await ensureSearchIndex();
+      if (!isCurrentRequest(requestId)) return false;
       if (archiveState.searchIndexUnavailable) {
         renderArchiveEmptyState(
           "Search unavailable",
-          "The generated search index is unavailable, so archive search cannot run right now.",
+          "Search is temporarily unavailable. You can still browse the note library.",
           "Search",
         );
         return;
@@ -142,10 +133,6 @@
         archiveState.category,
         archiveState.collection,
       );
-
-      if (requestId !== archiveState.__renderRequestId()) {
-        return;
-      }
 
       archiveState.notes = notes;
       archiveState.page = 1;
@@ -170,7 +157,6 @@
     }
 
     function applySearchInputValue(value) {
-      const archiveState = getArchiveState();
       const nextQuery = value.trim();
 
       if (!nextQuery) {
@@ -178,9 +164,8 @@
         renderSelection({
           category: archiveState.category,
           collection: archiveState.collection,
-        }).then(() => {
-          updateArchiveLocation({ replace: false });
         });
+        updateArchiveLocation();
         return;
       }
 
@@ -188,78 +173,42 @@
         clearSidebarSelection();
         archiveState.category = null;
         archiveState.collection = null;
-        clearActiveTag();
       }
 
-      renderSearchResults(nextQuery).then(() => {
-        updateArchiveLocation({ replace: false });
+      renderSearchResults(nextQuery).then((applied) => {
+        if (applied !== false) updateArchiveLocation({ replace: false });
       });
     }
 
-    async function submitSearchValue(value, { fromLanding = false, fromTopbar = false } = {}) {
+    function cancelPendingInput() {
       window.clearTimeout(debounceTimer);
-      const nextQuery = value.trim();
-
-      if (fromLanding) {
-        onLandingSearchPending(Boolean(nextQuery));
-      }
-
-      if (fromLanding && !nextQuery) {
-        onLandingSearchActive(false);
-        return;
-      }
-
-      if (nextQuery) {
-        await ensureArchiveReady?.();
-      }
-
-      if (fromTopbar && nextQuery && isLandingActive()) {
-        dismissLandingImmediately();
-      } else if (fromLanding && nextQuery && isLandingActive()) {
-        completeLanding();
-      }
-
-      applySearchInputValue(value);
     }
 
     function bindControls() {
-      if (controlBound) {
-        return;
+      if (controlBound) return;
+      const input = getTopbarInput();
+      async function submit() {
+        cancelPendingInput();
+        const value = input.value;
+        await ensureArchiveReady();
+        if (input.value === value) applySearchInputValue(value);
       }
-
-      getTopbarInput()?.addEventListener("input", (event) => {
-        window.clearTimeout(debounceTimer);
-        const nextValue = event.target.value;
-        debounceTimer = window.setTimeout(() => {
-          void submitSearchValue(nextValue, { fromTopbar: true });
-        }, DEFAULT_SEARCH_DEBOUNCE_MS);
+      input.addEventListener("input", () => {
+        cancelPendingInput();
+        debounceTimer = window.setTimeout(submit, DEFAULT_SEARCH_DEBOUNCE_MS);
       });
-
-      getLandingInput()?.addEventListener("input", (event) => {
-        const nextValue = event.target.value;
-
-        window.clearTimeout(debounceTimer);
-        onLandingSearchActive(Boolean(nextValue.trim()));
-        onLandingSearchPending(false);
-      });
-
-      getLandingInput()?.addEventListener("keydown", (event) => {
-        if (event.key !== "Enter") {
-          return;
+      input.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" && !event.isComposing) {
+          event.preventDefault();
+          void submit();
         }
-
-        void submitSearchValue(event.currentTarget.value, { fromLanding: true });
       });
-
-      getLandingSubmit()?.addEventListener("click", () => {
-        void submitSearchValue(getLandingInput()?.value || "", { fromLanding: true });
-      });
-
       controlBound = true;
     }
 
     return {
       bindControls,
+      cancelPendingInput,
       renderSearchResults,
     };
   }

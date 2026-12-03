@@ -1,0 +1,1 @@
+System.register([],function(_export,_context){"use strict";var e,r;_export("a",void 0);return{setters:[],execute:function(){r={kbCHJM:"x1nrll8i",k3aq6I:"xsqj5wx",$$css:!0};_export("a",e={mirror:{k3aq6I:"xgtlewx",$$css:!0},centerInline:t=>[r,{"--x-transform":`translate(-50%, ${t})`!=null?`translate(-50%, ${t})`:void 0}]})}}});

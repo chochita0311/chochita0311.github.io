@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Motion timing · Form Archive</title>
+<style>
+* { box-sizing: border-box; }
+:root {
+  color-scheme: light;
+  --paper: #f1f0eb;
+  --ink: #202120;
+  --muted: #5d605a;
+  --line: #bbbdb4;
+  font: 16px/1.45 "Helvetica Neue", "Apple SD Gothic Neo", system-ui, sans-serif;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 20px;
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+  background: var(--paper);
+}
+button, input, select { font: inherit; color: inherit; }
+button, select { cursor: pointer; }
+button, select, .chip {
+  background: transparent;
+  border: 1px solid currentColor;
+  border-radius: 5px;
+  padding: 5px 10px;
+  font-size: .84rem;
+}
+button:disabled { opacity: .55; cursor: default; }
+button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focus-visible, summary:focus-visible {
+  outline: 3px solid #3563ed;
+  outline-offset: 3px;
+}
+select { background: var(--paper); }
+label { font-size: .84rem; }
+input[type=range] { max-width: 100%; accent-color: currentColor; }
+.study { width: min(100%, 420px); display: grid; justify-items: center; gap: 18px; }
+.controls { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; }
+.controls label { display: inline-flex; align-items: center; gap: 5px; }
+output, .mono { font: .78rem/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; }
+output { overflow-wrap: anywhere; text-align: center; }
+[hidden] { display: none !important; }
+@media (max-width: 350px) { body { padding: 12px; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+
+@media (max-height:240px) {
+  body {padding:9px 12px}
+  .study {gap:10px}
+  .controls {gap:5px}
+}
+</style>
+</head>
+<body>
+<style>
+  :root { --paper: #f1d4be; --ink: #4b3328; }
+  .plane { width: min(100%, 260px); height: 63px; display: grid; place-items: center; border-bottom: 1px dashed #ad8064; }
+  .tile { width: 47px; height: 47px; background: #a34a2d; border-radius: 9px; }
+  .study { gap: 10px; } .controls input { width: 65px; }
+</style>
+<div class="study"><div class="plane"><div class="tile" data-part="tile"></div></div>
+  <div class="controls" data-part="timing"><select data-preset="" aria-label="Transform"><option>Fade</option><option>Slide</option><option>Scale</option></select><button>Play</button></div>
+  <div class="controls"><label>Duration <input id="duration" type="range" min="100" max="1000" step="50" value="400"></label><label>Delay <input id="delay" type="range" min="0" max="500" step="50" value="0"></label></div>
+  <output></output><pre data-export hidden></pre></div>
+<script>
+  const tile = document.querySelector(".tile"), effect = document.querySelector("select");
+  function play() {
+    const duration = Number(document.querySelector("#duration").value), delay = Number(document.querySelector("#delay").value);
+    for (const animation of tile.getAnimations()) animation.cancel();
+    const start = {Fade:{opacity:0}, Slide:{transform:"translateX(-85px)"}, Scale:{transform:"scale(.25)"}}[effect.value];
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) tile.animate([start, {opacity:1, transform:"none"}], {duration,delay,fill:"backwards",easing:"ease-out"});
+    document.querySelector("output").textContent = duration + "ms · delay " + delay + "ms";
+    document.querySelector("[data-export]").textContent = "animation-duration: " + duration + "ms;\nanimation-delay: " + delay + "ms;";
+  }
+  document.querySelector("button").onclick = play; document.oninput = play;
+  play();
+</script>
+
+<script>
+// Both a shared standalone URL and the inspector can restore the same example state.
+(() => {
+  let pendingObserver;
+  function restore(mode, role) {
+    pendingObserver?.disconnect();
+    if (typeof mode !== "string" || !mode) return;
+    function apply() {
+      const select = document.querySelector("select[data-preset]");
+      const buttons = document.querySelectorAll("button[data-mode]");
+      if (!select && !buttons.length) return false;
+      pendingObserver?.disconnect();
+      if (select) {
+        if (![...select.options].some(option => option.value === mode)) return true;
+        select.value = mode;
+        select.dispatchEvent(new Event("input",{bubbles:true}));
+        select.dispatchEvent(new Event("change",{bubbles:true}));
+      } else {
+        const button = [...buttons].find(node => node.dataset.mode === mode);
+        if (!button) return true;
+        button.click();
+      }
+      const roleSelect = document.querySelector("select[data-part=role]");
+      if (role && roleSelect && [...roleSelect.options].some(option => option.value === role)) {
+        roleSelect.value = role;
+        roleSelect.dispatchEvent(new Event("change",{bubbles:true}));
+      }
+      const opener = document.querySelector("[data-preset-open]");
+      if (opener) requestAnimationFrame(() => opener.click());
+      return true;
+    }
+    if (!apply()) {
+      // A bundled React example may mount just after the containing document becomes ready.
+      pendingObserver = new MutationObserver(apply);
+      pendingObserver.observe(document.body,{childList:true,subtree:true});
+    }
+  }
+  window.formArchivePreset = restore;
+  const state = new URLSearchParams(location.hash.slice(1));
+  restore(state.get("mode"),state.get("role"));
+})();
+
+</script>
+</body>
+</html>

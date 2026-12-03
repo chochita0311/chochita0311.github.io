@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en" id="thumbnail">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Context Menu · Form Archive study</title>
+<style>
+* { box-sizing: border-box; }
+:root {
+  color-scheme: light dark;
+  --ground: light-dark(#f7f7f5, #191a19);
+  --paper: light-dark(#fff, #242624);
+  --ink: light-dark(#202320, #f1f2ec);
+  --muted: light-dark(#575e56, #b6bcb3);
+  --rule: light-dark(#d5d9d1, #444943);
+  --accent: light-dark(#326049, #a4d5ad);
+  font: 15px/1.45 system-ui, sans-serif;
+}
+body { margin: 0; padding: 16px; min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; background: var(--ground); color: var(--ink); }
+main { width: min(100%, 24rem); }
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+
+body {background:#0a1211;color:#f5faf8;color-scheme:dark}
+main {--tint:#a4f1ce;--surface:#15201e;--border:#374340;--accent:var(--tint);min-height:10rem;width:min(100%,24rem);display:grid;align-content:center;justify-items:center;position:relative}
+main[data-pattern^="radix-"] {--tint:#ff398b}
+button,select,input {font:inherit}
+button,select {background:var(--surface);color:inherit;border:1px solid var(--border);border-radius:6px;padding:.48rem .8rem}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,[tabindex]:focus-visible {outline:2px solid var(--tint);outline-offset:3px}
+button:active {translate:0 1px}
+.primary {background:var(--tint);border-color:transparent;color:#111b17;font-weight:600}
+[hidden] {display:none!important}
+@keyframes appear {from{opacity:0;transform:translateY(4px) scale(.98)}to{opacity:1;transform:none}}
+
+
+  .area {width:100%;min-height:8rem;display:grid;place-items:center;background:var(--surface);border:1px dashed var(--border)}
+  [role=menu] {position:absolute;z-index:1;min-width:8.6rem;padding:4px;background:#202b28;border:1px solid var(--border);border-radius:6px;box-shadow:0 8px 24px #0005;animation:appear .15s both}
+  [role=menuitem] {display:block;width:100%;padding:.3rem .6rem;text-align:left;border:0;background:transparent}
+  [role=menuitem]:is(:hover,:focus) {background:#34433e}
+  output {font-size:.82rem;color:#b9c8c1;position:absolute;bottom:1px}
+</style>
+</head>
+<body>
+<main data-pattern="context-menu"><button id="trigger" aria-haspopup="menu" aria-expanded="false">Options ▾</button>
+  <div role="menu" aria-label="Actions" hidden><button role="menuitem">Rename</button><button role="menuitem">Duplicate</button><button role="menuitem">Share</button></div><output></output>
+</main>
+<script>
+  const host=document.querySelector("main"), menu=host.querySelector('[role="menu"]'), trigger=document.getElementById("trigger");
+  const contextual=host.dataset.pattern.endsWith("context-menu");
+  if(contextual){trigger.className="area";trigger.textContent="Right-click here";}
+  function closeMenu(){menu.hidden=true;trigger.setAttribute("aria-expanded","false");}
+  function openMenu(x,y){
+    menu.hidden=false;trigger.setAttribute("aria-expanded","true");
+    menu.style.left=Math.min(Math.max(0,x),host.clientWidth-menu.offsetWidth)+"px";
+    menu.style.top=Math.min(Math.max(0,y),host.clientHeight-menu.offsetHeight)+"px";
+    menu.firstElementChild.focus();
+  }
+  function position(event){
+    const h=host.getBoundingClientRect(),t=trigger.getBoundingClientRect(),point=contextual && event?.clientX;
+    openMenu(point?event.clientX-h.left:t.left-h.left,point?event.clientY-h.top:contextual?t.height/2:t.bottom-h.top+4);
+  }
+  trigger.onclick=event=>{if(menu.hidden)position(event);else closeMenu();};
+  if(contextual)trigger.oncontextmenu=event=>{event.preventDefault();position(event);};
+  trigger.onkeydown=event=>{if(event.key==="ArrowDown"||event.key==="ContextMenu"||(event.shiftKey&&event.key==="F10")){event.preventDefault();position();}};
+  menu.onclick=event=>{if(!event.target.matches("button"))return;host.querySelector("output").textContent=event.target.textContent;closeMenu();trigger.focus();};
+  menu.onkeydown=event=>{
+    if(event.key==="Escape"){event.preventDefault();closeMenu();trigger.focus();return;}
+    if(!["ArrowDown","ArrowUp","Home","End"].includes(event.key))return;
+    event.preventDefault();const items=[...menu.children],current=items.indexOf(document.activeElement);
+    const n=event.key==="Home"?0:event.key==="End"?items.length-1:current+(event.key==="ArrowUp"?-1:1);
+    items[(n+items.length)%items.length].focus();
+  };
+  host.addEventListener("focusout",event=>{if(event.relatedTarget&&!host.contains(event.relatedTarget))closeMenu();});
+  document.addEventListener("pointerdown",event=>{if(!menu.contains(event.target)&&event.target!==trigger)closeMenu();});
+</script>
+<script>
+
+if (window.parent !== window) {
+  window.addEventListener("message", event => {
+    if (event.source === window.parent && event.data?.type === "form-archive:appearance") {
+      document.documentElement.style.colorScheme = event.data.dark ? "dark" : "light";
+    }
+  });
+  if (!location.hash) {
+    const content = document.querySelector("main");
+    new ResizeObserver(() => {
+      const style = getComputedStyle(document.body);
+      const height = content.getBoundingClientRect().height + parseFloat(style.paddingTop) + parseFloat(style.paddingBottom);
+      window.parent.postMessage({type: "form-archive:study-height", height: Math.ceil(height)}, "*");
+    }).observe(content);
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+System.register(["./chunks/CUZU5PIP.js","./chunks/ZBRQO3D4.js","./chunks/FPW4G3KR.js","./chunks/5JVBXOGZ.js","./chunks/PCRRSCGM.js","./chunks/X7WGG3FM.js","./chunks/UPJJRUBC.js","./chunks/WKMTWH4D.js","./chunks/53KZA6TG.js"],function(_export,_context){"use strict";var c,i,l,m,s,u,w;function a(n){n.innerHTML=`<number-flow-group
+	style="font-variant-numeric: tabular-nums"
+	class="~text-3xl/4xl flex items-baseline font-semibold"
+>
+	<number-flow id="vanilla-example-countdown-hours"></number-flow>
+	<number-flow id="vanilla-example-countdown-minutes"></number-flow>
+	<number-flow id="vanilla-example-countdown-seconds"></number-flow>
+</number-flow-group>`;let o=n.querySelector("#vanilla-example-countdown-hours"),t=n.querySelector("#vanilla-example-countdown-minutes"),e=n.querySelector("#vanilla-example-countdown-seconds");return o.trend=-1,o.format={minimumIntegerDigits:2},t.numberPrefix=":",t.trend=-1,t.digits={1:{max:5}},t.format={minimumIntegerDigits:2},e.numberPrefix=":",e.trend=-1,e.digits={1:{max:5}},e.format={minimumIntegerDigits:2},l.subscribe(r=>{let f=Math.floor(r/3600),d=Math.floor(r%3600/60),p=r%60;o.update(f),t.update(d),e.update(p)})}function b(){let n=(0,m.useRef)(null);return(0,m.useLayoutEffect)(()=>{let o=n.current,t=a(o),e=new IntersectionObserver(([r])=>u.set(r.isIntersecting));return e.observe(o),()=>{e.disconnect(),u.set(!1),t()}},[]),(0,c.jsx)("div",{className:"flow-countdown",ref:n})}_export("default",b);return{setters:[function(){},function(){},function(_FPW4G3KR_ns){l=_FPW4G3KR_ns.b;u=_FPW4G3KR_ns.a},function(){},function(){},function(){},function(_UPJJRUBC_ns){w=_UPJJRUBC_ns.a},function(_WKMTWH4D_ns){s=_WKMTWH4D_ns.a},function(_53KZA6TG_ns){i=_53KZA6TG_ns.d}],execute:function(){m=i(w());c=i(s())}}});

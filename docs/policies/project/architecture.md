@@ -9,7 +9,7 @@
 ## Runtime Entry Shells
 
 - The site is a static web app built with HTML, CSS, and JavaScript.
-- `index.html` is the published root landing shell.
+- `index.html` is the responsive site home linking to Notes, Design and recent writing.
 - `archive/index.html` is the canonical archive browse shell.
 - `archive/note/index.html` is the canonical note-list and note-detail shell.
 - `archive/design/index.html` owns the `Design` collection archive surface at `/archive/design/`.
@@ -29,12 +29,13 @@
 - Routing:
   - `assets/js/archive/route.js` owns canonical archive path parsing and URL generation for the browser runtime.
 - Shell:
-  - `assets/js/shell/bootstrap.js` applies early shell state from session storage before deferred scripts load.
-  - `assets/js/shell/sidebar.js` renders the left category rail from the generated note index.
+  - `assets/js/shell/bootstrap.js` chooses the active appearance before paint, synchronizes explicit choices across tabs.
+  - `assets/js/shell/sidebar.js` renders the Notes rail from the generated index and owns disclosure state for the active, hovered or keyboard-selected group.
   - `assets/js/shell/topbar.js` renders the topbar notes taxonomy menu from the generated note index.
-  - `assets/js/shell/handoff.js` owns Notes/Design route handoff timing, shell transition classes, topbar handoff coordination, and Design route prefetch hints.
+  - `assets/js/shell/library.js` places the current section’s directory in the mobile Library dialog and manages the compact search control.
+  - `assets/js/shell/handoff.js` routes Notes links through the mounted archive, resets the Design index when reselected and leaves cross-document navigation to the browser.
 - Landing:
-  - `assets/js/landing/main.js` owns the landing-first shell lifecycle for the archive entry view and asks the shell handoff layer to warm the Design route after the entrance is visible.
+  - `assets/js/landing/main.js` populates recent notes on the root home and manages muted film playback, visibility, reduced motion and the pause control. The home serves `assets/home-nebula.mp4`, a 1280 × 720 web encode of `assets/landing-entry-main.mp4`, with `assets/home-nebula.jpg` as its poster. The home search submits a GET request to Notes with the query in the URL.
 - Notes:
   - `assets/js/note/archive-controller.js` owns note archive state, data boot, location synchronization, sidebar handoff, and list/detail orchestration.
   - `assets/js/note/list-renderer.js` owns note list card markup, empty-state markup, and list page rendering.
@@ -42,35 +43,31 @@
   - `assets/js/note/popular-tags.js` owns repeated-tag counting, popular-tag chip rendering, and popular-tag selection behavior.
   - `assets/js/note/search.js` owns note search control and execution orchestration against the generated note search index.
   - `assets/js/note/detail-renderer.js` owns note Markdown parsing and rendered body construction.
-  - `assets/js/note/detail-controller.js` owns note-detail utility interactions such as breadcrumb handoff, copy-body action wiring, and table-of-contents focus behavior.
+  - `assets/js/note/detail-controller.js` owns note-detail utility interactions such as breadcrumb handoff, copy-body action wiring, and table-of-contents focus behavior and reference disclosures.
 - Design:
-  - `assets/js/design/archive-controller.js` owns the `/archive/design/` collection list, active collection metadata, and design collection selection events.
-  - `assets/js/design/collection-browser.js` owns the current constellation-style collection canvas behavior for the active design collection.
+  - `archive/design/elements/app.js` routes the Form Archive workspace, handles search submission and stores bookmarks. Its companion `archive/design/elements/library/catalog.js` renders the directory, search results, specimen variants and code views.
+  - `assets/js/design/archive-controller.js` resolves legacy atlas links, synchronizes specimen appearance and positions the active directory rule.
 - Shared:
   - `assets/js/shared/icons.js` owns the shared icon registry and Material Symbols rendering helper used by the runtime.
 
 ## CSS Ownership
 
-- `assets/css/app.css` is the shell entry stylesheet imported by active entry shells; it owns stylesheet import order and cross-surface handoff classes that cannot belong cleanly to only Notes or Design.
+- `assets/css/app.css` is the shell entry stylesheet imported by active entry shells; it owns the shared stylesheet import order. The root home also loads `assets/css/home.css`.
 - `assets/css/tokens.css` owns raw scales and reusable primitive values such as spacing, color bases, radius, typography scale, and shell dimensions.
 - `assets/css/base.css` owns browser-base element styling and shared base utility classes such as icon class primitives.
 - `assets/css/semantic.css` owns semantic variable mapping only, such as page-role colors and surfaces derived from tokens.
 - `assets/css/layouts.css` owns shell, page, and responsive layout structure, including shared archive canvas sizing and sticky shell regions.
 - `assets/css/components.css` owns reusable UI selectors and shared component typography behavior.
 - `assets/css/note/detail.css` owns note-detail-specific presentation and should not redefine shared archive shell layout.
-- `assets/css/design/cards.css` retains the first-pass orbital-card styles and the shared Design page-entry presentation imported by `app.css`; the routed collection browser adds its own content styles.
-- `assets/css/design/collection-browser.css` owns the routed design collection content area and must not style the shared topbar.
+- `assets/css/design/elements.css` maps the catalog’s controls, surfaces, type and navigation to site tokens. The importer scopes the original library styles to the Design workspace and keeps the shared navigation independent.
+- `assets/css/design/cards.css` and `assets/js/design/cards.js` retain the historical orbital-card study. The [May implementation record](../../plans/run/run-20260502-02-rollable-design-card-browse.md) describes that browser.
 
 ## Design Collection Runtime
 
-- `/archive/design/` presents a collection sidebar beside the bounded constellation canvas. Andromeda is the implemented collection; Orion and Lyra are disabled future slots, not working alternate canvases.
-- The Design archive controller owns collection selection and metadata. The collection browser owns specimen focus, pan/zoom, route geometry, and travel feedback. These names describe responsibilities rather than one constellation or identical implementations across Notes and Design.
-- Specimens are a static fixture in `assets/js/design/collection-browser.js`, not durable note records or a generated Design index. Card activation selects and focuses a specimen; it does not open a separate detail route.
-- View movement starts from the current pan/zoom state and interpolates directly toward the selected destination. A separate glow follows the shortest connected route weighted by world-coordinate distance, using one continuous path and a trailing completion phase.
-- The browser clamps scale and translation to its viewport and finite world bounds during manual navigation, automatic focusing, reset, and resize. Reduced motion applies the destination immediately.
-- The background asset is `assets/design/andromeda_galaxy.jpg`; its tone and overlay are owned by the collection stylesheet. The bottom-center minimap and its viewport rectangle are removed; the main canvas viewport and zoom/reset controls remain.
-- Design asset warming uses best-effort prefetch hints from `assets/js/shell/handoff.js`, scheduled after landing entry and triggered by Design-link intent. It does not guarantee completed loading before navigation.
-- `assets/js/design/cards.js` remains the earlier orbital browser source and is no longer loaded by the Design entry. The implementation and verification history is recorded in [design-collection-session-summary.md](../../plans/design/design-collection-session-summary.md).
+- `/archive/design/` mounts the site header, desktop directory and right workspace once. The shared Library dialog hosts the same directory on small screens.
+- The snapshot’s native hash routes identify the home, collection, search, topic, page and specimen variant. The code reader selects files within that specimen. The catalog owns navigation and focus restoration. Direct links to the former elements entry and atlas hashes resolve to the library.
+- `scripts/import-design-catalog.mjs` imports the sibling Form Archive build, including its working examples, external reference entries, code and notices. Resource URLs in the shell point to the snapshot under `archive/design/elements/`. Example documents retain their original relative assets and execute in their own preview frames.
+- The site shell stores an explicit appearance in `chocheetah:appearance`. The catalog stores bookmarks in `chocheetah:design:saved`. Both use browser-local storage when available.
 
 ## Content Shape
 
@@ -87,6 +84,7 @@
 - Entry shells:
   - `index.html`
   - `archive/`
+  - `archive/note/`
   - `archive/design/`
 - Generated data and crawl support:
   - `assets/generated/archives-index.json`
@@ -96,7 +94,6 @@
 - JavaScript:
   - `assets/js/archive/route.js`
   - `assets/js/design/archive-controller.js`
-  - `assets/js/design/collection-browser.js`
   - `assets/js/landing/main.js`
   - `assets/js/note/archive-controller.js`
   - `assets/js/note/list-renderer.js`
@@ -109,6 +106,7 @@
   - `assets/js/shell/bootstrap.js`
   - `assets/js/shell/sidebar.js`
   - `assets/js/shell/topbar.js`
+  - `assets/js/shell/library.js`
   - `assets/js/shell/handoff.js`
 - CSS:
   - `assets/css/app.css`
@@ -118,8 +116,8 @@
   - `assets/css/layouts.css`
   - `assets/css/components.css`
   - `assets/css/note/detail.css`
-  - `assets/css/design/collection-browser.css`
-  - `assets/css/design/cards.css`
+  - `assets/css/design/elements.css`
+  - `assets/css/home.css`
 - Content and owner docs:
   - `NOTES/`
   - `docs/policies/archive/note/note-data-contract.md`
@@ -135,7 +133,7 @@
 - Treat `archive/index.html`, `archive/note/index.html`, and `archive/design/index.html` as owned runtime entry files aligned to the canonical archive route contract.
 - Treat `sitemap.xml` as generated output aligned to the published URL shape, not hand-edited source content.
 - Keep `robots.txt` minimal and stable unless crawl restrictions or sitemap location change.
-- Keep the published shell desktop-first until product scope explicitly changes.
+- Keep the same Notes and Design destinations reachable through the desktop rail and the compact Library drawer. The [design constitution](../design/design-constitution.md) defines their responsive layout.
 - Keep shared icon naming and rendering aligned to `assets/js/shared/icons.js` and [icon.md](../system/icon.md).
 
 ## Maintenance Flow

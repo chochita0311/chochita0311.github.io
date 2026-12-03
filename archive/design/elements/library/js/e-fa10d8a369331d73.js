@@ -1,0 +1,16 @@
+System.register(["./chunks/HB26RL2R.js","./chunks/LK4UQ47X.js","./chunks/J3EPQI4P.js","./chunks/63NXU45B.js","./chunks/T367OOUS.js","./chunks/KSEKAA3Y.js","./chunks/VEITZHSW.js","./chunks/AYQ5PLZS.js","./chunks/OLY7YR2D.js","./chunks/PPMKHH77.js","./chunks/QV3V2WNV.js","./chunks/ORBF3G5J.js","./chunks/23RJ6ZNA.js","./chunks/ZUHKK6D7.js","./chunks/WC643X7N.js","./chunks/GVQ6UHOC.js","./chunks/YMSJ7ZWH.js","./chunks/HMFCR2CB.js","./chunks/BVG7ML5E.js","./chunks/WSYIJEYA.js","./chunks/YFMOTDVY.js","./chunks/YPOVXF4L.js","./chunks/LYZD4CT7.js","./chunks/TIGHY7XI.js","./chunks/APKML5W5.js","./chunks/3WSOMV4B.js","./chunks/2OCDPKIB.js","./chunks/SVDJEAMW.js","./chunks/ZZIDUU62.js","./chunks/WVX7QVQD.js","./chunks/3YKDBZW7.js","./chunks/H7KYWKVI.js","./chunks/M7K6X7JT.js","./chunks/REUWY3JK.js","./chunks/QTK3Y56A.js","./chunks/6V4KEXI4.js","./chunks/BDTCESIY.js","./chunks/LORAHBPU.js","./chunks/3T4YTMRJ.js","./chunks/WUSVD46I.js","./chunks/QG3GXCI5.js","./chunks/PFHRPJ25.js","./chunks/J7NQNS62.js","./chunks/JJRQSFQR.js","./chunks/UPJJRUBC.js","./chunks/WKMTWH4D.js","./chunks/53KZA6TG.js"],function(_export,_context){"use client";"use strict";var C,a,c,d,e,g,i,k,l,m,n,o,p,r,s,u;function x({code:t,language:T}){let B=a(t,T);return(0,e.jsx)(d,{lineNumbers:!0,children:B.map((b,h)=>(0,e.jsx)(u,{children:b},h))})}function v(){return(0,e.jsxs)(g,{defaultValue:"route",className:"w-full max-w-md",children:[(0,e.jsx)(m,{children:k.map(t=>(0,e.jsx)(C,{value:t.id,children:t.title.split("/").at(-1)},t.id))}),k.map(t=>(0,e.jsx)(p,{value:t.id,children:(0,e.jsxs)(n,{children:[(0,e.jsxs)(c,{children:[(0,e.jsx)(l,{children:t.title}),(0,e.jsx)(i,{children:(0,e.jsx)(r,{value:t.code})})]}),(0,e.jsx)(x,{code:t.code,language:t.language})]})},t.id))]})}_export("CodeBlockTabs",v);return{setters:[function(_HB26RL2R_ns){C=_HB26RL2R_ns.c;g=_HB26RL2R_ns.a;m=_HB26RL2R_ns.b;p=_HB26RL2R_ns.d},function(){},function(){},function(){},function(_T367OOUS_ns){a=_T367OOUS_ns.a},function(){},function(){},function(_AYQ5PLZS_ns){c=_AYQ5PLZS_ns.b;d=_AYQ5PLZS_ns.f;i=_AYQ5PLZS_ns.d;l=_AYQ5PLZS_ns.c;n=_AYQ5PLZS_ns.a;r=_AYQ5PLZS_ns.e;u=_AYQ5PLZS_ns.g},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(_WKMTWH4D_ns){s=_WKMTWH4D_ns.a},function(_53KZA6TG_ns){o=_53KZA6TG_ns.d}],execute:function(){e=o(s());k=[{id:"route",title:"app/api/chat/route.ts",language:"ts",code:`import { streamText } from "ai"
+
+export async function POST(request: Request) {
+  const { messages } = await request.json()
+  const result = streamText({ model: "anthropic/claude-sonnet-4.5", messages })
+
+  return result.toUIMessageStreamResponse()
+}`},{id:"chat",title:"components/chat.tsx",language:"tsx",code:`"use client"
+
+import { useChat } from "@ai-sdk/react"
+
+export function Chat() {
+  const { messages } = useChat()
+
+  return <MessageList messages={messages} />
+}`},{id:"env",title:".env.local",language:"bash",code:"AI_GATEWAY_API_KEY=your-api-key"}]}}});

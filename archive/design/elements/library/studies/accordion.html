@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en" id="thumbnail">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accordion · Form Archive study</title>
+<style>
+* { box-sizing: border-box; }
+:root {
+  color-scheme: light dark;
+  --ground: light-dark(#f7f7f5, #191a19);
+  --paper: light-dark(#fff, #242624);
+  --ink: light-dark(#202320, #f1f2ec);
+  --muted: light-dark(#575e56, #b6bcb3);
+  --rule: light-dark(#d5d9d1, #444943);
+  --accent: light-dark(#326049, #a4d5ad);
+  font: 15px/1.45 system-ui, sans-serif;
+}
+body { margin: 0; padding: 16px; min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; background: var(--ground); color: var(--ink); }
+main { width: min(100%, 24rem); }
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+
+.fold { border-block-end: 1px solid var(--rule); }
+  .fold:first-child { border-block-start: 1px solid var(--rule); }
+  h2, p { margin: 0; }
+  h2 button { display: flex; justify-content: space-between; align-items: center; width: 100%; border: 0; background: transparent; padding: 12px 3px; font-size: 15px; font-weight: 600; text-align: start; }
+  .arrow { width: 7px; height: 7px; margin-inline-end: 4px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); transition: transform .23s; }
+  button[aria-expanded=true] .arrow { transform: rotate(225deg); }
+  .answer { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .26s ease, opacity .2s; }
+  .answer:not([inert]) { grid-template-rows: 1fr; opacity: 1; }
+  .answer div { min-height: 0; overflow: hidden; }
+  .answer p { padding: 0 3px 14px; color: var(--muted); }
+</style>
+</head>
+<body>
+<main aria-label="Print services">
+  <section class="fold">
+    <h2><button aria-expanded="false" aria-controls="proof">Proof copies<span class="arrow" aria-hidden="true"></span></button></h2>
+    <div class="answer" id="proof" inert><div><p>Review one printed copy before the whole edition goes to press.</p></div></div>
+  </section>
+  <section class="fold">
+    <h2><button aria-expanded="false" aria-controls="paper">Paper options<span class="arrow" aria-hidden="true"></span></button></h2>
+    <div class="answer" id="paper" inert><div><p>Choose a warm uncoated sheet for text or a satin finish for photographs.</p></div></div>
+  </section>
+  <section class="fold">
+    <h2><button aria-expanded="false" aria-controls="pickup">Studio pickup<span class="arrow" aria-hidden="true"></span></button></h2>
+    <div class="answer" id="pickup" inert><div><p>Collect your edition once you receive its pickup notice.</p></div></div>
+  </section>
+</main>
+<script>
+  for (const button of document.querySelectorAll(".fold button")) {
+    button.addEventListener("click", () => {
+      const open = button.getAttribute("aria-expanded") === "false";
+      button.setAttribute("aria-expanded", String(open));
+      document.getElementById(button.getAttribute("aria-controls")).inert = !open;
+    });
+  }
+</script>
+<script>
+
+if (window.parent !== window) {
+  window.addEventListener("message", event => {
+    if (event.source === window.parent && event.data?.type === "form-archive:appearance") {
+      document.documentElement.style.colorScheme = event.data.dark ? "dark" : "light";
+    }
+  });
+  if (!location.hash) {
+    const content = document.querySelector("main");
+    new ResizeObserver(() => {
+      const style = getComputedStyle(document.body);
+      const height = content.getBoundingClientRect().height + parseFloat(style.paddingTop) + parseFloat(style.paddingBottom);
+      window.parent.postMessage({type: "form-archive:study-height", height: Math.ceil(height)}, "*");
+    }).observe(content);
+  }
+}
+</script>
+</body>
+</html>

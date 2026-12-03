@@ -1,14 +1,42 @@
 (() => {
   const { ICONS, renderIcon } = window.AppIcons;
-  const CATEGORY_ICONS = {
-    English: ICONS.categories.english,
-    Technology: ICONS.categories.technology,
-  };
 
   function notesIndexPath() {
     return "/assets/generated/archives-index.json";
   }
 
+  function sortNotes(notes) {
+    return [...notes].sort(
+      (a, b) =>
+        (b.updated || "").localeCompare(a.updated || "") ||
+        (b.created || "").localeCompare(a.created || "") ||
+        a.category.localeCompare(b.category) ||
+        a.collection.localeCompare(b.collection) ||
+        a.title.localeCompare(b.title),
+    );
+  }
+  let noteIndexRequest;
+  function loadNoteIndex() {
+    if (!noteIndexRequest)
+      noteIndexRequest = fetch(notesIndexPath())
+        .then((response) => {
+          if (!response.ok) throw new Error("Cannot load the note directory");
+          return response.json();
+        })
+        .then((notes) =>
+          notes.map((note) => ({
+            ...note,
+            tags: Array.isArray(note.tags) ? note.tags : [],
+            created: note.created || note.date || "",
+            updated: note.updated || "",
+          })),
+        )
+        .catch((error) => {
+          noteIndexRequest = null;
+          throw error;
+        });
+    return noteIndexRequest;
+  }
   function categorySelectionFromLocation() {
     const route = window.ArchiveRoutes.parseCurrentLocation();
 
@@ -29,7 +57,6 @@
       if (!categories.has(note.category)) {
         categories.set(note.category, {
           name: note.category,
-          icon: CATEGORY_ICONS[note.category] || ICONS.categories.fallback,
           totalNotes: 0,
           collections: new Map(),
         });
@@ -58,195 +85,169 @@
       }));
   }
 
+  const displayNames = {
+    DATABASE: "Database",
+    JAVA: "Java",
+    mysql: "MySQL",
+    jpa: "JPA",
+    api: "API",
+    sql: "SQL",
+    "spring-data-jpa": "Spring Data JPA",
+  };
+  function displayName(value) {
+    return (
+      displayNames[value] ||
+      String(value || "")
+        .split("-")
+        .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+        .join(" ")
+    );
+  }
   window.ArchiveTaxonomy = {
     buildCategoryArchive,
     notesIndexPath,
+    displayName,
+    sortNotes,
+    loadNoteIndex,
   };
+  const mount = document.getElementById("sidebar-categories");
+  if (!mount) return;
+  let selection = categorySelectionFromLocation();
 
-  let pendingSelection = null;
+  let hovered = null;
+  let focused = null;
+  let toggled = null;
+  let toggleOpen = false;
 
-  function selectedCategoryAndCollection() {
-    return pendingSelection || categorySelectionFromLocation();
-  }
-
-  function applySidebarSelection(selection = selectedCategoryAndCollection()) {
-    const mount = document.getElementById("sidebar-categories");
-
-    if (!mount) {
-      return;
+  function syncBranches() {
+    for (const group of mount.children) {
+      const button = group.querySelector("button");
+      if (!button) continue;
+      const current = group.dataset.categoryName === selection.category;
+      const expanded =
+        group === toggled ? toggleOpen : current || group === hovered || group === focused;
+      group.toggleAttribute("data-current-branch", current);
+      button.setAttribute("aria-expanded", String(expanded));
+      group.querySelector(".sidebar-sublist").hidden = !expanded;
     }
-
-    const groups = Array.from(mount.querySelectorAll(".sidebar__group"));
-
-    groups.forEach((group) => {
-      const trigger = group.querySelector("[data-category-trigger='true']");
-      const childLinks = Array.from(group.querySelectorAll(".sidebar-sublist__item"));
-      const isSelectedCategory = selection.category === group.dataset.categoryName;
-
-      if (trigger) {
-        trigger.classList.toggle("sidebar-link--active", isSelectedCategory);
-      }
-
-      group.classList.toggle(
-        "is-open",
-        isSelectedCategory && group.classList.contains("sidebar__group--has-children"),
-      );
-
-      childLinks.forEach((link) => {
-        link.classList.toggle(
-          "sidebar-sublist__item--active",
-          isSelectedCategory && selection.collection === link.dataset.collectionName,
-        );
-      });
-    });
   }
-
+  function markSelection() {
+    for (const link of mount.querySelectorAll("[data-category-trigger], [data-collection-name]")) {
+      const active =
+        link.closest("[data-category-name]").dataset.categoryName === selection.category &&
+        (link.dataset.collectionName || null) === selection.collection;
+      if (active) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
+    }
+    syncBranches();
+  }
+  function makeLink(className, label, count, href) {
+    const link = document.createElement("a");
+    link.className = className;
+    link.href = href;
+    link.append(document.createTextNode(label));
+    const quantity = document.createElement("span");
+    quantity.className = "library-count";
+    quantity.textContent = String(count);
+    link.append(quantity);
+    return link;
+  }
   function renderSidebarCategories(categories) {
-    const mount = document.getElementById("sidebar-categories");
-
-    if (!mount) {
-      return;
-    }
-
-    const selection = selectedCategoryAndCollection();
-
-    mount.innerHTML = categories
-      .map((category) => {
-        const hasCollections = category.collections.length > 0;
-        const isSelectedCategory = selection.category === category.name;
-        const categoryStateClass = isSelectedCategory ? " sidebar-link--active" : "";
-        const groupStateClass = isSelectedCategory && hasCollections ? " is-open" : "";
-        const collectionMarkup = hasCollections
-          ? `
-<div class="sidebar-sublist">
-${category.collections
-  .map((collection) => {
-    const isSelectedCollection =
-      selection.category === category.name && selection.collection === collection.name;
-
-    return `
-<a class="sidebar-sublist__item${isSelectedCollection ? " sidebar-sublist__item--active" : ""}" href="#" data-collection-name="${collection.name}">
-<span class="sidebar-sublist__name">${collection.name}</span>
-<span class="sidebar-sublist__count">${collection.noteCount}</span>
-</a>`;
-  })
-  .join("")}
-</div>`
-          : "";
-
-        return `
-<div class="sidebar__group${hasCollections ? " sidebar__group--has-children" : ""}${groupStateClass}" data-category-name="${category.name}">
-<a class="sidebar-link${categoryStateClass}" href="#" data-category-trigger="true">
-<div class="sidebar-link__content">
-${renderIcon(category.icon, { className: "sidebar-link__icon" })}
-<span class="sidebar-link__text">${category.name} (${String(category.totalNotes).padStart(2, "0")})</span>
-</div>
-</a>
-${collectionMarkup}
-</div>`;
-      })
-      .join("");
-
-    const groups = Array.from(mount.querySelectorAll(".sidebar__group"));
-    const navigateArchive = ({ category, collection }) => {
-      window.dispatchEvent(
-        new CustomEvent("archive:navigate", {
-          detail: {
-            category,
-            collection,
-          },
-        }),
+    const groups = categories.map((category, index) => {
+      const group = document.createElement("div");
+      group.className = "sidebar__group";
+      group.dataset.categoryName = category.name;
+      const link = makeLink(
+        "sidebar-link",
+        category.name,
+        category.totalNotes,
+        window.ArchiveRoutes.buildCategoryPath(category.name),
       );
-    };
-
-    const clearSelection = () => {
-      pendingSelection = {
-        category: null,
-        collection: null,
-      };
-      groups.forEach((item) => {
-        const itemTrigger = item.querySelector("[data-category-trigger='true']");
-        const childLinks = Array.from(item.querySelectorAll(".sidebar-sublist__item"));
-
-        if (itemTrigger) {
-          itemTrigger.classList.remove("sidebar-link--active");
+      link.dataset.categoryTrigger = "true";
+      const row = document.createElement("div");
+      row.className = "sidebar-branch-row";
+      const toggle = document.createElement("button");
+      toggle.type = "button";
+      toggle.className = "sidebar-branch-toggle";
+      toggle.setAttribute("aria-label", category.name + " collections");
+      toggle.setAttribute("aria-controls", "rail-collections-" + index);
+      toggle.innerHTML = renderIcon(ICONS.navigation.next);
+      row.append(toggle, link);
+      const children = document.createElement("div");
+      children.className = "sidebar-sublist";
+      children.id = "rail-collections-" + index;
+      for (const collection of category.collections) {
+        const child = makeLink(
+          "sidebar-sublist__item",
+          displayName(collection.name),
+          collection.noteCount,
+          window.ArchiveRoutes.buildCollectionPath(category.name, collection.name),
+        );
+        child.dataset.collectionName = collection.name;
+        children.append(child);
+      }
+      group.append(row, children);
+      group.addEventListener("pointerenter", (event) => {
+        if (event.pointerType === "touch") return;
+        hovered = group;
+        syncBranches();
+      });
+      group.addEventListener("pointerleave", () => {
+        if (hovered === group) hovered = null;
+        if (toggled === group && !toggleOpen) toggled = null;
+        syncBranches();
+      });
+      toggle.addEventListener("click", () => {
+        toggleOpen = children.hidden;
+        toggled = group;
+        syncBranches();
+      });
+      group.addEventListener("focusin", (event) => {
+        if (event.target.matches("a:focus-visible")) focused = group;
+        syncBranches();
+      });
+      group.addEventListener("focusout", (event) => {
+        if (!group.contains(event.relatedTarget)) {
+          if (focused === group) focused = null;
+          syncBranches();
         }
-
-        childLinks.forEach((link) => {
-          link.classList.remove("sidebar-sublist__item--active");
-        });
-
-        item.classList.remove("is-open");
       });
-    };
-
-    const activateGroup = (group) => {
-      clearSelection();
-
-      const trigger = group.querySelector("[data-category-trigger='true']");
-
-      if (trigger) {
-        trigger.classList.add("sidebar-link--active");
-      }
-
-      if (group.classList.contains("sidebar__group--has-children")) {
-        group.classList.add("is-open");
-      }
-    };
-
-    groups.forEach((group) => {
-      const trigger = group.querySelector("[data-category-trigger='true']");
-      const childLinks = Array.from(group.querySelectorAll(".sidebar-sublist__item"));
-
-      if (!trigger) {
-        return;
-      }
-
-      trigger.addEventListener("click", (event) => {
+      group.addEventListener("keydown", (event) => {
+        if (event.key !== "Escape" || children.hidden) return;
         event.preventDefault();
-        pendingSelection = {
-          category: group.dataset.categoryName,
-          collection: null,
-        };
-        activateGroup(group);
-        navigateArchive({
-          category: group.dataset.categoryName,
-          collection: null,
-        });
+        toggle.focus({ preventScroll: true });
+        toggled = group;
+        toggleOpen = false;
+        syncBranches();
       });
-
-      childLinks.forEach((link) => {
-        link.addEventListener("click", (event) => {
-          event.preventDefault();
-          pendingSelection = {
-            category: group.dataset.categoryName,
-            collection: link.dataset.collectionName,
-          };
-          activateGroup(group);
-          link.classList.add("sidebar-sublist__item--active");
-          navigateArchive({
-            category: group.dataset.categoryName,
-            collection: link.dataset.collectionName,
-          });
-        });
-      });
+      return group;
     });
-
-    window.addEventListener("sidebar:clear-selection", () => {
-      clearSelection();
-    });
-
-    applySidebarSelection();
+    mount.replaceChildren(...groups);
+    markSelection();
   }
-
-  window.addEventListener("sidebar:set-selection", (event) => {
-    pendingSelection = {
-      category: event.detail?.category || null,
-      collection: event.detail?.collection || null,
-    };
-    applySidebarSelection();
+  mount.addEventListener("click", (event) => {
+    const link = event.target.closest("[data-category-trigger], [data-collection-name]");
+    if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    window.dispatchEvent(
+      new CustomEvent("archive:navigate", {
+        detail: {
+          category: link.closest("[data-category-name]").dataset.categoryName,
+          collection: link.dataset.collectionName || null,
+        },
+      }),
+    );
   });
-
+  window.addEventListener("sidebar:set-selection", (event) => {
+    hovered = focused = toggled = null;
+    selection = { category: event.detail.category, collection: event.detail.collection };
+    markSelection();
+  });
+  window.addEventListener("sidebar:clear-selection", () => {
+    hovered = focused = toggled = null;
+    selection = { category: null, collection: null };
+    markSelection();
+  });
   async function initializeSidebarCategories() {
     const mount = document.getElementById("sidebar-categories");
 
@@ -255,13 +256,8 @@ ${collectionMarkup}
     }
 
     try {
-      const response = await fetch(notesIndexPath());
-
-      if (!response.ok) {
-        throw new Error("Unable to load notes index.");
-      }
-
-      const notes = await response.json();
+      const notes = sortNotes(await loadNoteIndex());
+      document.getElementById("all-notes-count").textContent = String(notes.length);
       renderSidebarCategories(buildCategoryArchive(notes));
     } catch {
       mount.innerHTML =

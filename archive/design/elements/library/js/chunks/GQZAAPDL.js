@@ -1,0 +1,1 @@
+System.register(["./PF32CRQT.js","./UPJJRUBC.js","./53KZA6TG.js"],function(_export,_context){"use strict";var e,n,o,t;function i(){return(0,o.use)(t).locale}_export("a",i);return{setters:[function(_PF32CRQT_ns){t=_PF32CRQT_ns.b},function(_UPJJRUBC_ns){n=_UPJJRUBC_ns.a},function(_53KZA6TG_ns){e=_53KZA6TG_ns.d}],execute:function(){o=e(n(),1)}}});

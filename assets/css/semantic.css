@@ -1,16 +1,42 @@
 :root {
-  --page-background: var(--color-background);
-  --page-text: var(--color-on-surface);
-  --page-text-muted: #64748b;
-  --page-text-soft: #94a3b8;
-  --page-brand: #ffffff;
-  --page-brand-strong: #60a5fa;
-  --page-brand-on-light: #bfdbfe;
-  --page-sidebar-light: #020617;
-  --page-sidebar-active: #1e293b;
-  --page-white-overlay: rgba(15, 23, 42, 0.8);
-  --page-topbar-overlay: rgba(15, 23, 42, 0.8);
-  --surface-input: var(--color-surface-container-low);
-  --surface-chip: var(--color-surface-container);
-  --surface-divider: var(--color-surface-container);
+  color-scheme: light;
+  --page-background: var(--chalk);
+  --page-text: var(--ink);
+  --page-text-muted: var(--graphite);
+  --accent: var(--cobalt);
+  --surface-chip: var(--chalk-wash);
+  --surface-panel: var(--chalk);
+  --card-surface: var(--page-background);
+  --surface-rail: color-mix(in srgb, var(--ink) 2.5%, var(--chalk));
+  --link-ink: color-mix(in srgb, var(--cobalt) 81%, var(--ink));
+  --lead-weight: var(--weight-regular);
+  --shadow-overlay: 0 12px 32px rgb(9 9 11 / 13%);
+  --page-body: color-mix(in srgb, var(--page-text) 87%, var(--page-background));
+  --surface-divider: color-mix(in srgb, var(--page-text) 17%, var(--page-background));
+  --edge-strong: color-mix(in srgb, var(--page-text) 33%, var(--page-background));
+  --surface-hover: color-mix(in srgb, var(--page-text) 6%, var(--page-background));
+  --surface-selected: color-mix(in srgb, var(--accent) 10%, var(--page-background));
+  --focus-color: var(--accent);
+  --backdrop: rgb(9 9 11 / 42%);
+  --art-ground: var(--carbon);
+  --syntax-string: #206653;
+  --syntax-value: #704986;
+  --syntax-remove: #92404d;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page-background: var(--carbon);
+  --page-text: var(--silver);
+  --page-text-muted: var(--ash);
+  --accent: var(--signal);
+  --surface-chip: var(--carbon-wash);
+  --surface-panel: var(--carbon-panel);
+  --card-surface: var(--surface-rail);
+  --surface-rail: var(--carbon-rail);
+  --link-ink: var(--signal);
+  --syntax-string: #a4d5c4;
+  --syntax-value: #cfb6e7;
+  --syntax-remove: #f0acb5;
+  --lead-weight: var(--weight-bold);
+  --shadow-overlay: 0 12px 32px rgb(0 0 0 / 30%);
 }

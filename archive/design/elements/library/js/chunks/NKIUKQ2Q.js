@@ -1,0 +1,1 @@
+System.register([],function(_export,_context){"use strict";function u(e,n,r=(t,l)=>t===l){return e.length===n.length&&e.every((t,l)=>r(t,n[l]))}function f(e){return e==null?void 0:`${e}-label`}function i(e,n){return e??n}_export({a:u,b:f,c:i});return{setters:[],execute:function(){}}});

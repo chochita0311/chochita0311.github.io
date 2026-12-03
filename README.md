@@ -3,29 +3,37 @@
 Lightweight static Markdown archive site for browsing and reading personal study materials on GitHub Pages.
 
 ## Project Overview
-- Desktop-first archive shell built with static HTML and layered CSS
-- The `Design` tab opens a constellation collection browser with an Andromeda specimen canvas and a collection sidebar
+- The Chocheetah signature opens the home page with entrances to Notes and Design, recent writing, and a search field that opens results in Notes. The muted film plays when the page is visible and the browser permits autoplay. Use the film button to pause or play. With reduced motion enabled, the poster is shown until you press Play.
+- Home, Notes and Design share two editions. Cobalt light uses regular display titles and stacked descriptions. Satellite dark uses bold titles and parallel columns on wide indexes. The site follows the system appearance on the first visit and remembers a manual selection across pages.
+- The collection shelf opens the current branch. Hover a category or use its arrow to explore another branch. On narrow screens, the Library button opens the same collections and tag filters.
+- The Design tab opens the design library. Use the left directory or search by pattern name. The right workspace shows category indexes, palettes, live variants and their source code. Use the breadcrumb or browser Back to return to a collection.
 - Durable Markdown archive currently organized under `NOTES/`
 - Current verified content shape: `NOTES/<category>/<collection>/<note>.md`
 - GitHub Pages must serve the repo as static files so runtime `.md` fetches keep working
-- The published shell is styled and documented, but archive data binding is still being normalized
+- The archive reads its generated index and opens the original Markdown for each note. The [design constitution](docs/policies/design/design-constitution.md) defines the typography, color roles, spacing and layouts for both appearances.
 
 ## Local Development
 
 ### Run Locally
-Use a local server for consistent browser testing.
+On macOS, double-click [preview-archive.command](scripts/preview-archive.command) in Finder to open the note library in your browser. The launcher normally uses port 4173 and reuses a running preview of this checkout. Keep the serving Terminal window open. Reload the page after editing HTML, CSS or JavaScript. A hard reload fetches fresh assets if a tab still shows the previous version.
+
+To serve the checkout manually, start an HTTP server from its root. The generated note indexes and Design catalog ship with the site.
 
 ```bash
-node scripts/generate-archives-index.mjs
-node scripts/generate-sitemap.mjs
 python3 -m http.server 8000
 ```
 
-Then open:
+Open the [home page](http://localhost:8000/), [note library](http://localhost:8000/archive/) or [Design collection](http://localhost:8000/archive/design/) in a browser.
 
-```text
-http://localhost:8000
+### Refresh the design library
+
+The [design library](archive/design/index.html) ships with its examples, code and dependency notices. A normal preview uses the files in this checkout. To refresh them after building the sibling Form Archive project, run the importer from this repository.
+
+```sh
+node scripts/import-design-catalog.mjs ../form-archive/dist
 ```
+
+The importer copies the complete catalog, specimens, code and notices. The desktop directory and right workspace share the site header and appearance. On small screens the Library button opens the same directory. Previously shared atlas and element links resolve in the library.
 
 ### Lint And Format
 This repo uses lightweight frontend tooling for the site source:
@@ -77,6 +85,7 @@ Notes:
 - `docs/policies/project/developer-guide.md`: maintenance, verification, and documentation-update workflow
 - `docs/policies/archive/note/`: note workflow, note contract, and Markdown rendering rules
 - `docs/plans/project/roadmap.md`: current and future direction
-- [Design Collection Session Summary](docs/plans/design/design-collection-session-summary.md): Design implementation and verification history
+- [Library Pair adoption](docs/plans/design/design-plan.md#library-pair-adoption): the December rollout and its verification scope
+- [October Design collection study](docs/plans/design/design-collection-session-summary.md): the earlier constellation implementation and its verification
 
 For deeper policy ownership, use `docs/README.md` instead of treating this file as the full docs index.

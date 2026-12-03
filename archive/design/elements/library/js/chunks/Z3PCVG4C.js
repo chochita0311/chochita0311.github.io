@@ -1,0 +1,1 @@
+System.register(["./3O3YPL3Y.js"],function(_export,_context){"use strict";var e,n;function r(){return new e({open:!1,transitionStatus:void 0,floatingElement:null,referenceElement:null,triggerElements:new n,floatingId:void 0,syncOnly:!1,nested:!1,onOpenChange:void 0})}_export("a",r);return{setters:[function(_3O3YPL3Y_ns){e=_3O3YPL3Y_ns.L;n=_3O3YPL3Y_ns.N}],execute:function(){}}});

@@ -17,7 +17,7 @@
 
 ## Runtime History Note
 
-This spec records the approved first-pass orbital browser. Later owner-directed work replaced the routed content with a constellation collection browser; see [Design Collection Session Summary](../design/design-collection-session-summary.md) for the current implementation and verification. The original acceptance contract remains historical evidence.
+This spec preserves the approved May orbital-browser contract. The [October constellation record](../design/design-collection-session-summary.md) documents its successor and the checks run on that canvas. [Project Architecture](../../policies/project/architecture.md#design-collection-runtime) describes the current Design library.
 
 ## Source Set
 

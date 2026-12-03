@@ -1,0 +1,1 @@
+System.register([],function(_export,_context){"use strict";function f({enterKeyHint:n,inputMode:i,autoCapitalize:l,hasAutoCorrect:u}){let t={};return n!=null&&(t.enterKeyHint=n),i!=null&&(t.inputMode=i),l!=null&&(t.autoCapitalize=l),u!=null&&(t.autoCorrect=u?"on":"off"),t}_export("a",f);return{setters:[],execute:function(){}}});

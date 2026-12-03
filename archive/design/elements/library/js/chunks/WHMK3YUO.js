@@ -1,0 +1,1 @@
+System.register([],function(_export,_context){"use strict";function n(e=document){let t=e.activeElement;return t==null||t===e.body||t===e.documentElement}_export("a",n);return{setters:[],execute:function(){}}});

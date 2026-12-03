@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sort dropdown · Form Archive</title>
+<style>
+* { box-sizing: border-box; }
+:root {
+  color-scheme: light;
+  --paper: #f1f0eb;
+  --ink: #202120;
+  --muted: #5d605a;
+  --line: #bbbdb4;
+  font: 16px/1.45 "Helvetica Neue", "Apple SD Gothic Neo", system-ui, sans-serif;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 20px;
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+  background: var(--paper);
+}
+button, input, select { font: inherit; color: inherit; }
+button, select { cursor: pointer; }
+button, select, .chip {
+  background: transparent;
+  border: 1px solid currentColor;
+  border-radius: 5px;
+  padding: 5px 10px;
+  font-size: .84rem;
+}
+button:disabled { opacity: .55; cursor: default; }
+button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focus-visible, summary:focus-visible {
+  outline: 3px solid #3563ed;
+  outline-offset: 3px;
+}
+select { background: var(--paper); }
+label { font-size: .84rem; }
+input[type=range] { max-width: 100%; accent-color: currentColor; }
+.study { width: min(100%, 420px); display: grid; justify-items: center; gap: 18px; }
+.controls { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; }
+.controls label { display: inline-flex; align-items: center; gap: 5px; }
+output, .mono { font: .78rem/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; }
+output { overflow-wrap: anywhere; text-align: center; }
+[hidden] { display: none !important; }
+@media (max-width: 350px) { body { padding: 12px; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+
+@media (max-height:240px) {
+  body {padding:9px 12px}
+  .study {gap:10px}
+  .controls {gap:5px}
+}
+</style>
+</head>
+<body>
+<style>
+  :root { --paper: #e7e7ee; --ink: #313448; }
+  [popover] { margin: auto; padding: 12px; border: 1px solid #9b9cac; border-radius: 8px; background: #fafafd; color: #313448; }
+  fieldset { border: 0; display: grid; margin: 0; padding: 0; gap: 6px; }
+  legend { margin-bottom: 4px; font-weight: 700; }
+  .trigger { background: #353a4b; color: white; padding: 10px 20px; }
+  @supports (position-area: bottom) { .trigger { anchor-name: --sort; } [popover] { position-anchor: --sort; position-area: bottom; margin: 5px 0 0; } }
+</style>
+<div class="study"><button class="trigger" data-part="trigger" popovertarget="sort-menu">Sort · Name</button>
+  <div id="sort-menu" popover data-part="options"><fieldset><legend>Sort by</legend>
+    <label><input type="radio" name="sort" value="Name" checked> Name</label>
+    <label><input type="radio" name="sort" value="Newest"> Newest</label>
+  </fieldset></div>
+  <output>Amber · Indigo · Moss</output>
+</div>
+<script>
+  const menu = document.querySelector("[popover]");
+  const trigger = document.querySelector(".trigger");
+  menu.addEventListener("toggle", event => {
+    if (event.newState === "open") menu.querySelector(":checked").focus();
+  });
+  menu.onchange = event => {
+    trigger.textContent = "Sort · " + event.target.value;
+    document.querySelector("output").textContent = event.target.value === "Newest" ? "Moss · Amber · Indigo" : "Amber · Indigo · Moss";
+    menu.hidePopover();
+    trigger.focus();
+  };
+</script>
+
+</body>
+</html>

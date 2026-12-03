@@ -65,6 +65,7 @@
     }
 
     const afterTop = nextAnchor.getBoundingClientRect().top;
+    nextAnchor.focus({ preventScroll: true });
     window.scrollBy(0, afterTop - beforeTop);
   }
 
@@ -92,10 +93,11 @@
 
       const options = pageSizeOptionsForView(state.viewMode);
       current.textContent = String(state.pageSize);
+      elements.pageSizeTrigger().setAttribute("aria-label", `Notes per page, ${state.pageSize}`);
       menu.innerHTML = options
         .map((value) => {
           const isSelected = value === state.pageSize;
-          return `<button class="archive-page-size__option${isSelected ? " archive-page-size__option--selected" : ""}" data-archive-page-size="${String(value)}" role="menuitemradio" aria-checked="${isSelected ? "true" : "false"}" type="button"><span>${String(value)}</span>${isSelected ? '<span aria-hidden="true" class="icon icon--material material-symbols-outlined archive-page-size__check">check</span>' : ""}</button>`;
+          return `<button class="archive-page-size__option${isSelected ? " archive-page-size__option--selected" : ""}" data-archive-page-size="${String(value)}" role="menuitemradio" aria-checked="${isSelected ? "true" : "false"}" type="button"><span>${String(value)}</span>${isSelected ? window.AppIcons.renderIcon(window.AppIcons.ICONS.actions.checked, { className: "archive-page-size__check" }) : ""}</button>`;
         })
         .join("");
     }
@@ -112,6 +114,11 @@
       root.dataset.open = isOpen ? "true" : "false";
       trigger.setAttribute("aria-expanded", isOpen ? "true" : "false");
       menu.hidden = !isOpen;
+      if (isOpen) {
+        menu.querySelector('[aria-checked="true"]')?.focus({ preventScroll: true });
+        if (root.getBoundingClientRect().bottom > innerHeight)
+          root.scrollIntoView({ block: "nearest" });
+      }
     }
 
     function syncViewToggleButtons() {
@@ -171,6 +178,26 @@
           setPageSizeMenuOpen(!isOpen);
         });
 
+        root.addEventListener("focusout", (event) => {
+          if (!root.contains(event.relatedTarget)) setPageSizeMenuOpen(false);
+        });
+        root.addEventListener("keydown", (event) => {
+          if (!["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key)) return;
+          event.preventDefault();
+          if (menu.hidden) {
+            setPageSizeMenuOpen(true);
+            return;
+          }
+          const options = [...menu.querySelectorAll("button")];
+          const index = options.indexOf(document.activeElement);
+          const next =
+            event.key === "Home"
+              ? 0
+              : event.key === "End"
+                ? options.length - 1
+                : (index + (event.key === "ArrowDown" ? 1 : -1) + options.length) % options.length;
+          options[next]?.focus();
+        });
         menu.addEventListener("click", (event) => {
           const option = event.target.closest("[data-archive-page-size]");
 
@@ -207,8 +234,9 @@
         });
 
         document.addEventListener("keydown", (event) => {
-          if (event.key === "Escape") {
+          if (event.key === "Escape" && elements.pageSizeMenu()?.hidden === false) {
             setPageSizeMenuOpen(false);
+            elements.pageSizeTrigger()?.focus();
           }
         });
 

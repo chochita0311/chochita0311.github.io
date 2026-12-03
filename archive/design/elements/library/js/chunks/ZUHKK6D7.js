@@ -1,0 +1,1 @@
+System.register([],function(_export,_context){"use strict";function i(t){return t==null||t.hasAttribute("disabled")||t.getAttribute("aria-disabled")==="true"}_export("a",i);return{setters:[],execute:function(){}}});

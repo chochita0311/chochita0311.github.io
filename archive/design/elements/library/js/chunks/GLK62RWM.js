@@ -1,0 +1,1 @@
+System.register([],function(_export,_context){"use strict";function r(...n){return()=>{for(let e=0;e<n.length;e+=1){let t=n[e];t&&t()}}}_export("a",r);return{setters:[],execute:function(){}}});

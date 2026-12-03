@@ -1,0 +1,1 @@
+System.register(["./QTK3Y56A.js","./6V4KEXI4.js"],function(_export,_context){"use strict";var n,r;function s(e){let t=n(f,e).current;return t.next=e,r(t.effect),t}function f(e){let t={current:e,next:e,effect:()=>{t.current=t.next}};return t}_export("a",s);return{setters:[function(_QTK3Y56A_ns){r=_QTK3Y56A_ns.b},function(_6V4KEXI4_ns){n=_6V4KEXI4_ns.a}],execute:function(){}}});

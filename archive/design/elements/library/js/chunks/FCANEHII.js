@@ -1,0 +1,1 @@
+System.register(["./XOOTLDFT.js","./5SJ4GQMW.js"],function(_export,_context){"use strict";var n,r;function s(e){let t=n(f,e).current;return t.next=e,r(t.effect),t}function f(e){let t={current:e,next:e,effect:()=>{t.current=t.next}};return t}_export("a",s);return{setters:[function(_XOOTLDFT_ns){r=_XOOTLDFT_ns.b},function(_5SJ4GQMW_ns){n=_5SJ4GQMW_ns.a}],execute:function(){}}});

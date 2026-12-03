@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pointer field · Form Archive</title>
+<style>
+* { box-sizing: border-box; }
+:root {
+  color-scheme: light;
+  --paper: #f1f0eb;
+  --ink: #202120;
+  --muted: #5d605a;
+  --line: #bbbdb4;
+  font: 16px/1.45 "Helvetica Neue", "Apple SD Gothic Neo", system-ui, sans-serif;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 20px;
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+  background: var(--paper);
+}
+button, input, select { font: inherit; color: inherit; }
+button, select { cursor: pointer; }
+button, select, .chip {
+  background: transparent;
+  border: 1px solid currentColor;
+  border-radius: 5px;
+  padding: 5px 10px;
+  font-size: .84rem;
+}
+button:disabled { opacity: .55; cursor: default; }
+button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focus-visible, summary:focus-visible {
+  outline: 3px solid #3563ed;
+  outline-offset: 3px;
+}
+select { background: var(--paper); }
+label { font-size: .84rem; }
+input[type=range] { max-width: 100%; accent-color: currentColor; }
+.study { width: min(100%, 420px); display: grid; justify-items: center; gap: 18px; }
+.controls { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; }
+.controls label { display: inline-flex; align-items: center; gap: 5px; }
+output, .mono { font: .78rem/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; }
+output { overflow-wrap: anywhere; text-align: center; }
+[hidden] { display: none !important; }
+@media (max-width: 350px) { body { padding: 12px; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+
+@media (max-height:240px) {
+  body {padding:9px 12px}
+  .study {gap:10px}
+  .controls {gap:5px}
+}
+</style>
+</head>
+<body>
+<style>
+  :root { --paper: #e6dce4; --ink: #463448; }
+  .field { width: min(100%, 235px); height: 88px; display: grid; place-items: center; background: #d2bfd1; position: relative; border-radius: 7px; overflow: hidden; perspective: 350px; }
+  .target { border: 0; padding: 0; background: transparent; }
+  .object { display: block; padding: 9px 17px; border-radius: 4px; background: #553f5c; color: #fdf4fa; font: italic 22px Georgia, serif; pointer-events: none; }
+  .cursor { position: absolute; width: 14px; height: 14px; border-radius: 50%; background: #9b3c28; border: 2px solid white; pointer-events: none; left: 50%; top: 50%; }
+</style>
+<div class="study"><div class="field" data-part="field"><button class="target" aria-label="Select specimen" aria-pressed="false"><span class="object" data-part="object">Sample</span></button><i class="cursor" hidden></i></div><div class="controls"><select data-preset="" aria-label="Pointer response"><option value="magnet">Magnetic button</option><option value="cursor">Custom cursor</option><option value="tilt">3D tilt</option></select><button>Move position</button></div></div>
+<script>
+  const field = document.querySelector(".field"), object = document.querySelector(".object"), cursor = document.querySelector(".cursor");
+  const mode = document.querySelector("select");
+  let phase = 0;
+  function move(x, y) {
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    object.style.transform = "none";
+    cursor.hidden = mode.value !== "cursor" || reduced;
+    if (reduced) return;
+    if (mode.value === "magnet") object.style.transform = "translate(" + x*14 + "px," + y*9 + "px)";
+    if (mode.value === "tilt") object.style.transform = "rotateY(" + x*16 + "deg) rotateX(" + -y*12 + "deg)";
+    cursor.style.left = (50+x*42) + "%"; cursor.style.top = (50+y*38) + "%";
+  }
+  field.onpointermove = event => {
+    const rect = field.getBoundingClientRect();
+    move(2*(event.clientX-rect.left)/rect.width-1, 2*(event.clientY-rect.top)/rect.height-1);
+  };
+  field.onpointerleave = () => move(0,0); mode.onchange = () => move(0,0);
+  document.querySelector(".controls button").onclick = () => { phase = phase === 1 ? -1 : 1; move(phase,phase*.7); };
+  const target = document.querySelector(".target");
+  target.onclick = () => {
+    const selected = target.getAttribute("aria-pressed") !== "true";
+    target.setAttribute("aria-pressed", selected);
+    object.textContent = selected ? "Selected" : "Sample";
+  };
+</script>
+
+<script>
+// Both a shared standalone URL and the inspector can restore the same example state.
+(() => {
+  let pendingObserver;
+  function restore(mode, role) {
+    pendingObserver?.disconnect();
+    if (typeof mode !== "string" || !mode) return;
+    function apply() {
+      const select = document.querySelector("select[data-preset]");
+      const buttons = document.querySelectorAll("button[data-mode]");
+      if (!select && !buttons.length) return false;
+      pendingObserver?.disconnect();
+      if (select) {
+        if (![...select.options].some(option => option.value === mode)) return true;
+        select.value = mode;
+        select.dispatchEvent(new Event("input",{bubbles:true}));
+        select.dispatchEvent(new Event("change",{bubbles:true}));
+      } else {
+        const button = [...buttons].find(node => node.dataset.mode === mode);
+        if (!button) return true;
+        button.click();
+      }
+      const roleSelect = document.querySelector("select[data-part=role]");
+      if (role && roleSelect && [...roleSelect.options].some(option => option.value === role)) {
+        roleSelect.value = role;
+        roleSelect.dispatchEvent(new Event("change",{bubbles:true}));
+      }
+      const opener = document.querySelector("[data-preset-open]");
+      if (opener) requestAnimationFrame(() => opener.click());
+      return true;
+    }
+    if (!apply()) {
+      // A bundled React example may mount just after the containing document becomes ready.
+      pendingObserver = new MutationObserver(apply);
+      pendingObserver.observe(document.body,{childList:true,subtree:true});
+    }
+  }
+  window.formArchivePreset = restore;
+  const state = new URLSearchParams(location.hash.slice(1));
+  restore(state.get("mode"),state.get("role"));
+})();
+
+</script>
+</body>
+</html>

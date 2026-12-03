@@ -1,0 +1,76 @@
+(() => {
+  const drawer = document.getElementById("library-dialog");
+  const panel = document.querySelector("[data-library-panel]");
+  const trigger = document.querySelector(".library-trigger");
+  const search = document.getElementById("shell-search");
+  const searchToggle = document.querySelector(".mobile-search");
+  const narrow = matchMedia("(max-width: 860px)");
+  const compactSearch = matchMedia("(max-width: 600px)");
+  const marker = document.createComment("Library panel");
+  panel?.before(marker);
+
+  function placeLibrary() {
+    if (drawer.open) drawer.close();
+    if (!panel) return;
+    if (narrow.matches) drawer.querySelector(".drawer-routes").after(panel);
+    else marker.after(panel);
+  }
+  function showSearch(open) {
+    if (!search) return;
+    searchToggle.setAttribute("aria-expanded", String(open));
+    search.classList.toggle("is-open", open);
+    if (open) search.querySelector("input").focus();
+  }
+  document.addEventListener("DOMContentLoaded", placeLibrary, { once: true });
+  narrow.addEventListener("change", placeLibrary);
+  compactSearch.addEventListener("change", () => showSearch(false));
+  trigger.setAttribute("aria-expanded", "false");
+  trigger.addEventListener("click", () => {
+    showSearch(false);
+    drawer.showModal();
+    trigger.setAttribute("aria-expanded", "true");
+  });
+  drawer.onclose = () => trigger.setAttribute("aria-expanded", String(drawer.open));
+  drawer.addEventListener("click", (event) => {
+    if (event.target.closest("a, [data-close-library], [data-popular-tag]")) {
+      drawer.close();
+    } else if (event.target === drawer) {
+      const box = drawer.getBoundingClientRect();
+      if (
+        event.clientX < box.left ||
+        event.clientX > box.right ||
+        event.clientY < box.top ||
+        event.clientY > box.bottom
+      )
+        drawer.close();
+    }
+  });
+  searchToggle?.addEventListener("click", () => showSearch(!search.classList.contains("is-open")));
+  document.addEventListener("click", (event) => {
+    if (
+      search?.classList.contains("is-open") &&
+      !search.contains(event.target) &&
+      !searchToggle.contains(event.target)
+    )
+      showSearch(false);
+  });
+  document.addEventListener("keydown", (event) => {
+    if (
+      event.key === "/" &&
+      compactSearch.matches &&
+      search &&
+      !drawer.open &&
+      !event.altKey &&
+      !event.ctrlKey &&
+      !event.metaKey &&
+      !event.target.closest("input, textarea, [contenteditable=true]")
+    ) {
+      event.preventDefault();
+      showSearch(true);
+    }
+    if (event.key === "Escape" && search?.classList.contains("is-open")) {
+      showSearch(false);
+      searchToggle.focus();
+    }
+  });
+})();

@@ -4,181 +4,164 @@
   <head>
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-    <title>Notes | Chochita Archive</title>
-    <meta content="Browse long-term notes in the Chochita archive." name="description" />
+    <title>Notes | Chocheetah</title>
+    <meta content="Browse long-term notes in the Chocheetah archive." name="description" />
     <meta content="Iihv-_r8hEfOZ_YFBbO7BxDTrLmGeOe9yaZqTDRqEAU" name="google-site-verification" />
-    <meta content="Notes | Chochita Archive" property="og:title" />
-    <meta content="Browse long-term notes in the Chochita archive." property="og:description" />
+    <meta content="Notes | Chocheetah" property="og:title" />
+    <meta content="Browse long-term notes in the Chocheetah archive." property="og:description" />
     <meta content="website" property="og:type" />
     <meta content="https://chochita0311.github.io/archive/note/" property="og:url" />
     <meta content="https://chochita0311.github.io/assets/og-cheetah.jpg" property="og:image" />
     <meta content="1920" property="og:image:width" />
     <meta content="1280" property="og:image:height" />
     <meta content="summary_large_image" name="twitter:card" />
-    <meta content="Notes | Chochita Archive" name="twitter:title" />
-    <meta content="Browse long-term notes in the Chochita archive." name="twitter:description" />
+    <meta content="Notes | Chocheetah" name="twitter:title" />
+    <meta content="Browse long-term notes in the Chocheetah archive." name="twitter:description" />
     <meta content="https://chochita0311.github.io/assets/og-cheetah.jpg" name="twitter:image" />
     <link href="https://chochita0311.github.io/archive/note/" rel="canonical" />
     <link href="/assets/favicon.svg" rel="icon" type="image/svg+xml" />
-    <script src="/assets/js/shell/bootstrap.js"></script>
-    <link href="https://fonts.googleapis.com" rel="preconnect" />
-    <link crossorigin href="https://fonts.gstatic.com" rel="preconnect" />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Noto+Sans+KR:wght@400;500;600;700;800&amp;display=swap"
-      rel="stylesheet"
-    />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
-      rel="stylesheet"
-    />
-    <link href="/assets/css/app.css" rel="stylesheet" />
-    <link href="/assets/css/note/detail.css" rel="stylesheet" />
+    <meta name="color-scheme" content="light dark" />
+    <script src="/assets/js/shell/bootstrap.js?v=reading-3"></script>
+    <link href="/assets/css/app.css?v=editions-2" rel="stylesheet" />
+    <link href="/assets/css/note/detail.css?v=reading-4" rel="stylesheet" />
   </head>
   <body>
-    <!-- TopNavBar Implementation -->
-    <nav class="topbar no-line-rule">
-      <div class="topbar__start">
-        <a class="brand-title" href="/archive/">조치타의 잡동사니</a>
-        <div class="topbar__nav">
-          <div class="nav-dropdown" id="topbar-categories">
-            <button
-              aria-expanded="false"
-              aria-haspopup="true"
-              class="nav-link nav-dropdown__trigger"
-              data-notes-route="/archive/note/"
-              id="topbar-categories-trigger"
-              type="button"
+    <a href="#main" class="skip-link">Skip to content</a>
+    <nav class="topbar" aria-label="Primary">
+      <a class="brand-title" href="/" aria-label="Chocheetah home"
+        ><img src="/assets/favicon.svg" alt="" width="25" height="25" /><span
+          >Chocheetah<span class="brand-dot">.</span></span
+        ></a
+      >
+      <div class="topbar__nav">
+        <div class="nav-dropdown" id="topbar-categories">
+          <a
+            class="nav-link"
+            id="topbar-categories-trigger"
+            aria-current="location"
+            data-notes-route="/archive/note/"
+            href="/archive/note/"
+            >Notes</a
+          >
+          <button
+            class="nav-dropdown__trigger"
+            id="topbar-collections-toggle"
+            aria-controls="topbar-categories-panel"
+            aria-expanded="false"
+            aria-label="Browse note collections"
+            type="button"
+          >
+            <span aria-hidden="true" class="icon icon--material material-symbols-outlined"
+              >expand_more</span
             >
-              Notes
-              <span
-                aria-hidden="true"
-                class="icon icon--material material-symbols-outlined nav-link__icon"
-                >expand_more</span
-              >
-            </button>
-            <div
-              class="nav-dropdown__panel nav-dropdown__panel--level-1"
-              id="topbar-categories-panel"
-            >
-              <div class="nav-menu nav-menu--loading">
-                <span class="nav-menu__empty">Loading notes...</span>
-              </div>
-            </div>
-          </div>
-          <a class="nav-link" href="#">Projects</a>
-          <a class="nav-link" data-design-route href="/archive/design/">Design</a>
-          <a class="nav-link" href="#">Game</a>
-          <a class="nav-link" href="#">About</a>
+          </button>
+          <div id="topbar-categories-panel" class="nav-dropdown__panel" hidden></div>
         </div>
+        <a class="nav-link" data-design-route href="/archive/design/">Design</a>
       </div>
       <div class="topbar__end">
-        <label class="search-field search-field--topbar">
-          <input
-            id="archive-search-input"
-            class="search-field__input"
-            placeholder="Search archive..."
-            type="text"
-          />
-          <span
+        <button
+          class="icon-button library-trigger"
+          type="button"
+          aria-haspopup="dialog"
+          aria-controls="library-dialog"
+          aria-label="Open library"
+        >
+          <span aria-hidden="true" class="icon icon--material material-symbols-outlined"
+            >left_panel_open</span
+          >
+        </button>
+        <button
+          class="icon-button mobile-search"
+          type="button"
+          aria-controls="shell-search"
+          aria-expanded="false"
+          aria-label="Search notes"
+        >
+          <span aria-hidden="true" class="icon icon--material material-symbols-outlined"
+            >search</span
+          >
+        </button>
+        <label class="search-field search-field--topbar" id="shell-search"
+          ><span
             aria-hidden="true"
             class="icon icon--material material-symbols-outlined search-field__icon"
             >search</span
+          ><input
+            id="archive-search-input"
+            class="search-field__input"
+            type="search"
+            placeholder="Search notes"
+            aria-label="Search notes"
+        /></label>
+        <div class="appearance" role="group" aria-label="Appearance">
+          <button
+            data-appearance="light"
+            type="button"
+            aria-pressed="false"
+            aria-label="Light mode"
+            title="Light mode"
           >
-        </label>
+            <span aria-hidden="true" class="icon icon--material material-symbols-outlined"
+              >light_mode</span
+            >
+          </button>
+          <button
+            data-appearance="dark"
+            type="button"
+            aria-pressed="false"
+            aria-label="Dark mode"
+            title="Dark mode"
+          >
+            <span aria-hidden="true" class="icon icon--material material-symbols-outlined"
+              >dark_mode</span
+            >
+          </button>
+        </div>
       </div>
     </nav>
-    <!-- Sidebar Implementation -->
-    <aside class="sidebar tonal-shift-only">
-      <div class="sidebar__profile">
-        <div class="profile-card">
-          <div class="profile-card__avatar">
-            <img
-              alt="Chocheetah favicon mark"
-              class="profile-card__image"
-              src="/assets/favicon.svg"
-            />
-          </div>
-          <div>
-            <h3 class="profile-card__name">Chocheetah</h3>
-            <p class="profile-card__meta">Powered by AI</p>
-          </div>
-        </div>
-      </div>
-      <div class="sidebar__section">
-        <p class="section-label section-label--spaced">Notes</p>
+    <dialog class="library-drawer" id="library-dialog" aria-labelledby="library-title">
+      <header class="drawer-head">
+        <h2 id="library-title">Library</h2>
+        <button class="icon-button" type="button" data-close-library aria-label="Close library">
+          <span aria-hidden="true" class="icon icon--material material-symbols-outlined"
+            >close</span
+          >
+        </button>
+      </header>
+      <nav class="drawer-routes" aria-label="Sections">
+        <a href="/archive/note/">Notes</a><a href="/archive/design/">Design</a>
+      </nav>
+    </dialog>
+    <aside class="sidebar" data-library-panel aria-label="Note library">
+      <a href="/archive/" class="sidebar-link all-notes"
+        ><span aria-hidden="true" class="icon icon--material material-symbols-outlined"
+          >library_books</span
+        >
+        All notes <span class="library-count" id="all-notes-count"></span
+      ></a>
+      <section class="sidebar__section">
+        <h2 class="section-label">Collections</h2>
         <div class="sidebar__category-list" id="sidebar-categories"></div>
-      </div>
-      <div class="sidebar__tags">
-        <p class="section-label">Popular Tags</p>
-        <div class="tag-cloud" id="popular-tags">
-          <span class="tag-chip">Loading tags...</span>
-        </div>
-      </div>
-      <div class="sidebar__footer">
-        <a class="footer-link" href="#">
-          <span
-            aria-hidden="true"
-            class="icon icon--material material-symbols-outlined footer-link__icon"
-            >sell</span
-          >
-          <span class="footer-link__text">Tags</span>
-        </a>
-        <a class="footer-link" href="#">
-          <span
-            aria-hidden="true"
-            class="icon icon--material material-symbols-outlined footer-link__icon"
-            >bookmark</span
-          >
-          <span class="footer-link__text">Bookmarks</span>
-        </a>
-      </div>
+      </section>
+      <section class="sidebar__section" aria-labelledby="popular-tags-label">
+        <h2 id="popular-tags-label" class="section-label">Popular tags</h2>
+        <div class="tag-cloud" id="popular-tags"></div>
+      </section>
     </aside>
     <!-- Main Content Canvas -->
-    <main class="archive-main">
-      <section class="landing-entry" id="landing-entry" hidden>
-        <div class="landing-entry__stage">
-          <div class="landing-entry__media">
-            <video
-              aria-hidden="true"
-              autoplay
-              class="landing-entry__video"
-              id="landing-entry-video"
-              loop
-              muted
-              playsinline
-              preload="auto"
-            >
-              <source src="/assets/landing-entry-main.mp4" type="video/mp4" />
-            </video>
-            <div class="landing-entry__veil"></div>
-          </div>
-          <div class="landing-entry__inner">
-            <div class="landing-entry__copy">
-              <h1 class="landing-entry__title">무엇을 찾고 있나요?</h1>
-              <label class="landing-entry__search-field">
-                <input
-                  class="landing-entry__search-input"
-                  placeholder="노트, 프로젝트, 디자인 기록을 검색해보세요"
-                  type="text"
-                />
-                <button
-                  aria-label="Search archive"
-                  class="landing-entry__search-submit"
-                  type="button"
-                >
-                  <span
-                    aria-hidden="true"
-                    class="icon icon--material material-symbols-outlined landing-entry__search-icon"
-                    >search</span
-                  >
-                </button>
-              </label>
-            </div>
-          </div>
-        </div>
-      </section>
+    <main id="main" tabindex="-1" class="archive-main">
+      <p class="archive-load-status" id="archive-load-status" role="status">Loading notes…</p>
       <div class="archive-content-view" id="archive-list-view" hidden>
-        <header class="archive-hero archive-hero--sticky">
+        <header class="archive-hero">
+          <div class="archive-scope">
+            <a id="archive-scope-parent" hidden></a>
+            <div>
+              <h1 id="archive-scope-title">All notes</h1>
+              <span id="archive-scope-count"></span>
+            </div>
+            <p id="archive-query" hidden></p>
+          </div>
           <div class="archive-hero__controls">
             <div aria-label="Archive view mode" class="archive-view-toggle" role="group">
               <button
@@ -209,7 +192,11 @@
           </div>
         </header>
         <!-- Archive Note List -->
-        <section class="note-list" id="archive-note-list"></section>
+        <section
+          class="note-list"
+          id="archive-note-list"
+          aria-labelledby="archive-scope-title"
+        ></section>
       </div>
       <section
         class="archive-content-view note-detail note-detail--inline"
@@ -217,13 +204,11 @@
         hidden
       >
         <header class="note-detail__utility">
-          <nav aria-label="Breadcrumb" class="note-detail__breadcrumbs">
-            <a href="#">Technology</a>
-            <span aria-hidden="true" class="icon icon--material material-symbols-outlined"
-              >chevron_right</span
-            >
-            <a href="#">JAVA</a>
-          </nav>
+          <a class="reader-back" href="/archive/" id="reader-back"
+            ><span class="icon icon--material material-symbols-outlined" aria-hidden="true"
+              >arrow_back</span
+            ><span>All notes</span></a
+          >
           <div class="note-detail__actions" aria-label="Note actions">
             <button
               aria-label="Copy note body"
@@ -235,43 +220,34 @@
                 >content_copy</span
               >
             </button>
-            <button aria-label="Bookmark note" class="note-detail__action" type="button">
-              <span aria-hidden="true" class="icon icon--material material-symbols-outlined"
-                >bookmark</span
-              >
-            </button>
-            <button aria-label="More note actions" class="note-detail__action" type="button">
-              <span aria-hidden="true" class="icon icon--material material-symbols-outlined"
-                >more_horiz</span
-              >
-            </button>
           </div>
         </header>
         <article class="note-detail">
           <header class="note-detail__header">
+            <nav aria-label="Breadcrumb" class="note-detail__breadcrumbs"></nav>
             <div class="note-detail__headline">
-              <h1 class="note-detail__title" id="note-title">Loading note...</h1>
+              <h1 class="note-detail__title" id="note-title" tabindex="-1">Loading note...</h1>
               <p class="note-detail__summary" id="note-summary">
                 Preparing the selected Markdown file for reading.
               </p>
             </div>
-            <dl class="note-detail__facts">
-              <div>
-                <dt>Published</dt>
-                <dd id="note-published">Not set</dd>
-              </div>
-              <div>
-                <dt>Tags</dt>
-                <dd class="note-detail__tag-list" id="note-tags"></dd>
-              </div>
-              <div>
-                <dt>References</dt>
-                <dd class="note-detail__references" id="note-references"></dd>
-              </div>
-            </dl>
           </header>
           <div class="note-detail__layout">
-            <div>
+            <div class="note-detail__column">
+              <dl class="note-detail__facts">
+                <div>
+                  <dt>Published</dt>
+                  <dd id="note-published">Not set</dd>
+                </div>
+                <div>
+                  <dt>Tags</dt>
+                  <dd class="note-detail__tag-list" id="note-tags"></dd>
+                </div>
+                <div>
+                  <dt>References</dt>
+                  <dd class="note-detail__references" id="note-references"></dd>
+                </div>
+              </dl>
               <div class="note-detail__content" id="note-content">
                 <p class="note-detail__empty">
                   Select a note from the archive to load its Markdown content here.
@@ -279,12 +255,19 @@
               </div>
             </div>
             <aside class="note-detail__rail" aria-label="Table of contents">
-              <p class="note-detail__rail-title">On This Note</p>
-              <div id="note-outline">
-                <p class="note-detail__rail-empty">
-                  Headings from the current note will appear here.
-                </p>
-              </div>
+              <details class="outline-disclosure" open>
+                <summary>
+                  Contents <span id="outline-count"></span
+                  ><span aria-hidden="true" class="icon icon--material material-symbols-outlined"
+                    >expand_more</span
+                  >
+                </summary>
+                <div id="note-outline">
+                  <p class="note-detail__rail-empty">
+                    Headings from the current note will appear here.
+                  </p>
+                </div>
+              </details>
             </aside>
           </div>
           <div class="note-detail__footer-layer">
@@ -293,65 +276,21 @@
         </article>
       </section>
       <footer class="archive-footer" hidden>
-        <div class="archive-footer__controls" id="archive-footer-panel">
-          <div class="archive-page-size" id="archive-page-size-root">
-            <button
-              aria-controls="archive-page-size-menu"
-              aria-expanded="false"
-              aria-haspopup="menu"
-              aria-label="Archive page size"
-              class="archive-page-size__trigger"
-              id="archive-page-size-trigger"
-              type="button"
-            >
-              <span class="archive-page-size__current" id="archive-page-size-current">10</span>
-              <span
-                aria-hidden="true"
-                class="icon icon--material material-symbols-outlined archive-page-size__icon"
-                >expand_more</span
-              >
-            </button>
-            <div class="archive-page-size__menu" hidden id="archive-page-size-menu"></div>
-          </div>
-          <div class="archive-footer__pagination">
-            <span class="archive-footer__page" id="archive-page-label">Page 01 / 14</span>
-            <div class="pagination-controls">
-              <button
-                class="pagination-button pagination-button--disabled"
-                id="archive-prev-button"
-                type="button"
-              >
-                <span aria-hidden="true" class="icon icon--material material-symbols-outlined"
-                  >chevron_left</span
-                >
-              </button>
-              <button
-                class="pagination-button pagination-button--primary"
-                id="archive-next-button"
-                type="button"
-              >
-                <span aria-hidden="true" class="icon icon--material material-symbols-outlined"
-                  >chevron_right</span
-                >
-              </button>
-            </div>
-          </div>
-        </div>
-        <p class="archive-footer__credit">Curated by CHOCHEETAH © 2026</p>
+        <div class="archive-footer__controls" id="archive-footer-panel"></div>
       </footer>
     </main>
-    <script defer src="/assets/js/shared/icons.js"></script>
-    <script defer src="/assets/js/archive/route.js"></script>
-    <script defer src="/assets/js/shell/sidebar.js"></script>
-    <script defer src="/assets/js/shell/topbar.js"></script>
-    <script defer src="/assets/js/shell/handoff.js"></script>
-    <script defer src="/assets/js/note/detail-renderer.js"></script>
-    <script defer src="/assets/js/note/detail-controller.js"></script>
-    <script defer src="/assets/js/landing/main.js"></script>
-    <script defer src="/assets/js/note/search.js"></script>
-    <script defer src="/assets/js/note/view-controls.js"></script>
-    <script defer src="/assets/js/note/list-renderer.js"></script>
-    <script defer src="/assets/js/note/popular-tags.js"></script>
-    <script defer src="/assets/js/note/archive-controller.js"></script>
+    <script defer src="/assets/js/shared/icons.js?v=reading-3"></script>
+    <script defer src="/assets/js/archive/route.js?v=reading-3"></script>
+    <script defer src="/assets/js/shell/sidebar.js?v=reading-3"></script>
+    <script defer src="/assets/js/shell/topbar.js?v=reading-3"></script>
+    <script defer src="/assets/js/shell/library.js?v=reading-3"></script>
+    <script defer src="/assets/js/shell/handoff.js?v=reading-3"></script>
+    <script defer src="/assets/js/note/detail-renderer.js?v=reading-3"></script>
+    <script defer src="/assets/js/note/detail-controller.js?v=reading-4"></script>
+    <script defer src="/assets/js/note/search.js?v=reading-3"></script>
+    <script defer src="/assets/js/note/view-controls.js?v=reading-3"></script>
+    <script defer src="/assets/js/note/list-renderer.js?v=reading-3"></script>
+    <script defer src="/assets/js/note/popular-tags.js?v=reading-3"></script>
+    <script defer src="/assets/js/note/archive-controller.js?v=reading-4"></script>
   </body>
 </html>

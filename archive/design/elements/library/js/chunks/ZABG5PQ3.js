@@ -1,0 +1,1 @@
+System.register([],function(_export,_context){"use strict";var e,i,t;_export({a:void 0,b:void 0});return{setters:[],execute:function(){i={clipPath:"inset(50%)",overflow:"hidden",whiteSpace:"nowrap",border:0,padding:0,width:1,height:1,margin:-1};_export("a",e={...i,position:"fixed",top:0,left:0});_export("b",t={...i,position:"absolute"})}}});

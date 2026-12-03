@@ -44,7 +44,8 @@ This directory holds the repository's durable policy docs and active planning ar
 - `docs/plans/heuristic/`: heuristic suggestion backlog records
 - `docs/plans/project/`: project direction and roadmap planning
 - `docs/plans/design/`: design sequencing, open decisions, and implementation history
-- [Design Collection Session Summary](plans/design/design-collection-session-summary.md): owner-directed Design canvas changes and their verification history
+- [Design constitution](policies/design/design-constitution.md) and [Design library runtime](policies/project/architecture.md#design-collection-runtime) define the shared appearance and the working catalog.
+- [Library Pair adoption](plans/design/design-plan.md#library-pair-adoption) records the December rollout. The [October constellation study](plans/design/design-collection-session-summary.md) preserves the earlier canvas decisions and tests.
 - `docs/plans/refactoring/`: refactor tracks, inventories, and implementation plans
 
 ## Navigation Shortcuts

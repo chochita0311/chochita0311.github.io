@@ -33,13 +33,12 @@
 
 ### Headings
 - Supported:
-  - `# Heading`
   - `## Heading`
   - `### Heading`
   - `#### Heading`
   - `##### Heading`
   - `###### Heading`
-- A body `# Heading` is supported, but if the first level 1 heading matches frontmatter `title`, the renderer suppresses it to avoid duplicating the reading view title.
+- The reader uses the note title as its H1. Body lines beginning with `# ` are skipped. An underlined level-one heading is rendered unless its text matches the supplied primary title.
 - `##`, `###`, and `####` headings are added to the note outline rail.
 - For compatibility, always put a space after the `#` markers.
 - Alternate heading syntax using underline markers such as `===` or `---` is supported for level 1 and level 2 headings.
@@ -77,8 +76,8 @@ System.out.println("hello");
 ```
 ~~~~
 
-- The opening fence language label is used as a visual label in the rendered code block chrome.
-- Shell-like labels such as `bash`, `sh`, `zsh`, `shell`, `console`, and `terminal` render with a terminal-style card treatment.
+- The header shows the language, or `Code` for an unlabeled fence. A button copies the code with its indentation. Wide code scrolls inside a keyboard-focusable region.
+- The shell aliases `bash`, `sh`, `zsh`, `shell`, `console`, and `terminal` use a terminal-style card labeled `Terminal`. The `md` label displays as `Markdown`.
 - The renderer applies lightweight syntax highlighting for `bash`-style fences, `java`, `json`, `yml` / `yaml`, `sql`, and `diff`.
 - Highlighting is intentionally partial and regex-based rather than full parser-level highlighting.
 - Other labels render as generic code cards with the label shown in the header.
@@ -109,9 +108,10 @@ System.out.println("hello");
 
 - Header alignment markers such as `:---`, `---:`, or `:---:` are tolerated by parsing, but the current renderer does not apply alignment-specific styles.
 - Multi-line table cells are not supported.
+- Wide tables scroll inside their own keyboard-focusable region.
 
 ### Special Project-Specific Patterns
-- Bold-only lines may be promoted to section headings in some cases.
+- Standalone bold-only blocks and numbered bold labels can serve as legacy headings. A bold continuation stays in the paragraph. The legacy `**- question**` form creates a level-three heading and outline entry even after paragraph text.
 - Lines starting with `▪️` are treated as small heading blocks.
 - Lines starting with `:` are rendered as short explanatory paragraphs.
 - Lines starting with `💡` are rendered as callout blocks.

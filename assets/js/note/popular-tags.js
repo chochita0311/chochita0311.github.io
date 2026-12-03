@@ -1,5 +1,5 @@
 (() => {
-  function buildPopularTags(notes) {
+  function countNoteTags(notes) {
     const tagCounts = new Map();
 
     notes.forEach((note) => {
@@ -8,6 +8,10 @@
       });
     });
 
+    return tagCounts;
+  }
+
+  function buildPopularTags(notes, tagCounts = countNoteTags(notes)) {
     return [...tagCounts.entries()]
       .filter(([, count]) => count >= 5)
       .sort((left, right) => {
@@ -22,7 +26,6 @@
 
   function createController({
     clearSidebarSelection,
-    dismissLandingForShellInteraction,
     escapeHtml,
     mount,
     notesForSelection,
@@ -38,7 +41,7 @@
         return;
       }
 
-      const tags = buildPopularTags(state.allNotes);
+      const tags = buildPopularTags(state.allNotes, state.tagCounts);
 
       if (tags.length === 0) {
         mountElement.innerHTML =
@@ -46,10 +49,19 @@
         return;
       }
 
+      if (mountElement.querySelector("[data-popular-tag]")) {
+        for (const button of mountElement.querySelectorAll("[data-popular-tag]")) {
+          button.setAttribute(
+            "aria-pressed",
+            String(button.dataset.popularTag === state.activeTag),
+          );
+        }
+        return;
+      }
       mountElement.innerHTML = tags
         .map(
           ({ tag, count }) => `
-<button class="tag-chip${state.activeTag === tag ? " tag-chip--active" : ""}" type="button" data-popular-tag="${escapeHtml(tag)}">
+<button class="tag-chip" type="button" aria-pressed="${state.activeTag === tag}" data-popular-tag="${escapeHtml(tag)}">
 <span>${escapeHtml(prettifyTag(tag))}</span>
 <span class="tag-chip__count">${String(count)}</span>
 </button>`,
@@ -58,8 +70,11 @@
 
       mountElement.querySelectorAll("[data-popular-tag]").forEach((button) => {
         button.addEventListener("click", () => {
-          dismissLandingForShellInteraction();
-          state.activeTag = button.dataset.popularTag;
+          state.activeTag =
+            state.activeTag === button.dataset.popularTag ? null : button.dataset.popularTag;
+          state.searchQuery = "";
+          const searchInput = document.getElementById("archive-search-input");
+          if (searchInput) searchInput.value = "";
           state.category = null;
           state.collection = null;
           state.activeNotePath = null;
@@ -83,6 +98,7 @@
 
   window.NoteArchivePopularTags = {
     buildPopularTags,
+    countNoteTags,
     createController,
   };
 })();

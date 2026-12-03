@@ -1,162 +1,92 @@
 (() => {
-  const root = document.querySelector("[data-design-archive]");
-
-  if (!root) {
-    return;
+  // Previous shares used a map scope and stored the open specimen inside the query.
+  function restoreLibraryLink() {
+    const match = /^#\/atlas(?:\/([\w-]+))?(?:\?(.*))?$/.exec(location.hash);
+    if (!match) return;
+    const scope = match[1] || "all";
+    const old = new URLSearchParams(match[2]);
+    const filters = new URLSearchParams();
+    const q = old.get("q");
+    if (q) filters.set("q", q);
+    const topic = old.get("topic");
+    if (topic) {
+      if (scope === "studio") {
+        const family = window.formArchiveCatalog.families.find((row) => row.name === topic);
+        if (family) filters.set("family", family.id);
+      } else if (scope === "palettes") {
+        const source = { "Color sets": "studio", "Interface palettes": "uupm" }[topic];
+        if (source) filters.set("source", source);
+      } else {
+        const { routes, labels } = window.FAIndex.topics;
+        const key =
+          Object.hasOwn(routes, scope) && routes[scope].find((id) => labels[id]?.title === topic);
+        if (key) filters.set("topic", key);
+      }
+    }
+    if (old.has("page") && !["studio", "palettes"].includes(scope))
+      filters.set("page", old.get("page"));
+    let listing = "/browse/" + scope;
+    if (["saved", "studio", "palettes"].includes(scope)) listing = "/" + scope;
+    else if (scope === "all") listing = filters.size ? "/browse" : "/";
+    const suffix = filters.size ? "?" + filters : "";
+    let destination = listing + suffix;
+    const detail = old.get("open");
+    if (detail?.startsWith("/") && !detail.startsWith("//")) {
+      const at = detail.indexOf("?");
+      const path = at < 0 ? detail : detail.slice(0, at);
+      const params = new URLSearchParams(at < 0 ? "" : detail.slice(at + 1));
+      if (path.startsWith("/asset/") && !params.has("back")) params.set("back", scope + suffix);
+      destination = path + (params.size ? "?" + params : "");
+    }
+    history.replaceState(history.state, "", "#" + destination);
   }
+  restoreLibraryLink();
+  window.addEventListener("hashchange", restoreLibraryLink);
 
-  const collections = [
-    {
-      id: "andromeda",
-      title: "Andromeda Archive",
-      titleLines: ["Andromeda", "Archive"],
-      summary:
-        "디자인 실험들을 별자리 노드처럼 배치한 탐색형 아카이브입니다. 드래그로 이동하고, 휠로 확대해서 각 specimen을 관측하세요.",
-      meta: "Constellation map",
-      status: "Active",
-      stats: [
-        [String(root.querySelectorAll(".archive-card").length), "Specimens"],
-        [String(root.querySelectorAll(".star-node").length), "Primary nodes"],
-        ["∞", "Paths"],
-      ],
-    },
-    {
-      id: "orion",
-      title: "Orion Studies",
-      titleLines: ["Orion", "Studies"],
-      summary: "레이아웃, 밀도, 방향성을 비교하는 design study collection 예정 영역입니다.",
-      meta: "Collection slot",
-      status: "Planned",
-      disabled: true,
-      stats: [
-        ["0", "Specimens"],
-        ["0", "Primary nodes"],
-        ["-", "Paths"],
-      ],
-    },
-    {
-      id: "lyra",
-      title: "Lyra Motion",
-      titleLines: ["Lyra", "Motion"],
-      summary: "전환, 초점 이동, hover 반응을 따로 모으는 motion collection 예정 영역입니다.",
-      meta: "Collection slot",
-      status: "Planned",
-      disabled: true,
-      stats: [
-        ["0", "Specimens"],
-        ["0", "Primary nodes"],
-        ["-", "Paths"],
-      ],
-    },
-  ];
+  const directory = document.getElementById("directory");
+  const marker = document.querySelector(".directory-marker");
+  function placeMarker() {
+    let row = directory.querySelector('a[aria-current="page"]');
+    const closed = row?.closest("details:not([open])");
+    if (closed) row = closed.querySelector("summary");
+    if (!row?.getClientRects().length) {
+      marker.hidden = true;
+      return;
+    }
+    const bounds = row.getBoundingClientRect();
+    const y = bounds.top - marker.parentElement.getBoundingClientRect().top;
+    marker.style.transform = "translateY(" + Math.round(y) + "px)";
+    marker.style.setProperty("--selected-row-height", bounds.height + "px");
+    marker.hidden = false;
+  }
+  new MutationObserver(placeMarker).observe(directory, {
+    subtree: true,
+    childList: true,
+    attributes: true,
+    attributeFilter: ["aria-current", "open"],
+  });
+  new ResizeObserver(placeMarker).observe(directory);
 
-  const collectionList = root.querySelector("[data-design-collection-list]");
-  const collectionTitle = root.querySelector("[data-design-collection-title]");
-  const collectionSummary = root.querySelector("[data-design-collection-summary]");
-  const collectionStats = root.querySelector("[data-design-collection-stats]");
-  let activeCollectionId = "andromeda";
-
-  function escapeHtml(value) {
-    return String(value).replace(
-      /[&<>'"]/g,
-      (ch) =>
-        ({
-          "&": "&amp;",
-          "<": "&lt;",
-          ">": "&gt;",
-          "'": "&#39;",
-          '"': "&quot;",
-        })[ch],
+  function sendTheme(frame) {
+    frame.contentWindow?.postMessage(
+      { type: "form-archive:appearance", dark: document.documentElement.dataset.theme === "dark" },
+      "*",
     );
   }
-
-  function collectionById(collectionId) {
-    return collections.find((collection) => collection.id === collectionId) || collections[0];
-  }
-
-  function renderCollectionList() {
-    if (!collectionList) {
-      return;
-    }
-
-    collectionList.innerHTML = collections
-      .map((collection) => {
-        const isActive = collection.id === activeCollectionId;
-        const disabled = collection.disabled ? "disabled" : "";
-        const current = isActive ? 'aria-current="page"' : "";
-
-        return `
-          <button
-            class="collection-list__item"
-            data-design-collection-id="${escapeHtml(collection.id)}"
-            type="button"
-            ${disabled}
-            ${current}
-          >
-            <span class="collection-list__name">${escapeHtml(collection.title)}</span>
-            <span class="collection-list__meta">
-              <span>${escapeHtml(collection.meta)}</span>
-              <span>${escapeHtml(collection.status)}</span>
-            </span>
-          </button>
-        `;
-      })
-      .join("");
-  }
-
-  function renderCollectionHeader(collection) {
-    if (collectionTitle) {
-      collectionTitle.innerHTML = collection.titleLines.map(escapeHtml).join("<br />");
-    }
-
-    if (collectionSummary) {
-      collectionSummary.textContent = collection.summary;
-    }
-
-    if (collectionStats) {
-      collectionStats.innerHTML = collection.stats
-        .map(
-          ([value, label]) =>
-            `<div class="stat"><strong>${escapeHtml(value)}</strong><span>${escapeHtml(label)}</span></div>`,
-        )
-        .join("");
-    }
-  }
-
-  function selectCollection(collectionId) {
-    const collection = collectionById(collectionId);
-
-    if (collection.disabled) {
-      return;
-    }
-
-    activeCollectionId = collection.id;
-    renderCollectionHeader(collection);
-    renderCollectionList();
-    window.dispatchEvent(
-      new CustomEvent("design:collection-change", {
-        detail: {
-          collectionId: collection.id,
-        },
+  new MutationObserver(() => {
+    document.querySelectorAll("iframe[data-appearance]").forEach(sendTheme);
+    document.dispatchEvent(
+      new CustomEvent("form-archive:appearance", {
+        detail: { dark: document.documentElement.dataset.theme === "dark" },
       }),
     );
-    window.dispatchEvent(new CustomEvent("design:reset"));
-  }
-
-  collectionList?.addEventListener("click", (event) => {
-    const item = event.target.closest("[data-design-collection-id]");
-
-    if (!item) {
-      return;
-    }
-
-    selectCollection(item.dataset.designCollectionId);
-  });
-
-  selectCollection(activeCollectionId);
-
-  window.DesignArchiveController = {
-    collections: () => collections.map((collection) => ({ ...collection })),
-    selectCollection,
-  };
+  }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  document.addEventListener(
+    "load",
+    (event) => {
+      if (event.target instanceof HTMLIFrameElement && event.target.hasAttribute("data-appearance"))
+        sendTheme(event.target);
+    },
+    true,
+  );
 })();

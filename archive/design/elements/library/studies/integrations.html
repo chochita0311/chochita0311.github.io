@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en" id="thumbnail">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Animated Feature Card 7 · Form Archive study</title>
+<style>
+* { box-sizing: border-box; }
+:root {
+  color-scheme: light dark;
+  --ground: light-dark(#f7f7f5, #191a19);
+  --paper: light-dark(#fff, #242624);
+  --ink: light-dark(#202320, #f1f2ec);
+  --muted: light-dark(#575e56, #b6bcb3);
+  --rule: light-dark(#d5d9d1, #444943);
+  --accent: light-dark(#326049, #a4d5ad);
+  font: 15px/1.45 system-ui, sans-serif;
+}
+body { margin: 0; padding: 16px; min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; background: var(--ground); color: var(--ink); }
+main { width: min(100%, 24rem); }
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+/* A pointer can preview the card. Pressing the card keeps the preview open. */
+.feature {
+  display: block; width: 100%; text-align: start; padding: 0; overflow: hidden;
+  color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 11px;
+}
+.face { position: relative; display: grid; place-items: center; isolation: isolate; height: 9.3rem; overflow: hidden; }
+.caption { display: block; border-top: 1px solid var(--rule); padding: 10px 16px; font-size: 14px; font-weight: 620; }
+.slip { border: 1px solid var(--rule); border-radius: 6px; background: var(--paper); box-shadow: 0 3px 9px #0000000a; }
+.avatar { display: inline-grid; place-items: center; width: 21px; height: 21px; border-radius: 50%; background: var(--tint,#ead6ad); color: #25302a; font-size: 10px; font-weight: 650; }
+html:target body { padding: 4px; }
+html:target .feature { border: 0; background: transparent; }
+html:target .face { height: calc(100dvh - 8px); }
+html:target .caption { display: none; }
+.face { align-content: center; gap: 7px; }
+  .rail { display: flex; gap: 8px; justify-content: center; color: var(--accent); }
+  .rail span { display: grid; place-items: center; width: 37px; height: 34px; flex: none; font: 600 17px system-ui,sans-serif; background: var(--paper); border: 1px solid var(--rule); border-radius: 7px; transition: opacity .35s; }
+  .rail svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .rail:nth-child(1), .rail:nth-child(3) { transform: translateX(18px); }
+  .rail:nth-child(2) { transform: translateX(-18px); }
+  .rail { transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+  .rail span:nth-child(even) { opacity: .45; }
+  [data-active] .rail { transform: translateX(-9px); }
+  [data-active] .rail:nth-child(2) { transform: translateX(15px); }
+  [data-active] .rail span { opacity: 1; }
+  .rail span:nth-child(3n) { color: light-dark(#825b45,#d3ac85); }
+</style>
+</head>
+<body>
+<main><button class="feature" type="button" aria-pressed="false" aria-label="Reveal the integration tiles">
+  <span class="face" aria-hidden="true">
+    <svg width="0" height="0" style="position:absolute"><defs>
+      <symbol id="chart" viewBox="0 0 24 24"><path d="M5 19v-5m7 5V8m7 11V4"/></symbol>
+      <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></symbol>
+      <symbol id="file" viewBox="0 0 24 24"><path d="M6 3h7l5 5v13H6zm7 0v6h5"/></symbol>
+      <symbol id="mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></symbol>
+      <symbol id="feed" viewBox="0 0 24 24"><circle cx="6" cy="18" r="1"/><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/></symbol>
+    </defs></svg>
+    <span class="rail" data-icons="feed mail chart file globe"></span>
+    <span class="rail" data-icons="chart file globe mail feed"></span>
+    <span class="rail" data-icons="globe feed mail chart file"></span>
+  </span><span class="caption">Integrations</span>
+</button></main>
+<script>
+  for (const rail of document.querySelectorAll(".rail")) {
+    rail.innerHTML = rail.dataset.icons.split(" ").map(id =>
+      '<span><svg aria-hidden="true"><use href="#' + id + '"/></svg></span>'
+    ).join("");
+  }
+</script>
+<script>
+for (const card of document.querySelectorAll("button.feature")) {
+  let hovering = false;
+  function display() {
+    card.toggleAttribute("data-active", hovering || card.getAttribute("aria-pressed") === "true");
+  }
+  card.addEventListener("pointerenter", event => {
+    hovering = event.pointerType === "mouse";
+    display();
+  });
+  card.addEventListener("pointerleave", () => { hovering = false; display(); });
+  card.addEventListener("click", () => {
+    card.setAttribute("aria-pressed", String(card.getAttribute("aria-pressed") !== "true"));
+    display();
+  });
+}
+if (window.parent !== window) {
+  window.addEventListener("message", event => {
+    if (event.source === window.parent && event.data?.type === "form-archive:appearance") {
+      document.documentElement.style.colorScheme = event.data.dark ? "dark" : "light";
+    }
+  });
+  if (!location.hash) {
+    const content = document.querySelector("main");
+    new ResizeObserver(() => {
+      const style = getComputedStyle(document.body);
+      const height = content.getBoundingClientRect().height + parseFloat(style.paddingTop) + parseFloat(style.paddingBottom);
+      window.parent.postMessage({type: "form-archive:study-height", height: Math.ceil(height)}, "*");
+    }).observe(content);
+  }
+}
+</script>
+</body>
+</html>

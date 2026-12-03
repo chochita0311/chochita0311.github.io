@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en" id="thumbnail">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D Animated Pin · Form Archive study</title>
+<style>
+* { box-sizing: border-box; }
+:root {
+  color-scheme: light dark;
+  --ground: light-dark(#f7f7f5, #191a19);
+  --paper: light-dark(#fff, #242624);
+  --ink: light-dark(#202320, #f1f2ec);
+  --muted: light-dark(#575e56, #b6bcb3);
+  --rule: light-dark(#d5d9d1, #444943);
+  --accent: light-dark(#326049, #a4d5ad);
+  font: 15px/1.45 system-ui, sans-serif;
+}
+body { margin: 0; padding: 16px; min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; background: var(--ground); color: var(--ink); }
+main { width: min(100%, 24rem); }
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+
+main {width:min(100%,19rem);padding-block:26px}
+.pin {display:grid;position:relative;width:100%;perspective:750px;background:transparent;border:0;padding:0;text-align:left}
+.surface {grid-area:1/1;width:100%;padding:18px;background:#171b24;color:#f6f5f1;border:1px solid #455069;border-radius:12px;box-shadow:0 8px 18px #0002;transform-origin:50% 76%;transition:transform 280ms ease}
+.surface strong {font-size:1.12rem}.surface small {display:block;color:#c2c8d4;margin:.25rem 0 .8rem}
+.image {display:block;height:4rem;border-radius:4px;background:repeating-linear-gradient(155deg,transparent 0 7px,#b6a6fb66 8px 9px),linear-gradient(115deg,#283a50,#7c6ba3)}
+.pin-label {position:absolute;top:3%;left:50%;translate:-50% 0;padding:4px 10px;border-radius:20px;background:var(--ink);color:var(--paper);font:600 .75rem/1.5 system-ui;opacity:0;transition:opacity 200ms;z-index:1;white-space:nowrap}
+.pin-label::after {content:"";position:absolute;left:50%;top:100%;width:2px;height:38px;background:linear-gradient(var(--ink),#8692e9)}
+.pin:is(:hover,:focus-visible,[aria-pressed="true"]) .surface {transform:rotateX(42deg) scale(.94)}
+.pin:is(:hover,:focus-visible,[aria-pressed="true"]) .pin-label {opacity:1}
+</style>
+</head>
+<body>
+<main><button type="button" class="pin" aria-label="Pin or release Atlas field notes" aria-pressed="false"><span class="pin-label">Atlas field notes</span><span class="surface"><strong>Atlas No. 04</strong><small>Field notes from the ridgeline</small><span class="image"></span></span></button></main>
+<script>
+  const pin = document.querySelector(".pin");
+  pin.addEventListener("click", () => pin.setAttribute("aria-pressed", String(pin.getAttribute("aria-pressed") !== "true")));
+</script>
+<script>
+
+if (window.parent !== window) {
+  window.addEventListener("message", event => {
+    if (event.source === window.parent && event.data?.type === "form-archive:appearance") {
+      document.documentElement.style.colorScheme = event.data.dark ? "dark" : "light";
+    }
+  });
+  if (!location.hash) {
+    const content = document.querySelector("main");
+    new ResizeObserver(() => {
+      const style = getComputedStyle(document.body);
+      const height = content.getBoundingClientRect().height + parseFloat(style.paddingTop) + parseFloat(style.paddingBottom);
+      window.parent.postMessage({type: "form-archive:study-height", height: Math.ceil(height)}, "*");
+    }).observe(content);
+  }
+}
+</script>
+</body>
+</html>

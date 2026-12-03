@@ -1,0 +1,1 @@
+System.register(["./CXD2SNWX.js"],function(_export,_context){"use strict";var e,s;function a(){for(let t of[...e.watchers])t()}function c(t){return e.watchers.add(t),()=>{e.watchers.delete(t)}}_export({a:a,b:c});return{setters:[function(_CXD2SNWX_ns){s=_CXD2SNWX_ns.c}],execute:function(){e=s("utils/press-claim/state",1,()=>({watchers:new Set}))}}});

@@ -1,0 +1,1 @@
+System.register(["./NMCSNBFS.js","./WKMTWH4D.js","./53KZA6TG.js"],function(_export,_context){"use strict";var e,i,o,t;function s({...p}){return(0,e.jsx)(i.Root,{"data-slot":"aspect-ratio",...p})}_export("a",s);return{setters:[function(_NMCSNBFS_ns){i=_NMCSNBFS_ns.b},function(_WKMTWH4D_ns){o=_WKMTWH4D_ns.a},function(_53KZA6TG_ns){t=_53KZA6TG_ns.d}],execute:function(){e=t(o())}}});

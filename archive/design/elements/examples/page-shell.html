@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Page shell · Form Archive</title>
+<style>
+* { box-sizing: border-box; }
+:root {
+  color-scheme: light;
+  --paper: #f1f0eb;
+  --ink: #202120;
+  --muted: #5d605a;
+  --line: #bbbdb4;
+  font: 16px/1.45 "Helvetica Neue", "Apple SD Gothic Neo", system-ui, sans-serif;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 20px;
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+  background: var(--paper);
+}
+button, input, select { font: inherit; color: inherit; }
+button, select { cursor: pointer; }
+button, select, .chip {
+  background: transparent;
+  border: 1px solid currentColor;
+  border-radius: 5px;
+  padding: 5px 10px;
+  font-size: .84rem;
+}
+button:disabled { opacity: .55; cursor: default; }
+button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focus-visible, summary:focus-visible {
+  outline: 3px solid #3563ed;
+  outline-offset: 3px;
+}
+select { background: var(--paper); }
+label { font-size: .84rem; }
+input[type=range] { max-width: 100%; accent-color: currentColor; }
+.study { width: min(100%, 420px); display: grid; justify-items: center; gap: 18px; }
+.controls { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; }
+.controls label { display: inline-flex; align-items: center; gap: 5px; }
+output, .mono { font: .78rem/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; }
+output { overflow-wrap: anywhere; text-align: center; }
+[hidden] { display: none !important; }
+@media (max-width: 350px) { body { padding: 12px; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+
+@media (max-height:240px) {
+  body {padding:9px 12px}
+  .study {gap:10px}
+  .controls {gap:5px}
+}
+</style>
+</head>
+<body>
+<style>
+  :root { --paper: #e4e6db; --ink: #343d2a; }
+  .mini { width: min(100%, 310px); height: 115px; overflow-y: auto; border: 1px solid #9ca18e; background: #f6f6ee; border-radius: 4px; }
+  .mini header { background: #e2e7d1; border-bottom: 1px solid #acb69b; padding: 4px 9px; font: bold 12px Georgia, serif; z-index: 1; }
+  .mini.sticky header { position: sticky; top: 0; }
+  .sheet { display: grid; gap: 5px; padding: 7px; }
+  .block { background: #c5cfba; padding: 8px; min-height: 45px; font-size: 12px; }
+  .block:first-child { background: #485c4b; color: #fff; }
+  .split .sheet { grid-template-columns: 1fr 1fr; }
+  .sidebar .sheet { grid-template-columns: 32% 1fr; }
+  .sidebar .block:first-child { grid-row: span 3; }
+  .hero .block:first-child { min-height: 69px; font: italic 26px Georgia, serif; }
+</style>
+<div class="study">
+  <div class="mini split" tabindex="0" data-part="viewport" aria-label="Scrollable layout example"><header data-part="header">Studio journal</header>
+    <div class="sheet" data-part="layout"><div class="block">Field notes.</div><div class="block">Index</div><div class="block">Materials</div><div class="block">Process</div><div class="block">Archive</div></div>
+  </div>
+  <label>Layout <select data-preset=""><option value="split">Split layout</option><option value="sidebar">Sidebar layout</option><option value="hero">Hero section</option><option value="sticky">Sticky header</option></select></label>
+</div>
+<script>
+  document.querySelector("select").onchange = event => {
+    const mini = document.querySelector(".mini");
+    mini.className = "mini " + event.target.value;
+    mini.scrollTop = 0;
+  };
+</script>
+
+<script>
+// Both a shared standalone URL and the inspector can restore the same example state.
+(() => {
+  let pendingObserver;
+  function restore(mode, role) {
+    pendingObserver?.disconnect();
+    if (typeof mode !== "string" || !mode) return;
+    function apply() {
+      const select = document.querySelector("select[data-preset]");
+      const buttons = document.querySelectorAll("button[data-mode]");
+      if (!select && !buttons.length) return false;
+      pendingObserver?.disconnect();
+      if (select) {
+        if (![...select.options].some(option => option.value === mode)) return true;
+        select.value = mode;
+        select.dispatchEvent(new Event("input",{bubbles:true}));
+        select.dispatchEvent(new Event("change",{bubbles:true}));
+      } else {
+        const button = [...buttons].find(node => node.dataset.mode === mode);
+        if (!button) return true;
+        button.click();
+      }
+      const roleSelect = document.querySelector("select[data-part=role]");
+      if (role && roleSelect && [...roleSelect.options].some(option => option.value === role)) {
+        roleSelect.value = role;
+        roleSelect.dispatchEvent(new Event("change",{bubbles:true}));
+      }
+      const opener = document.querySelector("[data-preset-open]");
+      if (opener) requestAnimationFrame(() => opener.click());
+      return true;
+    }
+    if (!apply()) {
+      // A bundled React example may mount just after the containing document becomes ready.
+      pendingObserver = new MutationObserver(apply);
+      pendingObserver.observe(document.body,{childList:true,subtree:true});
+    }
+  }
+  window.formArchivePreset = restore;
+  const state = new URLSearchParams(location.hash.slice(1));
+  restore(state.get("mode"),state.get("role"));
+})();
+
+</script>
+</body>
+</html>

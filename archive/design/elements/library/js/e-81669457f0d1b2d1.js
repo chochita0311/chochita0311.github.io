@@ -1,0 +1,12 @@
+System.register(["./chunks/HFLLNSUG.js","./chunks/J4PQ7VWX.js","./chunks/5II2DNYM.js","./chunks/AUKXAVSG.js","./chunks/BDTCESIY.js","./chunks/LORAHBPU.js","./chunks/3T4YTMRJ.js","./chunks/WUSVD46I.js","./chunks/NMCSNBFS.js","./chunks/MEQ2B6H7.js","./chunks/K2MHMVQI.js","./chunks/KCMJYDPO.js","./chunks/O6CVZGYT.js","./chunks/GSZA3TBD.js","./chunks/5SXJ2DPS.js","./chunks/SE4NTFJN.js","./chunks/AEC73SME.js","./chunks/SKT36UUW.js","./chunks/PF5VH5PJ.js","./chunks/AOSQJ64Q.js","./chunks/AZRIKGQN.js","./chunks/QFXMCCSE.js","./chunks/PFHRPJ25.js","./chunks/J7NQNS62.js","./chunks/JJRQSFQR.js","./chunks/UPJJRUBC.js","./chunks/WKMTWH4D.js","./chunks/53KZA6TG.js"],function(_export,_context){"use strict";var T,a,c,d,e,i,l,m,n,o,p,r,s,t;function b(){return(0,e.jsxs)(i,{className:"max-w-sm",children:[(0,e.jsxs)(r,{children:[(0,e.jsx)(o,{children:(0,e.jsx)(a,{})}),(0,e.jsx)(n,{children:"Ran pnpm install"})]}),(0,e.jsxs)(T,{defaultOpen:!0,children:[(0,e.jsx)(m,{children:(0,e.jsxs)(r,{status:"error",children:[(0,e.jsx)(o,{children:(0,e.jsx)(a,{})}),(0,e.jsx)(n,{children:"pnpm lint exited with code 1"})]})}),(0,e.jsx)(p,{children:(0,e.jsx)(s,{size:"sm",children:(0,e.jsx)(t,{wrap:!0,className:"max-h-64",children:d})})})]})]})}_export("TerminalError",b);return{setters:[function(_HFLLNSUG_ns){T=_HFLLNSUG_ns.f;i=_HFLLNSUG_ns.a;m=_HFLLNSUG_ns.g;n=_HFLLNSUG_ns.d;o=_HFLLNSUG_ns.c;p=_HFLLNSUG_ns.h;r=_HFLLNSUG_ns.b},function(_J4PQ7VWX_ns){s=_J4PQ7VWX_ns.a;t=_J4PQ7VWX_ns.f},function(){},function(){},function(){},function(_LORAHBPU_ns){a=_LORAHBPU_ns.sc},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(_WKMTWH4D_ns){l=_WKMTWH4D_ns.a},function(_53KZA6TG_ns){c=_53KZA6TG_ns.d}],execute:function(){e=c(l());d=`> acme-chat@0.1.0 lint
+> eslint .
+
+app/api/chat/route.ts
+  14:7  error  'model' is assigned a value but never used  no-unused-vars
+
+components/chat.tsx
+  42:5  error  React Hook useEffect has a missing dependency: 'messages'  react-hooks/exhaustive-deps
+
+✖ 2 problems (2 errors, 0 warnings)
+
+ ELIFECYCLE  Command failed with exit code 1.`}}});

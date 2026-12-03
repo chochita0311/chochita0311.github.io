@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en" id="thumbnail">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keyframes · Form Archive study</title>
+<style>
+* { box-sizing: border-box; }
+:root {
+  color-scheme: light dark;
+  --ground: light-dark(#f7f7f5, #191a19);
+  --paper: light-dark(#fff, #242624);
+  --ink: light-dark(#202320, #f1f2ec);
+  --muted: light-dark(#575e56, #b6bcb3);
+  --rule: light-dark(#d5d9d1, #444943);
+  --accent: light-dark(#326049, #a4d5ad);
+  font: 15px/1.45 system-ui, sans-serif;
+}
+body { margin: 0; padding: 16px; min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; background: var(--ground); color: var(--ink); }
+main { width: min(100%, 24rem); }
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+
+main { display: grid; justify-items: center; gap: 27px; }
+  .mark { width: 48px; height: 48px; background: var(--accent); border-radius: 7px; }
+  button { padding: 5px 12px; background: var(--paper); border: 1px solid var(--rule); border-radius: 5px; font-size: 13px; }
+</style>
+</head>
+<body>
+<main><span class="mark" aria-hidden="true"></span><button type="button">Replay keyframes</button></main>
+<script>
+  const mark = document.querySelector(".mark");
+  function play() {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    mark.getAnimations().forEach(animation => animation.cancel());
+    mark.animate([
+      { transform: "scale(1) rotate(0deg)", borderRadius: "7px" },
+      { transform: "scale(1.25) rotate(0deg)", borderRadius: "50%", offset: .32 },
+      { transform: "scale(1.25) rotate(90deg)", borderRadius: "7px", offset: .68 },
+      { transform: "scale(1) rotate(180deg)", borderRadius: "7px" }
+    ], { duration: 1250, easing: "ease-in-out" });
+  }
+  document.querySelector("button").onclick = play;
+  play();
+</script>
+<script>
+
+if (window.parent !== window) {
+  window.addEventListener("message", event => {
+    if (event.source === window.parent && event.data?.type === "form-archive:appearance") {
+      document.documentElement.style.colorScheme = event.data.dark ? "dark" : "light";
+    }
+  });
+  if (!location.hash) {
+    const content = document.querySelector("main");
+    new ResizeObserver(() => {
+      const style = getComputedStyle(document.body);
+      const height = content.getBoundingClientRect().height + parseFloat(style.paddingTop) + parseFloat(style.paddingBottom);
+      window.parent.postMessage({type: "form-archive:study-height", height: Math.ceil(height)}, "*");
+    }).observe(content);
+  }
+}
+</script>
+</body>
+</html>

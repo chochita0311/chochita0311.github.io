@@ -1,0 +1,1 @@
+System.register([],function(_export,_context){"use strict";function t(e){return!e||typeof window>"u"?!1:window.getComputedStyle(e).direction==="rtl"}_export("a",t);return{setters:[],execute:function(){}}});

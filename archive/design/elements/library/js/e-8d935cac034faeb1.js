@@ -1,0 +1,7 @@
+System.register(["./chunks/AYQ5PLZS.js","./chunks/QV3V2WNV.js","./chunks/ORBF3G5J.js","./chunks/M7K6X7JT.js","./chunks/REUWY3JK.js","./chunks/QTK3Y56A.js","./chunks/6V4KEXI4.js","./chunks/BDTCESIY.js","./chunks/LORAHBPU.js","./chunks/3T4YTMRJ.js","./chunks/WUSVD46I.js","./chunks/J7NQNS62.js","./chunks/UPJJRUBC.js","./chunks/WKMTWH4D.js","./chunks/53KZA6TG.js"],function(_export,_context){"use strict";var c,d,e,i,l,n,o,t;function a(){return(0,o.jsx)("div",{className:"w-full max-w-md",children:(0,o.jsxs)(n,{children:[(0,o.jsx)(t,{children:(0,o.jsx)(c,{value:i})}),(0,o.jsx)(l,{children:i})]})})}_export("CodeBlockFloatingActions",a);return{setters:[function(_AYQ5PLZS_ns){c=_AYQ5PLZS_ns.e;l=_AYQ5PLZS_ns.f;n=_AYQ5PLZS_ns.a;t=_AYQ5PLZS_ns.d},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(_WKMTWH4D_ns){e=_WKMTWH4D_ns.a},function(_53KZA6TG_ns){d=_53KZA6TG_ns.d}],execute:function(){o=d(e());i=`$ pnpm add ai @ai-sdk/react zod
+Progress: resolved 412, reused 398, downloaded 14, added 14, done
+dependencies:
++ @ai-sdk/react 3.0.12
++ ai 6.0.12
++ zod 4.1.12
+Done in 2.8s using pnpm v10.18.0`}}});

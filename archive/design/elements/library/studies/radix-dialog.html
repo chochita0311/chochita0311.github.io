@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en" id="thumbnail">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radix: Dialog · Form Archive study</title>
+<style>
+* { box-sizing: border-box; }
+:root {
+  color-scheme: light dark;
+  --ground: light-dark(#f7f7f5, #191a19);
+  --paper: light-dark(#fff, #242624);
+  --ink: light-dark(#202320, #f1f2ec);
+  --muted: light-dark(#575e56, #b6bcb3);
+  --rule: light-dark(#d5d9d1, #444943);
+  --accent: light-dark(#326049, #a4d5ad);
+  font: 15px/1.45 system-ui, sans-serif;
+}
+body { margin: 0; padding: 16px; min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; background: var(--ground); color: var(--ink); }
+main { width: min(100%, 24rem); }
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+
+body {background:#0a1211;color:#f5faf8;color-scheme:dark}
+main {--tint:#a4f1ce;--surface:#15201e;--border:#374340;--accent:var(--tint);min-height:10rem;width:min(100%,24rem);display:grid;align-content:center;justify-items:center;position:relative}
+main[data-pattern^="radix-"] {--tint:#ff398b}
+button,select,input {font:inherit}
+button,select {background:var(--surface);color:inherit;border:1px solid var(--border);border-radius:6px;padding:.48rem .8rem}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,[tabindex]:focus-visible {outline:2px solid var(--tint);outline-offset:3px}
+button:active {translate:0 1px}
+.primary {background:var(--tint);border-color:transparent;color:#111b17;font-weight:600}
+[hidden] {display:none!important}
+@keyframes appear {from{opacity:0;transform:translateY(4px) scale(.98)}to{opacity:1;transform:none}}
+
+
+  dialog {width:min(19rem,90vw);border:1px solid #42504b;border-radius:10px;padding:1.1rem;color:#f5faf8;background:#19221f;box-shadow:0 12px 55px #0007}
+  dialog[open] {animation:appear .22s both} dialog::backdrop {background:#030908b0}
+  h2 {font-size:1rem;margin:0 0 .3rem}p {font-size:.85rem;color:#bccac4;margin:0 0 1rem}
+  form {display:flex;gap:.4rem;align-items:end} label {flex:1;display:grid;gap:.28rem;font-size:.8rem}
+  input {width:100%;background:#101714;color:inherit;border:1px solid #47514b;padding:.35rem;border-radius:3px}
+</style>
+</head>
+<body>
+<main data-pattern="radix-dialog"><button class="primary" id="open">Open dialog</button>
+  <dialog aria-labelledby="dialog-title"><h2 id="dialog-title">Edit profile</h2><p>Choose a display name.</p>
+    <form method="dialog"><label>Name<input name="displayName" autocomplete="off" value="Alex"></label><button type="submit">Done</button></form>
+  </dialog>
+</main><script>
+  const trigger=document.getElementById("open"), dialog=document.querySelector("dialog");
+  trigger.onclick=()=>dialog.showModal();
+  dialog.addEventListener("click",event=>{
+    const r=dialog.getBoundingClientRect();
+    if(event.target===dialog && (event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom))dialog.close();
+  });
+</script>
+<script>
+
+if (window.parent !== window) {
+  window.addEventListener("message", event => {
+    if (event.source === window.parent && event.data?.type === "form-archive:appearance") {
+      document.documentElement.style.colorScheme = event.data.dark ? "dark" : "light";
+    }
+  });
+  if (!location.hash) {
+    const content = document.querySelector("main");
+    new ResizeObserver(() => {
+      const style = getComputedStyle(document.body);
+      const height = content.getBoundingClientRect().height + parseFloat(style.paddingTop) + parseFloat(style.paddingBottom);
+      window.parent.postMessage({type: "form-archive:study-height", height: Math.ceil(height)}, "*");
+    }).observe(content);
+  }
+}
+</script>
+</body>
+</html>

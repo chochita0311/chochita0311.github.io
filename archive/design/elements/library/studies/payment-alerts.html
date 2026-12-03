@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en" id="thumbnail">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Animated Feature Card 9 · Form Archive study</title>
+<style>
+* { box-sizing: border-box; }
+:root {
+  color-scheme: light dark;
+  --ground: light-dark(#f7f7f5, #191a19);
+  --paper: light-dark(#fff, #242624);
+  --ink: light-dark(#202320, #f1f2ec);
+  --muted: light-dark(#575e56, #b6bcb3);
+  --rule: light-dark(#d5d9d1, #444943);
+  --accent: light-dark(#326049, #a4d5ad);
+  font: 15px/1.45 system-ui, sans-serif;
+}
+body { margin: 0; padding: 16px; min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; background: var(--ground); color: var(--ink); }
+main { width: min(100%, 24rem); }
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+/* A pointer can preview the card. Pressing the card keeps the preview open. */
+.feature {
+  display: block; width: 100%; text-align: start; padding: 0; overflow: hidden;
+  color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 11px;
+}
+.face { position: relative; display: grid; place-items: center; isolation: isolate; height: 9.3rem; overflow: hidden; }
+.caption { display: block; border-top: 1px solid var(--rule); padding: 10px 16px; font-size: 14px; font-weight: 620; }
+.slip { border: 1px solid var(--rule); border-radius: 6px; background: var(--paper); box-shadow: 0 3px 9px #0000000a; }
+.avatar { display: inline-grid; place-items: center; width: 21px; height: 21px; border-radius: 50%; background: var(--tint,#ead6ad); color: #25302a; font-size: 10px; font-weight: 650; }
+html:target body { padding: 4px; }
+html:target .feature { border: 0; background: transparent; }
+html:target .face { height: calc(100dvh - 8px); }
+html:target .caption { display: none; }
+.stream { display: grid; gap: 6px; width: min(78%,14rem); }
+  .event { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 7px; font-size: 12px; padding: 8px 9px; }
+  .event small { font-size: 10px; color: var(--muted); }
+  .event:first-child { transform: translateY(-6px); opacity: 0; transition: opacity .28s,transform .28s; }
+  .event:last-child { transform: translateY(-20px); transition: transform .3s; }
+  [data-active] .event { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+<main><button class="feature" type="button" aria-pressed="false" aria-label="Reveal the latest activity">
+  <span class="face"><span class="stream">
+    <span class="event slip"><span class="avatar">+</span><strong>New account</strong><small>Now</small></span>
+    <span class="event slip"><span class="avatar" style="--tint:#b1d6bf">✓</span><strong>Payment received</strong><small>5 min</small></span>
+  </span></span><span class="caption">Recent activity</span>
+</button></main>
+<script>
+for (const card of document.querySelectorAll("button.feature")) {
+  let hovering = false;
+  function display() {
+    card.toggleAttribute("data-active", hovering || card.getAttribute("aria-pressed") === "true");
+  }
+  card.addEventListener("pointerenter", event => {
+    hovering = event.pointerType === "mouse";
+    display();
+  });
+  card.addEventListener("pointerleave", () => { hovering = false; display(); });
+  card.addEventListener("click", () => {
+    card.setAttribute("aria-pressed", String(card.getAttribute("aria-pressed") !== "true"));
+    display();
+  });
+}
+if (window.parent !== window) {
+  window.addEventListener("message", event => {
+    if (event.source === window.parent && event.data?.type === "form-archive:appearance") {
+      document.documentElement.style.colorScheme = event.data.dark ? "dark" : "light";
+    }
+  });
+  if (!location.hash) {
+    const content = document.querySelector("main");
+    new ResizeObserver(() => {
+      const style = getComputedStyle(document.body);
+      const height = content.getBoundingClientRect().height + parseFloat(style.paddingTop) + parseFloat(style.paddingBottom);
+      window.parent.postMessage({type: "form-archive:study-height", height: Math.ceil(height)}, "*");
+    }).observe(content);
+  }
+}
+</script>
+</body>
+</html>

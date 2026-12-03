@@ -7,12 +7,12 @@ function escapeHtml(value) {
     .replaceAll("'", "&#39;");
 }
 
-function slugToTitleCase(value) {
-  return value
-    .split("-")
-    .filter(Boolean)
-    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
-    .join(" ");
+function summaryMarkup(value) {
+  return escapeHtml(String(value || "")).replace(/`([^`]+)`/g, "<code>$1</code>");
+}
+
+function titleMarkup(value) {
+  return escapeHtml(String(value || "")).replace(/([a-z])([A-Z][a-z])/g, "$1<wbr>$2");
 }
 
 function titleFromPath(path) {
@@ -449,10 +449,8 @@ function renderCodeBlock(lines, label = "") {
   return `
     <figure class="note-detail__code-block${presentation.variantClass}">
       <figcaption class="note-detail__code-header">
-        <span class="note-detail__code-dots" aria-hidden="true">
-          <span></span><span></span><span></span>
-        </span>
         <span class="note-detail__code-label">${escapedLabel}</span>
+        <button type="button" class="code-copy" aria-label="Copy ${escapedLabel} code" title="Copy code">${window.AppIcons.renderIcon(window.AppIcons.ICONS.actions.copy)}</button>
       </figcaption>
       <pre class="note-detail__code"><code>${highlightedCode}</code></pre>
     </figure>
@@ -500,7 +498,7 @@ function renderTable(tableLines) {
   const bodyRows = tableLines.slice(2).map(parseTableCells);
 
   return `<div class="note-detail__table-wrap"><table class="note-detail__table"><thead><tr>${headers
-    .map((header) => `<th>${applyInlineMarkdown(header)}</th>`)
+    .map((header) => `<th scope="col">${applyInlineMarkdown(header)}</th>`)
     .join("")}</tr></thead><tbody>${bodyRows
     .map(
       (cells) =>
@@ -705,11 +703,15 @@ function renderMarkdown(markdown, options = {}) {
       continue;
     }
 
-    const numberedBoldHeadingMatch = normalizedLine.match(
-      /^(?:[0-9]+(?:\)|️⃣)?\s*)?\*\*(.+?)\*\*$/u,
-    );
+    const numberedBoldHeadingMatch = normalizedLine.match(/^(?:[0-9]+(?:\)|️⃣)?\s*)?\*\*(.+?)\*\*$/u);
 
-    if (numberedBoldHeadingMatch && !numberedBoldHeadingMatch[1].trim().startsWith("-")) {
+    // Older language notes use bold-only blocks as headings. A bold continuation
+    // of an existing paragraph is emphasis and belongs in that paragraph.
+    if (
+      numberedBoldHeadingMatch &&
+      (!paragraphLines.length || !normalizedLine.startsWith("**")) &&
+      !numberedBoldHeadingMatch[1].trim().startsWith("-")
+    ) {
       flushParagraph();
       flushLists();
       flushTable();
@@ -846,7 +848,7 @@ async function loadNoteData(notePath, fetchPrefix = "") {
     summary: attributes.summary || extractSummary(body, fallbackTitle),
     tags:
       Array.isArray(attributes.tags) && attributes.tags.length > 0
-        ? attributes.tags.map(slugToTitleCase)
+        ? attributes.tags.map(window.ArchiveTaxonomy.displayName)
         : [],
     references: extractReferences(body),
     rendered: renderMarkdown(body, { primaryTitle: title }),
@@ -855,6 +857,8 @@ async function loadNoteData(notePath, fetchPrefix = "") {
 
 window.NoteDetailRenderer = {
   escapeHtml,
+  summaryMarkup,
+  titleMarkup,
   loadNoteData,
   normalizeNotePath,
   shortenReference,

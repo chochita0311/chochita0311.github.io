@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spacing rhythm · Form Archive</title>
+<style>
+* { box-sizing: border-box; }
+:root {
+  color-scheme: light;
+  --paper: #f1f0eb;
+  --ink: #202120;
+  --muted: #5d605a;
+  --line: #bbbdb4;
+  font: 16px/1.45 "Helvetica Neue", "Apple SD Gothic Neo", system-ui, sans-serif;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 20px;
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+  background: var(--paper);
+}
+button, input, select { font: inherit; color: inherit; }
+button, select { cursor: pointer; }
+button, select, .chip {
+  background: transparent;
+  border: 1px solid currentColor;
+  border-radius: 5px;
+  padding: 5px 10px;
+  font-size: .84rem;
+}
+button:disabled { opacity: .55; cursor: default; }
+button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focus-visible, summary:focus-visible {
+  outline: 3px solid #3563ed;
+  outline-offset: 3px;
+}
+select { background: var(--paper); }
+label { font-size: .84rem; }
+input[type=range] { max-width: 100%; accent-color: currentColor; }
+.study { width: min(100%, 420px); display: grid; justify-items: center; gap: 18px; }
+.controls { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; }
+.controls label { display: inline-flex; align-items: center; gap: 5px; }
+output, .mono { font: .78rem/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; }
+output { overflow-wrap: anywhere; text-align: center; }
+[hidden] { display: none !important; }
+@media (max-width: 350px) { body { padding: 12px; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+
+@media (max-height:240px) {
+  body {padding:9px 12px}
+  .study {gap:10px}
+  .controls {gap:5px}
+}
+</style>
+</head>
+<body>
+<style>
+  :root { --paper: #d9e8ea; --ink: #25434a; }
+  .measure { width: min(100%, 240px); display: grid; gap: var(--gap, 8px); border-left: 2px solid #276671; padding-left: var(--gap, 8px); }
+  .measure i { height: 12px; background: #457d85; border-radius: 1px; }
+  .measure i:nth-child(2) { width: 72%; } .measure i:last-child { width: 84%; }
+</style>
+<div class="study"><div class="measure" data-part="stack" role="img" aria-label="Spacing between three lines"></div>
+  <label class="controls" data-part="unit">Base unit <input type="range" min="2" max="12" step="2" value="4"><output></output></label><pre data-export hidden></pre></div>
+<script>
+  const sample = document.querySelector(".measure");
+  for (let n = 0; n < 3; n++) sample.append(document.createElement("i"));
+  function render() {
+    const step = Number(document.querySelector("input").value);
+    sample.style.setProperty("--gap", step * 2 + "px");
+    document.querySelector("output").textContent = step + "px";
+    document.querySelector("[data-export]").textContent = ":root {\n" + [1,2,3,4,6,8].map(n => "  --space-" + n + ": " + n*step + "px;").join("\n") + "\n}";
+  }
+  document.querySelector("input").oninput = render;
+  render();
+</script>
+
+</body>
+</html>

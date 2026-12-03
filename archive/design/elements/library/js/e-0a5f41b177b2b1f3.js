@@ -1,0 +1,6 @@
+System.register(["./chunks/7FF4PY4K.js","./chunks/5Q7PMDU3.js","./chunks/KSEKAA3Y.js","./chunks/VEITZHSW.js","./chunks/FSOWYUPA.js","./chunks/BDTCESIY.js","./chunks/RGD7AIDW.js","./chunks/LORAHBPU.js","./chunks/3T4YTMRJ.js","./chunks/WUSVD46I.js","./chunks/QG3GXCI5.js","./chunks/JJRQSFQR.js","./chunks/UPJJRUBC.js","./chunks/WKMTWH4D.js","./chunks/53KZA6TG.js"],function(_export,_context){"use client";"use strict";var B,C,c,d,e,i,l,n,o,t;function m(){let k=i(B,"json");return(0,o.jsx)("div",{className:"w-full max-w-md",children:(0,o.jsxs)(l,{children:[(0,o.jsx)(c,{children:(0,o.jsx)(d,{children:"getWeather output"})}),(0,o.jsx)(n,{children:k.map((r,s)=>(0,o.jsx)(C,{children:r},s))})]})})}_export("CodeBlockHighlighting",m);return{setters:[function(_7FF4PY4K_ns){i=_7FF4PY4K_ns.a},function(_5Q7PMDU3_ns){C=_5Q7PMDU3_ns.g;c=_5Q7PMDU3_ns.b;d=_5Q7PMDU3_ns.c;l=_5Q7PMDU3_ns.a;n=_5Q7PMDU3_ns.f},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(_WKMTWH4D_ns){t=_WKMTWH4D_ns.a},function(_53KZA6TG_ns){e=_53KZA6TG_ns.d}],execute:function(){o=e(t());B=`{
+  "location": "San Francisco",
+  "temperature": 18,
+  "unit": "celsius",
+  "conditions": ["fog", "wind"]
+}`}}});

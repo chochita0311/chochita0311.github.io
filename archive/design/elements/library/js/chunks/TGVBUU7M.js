@@ -1,0 +1,1 @@
+System.register([],function(_export,_context){"use strict";function a(){return{className:"preview-vazirmatn",style:{fontFamily:"Vazirmatn, sans-serif"}}}_export("a",a);return{setters:[],execute:function(){}}});

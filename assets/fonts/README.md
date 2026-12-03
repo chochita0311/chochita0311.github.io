@@ -1,19 +1,11 @@
-# Font Assets
+# Self-hosted archive fonts
 
-## Satoshi Self-Hosting Contract
+The runtime declares these faces in [tokens.css](../css/tokens.css). All four entry pages use the same local files.
 
-- Approved display family: `Satoshi`.
-- Source: official Fontshare family download, `https://api.fontshare.com/v2/fonts/download/satoshi`.
-- Downloaded package: `Satoshi_Complete.zip` from Fontshare on `2026-04-25`.
-- Included webfont format: `.woff2`.
-- Included local paths:
-  - `assets/fonts/Satoshi-Regular.woff2`
-  - `assets/fonts/Satoshi-Bold.woff2`
-- License evidence: `assets/fonts/FFL.txt`, extracted from the official Fontshare package.
-- Deployment and commits must preserve the license file alongside the font files.
-- Display roles use `Satoshi` through local `@font-face` rules in `assets/css/tokens.css`, with `Inter`, `Noto Sans KR`, and system sans-serif fallbacks.
+| Family | Role | Files and license |
+| --- | --- | --- |
+| Satoshi | Signature, collection headings and note titles, in regular and bold | `Satoshi-Regular.woff2`, `Satoshi-Bold.woff2`, [Fontshare Free Font License](FFL.txt) |
+| Pretendard Variable | Interface, Korean text and font fallback for display headings | `PretendardVariable.woff2`, [SIL Open Font License 1.1](Pretendard-OFL.txt) |
+| Material Symbols Outlined | Interface icons | `material-symbols.woff2`, [Apache License 2.0](material-symbols-LICENSE.txt) |
 
-## Google Fonts
-
-- `Inter` owns Latin UI and body text.
-- `Noto Sans KR` owns Korean fallback and mixed Korean text stability.
+The Satoshi files came from the official Fontshare family download on April 25, 2026. The Library Pair study supplied the unmodified Pretendard and Material Symbols webfonts and their accompanying licenses. Keep each license alongside its font when distributing the site. [Satoshi at Fontshare](https://www.fontshare.com/fonts/satoshi) · [Pretendard upstream](https://github.com/orioncactus/pretendard) · [Google Material Symbols](https://github.com/google/material-design-icons)

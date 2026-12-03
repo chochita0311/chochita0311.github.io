@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en" id="thumbnail">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drag: Constraints · Form Archive study</title>
+<style>
+* { box-sizing: border-box; }
+:root {
+  color-scheme: light dark;
+  --ground: light-dark(#f7f7f5, #191a19);
+  --paper: light-dark(#fff, #242624);
+  --ink: light-dark(#202320, #f1f2ec);
+  --muted: light-dark(#575e56, #b6bcb3);
+  --rule: light-dark(#d5d9d1, #444943);
+  --accent: light-dark(#326049, #a4d5ad);
+  font: 15px/1.45 system-ui, sans-serif;
+}
+body { margin: 0; padding: 16px; min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; background: var(--ground); color: var(--ink); }
+main { width: min(100%, 24rem); }
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+
+main { height: 158px; width: min(100%, 20rem); border: 1px dashed var(--rule); border-radius: 12px; position: relative; }
+  button { position: absolute; left: 0; top: 0; width: 54px; height: 54px; border: 0; border-radius: 12px; background: var(--accent); color: var(--ground); cursor: grab; touch-action: none; user-select: none; font-size: 24px; }
+  button:active { cursor: grabbing; }
+  button::after { content: ""; display: block; margin: auto; width: 16px; height: 16px; background: radial-gradient(circle, currentColor 1px, transparent 1.4px) center/5px 5px; }
+</style>
+</head>
+<body>
+<main aria-label="Drag area"><button type="button" aria-label="Move tile by dragging or using the arrow keys"></button></main>
+<script>
+  const area = document.querySelector("main"), tile = document.querySelector("button");
+  let x = 12, y = 12, grip;
+  function move(left, top) {
+    x = Math.max(0, Math.min(area.clientWidth - tile.offsetWidth, left));
+    y = Math.max(0, Math.min(area.clientHeight - tile.offsetHeight, top));
+    tile.style.transform = "translate(" + x + "px, " + y + "px)";
+  }
+  tile.onpointerdown = event => {
+    if (event.button !== 0 || grip) return;
+    grip = { dx: event.clientX - x, dy: event.clientY - y, id: event.pointerId };
+    tile.setPointerCapture(event.pointerId);
+  };
+  tile.onpointermove = event => {
+    if (grip?.id === event.pointerId) move(event.clientX - grip.dx, event.clientY - grip.dy);
+  };
+  tile.onlostpointercapture = () => { grip = undefined; };
+  tile.onkeydown = event => {
+    const delta = { ArrowRight: [10,0], ArrowLeft: [-10,0], ArrowDown: [0,10], ArrowUp: [0,-10] }[event.key];
+    if (delta) { event.preventDefault(); move(x + delta[0], y + delta[1]); }
+  };
+  new ResizeObserver(() => move(x, y)).observe(area);
+</script>
+<script>
+
+if (window.parent !== window) {
+  window.addEventListener("message", event => {
+    if (event.source === window.parent && event.data?.type === "form-archive:appearance") {
+      document.documentElement.style.colorScheme = event.data.dark ? "dark" : "light";
+    }
+  });
+  if (!location.hash) {
+    const content = document.querySelector("main");
+    new ResizeObserver(() => {
+      const style = getComputedStyle(document.body);
+      const height = content.getBoundingClientRect().height + parseFloat(style.paddingTop) + parseFloat(style.paddingBottom);
+      window.parent.postMessage({type: "form-archive:study-height", height: Math.ceil(height)}, "*");
+    }).observe(content);
+  }
+}
+</script>
+</body>
+</html>

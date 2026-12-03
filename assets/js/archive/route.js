@@ -113,6 +113,8 @@
     collection = null,
     noteId = null,
     viewMode = "list",
+    query = "",
+    tag = "",
     archiveHome = false,
   } = {}) {
     let path = buildArchiveHomePath();
@@ -128,7 +130,10 @@
       path = buildNoteListPath();
     }
 
-    return appendViewQuery(path, viewMode);
+    const url = new URL(appendViewQuery(path, viewMode), window.location.origin);
+    if (query) url.searchParams.set("q", query);
+    else if (tag) url.searchParams.set("tag", tag);
+    return url.pathname + url.search;
   }
 
   function parsePathname(pathname = window.location.pathname) {
@@ -234,6 +239,8 @@
     return {
       ...route,
       type,
+      query: (searchParams.get("q") || "").trim(),
+      tag: searchParams.get("tag") || null,
       category: route.type === "note-list" ? category : route.category,
       collection: route.type === "note-list" ? collection : route.collection,
       noteId: route.type === "note-list" ? noteId : route.noteId,

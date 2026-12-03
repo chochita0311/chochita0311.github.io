@@ -1,0 +1,16 @@
+System.register(["./chunks/EZESXL7B.js","./chunks/WP7EZNTW.js","./chunks/HDEWLJIN.js","./chunks/7FF4PY4K.js","./chunks/5Q7PMDU3.js","./chunks/QHY7UH3Q.js","./chunks/YMMPWFRG.js","./chunks/5S4OFECX.js","./chunks/KSEKAA3Y.js","./chunks/VEITZHSW.js","./chunks/FSOWYUPA.js","./chunks/BDTCESIY.js","./chunks/RGD7AIDW.js","./chunks/LORAHBPU.js","./chunks/3T4YTMRJ.js","./chunks/GS32DRXB.js","./chunks/DY45T5VT.js","./chunks/WUSVD46I.js","./chunks/QG3GXCI5.js","./chunks/JJRQSFQR.js","./chunks/UPJJRUBC.js","./chunks/WKMTWH4D.js","./chunks/53KZA6TG.js"],function(_export,_context){"use client";"use strict";var B,C,D,E,H,I,M,P,R,T,b,d,e,f,g,h,i,k,l,m,p,r,u,v,w,x,y;function S({code:t,language:a}){let n=C(),s=y(t,a);return(0,e.jsxs)(x,{children:[(0,e.jsxs)(M,{children:[(0,e.jsx)(h,{children:a||"text"}),(0,e.jsx)(v,{children:(0,e.jsx)(w,{value:t,isDisabled:n})})]}),(0,e.jsx)(T,{children:s.map((c,o)=>(0,e.jsx)(R,{children:c},o))})]})}function A({node:t,className:a,children:n,...s}){return"data-block"in s?(0,e.jsx)(S,{code:typeof n=="string"?n:"",language:/language-(\S+)/.exec(a??"")?.[1]??""}):(0,e.jsx)("code",{className:"rounded-sm bg-muted px-1 py-0.5 font-mono text-[0.9em]",...s,children:n})}function K(){let{messages:t,sendMessage:a,setMessages:n,status:s}=B({messages:P,transport:I}),c=s==="submitted"||s==="streaming";return(0,e.jsxs)("div",{className:"flex min-h-112 w-full max-w-md flex-col gap-4 py-6 text-sm",children:[t.map(o=>o.role==="user"?(0,e.jsx)(d,{align:"end",children:(0,e.jsx)(u,{children:(0,e.jsx)(g,{align:"end",variant:"muted",children:(0,e.jsx)(k,{children:r(o)})})})},o.id):(0,e.jsx)(d,{children:(0,e.jsx)(u,{children:(0,e.jsx)(f,{controls:!1,components:E,isAnimating:c&&o===t.at(-1),children:r(o)})})},o.id)),!c&&(0,e.jsx)(p,{variant:"outline",size:"sm",className:"mt-auto self-start",onPress:()=>{n([]),a(H)},children:"Replay"})]})}_export("CodeBlockMarkdown",K);return{setters:[function(_EZESXL7B_ns){d=_EZESXL7B_ns.b;u=_EZESXL7B_ns.d},function(_WP7EZNTW_ns){B=_WP7EZNTW_ns.d},function(_HDEWLJIN_ns){b=_HDEWLJIN_ns.a;r=_HDEWLJIN_ns.b},function(_7FF4PY4K_ns){y=_7FF4PY4K_ns.a},function(_5Q7PMDU3_ns){M=_5Q7PMDU3_ns.b;R=_5Q7PMDU3_ns.g;T=_5Q7PMDU3_ns.f;h=_5Q7PMDU3_ns.c;v=_5Q7PMDU3_ns.d;w=_5Q7PMDU3_ns.e;x=_5Q7PMDU3_ns.a},function(_QHY7UH3Q_ns){g=_QHY7UH3Q_ns.b;k=_QHY7UH3Q_ns.c},function(){},function(_5S4OFECX_ns){C=_5S4OFECX_ns.a;f=_5S4OFECX_ns.e},function(){},function(){},function(_FSOWYUPA_ns){p=_FSOWYUPA_ns.a},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(_WKMTWH4D_ns){m=_WKMTWH4D_ns.a},function(_53KZA6TG_ns){i=_53KZA6TG_ns.d}],execute:function(){e=i(m());D=`Wrap the value in a \`useDebounce\` hook. It returns the latest value once it stops changing for \`delay\` milliseconds.
+
+\`\`\`tsx
+export function useDebounce<T>(value: T, delay = 300) {
+  const [debounced, setDebounced] = React.useState(value)
+
+  React.useEffect(() => {
+    const timeout = setTimeout(() => setDebounced(value), delay)
+    return () => clearTimeout(timeout)
+  }, [value, delay])
+
+  return debounced
+}
+\`\`\`
+
+Pass the debounced value to your fetch instead of the raw input.`;l=b().user("How do I debounce a search input in React?").assistant(({writer:t})=>{t.text(D)});P=l.get();[H]=l.get(1);I=l.transport({delayMs:30});E={code:A}}}});

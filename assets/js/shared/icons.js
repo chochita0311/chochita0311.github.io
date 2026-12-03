@@ -1,6 +1,14 @@
 (function attachAppIcons(global) {
   const ICONS = {
     navigation: {
+      library: "left_panel_open",
+      close: "close",
+      notes: "library_books",
+      forward: "arrow_forward",
+      back: "arrow_back",
+      open: "arrow_outward",
+      list: "format_list_bulleted",
+      grid: "grid_view",
       expand: "expand_more",
       next: "chevron_right",
       previous: "chevron_left",
@@ -8,6 +16,11 @@
       search: "search",
     },
     actions: {
+      play: "play_arrow",
+      pause: "pause",
+      light: "light_mode",
+      dark: "dark_mode",
+      checked: "check",
       copy: "content_copy",
       share: "ios_share",
       bookmark: "bookmark",

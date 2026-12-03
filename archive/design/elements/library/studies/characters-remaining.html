@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en" id="thumbnail">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Characters remaining · Form Archive study</title>
+<style>
+* { box-sizing: border-box; }
+:root {
+  color-scheme: light dark;
+  --ground: light-dark(#f7f7f5, #191a19);
+  --paper: light-dark(#fff, #242624);
+  --ink: light-dark(#202320, #f1f2ec);
+  --muted: light-dark(#575e56, #b6bcb3);
+  --rule: light-dark(#d5d9d1, #444943);
+  --accent: light-dark(#326049, #a4d5ad);
+  font: 15px/1.45 system-ui, sans-serif;
+}
+body { margin: 0; padding: 16px; min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; background: var(--ground); color: var(--ink); }
+main { width: min(100%, 24rem); }
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+
+label { display: block; margin-bottom: 6px; font-size: 13px; font-weight: 600; }
+  .entry { display: flex; align-items: center; gap: 8px; border: 1px solid var(--rule); border-radius: 7px; padding: 9px 12px; background: var(--paper); }
+  .entry:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+  input { min-width: 0; flex: 1; border: 0; outline: 0; background: transparent; font-size: 16px; }
+  output { flex: none; min-width: 3ch; text-align: end; color: var(--muted); font-variant-numeric: tabular-nums; }
+  output[data-near] { color: light-dark(#a43824,#ffac96); }
+</style>
+</head>
+<body>
+<main>
+  <label for="caption">Print caption</label>
+  <div class="entry"><input id="caption" value="" placeholder="Add a caption" aria-describedby="remaining"><output id="remaining" for="caption" aria-label="Characters remaining">12</output></div>
+</main>
+<script>
+  const input = document.getElementById("caption"), count = document.getElementById("remaining");
+  const characters = new Intl.Segmenter(undefined, { granularity: "grapheme" });
+  input.addEventListener("input", () => {
+    const remaining = 12 - Array.from(characters.segment(input.value)).length;
+    count.value = String(remaining);
+    count.toggleAttribute("data-near", remaining <= 3);
+    if (remaining <= 5 && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      count.getAnimations().forEach(animation => animation.cancel());
+      count.animate([{ transform: "scale(1.23)" }, { transform: "scale(.96)" }, { transform: "scale(1)" }], 230);
+    }
+  });
+</script>
+<script>
+
+if (window.parent !== window) {
+  window.addEventListener("message", event => {
+    if (event.source === window.parent && event.data?.type === "form-archive:appearance") {
+      document.documentElement.style.colorScheme = event.data.dark ? "dark" : "light";
+    }
+  });
+  if (!location.hash) {
+    const content = document.querySelector("main");
+    new ResizeObserver(() => {
+      const style = getComputedStyle(document.body);
+      const height = content.getBoundingClientRect().height + parseFloat(style.paddingTop) + parseFloat(style.paddingBottom);
+      window.parent.postMessage({type: "form-archive:study-height", height: Math.ceil(height)}, "*");
+    }).observe(content);
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+System.register([],function(_export,_context){"use strict";function o(...n){return r=>{for(let e of n)e?.(r)}}_export("a",o);return{setters:[],execute:function(){}}});

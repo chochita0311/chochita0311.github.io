@@ -1,0 +1,12 @@
+System.register(["./chunks/OC7PQO7Q.js","./chunks/T367OOUS.js","./chunks/KSEKAA3Y.js","./chunks/VEITZHSW.js","./chunks/AYQ5PLZS.js","./chunks/JKF7QSFT.js","./chunks/QV3V2WNV.js","./chunks/G6CSEQDH.js","./chunks/ORBF3G5J.js","./chunks/M7K6X7JT.js","./chunks/REUWY3JK.js","./chunks/QTK3Y56A.js","./chunks/6V4KEXI4.js","./chunks/BDTCESIY.js","./chunks/LORAHBPU.js","./chunks/3T4YTMRJ.js","./chunks/WUSVD46I.js","./chunks/J7NQNS62.js","./chunks/UPJJRUBC.js","./chunks/WKMTWH4D.js","./chunks/53KZA6TG.js"],function(_export,_context){"use client";"use strict";var B,C,a,c,d,e,i,l,m,n,o,p,r,s,t,u;function T(){let k=r(B,"ts");return(0,e.jsxs)("div",{className:"flex w-full max-w-md flex-col gap-4 text-sm",children:[(0,e.jsx)(o,{align:"end",children:(0,e.jsx)(t,{children:(0,e.jsx)(n,{variant:"muted",children:(0,e.jsx)(l,{children:"How do I stream a response?"})})})}),(0,e.jsx)(o,{children:(0,e.jsxs)(t,{className:"gap-3",children:[(0,e.jsx)("p",{children:"Create a route handler that returns the stream:"}),(0,e.jsxs)(c,{children:[(0,e.jsxs)(d,{children:[(0,e.jsx)(i,{children:"app/api/chat/route.ts"}),(0,e.jsx)(C,{children:(0,e.jsx)(m,{value:B})})]}),(0,e.jsx)(u,{children:k.map((g,h)=>(0,e.jsx)(p,{children:g},h))})]}),(0,e.jsx)("p",{children:"The client reads it with useChat."})]})})]})}_export("CodeBlockChat",T);return{setters:[function(_OC7PQO7Q_ns){o=_OC7PQO7Q_ns.b;t=_OC7PQO7Q_ns.d},function(_T367OOUS_ns){r=_T367OOUS_ns.a},function(){},function(){},function(_AYQ5PLZS_ns){C=_AYQ5PLZS_ns.d;c=_AYQ5PLZS_ns.a;d=_AYQ5PLZS_ns.b;i=_AYQ5PLZS_ns.c;m=_AYQ5PLZS_ns.e;p=_AYQ5PLZS_ns.g;u=_AYQ5PLZS_ns.f},function(_JKF7QSFT_ns){l=_JKF7QSFT_ns.c;n=_JKF7QSFT_ns.b},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(_WKMTWH4D_ns){a=_WKMTWH4D_ns.a},function(_53KZA6TG_ns){s=_53KZA6TG_ns.d}],execute:function(){e=s(a());B=`import { streamText } from "ai"
+
+export async function POST(request: Request) {
+  const { messages } = await request.json()
+
+  const result = streamText({
+    model: "anthropic/claude-sonnet-4.5",
+    messages,
+  })
+
+  return result.toUIMessageStreamResponse()
+}`}}});

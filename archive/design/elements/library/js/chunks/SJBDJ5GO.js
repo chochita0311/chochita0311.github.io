@@ -1,0 +1,1 @@
+System.register([],function(_export,_context){"use strict";var e;_export("a",void 0);return{setters:[],execute:function(){_export("a",e={duration:"200ms",easing:"cubic-bezier(0.42, 0, 0.58, 1)"})}}});

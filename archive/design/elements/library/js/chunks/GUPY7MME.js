@@ -1,0 +1,1 @@
+System.register([],function(_export,_context){"use strict";function t(E,m=Number.MIN_SAFE_INTEGER,r=Number.MAX_SAFE_INTEGER){return Math.max(m,Math.min(E,r))}_export("a",t);return{setters:[],execute:function(){}}});

@@ -1,0 +1,1 @@
+System.register([],function(_export,_context){"use strict";function e(){return[{iconLibrary:"lucide",style:"nova",base:"radix",theme:"neutral",font:"geist",fontHeading:"geist"}]}_export("a",e);return{setters:[],execute:function(){}}});

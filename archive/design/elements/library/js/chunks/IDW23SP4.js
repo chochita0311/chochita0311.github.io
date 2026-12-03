@@ -1,0 +1,1 @@
+System.register(["./2OCDPKIB.js","./QTK3Y56A.js"],function(_export,_context){"use strict";var o,t;function f(u,e){let r=t(u);return o(()=>(e(r),()=>{e(void 0)}),[r,e]),r}_export("a",f);return{setters:[function(_2OCDPKIB_ns){t=_2OCDPKIB_ns.a},function(_QTK3Y56A_ns){o=_QTK3Y56A_ns.b}],execute:function(){}}});

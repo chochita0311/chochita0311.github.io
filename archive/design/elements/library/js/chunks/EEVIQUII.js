@@ -1,0 +1,1 @@
+System.register(["./TOI7HM6L.js","./XOOTLDFT.js"],function(_export,_context){"use strict";var r,t;function s(u,o){let e=t(u);return r(()=>(o(e),()=>{o(i=>i===e?void 0:i)}),[e,o]),e}_export("a",s);return{setters:[function(_TOI7HM6L_ns){t=_TOI7HM6L_ns.a},function(_XOOTLDFT_ns){r=_XOOTLDFT_ns.b}],execute:function(){}}});

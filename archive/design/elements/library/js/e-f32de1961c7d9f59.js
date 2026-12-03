@@ -1,0 +1,12 @@
+System.register(["./chunks/EYBSGQ74.js","./chunks/2SVO6U47.js","./chunks/J4PQ7VWX.js","./chunks/3RLSZQX3.js","./chunks/KSEKAA3Y.js","./chunks/VEITZHSW.js","./chunks/AUKXAVSG.js","./chunks/BDTCESIY.js","./chunks/LORAHBPU.js","./chunks/3T4YTMRJ.js","./chunks/WUSVD46I.js","./chunks/NMCSNBFS.js","./chunks/MEQ2B6H7.js","./chunks/K2MHMVQI.js","./chunks/KCMJYDPO.js","./chunks/O6CVZGYT.js","./chunks/GSZA3TBD.js","./chunks/5SXJ2DPS.js","./chunks/SE4NTFJN.js","./chunks/AEC73SME.js","./chunks/SKT36UUW.js","./chunks/PF5VH5PJ.js","./chunks/AOSQJ64Q.js","./chunks/AZRIKGQN.js","./chunks/QFXMCCSE.js","./chunks/PFHRPJ25.js","./chunks/J7NQNS62.js","./chunks/JJRQSFQR.js","./chunks/UPJJRUBC.js","./chunks/WKMTWH4D.js","./chunks/53KZA6TG.js"],function(_export,_context){"use client";"use strict";var B,C,a,c,d,e,i,l,m,n,o,p,r,s,t,u;function T(){let k=r(B,"ts");return(0,e.jsxs)("div",{className:"flex w-full max-w-md flex-col gap-4 text-sm",children:[(0,e.jsx)(o,{align:"end",children:(0,e.jsx)(t,{children:(0,e.jsx)(n,{variant:"muted",children:(0,e.jsx)(l,{children:"How do I stream a response?"})})})}),(0,e.jsx)(o,{children:(0,e.jsxs)(t,{className:"gap-3",children:[(0,e.jsx)("p",{children:"Create a route handler that returns the stream:"}),(0,e.jsxs)(c,{children:[(0,e.jsxs)(d,{children:[(0,e.jsx)(i,{children:"app/api/chat/route.ts"}),(0,e.jsx)(C,{children:(0,e.jsx)(m,{value:B})})]}),(0,e.jsx)(u,{children:k.map((g,h)=>(0,e.jsx)(p,{children:g},h))})]}),(0,e.jsx)("p",{children:"The client reads it with useChat."})]})})]})}_export("CodeBlockChat",T);return{setters:[function(_EYBSGQ74_ns){o=_EYBSGQ74_ns.b;t=_EYBSGQ74_ns.d},function(_2SVO6U47_ns){r=_2SVO6U47_ns.a},function(_J4PQ7VWX_ns){C=_J4PQ7VWX_ns.d;c=_J4PQ7VWX_ns.a;d=_J4PQ7VWX_ns.b;i=_J4PQ7VWX_ns.c;m=_J4PQ7VWX_ns.e;p=_J4PQ7VWX_ns.g;u=_J4PQ7VWX_ns.f},function(_3RLSZQX3_ns){l=_3RLSZQX3_ns.c;n=_3RLSZQX3_ns.b},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(_WKMTWH4D_ns){a=_WKMTWH4D_ns.a},function(_53KZA6TG_ns){s=_53KZA6TG_ns.d}],execute:function(){e=s(a());B=`import { streamText } from "ai"
+
+export async function POST(request: Request) {
+  const { messages } = await request.json()
+
+  const result = streamText({
+    model: "anthropic/claude-sonnet-4.5",
+    messages,
+  })
+
+  return result.toUIMessageStreamResponse()
+}`}}});

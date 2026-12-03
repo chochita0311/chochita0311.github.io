@@ -9,9 +9,12 @@ const rawIconOwners = new Set([
   "archive/index.html",
   "archive/note/index.html",
   "archive/design/index.html",
+  "archive/design/elements/index.html",
 ]);
 
 function walk(targetPath) {
+  // Imported examples can demonstrate their own icon systems. Check the site's catalog shell.
+  if (targetPath === "archive/design/elements") return [targetPath + "/index.html"];
   const absolutePath = path.join(repoRoot, targetPath);
   const stats = statSync(absolutePath);
 

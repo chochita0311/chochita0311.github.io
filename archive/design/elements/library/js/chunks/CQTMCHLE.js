@@ -1,0 +1,1 @@
+System.register(["./6BOANUBE.js","./UPJJRUBC.js","./53KZA6TG.js"],function(_export,_context){"use strict";var e,o,r,s,t;function f(){return(0,s.useEffect)(()=>r(),[]),e}_export("a",f);return{setters:[function(_6BOANUBE_ns){e=_6BOANUBE_ns.j;r=_6BOANUBE_ns.n},function(_UPJJRUBC_ns){o=_UPJJRUBC_ns.a},function(_53KZA6TG_ns){t=_53KZA6TG_ns.d}],execute:function(){s=t(o(),1)}}});

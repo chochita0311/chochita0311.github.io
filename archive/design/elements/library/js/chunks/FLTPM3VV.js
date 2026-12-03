@@ -1,0 +1,1 @@
+System.register([],function(_export,_context){"use strict";var u;function o(){for(var t,n=0,r="",e=arguments.length;n<e;n++)(t=arguments[n])&&typeof t=="string"&&(r+=(r&&" ")+t);return r}_export({a:o,b:void 0});return{setters:[],execute:function(){_export("b",u=o)}}});

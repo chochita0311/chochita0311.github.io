@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pinned scene · Form Archive</title>
+<style>
+* { box-sizing: border-box; }
+:root {
+  color-scheme: light;
+  --paper: #f1f0eb;
+  --ink: #202120;
+  --muted: #5d605a;
+  --line: #bbbdb4;
+  font: 16px/1.45 "Helvetica Neue", "Apple SD Gothic Neo", system-ui, sans-serif;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 20px;
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+  background: var(--paper);
+}
+button, input, select { font: inherit; color: inherit; }
+button, select { cursor: pointer; }
+button, select, .chip {
+  background: transparent;
+  border: 1px solid currentColor;
+  border-radius: 5px;
+  padding: 5px 10px;
+  font-size: .84rem;
+}
+button:disabled { opacity: .55; cursor: default; }
+button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focus-visible, summary:focus-visible {
+  outline: 3px solid #3563ed;
+  outline-offset: 3px;
+}
+select { background: var(--paper); }
+label { font-size: .84rem; }
+input[type=range] { max-width: 100%; accent-color: currentColor; }
+.study { width: min(100%, 420px); display: grid; justify-items: center; gap: 18px; }
+.controls { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; }
+.controls label { display: inline-flex; align-items: center; gap: 5px; }
+output, .mono { font: .78rem/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; }
+output { overflow-wrap: anywhere; text-align: center; }
+[hidden] { display: none !important; }
+@media (max-width: 350px) { body { padding: 12px; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+
+@media (max-height:240px) {
+  body {padding:9px 12px}
+  .study {gap:10px}
+  .controls {gap:5px}
+}
+</style>
+</head>
+<body>
+<style>
+  :root { --paper: #dbdfed; --ink: #353953; }
+  .viewport { height: 112px; width: min(100%, 290px); overflow-y: auto; border-radius: 5px; }
+  .track { height: 340px; background: #eef0f6; }
+  .pin { height: 112px; position: sticky; top: 0; overflow: hidden; background: #c7cfde; isolation: isolate; display: grid; place-items: center; }
+  .layer { width: 85px; height: 85px; border-radius: 50%; background: #eec086; position: absolute; left: 10%; top: 24px; z-index: -1; }
+  .pin strong { font: italic 31px Georgia, serif; }
+  .controls input { width: 95px; }
+  @media(max-height:240px){.viewport,.pin{height:clamp(68px,55vh,104px)}}
+</style>
+<div class="study"><div class="viewport" tabindex="0" data-part="viewport" aria-label="Scroll the pinned scene"><div class="track"><div class="pin" data-part="pin"><i class="layer" data-part="layer"></i><strong>Horizon</strong></div></div></div>
+  <div class="controls"><label>Scroll <input type="range" min="0" max="100" value="0"></label><select data-preset="" aria-label="Direction"><option value="depth">Parallax</option><option value="across">Horizontal</option></select></div></div>
+<script>
+  const viewport = document.querySelector(".viewport"), range = document.querySelector("input"), select = document.querySelector("select");
+  const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  function update() {
+    const p = viewport.scrollTop / (viewport.scrollHeight - viewport.clientHeight);
+    range.value = Math.round(p * 100);
+    const layer = document.querySelector(".layer"), title = document.querySelector(".pin strong");
+    const across = select.value === "across";
+    layer.style.transform = motion.matches ? "none" : "translate(" + (across ? 120*p : 0) + "px," + (across ? 0 : -32*p) + "px)";
+    title.style.transform = motion.matches ? "none" : "translateX(" + (across ? 55 : 18)*p + "px)";
+    title.textContent = p < .5 ? "Horizon" : "Afterglow";
+  }
+  range.oninput = () => { viewport.scrollTop = Number(range.value)/100 * (viewport.scrollHeight - viewport.clientHeight); };
+  viewport.onscroll = update; select.onchange = update; motion.addEventListener("change", update);
+</script>
+
+<script>
+// Both a shared standalone URL and the inspector can restore the same example state.
+(() => {
+  let pendingObserver;
+  function restore(mode, role) {
+    pendingObserver?.disconnect();
+    if (typeof mode !== "string" || !mode) return;
+    function apply() {
+      const select = document.querySelector("select[data-preset]");
+      const buttons = document.querySelectorAll("button[data-mode]");
+      if (!select && !buttons.length) return false;
+      pendingObserver?.disconnect();
+      if (select) {
+        if (![...select.options].some(option => option.value === mode)) return true;
+        select.value = mode;
+        select.dispatchEvent(new Event("input",{bubbles:true}));
+        select.dispatchEvent(new Event("change",{bubbles:true}));
+      } else {
+        const button = [...buttons].find(node => node.dataset.mode === mode);
+        if (!button) return true;
+        button.click();
+      }
+      const roleSelect = document.querySelector("select[data-part=role]");
+      if (role && roleSelect && [...roleSelect.options].some(option => option.value === role)) {
+        roleSelect.value = role;
+        roleSelect.dispatchEvent(new Event("change",{bubbles:true}));
+      }
+      const opener = document.querySelector("[data-preset-open]");
+      if (opener) requestAnimationFrame(() => opener.click());
+      return true;
+    }
+    if (!apply()) {
+      // A bundled React example may mount just after the containing document becomes ready.
+      pendingObserver = new MutationObserver(apply);
+      pendingObserver.observe(document.body,{childList:true,subtree:true});
+    }
+  }
+  window.formArchivePreset = restore;
+  const state = new URLSearchParams(location.hash.slice(1));
+  restore(state.get("mode"),state.get("role"));
+})();
+
+</script>
+</body>
+</html>

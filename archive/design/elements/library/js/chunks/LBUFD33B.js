@@ -1,0 +1,1 @@
+System.register([],function(_export,_context){"use strict";function c(n){return Math.max(2,Math.ceil(n/1e3*60)+1)}function i(n,r){let o=c(n),e=[];for(let t=0;t<o;t++){let a=r(t/(o-1)*n);e.push(String(Math.round(a*1e4)/1e4))}return`linear(${e.join(", ")})`}_export({a:c,b:i});return{setters:[],execute:function(){}}});

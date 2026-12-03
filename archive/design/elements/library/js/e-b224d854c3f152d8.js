@@ -1,0 +1,1 @@
+System.register(["./chunks/WKMTWH4D.js","./chunks/53KZA6TG.js"],function(_export,_context){"use strict";var e,l,o;function r(){return(0,l.jsx)("div",{className:"text-lg font-semibold",children:"Are you absolutely sure?"})}_export("TypographyLarge",r);return{setters:[function(_WKMTWH4D_ns){o=_WKMTWH4D_ns.a},function(_53KZA6TG_ns){e=_53KZA6TG_ns.d}],execute:function(){l=e(o())}}});

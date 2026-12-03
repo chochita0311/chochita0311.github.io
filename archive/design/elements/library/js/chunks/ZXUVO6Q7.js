@@ -1,0 +1,1 @@
+System.register(["./KBZVPFQ4.js"],function(_export,_context){"use strict";var o,r,t;function u(s){let e=o(),n=s.subscribe(p=>{e.value=p});return r()&&t(n),e}_export("a",u);return{setters:[function(_KBZVPFQ4_ns){o=_KBZVPFQ4_ns.e;r=_KBZVPFQ4_ns.b;t=_KBZVPFQ4_ns.c}],execute:function(){}}});

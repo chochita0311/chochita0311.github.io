@@ -1,0 +1,1 @@
+System.register([],function(_export,_context){"use strict";var o,r;function e(t){return t.closest(`[${o}]`)}function n(t){return t.hasAttribute(o)}function s(t){return t.querySelector(`[${o}]`)!=null}_export({a:void 0,b:e,c:n,d:s});return{setters:[],execute:function(){o="data-astryx-layer-root";_export("a",r={[o]:""})}}});

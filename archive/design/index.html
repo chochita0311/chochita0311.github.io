@@ -4,195 +4,174 @@
   <head>
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-    <title>Design | Chochita Archive</title>
-    <meta content="Browse design specimens in the Chochita archive." name="description" />
-    <meta content="Design | Chochita Archive" property="og:title" />
-    <meta content="Browse design specimens in the Chochita archive." property="og:description" />
+    <title>Design | Chocheetah</title>
+    <meta content="Browse design specimens in the Chocheetah archive." name="description" />
+    <meta content="Design | Chocheetah" property="og:title" />
+    <meta content="Browse design specimens in the Chocheetah archive." property="og:description" />
     <meta content="website" property="og:type" />
     <meta content="https://chochita0311.github.io/archive/design/" property="og:url" />
     <meta content="https://chochita0311.github.io/assets/og-cheetah.jpg" property="og:image" />
     <meta content="summary_large_image" name="twitter:card" />
-    <meta content="Design | Chochita Archive" name="twitter:title" />
-    <meta content="Browse design specimens in the Chochita archive." name="twitter:description" />
+    <meta content="Design | Chocheetah" name="twitter:title" />
+    <meta content="Browse design specimens in the Chocheetah archive." name="twitter:description" />
     <meta content="https://chochita0311.github.io/assets/og-cheetah.jpg" name="twitter:image" />
     <link href="https://chochita0311.github.io/archive/design/" rel="canonical" />
     <link href="/assets/favicon.svg" rel="icon" type="image/svg+xml" />
-    <script src="/assets/js/shell/bootstrap.js"></script>
-    <link href="https://fonts.googleapis.com" rel="preconnect" />
-    <link crossorigin href="https://fonts.gstatic.com" rel="preconnect" />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Noto+Sans+KR:wght@400;500;600;700;800&amp;display=swap"
-      rel="stylesheet"
-    />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
-      rel="stylesheet"
-    />
-    <link href="/assets/css/app.css" rel="stylesheet" />
-    <link href="/assets/css/design/collection-browser.css" rel="stylesheet" />
+    <meta name="color-scheme" content="light dark" />
+    <script src="/assets/js/shell/bootstrap.js?v=reading-3"></script>
+    <link href="/assets/css/app.css?v=editions-2" rel="stylesheet" />
+    <link href="/archive/design/elements/workspace.css?v=reading-3" rel="stylesheet" />
+    <link href="/assets/css/design/elements.css?v=editions-1" rel="stylesheet" />
   </head>
   <body class="design-page">
-    <nav class="topbar no-line-rule">
-      <div class="topbar__start">
-        <a class="brand-title" href="/archive/">조치타의 잡동사니</a>
-        <div class="topbar__nav" aria-label="Primary">
-          <div class="nav-dropdown" id="topbar-categories">
-            <button
-              aria-expanded="false"
-              aria-haspopup="true"
-              class="nav-link nav-dropdown__trigger"
-              data-notes-route="/archive/note/"
-              id="topbar-categories-trigger"
-              type="button"
+    <a href="#content" class="skip skip-link">Skip to content</a>
+    <nav class="topbar" aria-label="Primary">
+      <a class="brand-title" href="/" aria-label="Chocheetah home"
+        ><img src="/assets/favicon.svg" alt="" width="25" height="25" /><span
+          >Chocheetah<span class="brand-dot">.</span></span
+        ></a
+      >
+      <div class="topbar__nav">
+        <div class="nav-dropdown" id="topbar-categories">
+          <a
+            class="nav-link"
+            id="topbar-categories-trigger"
+            data-notes-route="/archive/note/"
+            href="/archive/note/"
+            >Notes</a
+          >
+          <button
+            class="nav-dropdown__trigger"
+            id="topbar-collections-toggle"
+            aria-controls="topbar-categories-panel"
+            aria-expanded="false"
+            aria-label="Browse note collections"
+            type="button"
+          >
+            <span aria-hidden="true" class="icon icon--material material-symbols-outlined"
+              >expand_more</span
             >
-              Notes
-              <span
-                aria-hidden="true"
-                class="icon icon--material material-symbols-outlined nav-link__icon"
-                >expand_more</span
-              >
-            </button>
-            <div
-              class="nav-dropdown__panel nav-dropdown__panel--level-1"
-              id="topbar-categories-panel"
-            >
-              <div class="nav-menu nav-menu--loading">
-                <span class="nav-menu__empty">Loading notes...</span>
-              </div>
-            </div>
-          </div>
-          <a class="nav-link" href="#">Projects</a>
-          <a class="nav-link" data-design-route href="/archive/design/">Design</a>
-          <a class="nav-link" href="#">Game</a>
-          <a class="nav-link" href="#">About</a>
+          </button>
+          <div id="topbar-categories-panel" class="nav-dropdown__panel" hidden></div>
         </div>
+        <a class="nav-link" data-design-route href="/archive/design/" aria-current="page">Design</a>
       </div>
-      <div class="topbar__end topbar__end--reserved" aria-hidden="true">
-        <label class="search-field search-field--topbar">
-          <input
-            class="search-field__input"
-            disabled
-            placeholder="Search archive..."
-            tabindex="-1"
-            type="text"
-          />
+      <div class="topbar__end">
+        <button
+          class="icon-button library-trigger"
+          type="button"
+          aria-haspopup="dialog"
+          aria-controls="library-dialog"
+          aria-label="Open library"
+        >
+          <span aria-hidden="true" class="icon icon--material material-symbols-outlined"
+            >left_panel_open</span
+          >
+        </button>
+
+        <button
+          class="icon-button mobile-search"
+          type="button"
+          aria-controls="shell-search"
+          aria-expanded="false"
+          aria-label="Search collection"
+        >
+          <span aria-hidden="true" class="icon icon--material material-symbols-outlined"
+            >search</span
+          >
+        </button>
+        <form class="search-field search-field--topbar" id="shell-search" role="search">
           <span
             aria-hidden="true"
             class="icon icon--material material-symbols-outlined search-field__icon"
             >search</span
-          >
-        </label>
-      </div>
-    </nav>
-    <main class="design-main design-main--collection-browser">
-      <div class="design-collection-shell" data-design-archive data-design-collection-browser>
-        <aside class="left-panel" aria-label="Design collections">
-          <div class="eyebrow" data-design-archive-eyebrow>Design Archive</div>
-          <h1 data-design-collection-title>Andromeda<br />Archive</h1>
-          <p data-design-collection-summary>
-            디자인 실험들을 별자리 노드처럼 배치한 탐색형 아카이브입니다. 드래그로 이동하고, 휠로
-            확대해서 각 specimen을 관측하세요.
-          </p>
-          <nav
-            class="collection-list"
-            data-design-collection-list
-            aria-label="Design archive collections"
-          ></nav>
-          <div class="stats" data-design-collection-stats aria-hidden="true">
-            <div class="stat"><strong>16</strong><span>Specimens</span></div>
-            <div class="stat"><strong>16</strong><span>Primary nodes</span></div>
-            <div class="stat"><strong>∞</strong><span>Paths</span></div>
-          </div>
-          <div class="panel-actions">
-            <button class="panel-btn" id="tourBtn" type="button">Focus selected →</button>
-            <button class="panel-btn" id="resetBtn2" type="button">Reset map</button>
-            <button class="panel-btn" id="uploadBgBtn" type="button">배경 교체</button>
-            <input class="sr-only" id="bgFile" type="file" accept="image/*" />
-          </div>
-          <div class="gesture-hint" aria-hidden="true">
-            <svg class="gesture-icon" viewBox="0 0 48 48" fill="none">
-              <path
-                d="M13 19c-3 3-3 7 0 10m22-10c3 3 3 7 0 10"
-                stroke="currentColor"
-                stroke-width="1.7"
-                stroke-linecap="round"
-              />
-              <path
-                d="M18 14l-5 5 5 5m12-10 5 5-5 5"
-                stroke="currentColor"
-                stroke-width="1.7"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-              <path
-                d="M23 18v14m0 0 5-5m-5 5-5-5"
-                stroke="currentColor"
-                stroke-width="1.7"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-            </svg>
-            <em>Drag to pan</em>
-            <em>Scroll to zoom</em>
-          </div>
-        </aside>
-
-        <aside class="selected-panel" id="selectedPanel" aria-live="polite">
-          <small>Selected specimen</small>
-          <h2 id="selectedTitle">Ambient Interface Matrix 01</h2>
-          <p id="selectedDesc">
-            노드 위 카드에 마우스를 올리면 이 영역과 별자리 선이 함께 갱신됩니다. 클릭하면 선택
-            상태로 고정됩니다.
-          </p>
-          <span class="selected-node-name" id="selectedNode">Mirach · Node 01</span>
-        </aside>
-
-        <section class="viewport" id="viewport" aria-label="Zoomable constellation archive canvas">
-          <section class="world" id="world" aria-label="Andromeda constellation archive map">
-            <div class="world-bg" id="worldBg" aria-hidden="true"></div>
-            <svg
-              class="constellation-svg"
-              id="constellationSvg"
-              viewBox="0 0 3000 1800"
-              aria-hidden="true"
-            ></svg>
-            <div id="nodesLayer"></div>
-            <div id="cardsLayer"></div>
-          </section>
-        </section>
-
-        <div class="compass" aria-hidden="true">
-          <svg viewBox="0 0 32 32" fill="none">
-            <path d="M16 2 22.5 29 16 24.5 9.5 29 16 2Z" fill="currentColor" opacity="0.9" />
-            <path d="M16 2v22.5" stroke="#fff" stroke-width="1.1" opacity="0.45" />
-          </svg>
-        </div>
-
-        <div class="controls" aria-label="Map controls">
-          <button class="control-btn" id="zoomInBtn" type="button" aria-label="Zoom in">+</button>
-          <button class="control-btn" id="zoomOutBtn" type="button" aria-label="Zoom out">−</button>
+          ><input
+            id="search"
+            autocomplete="off"
+            class="search-field__input"
+            type="search"
+            placeholder="Search collection"
+            aria-label="Search collection"
+          /><kbd aria-hidden="true">/</kbd>
+        </form>
+        <div class="appearance" role="group" aria-label="Appearance">
           <button
-            class="control-btn"
-            id="resetBtn"
+            data-appearance="light"
             type="button"
-            aria-label="Reset map"
-            style="font-size: 20px"
+            aria-pressed="false"
+            aria-label="Light mode"
+            title="Light mode"
           >
-            ⌖
+            <span aria-hidden="true" class="icon icon--material material-symbols-outlined"
+              >light_mode</span
+            >
+          </button>
+          <button
+            data-appearance="dark"
+            type="button"
+            aria-pressed="false"
+            aria-label="Dark mode"
+            title="Dark mode"
+          >
+            <span aria-hidden="true" class="icon icon--material material-symbols-outlined"
+              >dark_mode</span
+            >
           </button>
         </div>
-
-        <div class="zoom-readout" id="zoomReadout">ZOOM 100%</div>
-
-        <div class="cursor-tip" id="cursorTip">click to lock focus</div>
       </div>
-    </main>
-    <script defer src="/assets/js/shared/icons.js"></script>
-    <script defer src="/assets/js/archive/route.js"></script>
-    <script defer src="/assets/js/shell/sidebar.js"></script>
-    <script defer src="/assets/js/shell/topbar.js"></script>
-    <script defer src="/assets/js/shell/handoff.js"></script>
-    <script defer src="/assets/js/design/collection-browser.js"></script>
-    <script defer src="/assets/js/design/archive-controller.js"></script>
+    </nav>
+    <dialog class="library-drawer" id="library-dialog" aria-labelledby="library-title">
+      <header class="drawer-head">
+        <h2 id="library-title">Library</h2>
+        <button class="icon-button" type="button" data-close-library aria-label="Close library">
+          <span aria-hidden="true" class="icon icon--material material-symbols-outlined"
+            >close</span
+          >
+        </button>
+      </header>
+      <nav class="drawer-routes" aria-label="Sections">
+        <a href="/archive/note/">Notes</a><a href="/archive/design/">Design</a>
+      </nav>
+
+      <details class="drawer-notes">
+        <summary>Note collections</summary>
+        <nav data-mobile-note-menu aria-label="Note collections"></nav>
+      </details>
+    </dialog>
+    <aside class="sidebar design-rail" data-library-panel aria-label="Design library">
+      <div class="design-directory">
+        <nav id="directory" aria-label="Browse the design library"></nav>
+        <span class="directory-marker" aria-hidden="true" hidden></span>
+      </div>
+    </aside>
+    <div class="archive-main design-main">
+      <div class="design-workspace">
+        <nav id="crumb" class="breadcrumbs" aria-label="Breadcrumb"></nav>
+        <main id="content" tabindex="-1"></main>
+      </div>
+    </div>
+    <div id="notice" class="notice" role="status"></div>
+    <noscript>Enable JavaScript to search and try the collection.</noscript>
+    <script defer src="/assets/js/shared/icons.js?v=reading-3"></script>
+    <script defer src="/assets/js/archive/route.js?v=reading-3"></script>
+    <script defer src="/assets/js/shell/sidebar.js?v=reading-3"></script>
+    <script defer src="/assets/js/shell/topbar.js?v=reading-3"></script>
+    <script defer src="/assets/js/shell/library.js?v=reading-3"></script>
+    <script defer src="/assets/js/shell/handoff.js?v=reading-3"></script>
+    <script defer src="/archive/design/elements/library/index.js?v=library-2"></script>
+    <script defer src="/archive/design/elements/library/studies.js?v=library-2"></script>
+    <script defer src="/archive/design/elements/library/gallery.js?v=library-2"></script>
+    <script defer src="/archive/design/elements/library/topics.js?v=library-2"></script>
+    <script defer src="/archive/design/elements/library/block-studies.js?v=library-2"></script>
+    <script defer src="/archive/design/elements/library/readings.js?v=library-2"></script>
+    <script defer src="/archive/design/elements/library/examples.js?v=library-2"></script>
+    <script defer src="/archive/design/elements/library/catalog.js?v=editions-1"></script>
+    <script defer src="/archive/design/elements/catalog.js?v=library-2"></script>
+    <script defer src="/archive/design/elements/inspect.js?v=library-2"></script>
+    <script defer src="/archive/design/elements/pickers.js?v=library-2"></script>
+    <script defer src="/archive/design/elements/preview-editor.js?v=library-2"></script>
+    <script defer src="/archive/design/elements/palette-tools.js?v=library-2"></script>
+    <script defer src="/assets/js/design/archive-controller.js?v=reading-3"></script>
+    <script defer src="/archive/design/elements/app.js?v=editions-1"></script>
   </body>
 </html>

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en" id="thumbnail">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drag · Form Archive study</title>
+<style>
+* { box-sizing: border-box; }
+:root {
+  color-scheme: light dark;
+  --ground: light-dark(#f7f7f5, #191a19);
+  --paper: light-dark(#fff, #242624);
+  --ink: light-dark(#202320, #f1f2ec);
+  --muted: light-dark(#575e56, #b6bcb3);
+  --rule: light-dark(#d5d9d1, #444943);
+  --accent: light-dark(#326049, #a4d5ad);
+  font: 15px/1.45 system-ui, sans-serif;
+}
+body { margin: 0; padding: 16px; min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; background: var(--ground); color: var(--ink); }
+main { width: min(100%, 24rem); }
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+
+body {background:#0a1211;color:#f5faf8;color-scheme:dark}
+main {--tint:#a4f1ce;--surface:#15201e;--border:#374340;--accent:var(--tint);min-height:10rem;width:min(100%,24rem);display:grid;align-content:center;justify-items:center;position:relative}
+main[data-pattern^="radix-"] {--tint:#ff398b}
+button,select,input {font:inherit}
+button,select {background:var(--surface);color:inherit;border:1px solid var(--border);border-radius:6px;padding:.48rem .8rem}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,[tabindex]:focus-visible {outline:2px solid var(--tint);outline-offset:3px}
+button:active {translate:0 1px}
+.primary {background:var(--tint);border-color:transparent;color:#111b17;font-weight:600}
+[hidden] {display:none!important}
+@keyframes appear {from{opacity:0;transform:translateY(4px) scale(.98)}to{opacity:1;transform:none}}
+
+
+  main {height:12rem;justify-content:stretch;align-content:stretch;touch-action:none;overflow:hidden}
+  button {position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px;border:0;border-radius:3px;background:#ffdb26;cursor:grab;touch-action:none}
+  button:active {cursor:grabbing;translate:none}
+</style>
+</head>
+<body>
+<main data-pattern="drag"><button aria-label="Drag the square or use the arrow keys"></button></main>
+<script>
+  const box=document.querySelector("button"),stage=document.querySelector("main");
+  let x=0,y=0,start;
+  function move(nx,ny){
+    const dx=(stage.clientWidth-box.offsetWidth)/2,dy=(stage.clientHeight-box.offsetHeight)/2;
+    x=Math.max(-dx,Math.min(dx,nx));y=Math.max(-dy,Math.min(dy,ny));box.style.transform="translate("+x+"px,"+y+"px)";
+  }
+  box.onpointerdown=e=>{start={x:e.clientX-x,y:e.clientY-y};box.setPointerCapture(e.pointerId);};
+  box.onpointermove=e=>{if(start)move(e.clientX-start.x,e.clientY-start.y);};
+  box.onlostpointercapture=()=>{start=null;};
+  box.onkeydown=e=>{const keys={ArrowLeft:[-10,0],ArrowRight:[10,0],ArrowUp:[0,-10],ArrowDown:[0,10]};if(keys[e.key]){e.preventDefault();move(x+keys[e.key][0],y+keys[e.key][1]);}};
+</script>
+<script>
+
+if (window.parent !== window) {
+  window.addEventListener("message", event => {
+    if (event.source === window.parent && event.data?.type === "form-archive:appearance") {
+      document.documentElement.style.colorScheme = event.data.dark ? "dark" : "light";
+    }
+  });
+  if (!location.hash) {
+    const content = document.querySelector("main");
+    new ResizeObserver(() => {
+      const style = getComputedStyle(document.body);
+      const height = content.getBoundingClientRect().height + parseFloat(style.paddingTop) + parseFloat(style.paddingBottom);
+      window.parent.postMessage({type: "form-archive:study-height", height: Math.ceil(height)}, "*");
+    }).observe(content);
+  }
+}
+</script>
+</body>
+</html>

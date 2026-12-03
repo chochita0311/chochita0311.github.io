@@ -1,0 +1,1 @@
+System.register(["./2QS3JFBQ.js"],function(_export,_context){"use strict";var t;function o({href:n,onClick:r,isDisabled:l=!1}){let e=t();return n!=null&&!l?"link":r!=null?"button":e??"inert"}_export("a",o);return{setters:[function(_2QS3JFBQ_ns){t=_2QS3JFBQ_ns.b}],execute:function(){}}});

@@ -1,0 +1,1 @@
+System.register(["./SVDJEAMW.js"],function(_export,_context){"use strict";var e;function r(u){return e(u,"base-ui")}_export("a",r);return{setters:[function(_SVDJEAMW_ns){e=_SVDJEAMW_ns.a}],execute:function(){}}});

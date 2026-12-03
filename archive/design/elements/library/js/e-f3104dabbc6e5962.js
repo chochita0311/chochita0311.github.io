@@ -1,0 +1,12 @@
+System.register(["./chunks/AI6VJ4HT.js","./chunks/P7DQB4QV.js","./chunks/UBDTUCAI.js","./chunks/AYQ5PLZS.js","./chunks/QV3V2WNV.js","./chunks/ORBF3G5J.js","./chunks/EXUR7VA2.js","./chunks/LYZD4CT7.js","./chunks/TIGHY7XI.js","./chunks/HVZCLPS6.js","./chunks/2KD3KFFC.js","./chunks/APKML5W5.js","./chunks/3WSOMV4B.js","./chunks/2OCDPKIB.js","./chunks/SVDJEAMW.js","./chunks/ZZIDUU62.js","./chunks/WVX7QVQD.js","./chunks/3YKDBZW7.js","./chunks/H7KYWKVI.js","./chunks/M7K6X7JT.js","./chunks/REUWY3JK.js","./chunks/QTK3Y56A.js","./chunks/6V4KEXI4.js","./chunks/BDTCESIY.js","./chunks/LORAHBPU.js","./chunks/3T4YTMRJ.js","./chunks/WUSVD46I.js","./chunks/J7NQNS62.js","./chunks/JJRQSFQR.js","./chunks/UPJJRUBC.js","./chunks/WKMTWH4D.js","./chunks/53KZA6TG.js"],function(_export,_context){"use strict";var T,a,c,d,e,i,l,m,n,o,p,r,s,t;function b(){return(0,e.jsxs)(i,{className:"max-w-sm",children:[(0,e.jsxs)(r,{children:[(0,e.jsx)(o,{children:(0,e.jsx)(a,{})}),(0,e.jsx)(n,{children:"Ran pnpm install"})]}),(0,e.jsxs)(T,{defaultOpen:!0,children:[(0,e.jsx)(m,{children:(0,e.jsxs)(r,{status:"error",children:[(0,e.jsx)(o,{children:(0,e.jsx)(a,{})}),(0,e.jsx)(n,{children:"pnpm lint exited with code 1"})]})}),(0,e.jsx)(p,{children:(0,e.jsx)(s,{size:"sm",children:(0,e.jsx)(t,{wrap:!0,className:"max-h-64",children:d})})})]})]})}_export("TerminalError",b);return{setters:[function(_AI6VJ4HT_ns){T=_AI6VJ4HT_ns.f;i=_AI6VJ4HT_ns.a;m=_AI6VJ4HT_ns.g;n=_AI6VJ4HT_ns.d;o=_AI6VJ4HT_ns.c;p=_AI6VJ4HT_ns.h;r=_AI6VJ4HT_ns.b},function(){},function(){},function(_AYQ5PLZS_ns){s=_AYQ5PLZS_ns.a;t=_AYQ5PLZS_ns.f},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(){},function(_LORAHBPU_ns){a=_LORAHBPU_ns.sc},function(){},function(){},function(){},function(){},function(){},function(_WKMTWH4D_ns){l=_WKMTWH4D_ns.a},function(_53KZA6TG_ns){c=_53KZA6TG_ns.d}],execute:function(){e=c(l());d=`> acme-chat@0.1.0 lint
+> eslint .
+
+app/api/chat/route.ts
+  14:7  error  'model' is assigned a value but never used  no-unused-vars
+
+components/chat.tsx
+  42:5  error  React Hook useEffect has a missing dependency: 'messages'  react-hooks/exhaustive-deps
+
+✖ 2 problems (2 errors, 0 warnings)
+
+ ELIFECYCLE  Command failed with exit code 1.`}}});

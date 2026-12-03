@@ -1,0 +1,1 @@
+System.register(["./5SJ4GQMW.js"],function(_export,_context){"use strict";var n;function r(e){return n(e.defaultTagName??"div",e,e)}_export("a",r);return{setters:[function(_5SJ4GQMW_ns){n=_5SJ4GQMW_ns.j}],execute:function(){}}});

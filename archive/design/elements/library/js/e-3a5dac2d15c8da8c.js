@@ -1,0 +1,8 @@
+System.register(["./chunks/7FF4PY4K.js","./chunks/5Q7PMDU3.js","./chunks/KSEKAA3Y.js","./chunks/VEITZHSW.js","./chunks/FSOWYUPA.js","./chunks/BDTCESIY.js","./chunks/RGD7AIDW.js","./chunks/LORAHBPU.js","./chunks/3T4YTMRJ.js","./chunks/WUSVD46I.js","./chunks/QG3GXCI5.js","./chunks/JJRQSFQR.js","./chunks/UPJJRUBC.js","./chunks/WKMTWH4D.js","./chunks/53KZA6TG.js"],function(_export,_context){"use client";"use strict";var b,c,d,e,i,l,m,n,o,r,s,t,x;function u(){let C=l(b,"ansi");return(0,e.jsx)("div",{className:"w-full max-w-md",children:(0,e.jsxs)(m,{children:[(0,e.jsxs)(d,{children:[(0,e.jsxs)(c,{children:[(0,e.jsx)(s,{}),"Terminal"]}),(0,e.jsx)(r,{children:(0,e.jsx)(i,{value:b.replace(/\x1b\[[\d;]*m/g,"")})})]}),(0,e.jsx)(n,{wrap:!0,children:C.map((a,k)=>(0,e.jsx)(x,{children:a},k))})]})})}_export("CodeBlockAnsi",u);return{setters:[function(_7FF4PY4K_ns){l=_7FF4PY4K_ns.a},function(_5Q7PMDU3_ns){c=_5Q7PMDU3_ns.c;d=_5Q7PMDU3_ns.b;i=_5Q7PMDU3_ns.e;m=_5Q7PMDU3_ns.a;n=_5Q7PMDU3_ns.f;r=_5Q7PMDU3_ns.d;x=_5Q7PMDU3_ns.g},function(){},function(){},function(){},function(){},function(){},function(_LORAHBPU_ns){s=_LORAHBPU_ns.sc},function(){},function(){},function(){},function(){},function(){},function(_WKMTWH4D_ns){t=_WKMTWH4D_ns.a},function(_53KZA6TG_ns){o=_53KZA6TG_ns.d}],execute:function(){e=o(t());b=`$ pnpm test
+\x1b[32m✓\x1b[39m src/format.test.ts \x1b[2m(4 tests)\x1b[22m
+\x1b[32m✓\x1b[39m src/parse.test.ts \x1b[2m(7 tests)\x1b[22m
+\x1b[31m✗\x1b[39m src/stream.test.ts \x1b[2m(3 tests | 1 failed)\x1b[22m
+
+\x1b[31mAssertionError: expected 'hello' to be 'hello world'\x1b[39m
+
+Tests  \x1b[31m1 failed\x1b[39m | \x1b[32m13 passed\x1b[39m (14)`}}});

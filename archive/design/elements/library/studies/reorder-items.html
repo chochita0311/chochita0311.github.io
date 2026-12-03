@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en" id="thumbnail">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reorder items · Form Archive study</title>
+<style>
+* { box-sizing: border-box; }
+:root {
+  color-scheme: light dark;
+  --ground: light-dark(#f7f7f5, #191a19);
+  --paper: light-dark(#fff, #242624);
+  --ink: light-dark(#202320, #f1f2ec);
+  --muted: light-dark(#575e56, #b6bcb3);
+  --rule: light-dark(#d5d9d1, #444943);
+  --accent: light-dark(#326049, #a4d5ad);
+  font: 15px/1.45 system-ui, sans-serif;
+}
+body { margin: 0; padding: 16px; min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; background: var(--ground); color: var(--ink); }
+main { width: min(100%, 24rem); }
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+
+body {background:#0a1211;color:#f5faf8;color-scheme:dark}
+main {--tint:#a4f1ce;--surface:#15201e;--border:#374340;--accent:var(--tint);min-height:10rem;width:min(100%,24rem);display:grid;align-content:center;justify-items:center;position:relative}
+main[data-pattern^="radix-"] {--tint:#ff398b}
+button,select,input {font:inherit}
+button,select {background:var(--surface);color:inherit;border:1px solid var(--border);border-radius:6px;padding:.48rem .8rem}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,[tabindex]:focus-visible {outline:2px solid var(--tint);outline-offset:3px}
+button:active {translate:0 1px}
+.primary {background:var(--tint);border-color:transparent;color:#111b17;font-weight:600}
+[hidden] {display:none!important}
+@keyframes appear {from{opacity:0;transform:translateY(4px) scale(.98)}to{opacity:1;transform:none}}
+
+
+  .grid {display:grid;grid-template-columns:repeat(2,46px);gap:5px}
+  .grid button {border:0;height:46px;padding:0;touch-action:none;cursor:grab}
+  button[data-tile="1"]{background:#ff1688}button[data-tile="2"]{background:#c20df0}button[data-tile="3"]{background:#9d13ff}button[data-tile="4"]{background:#1468f1}
+</style>
+</head>
+<body>
+<main data-pattern="reorder-items"><div class="grid" role="group" aria-label="Reorder tiles by dragging or pressing the arrow keys"></div></main>
+<script>
+  const grid=document.querySelector(".grid");
+  let drag;
+  function relocate(tile,index){
+    const previous=[...grid.children],from=previous.indexOf(tile);index=Math.max(0,Math.min(index,previous.length-1));if(index===from)return;
+    const positions=new Map(previous.map(child=>[child,child.getBoundingClientRect()]));
+    grid.insertBefore(tile,from<index?previous[index].nextSibling:previous[index]);tile.focus({preventScroll:true});
+    if(!matchMedia("(prefers-reduced-motion: reduce)").matches)for(const child of previous){const before=positions.get(child),after=child.getBoundingClientRect();child.animate([{transform:"translate("+(before.x-after.x)+"px,"+(before.y-after.y)+"px)"},{transform:"none"}],{duration:220,easing:"ease-out"});}
+  }
+  for(let i=1;i<=4;i++){const tile=document.createElement("button");tile.dataset.tile=i;tile.setAttribute("aria-label","Tile "+i);grid.append(tile);
+    tile.onpointerdown=e=>{drag=tile;tile.setPointerCapture(e.pointerId);};
+    tile.onpointerup=e=>{const target=document.elementFromPoint(e.clientX,e.clientY)?.closest("[data-tile]");if(target&&drag===tile)relocate(tile,[...grid.children].indexOf(target));drag=null;};
+    tile.onpointercancel=()=>{drag=null;};
+    tile.onkeydown=e=>{const steps={ArrowRight:1,ArrowLeft:-1,ArrowUp:-2,ArrowDown:2};if(steps[e.key]){e.preventDefault();relocate(tile,[...grid.children].indexOf(tile)+steps[e.key]);}};
+  }
+</script>
+<script>
+
+if (window.parent !== window) {
+  window.addEventListener("message", event => {
+    if (event.source === window.parent && event.data?.type === "form-archive:appearance") {
+      document.documentElement.style.colorScheme = event.data.dark ? "dark" : "light";
+    }
+  });
+  if (!location.hash) {
+    const content = document.querySelector("main");
+    new ResizeObserver(() => {
+      const style = getComputedStyle(document.body);
+      const height = content.getBoundingClientRect().height + parseFloat(style.paddingTop) + parseFloat(style.paddingBottom);
+      window.parent.postMessage({type: "form-archive:study-height", height: Math.ceil(height)}, "*");
+    }).observe(content);
+  }
+}
+</script>
+</body>
+</html>

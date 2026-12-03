@@ -15,7 +15,7 @@
 
 ## Runtime History Note
 
-This passed run records the earlier orbital-card implementation, not the current constellation canvas. Later owner-directed changes are recorded in [Design Collection Session Summary](../design/design-collection-session-summary.md).
+This passed run records the May orbital-card implementation. The [October constellation record](../design/design-collection-session-summary.md) covers the later canvas. [Project Architecture](../../policies/project/architecture.md#design-collection-runtime) describes the current Design library.
 
 ## Goal
 
