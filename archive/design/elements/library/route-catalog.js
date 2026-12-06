@@ -56,9 +56,10 @@ const FACollection=(()=>{
     window.updateDesignDirectory('<div class="nav-group">'+mainLinks+'</div><div class="nav-group"><h2>Browse by category</h2>'+cats+moreNav+'</div><div class="nav-group nav-reference">'+fold("sources","Browse by source",providersList,section.startsWith("p-"))+nav("studio","Studio","#/studio",specimens.length)+nav("stories","Astryx Storybook","#/stories",stories)+nav("sources","Source notes","#/sources")+nav("links","Source coverage","#/links")+'</div>'+studioNav);
     directory.querySelector('[data-nav="'+CSS.escape(section)+'"]')?.setAttribute("aria-current","page");
     if(studioNav&&current.params.get("family")){directory.querySelector('[aria-current]')?.removeAttribute("aria-current");directory.querySelector('[data-family="'+CSS.escape(current.params.get("family"))+'"]')?.setAttribute("aria-current","page");}
+    if(caption===undefined)return;
     document.querySelector("#crumb").innerHTML='<a href="#/">Collection</a>'+icon("right")+'<span>'+esc(caption)+'</span>';
     searchPrompt("Search collection");
-    field.value=current.params.get("q")||"";
+    if(!field.hasAttribute("data-composing"))field.value=current.params.get("q")||"";
   }
   function loadingTile(r){return r.markup.replace(/id="([^"]+)"/g,(_m,id)=>'id="'+r.id+"-"+id+'"').replace(/url\(#([^)]+)\)/g,(_m,id)=>"url(#"+r.id+"-"+id+")");}
   const themeProviders=new Set(["shadcn","astryx","radix-themes","base-ui","loading","number-flow"]);
@@ -315,6 +316,7 @@ const FACollection=(()=>{
     const grouped=current.view==="browse" && FATopics.isIndex(current.id);
     const topic=grouped?FATopics.model(current.id,rows):null;
     const host=document.querySelector("#catalog-results");if(!host)return;
+    if(!(topic ? topic.rows : rows).length){host.innerHTML=window.designEmptyResults(current,esc,saved.size);return;}
     if(from==="motion" || (!from && current.id==="motion")){
       host.innerHTML=motionDirectory(rows,p.get("page"));
       return;
@@ -353,7 +355,7 @@ const FACollection=(()=>{
       content='<div class="'+layout+'">'+chunk.map(r=>namesOnly?(r.studio?'<div class="asset-card-info"><a href="#/s/'+r.id+'">'+esc(r.studio.name)+'</a>'+saveButton(r.studio)+'</div>':cardInfo(r)):r.studio?card(r.studio):tile(r)).join("")+'</div>';
     }
     const motion=components && chunk.some(r=>componentRef(r).preview)?'<button id="gallery-motion" type="button" aria-label="Animate component previews"></button>':"";
-    host.innerHTML=(topic?FATopics.path(current.id,topic):"")+'<div class="results-heading">'+count+'<div class="result-actions">'+motion+paginate(rows.length,page,limit,true)+'</div></div>'+content+(!rows.length?'<p class="empty">'+(isSaved&&!saved.size?"Save an element with its bookmark to find it here.":"No matching items.")+'</p>':"")+paginate(rows.length,page,limit);
+    host.innerHTML=(topic?FATopics.path(current.id,topic):"")+'<div class="results-heading">'+count+'<div class="result-actions">'+motion+paginate(rows.length,page,limit,true)+'</div></div>'+content+paginate(rows.length,page,limit);
     fillTiles();
     FAComponentGallery.observe();
   }
@@ -757,7 +759,6 @@ const FACollection=(()=>{
     let fileList=r.studyFile?[r.studyFile]:[...new Set([example?.displayFile,example?.previewFile,example?.file,...(example?.files||[]),...(imp?.files||[]),...(r.sourceFiles||[]),imp?.docs].filter(Boolean))];
     let sourceProvider=r.studyFile?"form-archive":p;
     const trail=assetTrail(group);
-    navigation(trail.section,r.title);
     const embed=Boolean(example && (example.module || p==="loading"));
     const preview=embed?previewUrl(p,example,r):"";
     const toolbar=FAExamples.toolbar(variants,variant,example,(v,item)=>exampleHref(id,v,item));
@@ -789,6 +790,7 @@ const FACollection=(()=>{
     else if(!imp){const sample=typedPreview(p,r,false);if(sample)visual='<div class="detail-art">'+sample+'</div>';}
     const sources=assetSources(p,r,imp,example,group);
     if(reading)for(const key of reading.used)delete sources.fields[key];
+    navigation(trail.section,r.title);
     document.getElementById("crumb").innerHTML=trail.links+icon("right")+'<span aria-current="page">'+esc(r.title)+'</span>';
     const commands=(imp?.install||[]).map(v=>typeof v==="string"&&!v.includes(" ")?"npx shadcn@latest add "+v:v).filter(v=>typeof v==="string");
     const chipValues=r.colors?.length?'<div class="value-list">'+r.colors.map(c=>'<button data-color="'+esc(c.value)+'"><i style="background:'+esc(c.value)+'"></i><span>'+esc(c.role)+'</span><code>'+esc(c.value)+'</code></button>').join("")+'</div>':"";
@@ -903,6 +905,7 @@ const FACollection=(()=>{
       (section?' / '+(group?'<a href="'+esc(storyHref(section))+'">'+esc(storySections[section]||section)+'</a>':esc(storySections[section]||section)):' / All states')+(group?' / '+esc(group.replaceAll("/"," / ")):"")+'</nav>':"";
     const count='<span class="collection-count" tabindex="-1" role="status">'+fmt(found.length)+(found.length===1?' state':' states')+'</span>';
     const host=document.getElementById("catalog-results");
+    if(!found.length){host.innerHTML=window.designEmptyResults(current,esc,saved.size);return;}
     if(!group && !q.length && !params.has("list") && !params.has("page") && found.length){
       const items=section?[...groups].sort(([a],[b])=>a.localeCompare(b,"en")):Object.keys(storySections).filter(key=>sections.has(key)).map(key=>[key,sections.get(key)]);
       const links=items.map(([key,n])=>'<a href="'+esc(section?storyHref(section,key):storyHref(key))+'"><strong>'+esc(section?key.replaceAll("/"," / "):storySections[key])+'</strong><small>'+fmt(n)+'</small>'+icon("right")+'</a>');
@@ -913,7 +916,7 @@ const FACollection=(()=>{
     const onPage=Map.groupBy(found.slice((p-1)*pageSize,p*pageSize),s=>s.title);
     const listing=[...onPage].map(([title,states])=>'<section class="story-states">'+(group?'':'<h2>'+esc(title.split("/").map((s,i)=>i?s:storySections[s.toLowerCase()]||s).join(" / "))+'</h2>')+
       states.map(s=>'<a href="'+esc(s.url)+'" target="_blank" rel="noopener">'+esc(s.name)+icon("external")+'</a>').join("")+'</section>').join("");
-    host.innerHTML=path+'<div class="index-line">'+count+paginate(found.length,p,pageSize,true)+'</div>'+listing+(found.length?'':'<p class="empty">No matching stories.</p>')+paginate(found.length,p);
+    host.innerHTML=path+'<div class="index-line">'+count+paginate(found.length,p,pageSize,true)+'</div>'+listing+paginate(found.length,p);
   }
   let pageAnimation;
   function turnPage(){

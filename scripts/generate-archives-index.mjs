@@ -221,7 +221,7 @@ function buildSearchIndex(notes) {
     tokenizer: {
       normalization: "NFKC lowercase",
       pattern: SEARCH_TOKEN_PATTERN.source,
-      partialMatch: false,
+      partialMatch: true,
       filters: {
         excludeNumericOnly: true,
         excludeSingleCharacter: true,

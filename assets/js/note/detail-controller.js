@@ -56,29 +56,192 @@ function prefersReducedMotion() {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
-async function writeClipboardText(text) {
-  if (navigator.clipboard?.writeText) {
-    await navigator.clipboard.writeText(text);
-    return;
+const readerCopy = (() => {
+  let selectingForCopy = false;
+
+  async function writeClipboardText(text) {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(text);
+      return;
+    }
+
+    const fallback = document.createElement("textarea");
+    fallback.value = text;
+    fallback.setAttribute("readonly", "");
+    fallback.style.position = "fixed";
+    fallback.style.top = "0";
+    fallback.style.left = "0";
+    fallback.style.opacity = "0";
+    const previousFocus = document.activeElement;
+    document.body.append(fallback);
+    selectingForCopy = true;
+    try {
+      fallback.select();
+      if (!document.execCommand("copy")) throw new Error("Copy unavailable");
+    } finally {
+      selectingForCopy = false;
+      fallback.remove();
+      previousFocus?.focus({ preventScroll: true });
+    }
   }
 
-  const fallback = document.createElement("textarea");
-  fallback.value = text;
-  fallback.setAttribute("readonly", "");
-  fallback.style.position = "fixed";
-  fallback.style.top = "0";
-  fallback.style.left = "0";
-  fallback.style.opacity = "0";
-  const previousFocus = document.activeElement;
-  document.body.append(fallback);
-  try {
-    fallback.select();
-    if (!document.execCommand("copy")) throw new Error("Copy unavailable");
-  } finally {
-    fallback.remove();
-    previousFocus?.focus({ preventScroll: true });
+  const tooltip = document.createElement("div");
+  tooltip.id = "note-copy-tooltip";
+  tooltip.setAttribute("role", "tooltip");
+  tooltip.hidden = true;
+  const status = document.getElementById("note-copy-status") || document.createElement("span");
+  status.id = "note-copy-status";
+  status.className = "sr-only";
+  status.setAttribute("role", "status");
+  status.setAttribute("aria-atomic", "true");
+  document.body.append(tooltip, status);
+  let session;
+
+  function placeTooltip(button, message) {
+    tooltip.textContent = message;
+    tooltip.hidden = false;
+    button.setAttribute("aria-describedby", tooltip.id);
+    const gap = 6;
+    const anchor = button.getBoundingClientRect();
+    const { width, height } = tooltip.getBoundingClientRect();
+    const centered = anchor.left + (anchor.width - width) / 2;
+    const rightLimit = document.documentElement.clientWidth - width - gap;
+    const below = anchor.bottom + gap;
+    const above = anchor.top - height - gap;
+    tooltip.style.left = Math.max(gap, Math.min(centered, rightLimit)) + "px";
+    tooltip.style.top =
+      (below + height + gap > window.innerHeight && above >= gap ? above : below) + "px";
   }
-}
+
+  function clear() {
+    session?.abort();
+    session = null;
+  }
+
+  function bind(getNoteText) {
+    clear();
+    session = new AbortController();
+    const { signal } = session;
+    const options = { signal };
+    let anchor, hoverTimer, lastAnnouncement;
+
+    function dismiss() {
+      clearTimeout(hoverTimer);
+      anchor?.removeAttribute("aria-describedby");
+      anchor = null;
+      tooltip.hidden = true;
+      tooltip.textContent = "";
+    }
+    function claim(button) {
+      if (anchor !== button) dismiss();
+      clearTimeout(hoverTimer);
+      anchor = button;
+    }
+    window.addEventListener("scroll", dismiss, { capture: true, passive: true, signal });
+    window.addEventListener("resize", dismiss, options);
+    document.addEventListener(
+      "keydown",
+      (event) => {
+        if (event.key === "Escape") dismiss();
+      },
+      options,
+    );
+    signal.addEventListener("abort", dismiss);
+
+    function bindButton(button, getText, subject) {
+      const label = button.getAttribute("aria-label");
+      const actionHint = button.classList.contains("code-copy") ? label : "";
+      const icon = button.querySelector(".icon");
+      button.removeAttribute("title");
+      let message,
+        expiry,
+        attempt = 0;
+
+      function renderTooltip() {
+        if (anchor !== button) return;
+        const text = message || (button.matches(":hover, :focus-visible") && actionHint);
+        if (text) placeTooltip(button, text);
+        else dismiss();
+      }
+      function reset() {
+        clearTimeout(expiry);
+        message = "";
+        delete button.dataset.copyState;
+        icon.textContent = ICONS.actions.copy;
+        button.setAttribute("aria-label", label);
+        if (lastAnnouncement === button) status.textContent = "";
+        renderTooltip();
+      }
+      button.addEventListener(
+        "pointerenter",
+        (event) => {
+          if (event.pointerType === "touch") return;
+          claim(button);
+          hoverTimer = setTimeout(renderTooltip, 100);
+        },
+        options,
+      );
+      button.addEventListener(
+        "pointerleave",
+        (event) => {
+          if (event.pointerType !== "touch" && anchor === button) dismiss();
+        },
+        options,
+      );
+      button.addEventListener(
+        "focus",
+        () => {
+          if (button.matches(":focus-visible")) {
+            claim(button);
+            renderTooltip();
+          }
+        },
+        options,
+      );
+      button.addEventListener(
+        "blur",
+        () => {
+          // Selecting the fallback textarea briefly moves focus away from the button.
+          if (anchor === button && !selectingForCopy) dismiss();
+        },
+        options,
+      );
+      button.addEventListener(
+        "click",
+        async () => {
+          claim(button);
+          const current = ++attempt;
+          let copied;
+          try {
+            await writeClipboardText(getText());
+            copied = true;
+          } catch {
+            copied = false;
+          }
+          if (signal.aborted || current !== attempt) return;
+          clearTimeout(expiry);
+          message = copied ? "Copied!" : "Copy failed. Select the text and copy it manually.";
+          const glyph = copied ? ICONS.actions.checked : ICONS.actions.copy;
+          if (icon.textContent !== glyph) icon.textContent = glyph;
+          button.dataset.copyState = copied ? "copied" : "error";
+          button.setAttribute("aria-label", copied ? subject + " copied" : label);
+          lastAnnouncement = button;
+          status.textContent = copied ? subject + " copied to clipboard." : message;
+          renderTooltip();
+          // The result has its own deadline even when its tooltip has been dismissed.
+          expiry = setTimeout(reset, copied ? 2000 : 5000);
+        },
+        options,
+      );
+      signal.addEventListener("abort", reset);
+    }
+    bindButton(document.querySelector('[data-note-action="copy"]'), getNoteText, "Note");
+    for (const button of document.querySelectorAll("#note-content .code-copy")) {
+      bindButton(button, () => button.closest("figure").querySelector("code").textContent, "Code");
+    }
+  }
+  return { bind, clear };
+})();
 
 const scrollableBlocks = new ResizeObserver((entries) => {
   for (const { target } of entries) {
@@ -105,25 +268,6 @@ function renderBody(html) {
     .querySelectorAll(".note-detail__code, .note-detail__table-wrap")
     .forEach((block) => scrollableBlocks.observe(block));
 }
-detailContent().addEventListener("click", async (event) => {
-  const button = event.target.closest(".code-copy");
-  if (!button || button.hasAttribute("data-copied")) return;
-  const block = button.closest("figure");
-  const label = block.querySelector("figcaption > span").textContent;
-  try {
-    await writeClipboardText(block.querySelector("code").textContent);
-    button.setAttribute("data-copied", "");
-    button.setAttribute("aria-label", "Copied " + label + " code");
-    button.querySelector(".icon").textContent = ICONS.actions.checked;
-    window.setTimeout(() => {
-      button.removeAttribute("data-copied");
-      button.setAttribute("aria-label", "Copy " + label + " code");
-      button.querySelector(".icon").textContent = ICONS.actions.copy;
-    }, 1500);
-  } catch {
-    button.setAttribute("aria-label", "Could not copy code");
-  }
-});
 
 function setArchiveMode(mode) {
   const showDetail = mode === "detail";
@@ -132,19 +276,16 @@ function setArchiveMode(mode) {
   archiveListView().hidden = showDetail;
   archiveDetailView().hidden = !showDetail;
   if (showDetail) document.querySelector(".all-notes")?.removeAttribute("aria-current");
+  else {
+    readerCopy.clear();
+    clearTimeout(referenceHoverTimer);
+  }
 }
 
 function renderListFooterPanel() {
   archiveFooter().hidden = false;
   detailNavMount().innerHTML = "";
   archiveFooterPanel().innerHTML = `
-<div class="archive-page-size" id="archive-page-size-root">
-<button aria-controls="archive-page-size-menu" aria-expanded="false" aria-haspopup="menu" aria-label="Archive page size" class="archive-page-size__trigger" id="archive-page-size-trigger" type="button">
-<span class="archive-page-size__current" id="archive-page-size-current">10</span> per page
-${renderIcon(ICONS.navigation.expand, { className: "archive-page-size__icon" })}
-</button>
-<div class="archive-page-size__menu" hidden role="menu" aria-label="Notes per page" id="archive-page-size-menu"></div>
-</div>
 <div class="archive-footer__pagination">
 <span class="archive-footer__page" id="archive-page-label"></span>
 <div class="pagination-controls">
@@ -192,7 +333,9 @@ ${nextMarkup}`;
 
 const outlineDesktop = matchMedia("(min-width:1190px)");
 const outlineDisclosure = document.querySelector(".outline-disclosure");
+let referenceHoverTimer;
 function renderReferences(references) {
+  clearTimeout(referenceHoverTimer);
   const mount = detailReferences();
   mount.replaceChildren();
   if (!references.length) {
@@ -219,7 +362,9 @@ function renderReferences(references) {
   const details = document.createElement("details");
   details.className = "reference-picker";
   const label = document.createElement("summary");
-  label.append(`${links.length} sources `);
+  const count = document.createElement("span");
+  count.textContent = `${links.length} sources`;
+  label.append(count);
   label.insertAdjacentHTML("beforeend", renderIcon(ICONS.navigation.expand));
   const list = document.createElement("ul");
   for (const link of links) {
@@ -229,10 +374,47 @@ function renderReferences(references) {
   }
   details.append(label, list);
   mount.append(details);
+  let preview = false;
+  const cancelHover = () => clearTimeout(referenceHoverTimer);
+  details.addEventListener("pointerenter", cancelHover);
+  label.addEventListener("pointerenter", (event) => {
+    if (event.pointerType === "touch" || !matchMedia("(any-hover: hover)").matches || details.open)
+      return;
+    cancelHover();
+    referenceHoverTimer = setTimeout(() => {
+      preview = true;
+      details.open = true;
+    }, 110);
+  });
+  details.addEventListener("pointerleave", () => {
+    cancelHover();
+    if (preview && !details.contains(document.activeElement))
+      referenceHoverTimer = setTimeout(() => {
+        details.open = false;
+      }, 200);
+  });
+  label.addEventListener("click", (event) => {
+    cancelHover();
+    // A pointer click keeps an already previewed list open. Keyboard activation
+    // and touch use the native disclosure toggle.
+    if (event.detail && preview && details.open) event.preventDefault();
+    preview = false;
+  });
+  details.addEventListener("focusin", cancelHover);
+  details.addEventListener("focusout", (event) => {
+    if (!details.contains(event.relatedTarget)) {
+      cancelHover();
+      details.open = false;
+    }
+  });
+  details.addEventListener("toggle", () => {
+    if (!details.open) preview = false;
+  });
 }
 function dismissReaderDisclosure(event) {
   const keyboard = event.type === "keydown";
   if (keyboard && event.key !== "Escape") return;
+  if (keyboard || !detailReferences().contains(event.target)) clearTimeout(referenceHoverTimer);
   for (const disclosure of [
     detailReferences().querySelector("details[open]"),
     !outlineDesktop.matches && outlineDisclosure.open && outlineDisclosure,
@@ -247,14 +429,27 @@ document.addEventListener("click", dismissReaderDisclosure);
 document.addEventListener("keydown", dismissReaderDisclosure);
 let outlineTargets = [];
 let outlineFrame = 0;
+let outlineJump = null;
 function markOutline() {
   outlineFrame = 0;
   if (archiveDetailView().hidden || !outlineTargets.length) return;
-  const top = document.querySelector(".topbar").offsetHeight + 24;
-  let current = outlineTargets[0];
-  for (const entry of outlineTargets) {
-    if (entry.heading.getBoundingClientRect().top > top) break;
-    current = entry;
+  if (outlineJump) {
+    if (Math.abs(window.scrollY - outlineJump.top) <= 1) outlineJump.arrived = true;
+    else if (outlineJump.arrived) outlineJump = null;
+  }
+  let current = outlineJump?.target;
+  if (!current) {
+    const atEnd =
+      window.scrollY > 0 &&
+      window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1;
+    const top = document.querySelector(".topbar").getBoundingClientRect().bottom + 24;
+    current = atEnd ? outlineTargets.at(-1) : outlineTargets[0];
+    if (!atEnd) {
+      for (const entry of outlineTargets) {
+        if (entry.heading.getBoundingClientRect().top > top) break;
+        current = entry;
+      }
+    }
   }
   for (const entry of outlineTargets) {
     if (entry === current) entry.button.setAttribute("aria-current", "location");
@@ -269,11 +464,20 @@ window.addEventListener(
   },
   { passive: true },
 );
+window.addEventListener("scrollend", () => {
+  // A reader can interrupt a smooth jump before its destination.
+  if (outlineJump && Math.abs(window.scrollY - outlineJump.top) > 1) {
+    outlineJump = null;
+    markOutline();
+  }
+});
 outlineDesktop.addEventListener("change", () => {
   outlineDisclosure.open = outlineDesktop.matches;
+  markOutline();
 });
 function renderOutline(items) {
   const { escapeHtml, summaryMarkup } = window.NoteDetailRenderer;
+  outlineJump = null;
   outlineDisclosure.open = outlineDesktop.matches;
   outlineDisclosure.hidden = items.length === 0;
   document.getElementById("outline-count").textContent = String(items.length);
@@ -293,9 +497,18 @@ function renderOutline(items) {
 }
 detailOutline().addEventListener("click", (event) => {
   const button = event.target.closest("[data-note-outline-target]");
-  const heading = button && document.getElementById(button.dataset.noteOutlineTarget);
-  if (!heading) return;
+  const target = outlineTargets.find((entry) => entry.button === button);
+  if (!target) return;
   if (!outlineDesktop.matches) outlineDisclosure.open = false;
+  const { heading } = target;
+  // Several headings can share the last reachable scroll position.
+  const start =
+    window.scrollY +
+    heading.getBoundingClientRect().top -
+    parseFloat(getComputedStyle(heading).scrollMarginTop);
+  const max = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+  outlineJump = { target, top: Math.max(0, Math.min(start, max)), arrived: false };
+  markOutline();
   heading.tabIndex = -1;
   heading.focus({ preventScroll: true });
   heading.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "start" });
@@ -335,35 +548,6 @@ function bindBreadcrumbs(onNavigate) {
     });
 }
 
-let copyResetTimer;
-function bindCopyAction(getText) {
-  const button = document.querySelector('[data-note-action="copy"]');
-  const icon = button.querySelector(".icon");
-  function reset() {
-    window.clearTimeout(copyResetTimer);
-    button.dataset.copyState = "idle";
-    button.setAttribute("aria-label", "Copy note body");
-    icon.textContent = ICONS.actions.copy;
-  }
-  reset();
-  button.onblur = button.onmouseleave = reset;
-  button.onclick = async function copy() {
-    reset();
-    try {
-      await writeClipboardText(getText());
-      if (button.onclick !== copy) return;
-      button.dataset.copyState = "copied";
-      button.setAttribute("aria-label", "Copied note body");
-      icon.textContent = ICONS.actions.checked;
-    } catch {
-      if (button.onclick !== copy) return;
-      button.setAttribute("aria-label", "Could not copy note body");
-    }
-    window.clearTimeout(copyResetTimer);
-    copyResetTimer = window.setTimeout(reset, 1500);
-  };
-}
-
 window.IndexNoteDetail = {
   renderBody,
   renderListFooterPanel,
@@ -373,7 +557,7 @@ window.IndexNoteDetail = {
   setArchiveMode,
   updateBreadcrumbs,
   bindBreadcrumbs,
-  bindCopyAction,
+  bindCopyAction: readerCopy.bind,
   elements: {
     detailTitle,
     detailSummary,

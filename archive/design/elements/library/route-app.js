@@ -113,7 +113,7 @@ function updateNav(section, family = "", caption = "") {
   document.querySelector("#crumb").innerHTML = crumbs.join(icon("right"));
   const placeholder = current.view === "sources" ? "Search sources" : current.view === "palettes" ? "Search palettes" : "Search elements";
   searchPrompt(placeholder);
-  field.value = ["","studio","saved","browse","sources","palettes"].includes(current.view) ? current.params.get("q") || "" : "";
+  if (!field.hasAttribute("data-composing")) field.value = ["","studio","saved","browse","sources","palettes"].includes(current.view) ? current.params.get("q") || "" : "";
 }
 function normalize(value) { return String(value).normalize("NFKC").toLocaleLowerCase().trim(); }
 function words(query) { return normalize(query).split(/\s+/).filter(Boolean); }
@@ -176,7 +176,7 @@ function renderPalettes() {
     const all = !scope && items.length > limit ? '<button type="button" class="scope-all" data-palette-source="' + id + '" aria-label="View all ' + items.length + ' ' + label + ' palettes">All ' + items.length + ' '+icon("arrow")+'</button>' : "";
     const source = id === "uupm" && scope ? '<a href="#/source/uupm-colors">Source data</a>' : "";
     return '<section class="palette-scope"><header><h2>' + label + '</h2><span>' + paletteNotes[id] + '</span>' + all + source + '</header><div class="palette-grid">' + items.slice(0,limit).map(paletteCard).join("") + '</div></section>';
-  }).join("") || '<div class="empty"><p>No palettes match your search.</p><button class="text-action" data-palette-reset>Show all palettes</button></div>';
+  }).join("") || window.designEmptyResults(current,esc,saved.size);
   document.querySelector("#more-palettes").hidden = !hasMore;
 }
 function setPaletteSource(id, showAll = false) {
@@ -225,11 +225,10 @@ function renderCards() {
   document.querySelector("#clear").hidden = !terms.length;
   document.querySelector("#display").innerHTML = viewButtons(isList);
   const palette = !isList && !isSaved && !terms.length && (!family || family === "color") ? paletteShelf() : "";
-  const empty = isSaved && !saved.size ? '<p>Save an element with its bookmark to find it here.</p><a class="link" href="#/">Browse all elements</a>' : '<p>No matching elements.</p><button class="text-action" data-reset>Clear filters</button>';
   const wanted = !isSaved && !family && terms.length ? allPalettes.filter(p => terms.every(term => normalize([p.name,p.ko,p.source,...(p.searchValues || p.colors)].join(" ")).includes(term))) : [];
   const matchingColors = wanted.length ? '<section class="shelf palettes"><div class="shelf-heading"><h2>Matching palettes</h2><a href="#/palettes?q=' + encodeURIComponent(query) + '">' + wanted.length + ' total ' + icon("arrow") + '</a></div><div class="palette-grid">' + wanted.slice(0,3).map(paletteCard).join("") + '</div></section>' : "";
   if (wanted.length) document.querySelector("#results-count").textContent = entries.length + " elements · " + wanted.length + " palettes";
-  host.innerHTML = entries.length || wanted.length ? palette + matchingColors + groups.join("") : '<div class="empty">' + empty + '</div>';
+  host.innerHTML = entries.length || wanted.length ? palette + matchingColors + groups.join("") : window.designEmptyResults(current,esc,saved.size);
 }
 function gallery() {
   const isSaved = current.view === "saved", family = current.params.get("family") || "";
@@ -336,7 +335,7 @@ function renderSourceList() {
   const listing=[...groups].map(([kind,records])=>'<section class="reference-group"><h2>'+esc(kind)+'</h2>'+records.map(s=>
     '<a class="source-row" href="#/source/'+esc(s.id)+'" aria-labelledby="note-'+esc(s.id)+'"><strong class="source-title" id="note-'+esc(s.id)+'">'+esc(s.name)+'</strong><span class="source-note">'+esc(s.note)+'</span>'+icon("right")+'</a>'
   ).join("")+'</section>').join("");
-  document.querySelector("#source-results").innerHTML=listing || '<div class="empty">No sources found.</div>';
+  document.querySelector("#source-results").innerHTML=listing || window.designEmptyResults(current,esc,saved.size);
   document.querySelector("#source-count").textContent=matches.length+(matches.length===1?" source":" sources");
 }
 function renderLinkRows() {
@@ -352,7 +351,7 @@ function renderLinkRows() {
   const groups=Map.groupBy(matches,row=>row.status);
   document.querySelector("#link-rows").innerHTML=[...groups].map(([name,rows])=>'<section class="coverage-group"><h2>'+esc(name)+'</h2><div>'+rows.toSorted((a,b)=>a.title.localeCompare(b.title,"en")).map(row=>
     '<details class="link-audit"'+(matches.length===1?' open':'')+'><summary><strong>'+esc(row.title)+'</strong>'+icon("right")+'</summary><div class="coverage-reading">'+row.scope.split("\n\n").map(paragraph=>'<p>'+esc(paragraph)+'</p>').join("")+resources("In the archive",row.local,false)+resources("Publisher links",row.refs,true)+'</div></details>'
-  ).join("")+'</div></section>').join("")||'<p class="empty">No links match your search.</p>';
+  ).join("")+'</div></section>').join("")||window.designEmptyResults(current,esc,saved.size);
 }
 function linkAudit() {
   FACollection.navigation("links","Source coverage");
@@ -525,7 +524,7 @@ document.addEventListener("click", async event => {
     } catch (error) { announce(error.message); }
   }
 });
-field.addEventListener("input", () => {
+window.bindDesignSearchInput(field, () => {
   if(current.view==="palettes" && current.id){navigate("#/palettes"+(field.value?"?"+new URLSearchParams({q:field.value}):""));field.focus();return;}
   if (["browse","stories","saved"].includes(current.view) || (!current.view && !current.params.has("family"))) {
     if (!current.view) {navigate("#/browse"+(field.value?"?q="+encodeURIComponent(field.value):""));field.focus();return;}
@@ -543,6 +542,7 @@ field.addEventListener("input", () => {
 });
 document.querySelector("#shell-search").onsubmit = event => {
   event.preventDefault();
+  if (field.hasAttribute("data-composing")) return;
   if (!["","studio","saved","browse","stories","sources","links","palettes"].includes(current.view)) navigate(FACollection.browse("",field.value?{q:field.value}:{}));
   else main.focus({preventScroll:true});
 };

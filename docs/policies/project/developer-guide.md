@@ -27,7 +27,7 @@ Follow the local run instructions in `README.md`.
 - Use the note metadata contract in `docs/policies/archive/note/note-data-contract.md` when adding or normalizing note frontmatter.
 - Use `docs/policies/archive/note/markdown-rendering.md` when changing supported Markdown body syntax or note authoring expectations.
 - Keep folders and filenames searchable and understandable.
-- Regenerate `assets/generated/archives-index.json` with `node scripts/generate-archives-index.mjs` after note or folder changes.
+- After note or folder changes, run `node scripts/generate-archives-index.mjs` to rebuild the browse and search indexes under `assets/generated/`.
 - Regenerate `sitemap.xml` with `node scripts/generate-sitemap.mjs` after note additions, moves, or note URL-shape changes, and only after the archive index is current.
 - Keep `robots.txt` pointing at the published sitemap URL.
 - Update the visible archive shell and owner docs when the category structure changes.

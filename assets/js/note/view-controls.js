@@ -92,12 +92,13 @@
       }
 
       const options = pageSizeOptionsForView(state.viewMode);
+      setPageSizeMenuOpen(false);
       current.textContent = String(state.pageSize);
       elements.pageSizeTrigger().setAttribute("aria-label", `Notes per page, ${state.pageSize}`);
       menu.innerHTML = options
         .map((value) => {
           const isSelected = value === state.pageSize;
-          return `<button class="archive-page-size__option${isSelected ? " archive-page-size__option--selected" : ""}" data-archive-page-size="${String(value)}" role="menuitemradio" aria-checked="${isSelected ? "true" : "false"}" type="button"><span>${String(value)}</span>${isSelected ? window.AppIcons.renderIcon(window.AppIcons.ICONS.actions.checked, { className: "archive-page-size__check" }) : ""}</button>`;
+          return `<button class="archive-page-size__option${isSelected ? " archive-page-size__option--selected" : ""}" data-archive-page-size="${String(value)}" role="menuitemradio" tabindex="-1" aria-checked="${isSelected ? "true" : "false"}" type="button"><span>${String(value)}</span>${isSelected ? window.AppIcons.renderIcon(window.AppIcons.ICONS.actions.checked, { className: "archive-page-size__check" }) : ""}</button>`;
         })
         .join("");
     }
@@ -115,9 +116,14 @@
       trigger.setAttribute("aria-expanded", isOpen ? "true" : "false");
       menu.hidden = !isOpen;
       if (isOpen) {
+        const bounds = root.getBoundingClientRect();
+        const below = document.documentElement.clientHeight - bounds.bottom;
+        const above =
+          bounds.top - (document.querySelector(".topbar")?.getBoundingClientRect().bottom || 0);
+        const opensUp = below < menu.scrollHeight + 8 && above > below;
+        menu.toggleAttribute("data-above", opensUp);
+        menu.style.maxHeight = Math.max(0, (opensUp ? above : below) - 8) + "px";
         menu.querySelector('[aria-checked="true"]')?.focus({ preventScroll: true });
-        if (root.getBoundingClientRect().bottom > innerHeight)
-          root.scrollIntoView({ block: "nearest" });
       }
     }
 
@@ -214,9 +220,8 @@
           state.pageSize = nextPageSize;
           state.page = 1;
           setPageSizeMenuOpen(false);
-          preserveFooterAnchor(trigger, () => {
-            renderArchivePage();
-          });
+          renderArchivePage();
+          trigger.focus({ preventScroll: true });
         });
 
         root.dataset.bound = "true";
@@ -236,7 +241,7 @@
         document.addEventListener("keydown", (event) => {
           if (event.key === "Escape" && elements.pageSizeMenu()?.hidden === false) {
             setPageSizeMenuOpen(false);
-            elements.pageSizeTrigger()?.focus();
+            elements.pageSizeTrigger()?.focus({ preventScroll: true });
           }
         });
 

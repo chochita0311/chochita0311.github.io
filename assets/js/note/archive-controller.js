@@ -27,10 +27,12 @@
   };
   const DEFAULT_DOCUMENT_TITLE = document.title;
   const noteSearchApi = window.NoteSearch || window.ArchiveSearch;
+  const LAST_OPENED_KEY = "chocheetah:last-opened-note";
   const { sortNotes } = window.ArchiveTaxonomy;
   const noteControlsApi = window.NoteArchiveControls;
   const archiveState = {
     allNotes: [],
+    ambiguousCollections: new Set(),
     tagCounts: new Map(),
     notes: [],
     page: 1,
@@ -41,6 +43,7 @@
     searchQuery: "",
     activeTag: null,
     activeNotePath: null,
+    lastOpenedId: null,
     searchIndex: {
       terms: {},
       tokenizer: {
@@ -50,6 +53,16 @@
     },
     searchIndexUnavailable: false,
   };
+  try {
+    archiveState.lastOpenedId = localStorage.getItem(LAST_OPENED_KEY);
+  } catch {
+    // The current tab can still mark its last note when storage is unavailable.
+  }
+  window.addEventListener("storage", (event) => {
+    if (event.key !== LAST_OPENED_KEY && event.key !== null) return;
+    archiveState.lastOpenedId = event.newValue;
+    syncLastOpened();
+  });
 
   let archiveRenderRequestId = 0;
   let searchIndexRequest;
@@ -136,14 +149,11 @@
   });
 
   const popularTagController = window.NoteArchivePopularTags.createController({
-    clearSidebarSelection,
     escapeHtml: noteListRenderer.escapeHtml,
     mount: popularTagsMount,
-    notesForSelection,
     prettifyTag: noteListRenderer.prettifyTag,
-    renderArchivePage,
+    selectTag,
     state: archiveState,
-    updateArchiveLocation,
   });
 
   function beginArchiveRenderRequest() {
@@ -166,8 +176,31 @@
     canonicalLink.href = window.ArchiveRoutes.canonicalUrl(path);
   }
 
+  function syncLastOpened() {
+    const link = document.getElementById("last-opened-note");
+    const note = archiveState.allNotes.find(
+      (item) => String(item.id) === archiveState.lastOpenedId,
+    );
+    link.hidden = !note;
+    if (!note) {
+      link.removeAttribute("href");
+      link.querySelector("strong").textContent = "";
+      return;
+    }
+    link.href = window.ArchiveRoutes.buildNoteDetailPath(note.id);
+    link.querySelector("strong").textContent = note.title;
+  }
+
   async function loadNotesIndex() {
     archiveState.allNotes = await window.ArchiveTaxonomy.loadNoteIndex();
+    const parents = new Map();
+    for (const { category, collection } of archiveState.allNotes) {
+      const label = window.ArchiveTaxonomy.displayName(collection);
+      if (parents.has(label) && parents.get(label) !== category)
+        archiveState.ambiguousCollections.add(label);
+      parents.set(label, category);
+    }
+    syncLastOpened();
     archiveState.tagCounts = window.NoteArchivePopularTags.countNoteTags(archiveState.allNotes);
   }
 
@@ -210,10 +243,6 @@
     return noteControls.normalizeArchiveViewMode(viewMode);
   }
 
-  function activeTagSummary(noteCount) {
-    return noteListRenderer.activeTagSummary(noteCount);
-  }
-
   function syncPageSizeControl() {
     noteControls.syncPageSizeControl();
   }
@@ -227,9 +256,7 @@
     noteListRenderer.renderArchivePage();
   }
 
-  function renderArchiveEmptyState(title, summary, metaLabel = "Archive") {
-    noteListRenderer.renderArchiveEmptyState(title, summary, metaLabel);
-  }
+  const { renderArchiveEmptyState } = noteListRenderer;
 
   function renderPopularTags() {
     popularTagController.renderPopularTags();
@@ -248,15 +275,20 @@
     syncViewToggleButtons();
     syncPageSizeControl();
     if (archiveState.activeNotePath) return;
-    renderArchivePage();
+    if (archiveState.notes.length) {
+      renderArchivePage();
+    } else {
+      noteControls.applyViewModeToList();
+      // Resizing keeps the current recovery message and keyboard focus in place.
+      const links = document.querySelectorAll("#archive-scope-parent[href], .note-card--empty a");
+      for (const link of links) {
+        link.href = window.ArchiveRoutes.appendViewQuery(link.href, normalizedMode);
+      }
+    }
     updateArchiveLocation({
       notePath: archiveState.activeNotePath,
       replace: replaceHistory,
     });
-  }
-
-  function clearSidebarSelection() {
-    window.dispatchEvent(new CustomEvent("sidebar:clear-selection"));
   }
 
   function setSidebarSelection({ category = null, collection = null } = {}) {
@@ -281,18 +313,6 @@
     });
   }
 
-  function searchScopeLabel(category, collection) {
-    if (category && collection) {
-      return `${category} / ${collection}`;
-    }
-
-    if (category) {
-      return category;
-    }
-
-    return "the archive";
-  }
-
   function bindSearchControl() {
     archiveSearch?.bindControls();
   }
@@ -304,20 +324,19 @@
 
     archiveSearch = noteSearchApi?.createController({
       beginRenderRequest: beginArchiveRenderRequest,
-      clearSidebarSelection,
+      applyTagFilter,
       ensureSearchIndex,
       ensureArchiveReady: ensureArchiveRuntimeReady,
       fallbackSearchFilters: FALLBACK_SEARCH_FILTERS,
       fallbackSearchPattern: FALLBACK_SEARCH_PATTERN,
       state: archiveState,
+      notesForSelection,
       isCurrentRequest: (id) => id === archiveRenderRequestId,
       getTopbarInput: archiveSearchInput,
       renderArchiveEmptyState,
       renderArchivePage,
       renderPopularTags,
       renderSelection,
-      scopeLabel: searchScopeLabel,
-      sortNotes,
       updateArchiveLocation,
     });
 
@@ -340,40 +359,33 @@
 
   function notesForSelection(category, collection) {
     return sortNotes(
-      archiveState.allNotes.filter((note) => {
-        if (archiveState.activeTag && !note.tags.includes(archiveState.activeTag)) {
-          return false;
-        }
-
-        if (category && note.category !== category) {
-          return false;
-        }
-
-        if (collection && note.collection !== collection) {
-          return false;
-        }
-
-        return true;
-      }),
+      archiveState.allNotes.filter(
+        (note) =>
+          (!category || note.category === category) &&
+          (!collection || note.collection === collection),
+      ),
     );
   }
 
-  function fallbackSummary(category, collection, notes) {
-    const count = Array.isArray(notes) ? notes.length : notes;
+  function applyTagFilter(notes) {
+    popularTagController.updateTagOptions(notes);
+    return archiveState.activeTag
+      ? notes.filter((note) => note.tags.includes(archiveState.activeTag))
+      : notes;
+  }
 
-    if (archiveState.activeTag) {
-      return activeTagSummary(count);
+  async function selectTag(tag, { global = false } = {}) {
+    const { category, collection } = archiveState;
+    const searchQuery = archiveSearchInput().value.trim();
+    if (global) {
+      renderSelection({ tag });
+    } else if (searchQuery) {
+      archiveState.activeTag = tag;
+      if ((await archiveSearch.renderSearchResults(searchQuery)) === false) return;
+    } else {
+      renderSelection({ category, collection, tag });
     }
-
-    if (category && collection) {
-      return `${count} notes from ${category} / ${collection}.`;
-    }
-
-    if (category) {
-      return `${count} notes from ${category}.`;
-    }
-
-    return `${count} notes across the archive.`;
+    updateArchiveLocation();
   }
 
   function updateArchiveLocation({
@@ -450,9 +462,12 @@
       scroll: window.scrollY,
     };
     history.replaceState({ libraryList: list }, "");
+    const scope = archiveState.searchQuery
+      ? `Results for “${archiveState.searchQuery}”`
+      : document.getElementById("archive-scope-title").textContent;
     return {
       path: location.pathname + location.search,
-      label: document.getElementById("archive-scope-title").textContent,
+      label: list.tag ? scope + " · " + noteListRenderer.prettifyTag(list.tag) : scope,
       depth: 1,
     };
   }
@@ -494,11 +509,10 @@
     const noteRecord = resolveNoteRecord(noteInput);
 
     if (!noteRecord) {
-      renderArchiveEmptyState(
-        "Note unavailable",
-        "The requested note could not be resolved from the archive index.",
-        "Note",
-      );
+      renderArchiveEmptyState({
+        error: "Note unavailable",
+        message: "This note could not be found in the archive.",
+      });
       return;
     }
 
@@ -511,11 +525,10 @@
       noteData = await window.NoteDetailRenderer.loadNoteData(normalizedPath);
     } catch {
       if (requestId === archiveRenderRequestId) {
-        renderArchiveEmptyState(
-          "Note unavailable",
-          "The Markdown file could not be loaded.",
-          "Note",
-        );
+        renderArchiveEmptyState({
+          error: "Note unavailable",
+          message: "The Markdown file could not be loaded.",
+        });
       }
       return;
     }
@@ -533,6 +546,14 @@
 
     const enteringNote = archiveState.activeNotePath !== normalizedPath;
     archiveState.activeNotePath = normalizedPath;
+    archiveState.lastOpenedId = String(noteRecord.id);
+    syncLastOpened();
+    try {
+      localStorage.setItem(LAST_OPENED_KEY, archiveState.lastOpenedId);
+    } catch {
+      // The in-memory value still identifies the last successfully opened note.
+    }
+    renderPopularTags();
     setSidebarSelection({
       category: noteRecord.category,
       collection: noteRecord.collection,
@@ -553,14 +574,21 @@
       noteData.attributes.published ||
       noteData.attributes.date ||
       "Not set";
-    window.IndexNoteDetail.elements.detailTags().innerHTML =
-      noteData.tags.length > 0
-        ? noteData.tags
-            .map(
-              (tag) => `<span class="note-tag">${window.NoteDetailRenderer.escapeHtml(tag)}</span>`,
-            )
-            .join("")
-        : '<span class="note-detail__rail-empty">No tags</span>';
+    const tags = window.IndexNoteDetail.elements.detailTags();
+    tags.replaceChildren(
+      ...noteData.tags.map((tag) => {
+        const link = document.createElement("a");
+        link.className = "note-tag";
+        link.dataset.notesRoute = "";
+        link.href = window.ArchiveRoutes.buildPathForState({
+          tag,
+          viewMode: archiveState.viewMode,
+        });
+        link.textContent = window.ArchiveTaxonomy.displayName(tag);
+        return link;
+      }),
+    );
+    if (!tags.childElementCount) tags.textContent = "No tags";
     window.IndexNoteDetail.renderReferences(noteData.references);
     window.IndexNoteDetail.renderBody(noteData.rendered.html);
     window.IndexNoteDetail.renderOutline(noteData.rendered.outline);
@@ -600,11 +628,11 @@
     }
   }
 
-  function renderSelection({ category = null, collection = null }) {
-    archiveState.activeTag = null;
+  function renderSelection({ category = null, collection = null, tag = null }) {
+    archiveState.activeTag = tag;
     archiveState.searchQuery = "";
     if (archiveSearchInput()) archiveSearchInput().value = "";
-    const notes = notesForSelection(category, collection);
+    const notes = applyTagFilter(notesForSelection(category, collection));
 
     archiveState.notes = notes;
     archiveState.page = 1;
@@ -613,15 +641,8 @@
     archiveState.activeNotePath = null;
     setSidebarSelection({ category, collection });
 
-    const title = collection || category || "Archive";
-    const summary = fallbackSummary(category, collection, notes);
-
     if (notes.length === 0) {
-      renderArchiveEmptyState(
-        title,
-        summary,
-        collection ? "Collection" : category ? "Category" : "Archive",
-      );
+      renderArchiveEmptyState();
       renderPopularTags();
       return;
     }
@@ -633,6 +654,16 @@
   function findNoteByPath(path) {
     const normalizedPath = window.NoteDetailRenderer.normalizeNotePath(path);
     return archiveState.allNotes.find((note) => note.path === normalizedPath) || null;
+  }
+
+  function renderScopedSearch(category, collection, tag, query) {
+    archiveState.category = category;
+    archiveState.collection = collection;
+    archiveState.activeNotePath = null;
+    archiveState.activeTag = tag;
+    archiveSearchInput().value = query;
+    setSidebarSelection({ category, collection });
+    return archiveSearch.renderSearchResults(query);
   }
 
   async function initializeArchiveFromLocation() {
@@ -672,25 +703,11 @@
       archiveState.activeTag = null;
       archiveState.searchQuery = "";
       archiveState.notes = notesForSelection(category, collection);
-    } else if (query || tag) {
-      archiveState.category = category;
-      archiveState.collection = collection;
-      archiveState.activeNotePath = null;
-      archiveState.searchQuery = query;
-      archiveState.activeTag = query ? null : tag;
-      archiveSearchInput().value = query;
-      setSidebarSelection({ category, collection });
-      if (query) {
-        const applied = await archiveSearch.renderSearchResults(query);
-        if (applied === false || window.location.href !== entryUrl) return;
-      } else {
-        archiveState.notes = notesForSelection(category, collection);
-        renderPopularTags();
-        if (archiveState.notes.length) renderArchivePage();
-        else renderArchiveEmptyState("Tag", activeTagSummary(0));
-      }
+    } else if (query) {
+      const applied = await renderScopedSearch(category, collection, tag, query);
+      if (applied === false || window.location.href !== entryUrl) return;
     } else {
-      renderSelection({ category, collection });
+      renderSelection({ category, collection, tag });
     }
     updateArchiveLocation({
       notePath: resolvedNote,
@@ -722,7 +739,7 @@
   });
 
   window.addEventListener("archive:navigate", async (event) => {
-    const { category, collection } = event.detail;
+    const { category, collection, tag = null, query = "" } = event.detail;
 
     const request = beginArchiveRenderRequest();
     await ensureArchiveRuntimeReady();
@@ -730,17 +747,21 @@
     const sameList =
       !archiveListView().hidden &&
       archiveState.page === 1 &&
-      !archiveState.searchQuery &&
-      !archiveState.activeTag &&
+      archiveState.searchQuery === query &&
+      archiveState.activeTag === tag &&
       archiveState.category === category &&
       archiveState.collection === collection &&
       archiveNoteList().querySelector(".note-card");
     if (sameList) {
       document.getElementById("archive-load-status").hidden = true;
     } else {
-      renderSelection({ category, collection });
+      if (query) {
+        if ((await renderScopedSearch(category, collection, tag, query)) === false) return;
+      } else renderSelection({ category, collection, tag });
       updateArchiveLocation();
     }
+    if (event.detail.focusResults)
+      document.getElementById("archive-scope-title").focus({ preventScroll: true });
     scrollArchiveListToTop();
   });
 
@@ -771,10 +792,9 @@
 
   createArchiveSearchController();
   void initializeArchiveFromLocation().catch(() => {
-    renderArchiveEmptyState(
-      "Archive unavailable",
-      "The note library could not be loaded. Open the archive to try again.",
-      "Runtime",
-    );
+    renderArchiveEmptyState({
+      error: "Archive unavailable",
+      message: "The note library could not be loaded. Open the archive to try again.",
+    });
   });
 })();

@@ -93,15 +93,23 @@
     api: "API",
     sql: "SQL",
     "spring-data-jpa": "Spring Data JPA",
+    "apache-poi": "Apache POI",
+    csv: "CSV",
+    xlsx: "XLSX",
+    oop: "OOP",
+    notnull: "@NotNull",
+    http: "HTTP",
+    aop: "AOP",
+    aws: "AWS",
+    di: "DI",
+    openapi: "OpenAPI",
   };
   function displayName(value) {
-    return (
-      displayNames[value] ||
-      String(value || "")
-        .split("-")
-        .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-        .join(" ")
-    );
+    if (Object.hasOwn(displayNames, value)) return displayNames[value];
+    return String(value || "")
+      .split("-")
+      .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+      .join(" ");
   }
   window.ArchiveTaxonomy = {
     buildCategoryArchive,
@@ -118,6 +126,30 @@
   let focused = null;
   let toggled = null;
   let toggleOpen = false;
+  let hoverTimer;
+  let pendingHover;
+
+  function cancelHover() {
+    clearTimeout(hoverTimer);
+    pendingHover = undefined;
+  }
+  function preview(group, delay) {
+    if (group === hovered) return cancelHover();
+    if (group === pendingHover) return;
+    cancelHover();
+    pendingHover = group;
+    hoverTimer = setTimeout(() => {
+      if (toggled && toggled !== group && !toggleOpen) toggled = null;
+      hovered = group;
+      pendingHover = undefined;
+      syncBranches();
+    }, delay);
+  }
+  // Expanding a row can move a sibling under a stationary pointer.
+  mount.addEventListener("pointermove", (event) => {
+    if (event.pointerType !== "touch") preview(event.target.closest(".sidebar__group"), 150);
+  });
+  mount.addEventListener("pointerleave", () => preview(null, 200));
 
   function syncBranches() {
     for (const group of mount.children) {
@@ -128,7 +160,7 @@
         group === toggled ? toggleOpen : current || group === hovered || group === focused;
       group.toggleAttribute("data-current-branch", current);
       button.setAttribute("aria-expanded", String(expanded));
-      group.querySelector(".sidebar-sublist").hidden = !expanded;
+      group.querySelector(".sidebar-sublist-reveal").inert = !expanded;
     }
   }
   function markSelection() {
@@ -140,7 +172,26 @@
       else link.removeAttribute("aria-current");
     }
     syncBranches();
+    requestAnimationFrame(revealCurrentLink);
   }
+  function revealCurrentLink() {
+    const link = mount.querySelector('[aria-current="page"]');
+    if (!link || !mount.clientHeight || link.closest("[inert]")) return;
+    const pane = mount.getBoundingClientRect();
+    const row = link.getBoundingClientRect();
+    if (row.bottom > pane.bottom) mount.scrollTop += row.bottom - pane.bottom;
+    else if (row.top < pane.top) mount.scrollTop -= pane.top - row.top;
+  }
+  mount.addEventListener("transitionend", (event) => {
+    if (
+      event.propertyName === "grid-template-rows" &&
+      event.target.closest("[data-current-branch]")
+    )
+      revealCurrentLink();
+  });
+  document
+    .querySelector(".library-trigger")
+    .addEventListener("click", () => requestAnimationFrame(revealCurrentLink));
   function makeLink(className, label, count, href) {
     const link = document.createElement("a");
     link.className = className;
@@ -175,7 +226,9 @@
       row.append(toggle, link);
       const children = document.createElement("div");
       children.className = "sidebar-sublist";
-      children.id = "rail-collections-" + index;
+      const reveal = document.createElement("div");
+      reveal.className = "sidebar-sublist-reveal";
+      reveal.id = "rail-collections-" + index;
       for (const collection of category.collections) {
         const child = makeLink(
           "sidebar-sublist__item",
@@ -186,19 +239,11 @@
         child.dataset.collectionName = collection.name;
         children.append(child);
       }
-      group.append(row, children);
-      group.addEventListener("pointerenter", (event) => {
-        if (event.pointerType === "touch") return;
-        hovered = group;
-        syncBranches();
-      });
-      group.addEventListener("pointerleave", () => {
-        if (hovered === group) hovered = null;
-        if (toggled === group && !toggleOpen) toggled = null;
-        syncBranches();
-      });
+      reveal.append(children);
+      group.append(row, reveal);
       toggle.addEventListener("click", () => {
-        toggleOpen = children.hidden;
+        cancelHover();
+        toggleOpen = reveal.inert;
         toggled = group;
         syncBranches();
       });
@@ -213,7 +258,8 @@
         }
       });
       group.addEventListener("keydown", (event) => {
-        if (event.key !== "Escape" || children.hidden) return;
+        if (event.key !== "Escape" || reveal.inert) return;
+        cancelHover();
         event.preventDefault();
         toggle.focus({ preventScroll: true });
         toggled = group;
@@ -239,11 +285,13 @@
     );
   });
   window.addEventListener("sidebar:set-selection", (event) => {
+    cancelHover();
     hovered = focused = toggled = null;
     selection = { category: event.detail.category, collection: event.detail.collection };
     markSelection();
   });
   window.addEventListener("sidebar:clear-selection", () => {
+    cancelHover();
     hovered = focused = toggled = null;
     selection = { category: null, collection: null };
     markSelection();

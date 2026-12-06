@@ -99,13 +99,10 @@
   }
 
   function appendViewQuery(path, viewMode) {
-    if (viewMode !== "grid") {
-      return path;
-    }
-
     const url = new URL(path, window.location.origin);
-    url.searchParams.set("view", "grid");
-    return `${url.pathname}${url.search}`;
+    if (viewMode === "grid") url.searchParams.set("view", "grid");
+    else url.searchParams.delete("view");
+    return url.pathname + url.search + url.hash;
   }
 
   function buildPathForState({
@@ -132,7 +129,7 @@
 
     const url = new URL(appendViewQuery(path, viewMode), window.location.origin);
     if (query) url.searchParams.set("q", query);
-    else if (tag) url.searchParams.set("tag", tag);
+    if (tag) url.searchParams.set("tag", tag);
     return url.pathname + url.search;
   }
 

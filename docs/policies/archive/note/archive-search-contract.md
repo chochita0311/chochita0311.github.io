@@ -51,10 +51,15 @@
 - Include tokens derived from `title`, `tags`, and body text.
 - Keep tags indexed even when the same value would otherwise be filtered for short length.
 
+## Runtime Matching
+
+- Store whole tokens once. At query time, match literal substrings of at least two characters anywhere in an indexed token, including Hangul. Eligible words in a multi-word query contribute a union of note IDs. Within the current scope, prioritize matching titles, then tags, then body-only hits. Preserve archive order for equally relevant notes.
+- A single-character query can match a whole tag after NFKC normalization and lowercasing. Numeric-only input and the English stopwords below stay excluded. Keyword ranking uses the normalized tag text. Tag filters and their URLs use the exact stored tag value.
+- Input with no eligible token shows a typing or word-choice hint. A valid query with no matches shows the query and recovery actions. Clearing search preserves the active scope and tag. A failed index load has its own unavailable state.
+- A collection link on a result narrows the current query and carries its tag and view. The scope link above a search leaves the query and carries the tag and view back to that category or collection. Each link encodes its destination in its URL so a direct visit reproduces the same state.
+
 ## Token Exclusion Rules
 
-- Exclude prefix expansions.
-- Exclude partial-match expansions.
 - Exclude numeric-only tokens.
 - Exclude one-character tokens by default.
 - Exclude obvious Markdown syntax residue when body text is reduced.

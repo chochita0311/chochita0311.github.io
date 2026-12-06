@@ -30,26 +30,23 @@
 
 ## Note Shape
 
-- File path example:
-  - `NOTES/Technology/JAVA/ApplicationRunner.md`
-- Frontmatter example:
+The example uses the authoring field order and the same values as the generated record below. [Spring Boot ApplicationRunner](../../../../NOTES/Technology/Spring/Spring%20Boot%20ApplicationRunner.md)
 
 ```md
 ---
 id: 34
-title: ApplicationRunner
-summary: How Spring Boot runs startup logic after the application context is ready.
+title: "Spring Boot ApplicationRunner"
+summary: Spring Boot startup 직후 한 번 실행되는 작업을 `ApplicationRunner`로 구성할 때의 기준을 정리한 노트.
 tags:
   - java
   - spring-boot
-  - lifecycle
+  - application-runner
+  - startup
 created: 2026-04-05
 updated: 2026-04-05
 ---
 
-# ApplicationRunner
-
-Actual note body here.
+# Spring Boot ApplicationRunner
 ```
 
 ## Frontmatter Contract
@@ -107,7 +104,7 @@ Actual note body here.
   - reverse search index: `assets/generated/archives-search-index.json`
 - Generator script:
   - `scripts/generate-archives-index.mjs`
-- `archives-index.json` owns archive browse metadata derived from frontmatter and path-based taxonomy.
+- `archives-index.json` owns archive browse metadata derived from the frontmatter and path-based taxonomy. New and normalized notes supply a summary. For legacy notes without one, the generator derives it from the body.
 - `archives-search-index.json` owns generated search lookup data derived from note source content.
 - Search index behavior, filtering, and token rules are defined in [archive-search-contract.md](./archive-search-contract.md).
 
@@ -117,14 +114,14 @@ Actual note body here.
 [
   {
     "id": 34,
-    "title": "ApplicationRunner",
-    "summary": "How Spring Boot runs startup logic after the application context is ready.",
-    "tags": ["java", "spring-boot", "lifecycle"],
+    "title": "Spring Boot ApplicationRunner",
+    "summary": "Spring Boot startup 직후 한 번 실행되는 작업을 `ApplicationRunner`로 구성할 때의 기준을 정리한 노트.",
+    "tags": ["java", "spring-boot", "application-runner", "startup"],
     "created": "2026-04-05",
     "updated": "2026-04-05",
     "category": "Technology",
-    "collection": "JAVA",
-    "path": "NOTES/Technology/JAVA/ApplicationRunner.md"
+    "collection": "Spring",
+    "path": "NOTES/Technology/Spring/Spring Boot ApplicationRunner.md"
   }
 ]
 ```
@@ -133,9 +130,10 @@ Actual note body here.
 
 - Browse:
   - category and collection lists can be built from `category` and `collection`
+  - both views read the same title, summary, and category/collection pair from the index. The Last opened link resolves one locally remembered numeric note ID against this index. The [design constitution](../../design/design-constitution.md#layout-and-component-roles) owns presentation across scopes.
 - Search:
   - archive metadata comes from `archives-index.json`
-  - exact token lookup comes from `archives-search-index.json`
+  - partial-word lookup uses the whole tokens in `archives-search-index.json`
 - Tag click:
   - filter notes by exact tag match
 - Reading:
@@ -171,7 +169,7 @@ Actual note body here.
   - lowercase
   - kebab-case
   - no duplicates within one note
-- The UI may display tags in a friendlier label format later, but the stored value should stay normalized.
+- The reader shows a display label for each tag. Its link filters the full archive using the original frontmatter value, including hyphens and punctuation.
 
 ## ID Rules
 

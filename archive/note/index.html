@@ -22,8 +22,8 @@
     <link href="/assets/cheetah-mark.svg" rel="icon" type="image/svg+xml" />
     <meta name="color-scheme" content="light dark" />
     <script src="/assets/js/shell/bootstrap.js?v=reading-3"></script>
-    <link href="/assets/css/app.css?v=shell-fonts-1" rel="stylesheet" />
-    <link href="/assets/css/note/detail.css?v=reading-4" rel="stylesheet" />
+    <link href="/assets/css/app.css?v=surfaces-3" rel="stylesheet" />
+    <link href="/assets/css/note/detail.css?v=surfaces-1" rel="stylesheet" />
   </head>
   <body>
     <a href="#main" class="skip-link">Skip to content</a>
@@ -133,21 +133,25 @@
         <a href="/archive/note/">Notes</a><a href="/archive/design/">Design</a>
       </nav>
     </dialog>
-    <aside class="sidebar" data-library-panel aria-label="Note library">
+    <aside class="sidebar note-library" data-library-panel aria-label="Note library">
       <a href="/archive/" class="sidebar-link all-notes"
         ><span aria-hidden="true" class="icon icon--material material-symbols-outlined"
           >library_books</span
         >
         All notes <span class="library-count" id="all-notes-count"></span
       ></a>
-      <section class="sidebar__section">
-        <h2 class="section-label">Collections</h2>
+      <section class="sidebar__section" aria-labelledby="collections-label">
+        <h2 class="section-label" id="collections-label">Collections</h2>
         <div class="sidebar__category-list" id="sidebar-categories"></div>
       </section>
       <section class="sidebar__section" aria-labelledby="popular-tags-label">
         <h2 id="popular-tags-label" class="section-label">Popular tags</h2>
         <div class="tag-cloud" id="popular-tags"></div>
       </section>
+      <a id="last-opened-note" class="last-opened-note" hidden>
+        <span class="section-label">Last opened</span>
+        <strong></strong>
+      </a>
     </aside>
     <!-- Main Content Canvas -->
     <main id="main" tabindex="-1" class="archive-main">
@@ -157,12 +161,78 @@
           <div class="archive-scope">
             <a id="archive-scope-parent" hidden></a>
             <div>
-              <h1 id="archive-scope-title">All notes</h1>
-              <span id="archive-scope-count"></span>
+              <h1 id="archive-scope-title" tabindex="-1">All notes</h1>
+              <span id="archive-scope-count" aria-live="polite" aria-atomic="true"></span>
             </div>
             <p id="archive-query" hidden></p>
           </div>
           <div class="archive-hero__controls">
+            <div class="archive-tag-filter">
+              <button
+                id="archive-tag-filter"
+                type="button"
+                aria-label="Filter by tag"
+                aria-expanded="false"
+                aria-controls="archive-tag-panel"
+                disabled
+              >
+                <span id="archive-tag-label">Tags</span>
+                <span aria-hidden="true" class="icon icon--material material-symbols-outlined"
+                  >expand_more</span
+                >
+              </button>
+              <div
+                id="archive-tag-panel"
+                class="tag-panel"
+                role="group"
+                aria-label="Tag filters"
+                hidden
+              >
+                <label class="tag-panel__search">
+                  <span aria-hidden="true" class="icon icon--material material-symbols-outlined"
+                    >search</span
+                  >
+                  <input
+                    id="archive-tag-query"
+                    type="search"
+                    autocomplete="off"
+                    placeholder="Find a tag"
+                    aria-label="Find a tag"
+                  />
+                </label>
+                <button type="button" class="tag-panel__action" data-clear-tag hidden>
+                  Clear tag
+                </button>
+                <p class="tag-panel__caption" id="archive-tag-caption" role="status"></p>
+                <div class="tag-panel__options" aria-labelledby="archive-tag-caption"></div>
+                <button type="button" class="tag-panel__action" data-show-tags hidden></button>
+              </div>
+            </div>
+            <div class="archive-page-size" id="archive-page-size-root">
+              <button
+                id="archive-page-size-trigger"
+                class="archive-page-size__trigger"
+                type="button"
+                aria-haspopup="menu"
+                aria-expanded="false"
+                aria-controls="archive-page-size-menu"
+                aria-label="Notes per page"
+              >
+                <span><span id="archive-page-size-current">10</span> per page</span>
+                <span
+                  class="icon icon--material material-symbols-outlined archive-page-size__icon"
+                  aria-hidden="true"
+                  >expand_more</span
+                >
+              </button>
+              <div
+                id="archive-page-size-menu"
+                class="archive-page-size__menu"
+                role="menu"
+                aria-label="Notes per page"
+                hidden
+              ></div>
+            </div>
             <div aria-label="Archive view mode" class="archive-view-toggle" role="group">
               <button
                 aria-label="List view"
@@ -226,10 +296,8 @@
           <header class="note-detail__header">
             <nav aria-label="Breadcrumb" class="note-detail__breadcrumbs"></nav>
             <div class="note-detail__headline">
-              <h1 class="note-detail__title" id="note-title" tabindex="-1">Loading note...</h1>
-              <p class="note-detail__summary" id="note-summary">
-                Preparing the selected Markdown file for reading.
-              </p>
+              <h1 class="note-detail__title" id="note-title" tabindex="-1"></h1>
+              <p class="note-detail__summary" id="note-summary"></p>
             </div>
           </header>
           <div class="note-detail__layout">
@@ -237,7 +305,7 @@
               <dl class="note-detail__facts">
                 <div>
                   <dt>Published</dt>
-                  <dd id="note-published">Not set</dd>
+                  <dd id="note-published"></dd>
                 </div>
                 <div>
                   <dt>Tags</dt>
@@ -248,11 +316,7 @@
                   <dd class="note-detail__references" id="note-references"></dd>
                 </div>
               </dl>
-              <div class="note-detail__content" id="note-content">
-                <p class="note-detail__empty">
-                  Select a note from the archive to load its Markdown content here.
-                </p>
-              </div>
+              <div class="note-detail__content" id="note-content"></div>
             </div>
             <aside class="note-detail__rail" aria-label="Table of contents">
               <details class="outline-disclosure" open>
@@ -262,11 +326,7 @@
                     >expand_more</span
                   >
                 </summary>
-                <div id="note-outline">
-                  <p class="note-detail__rail-empty">
-                    Headings from the current note will appear here.
-                  </p>
-                </div>
+                <div id="note-outline"></div>
               </details>
             </aside>
           </div>
@@ -280,17 +340,17 @@
       </footer>
     </main>
     <script defer src="/assets/js/shared/icons.js?v=reading-3"></script>
-    <script defer src="/assets/js/archive/route.js?v=reading-3"></script>
-    <script defer src="/assets/js/shell/sidebar.js?v=reading-3"></script>
-    <script defer src="/assets/js/shell/topbar.js?v=reading-3"></script>
+    <script defer src="/assets/js/archive/route.js?v=library-6"></script>
+    <script defer src="/assets/js/shell/sidebar.js?v=reading-8"></script>
+    <script defer src="/assets/js/shell/topbar.js?v=interaction-1"></script>
     <script defer src="/assets/js/shell/library.js?v=reading-3"></script>
-    <script defer src="/assets/js/shell/handoff.js?v=reading-3"></script>
-    <script defer src="/assets/js/note/detail-renderer.js?v=reading-3"></script>
-    <script defer src="/assets/js/note/detail-controller.js?v=reading-4"></script>
-    <script defer src="/assets/js/note/search.js?v=reading-3"></script>
-    <script defer src="/assets/js/note/view-controls.js?v=reading-3"></script>
-    <script defer src="/assets/js/note/list-renderer.js?v=reading-3"></script>
-    <script defer src="/assets/js/note/popular-tags.js?v=reading-3"></script>
-    <script defer src="/assets/js/note/archive-controller.js?v=reading-4"></script>
+    <script defer src="/assets/js/shell/handoff.js?v=interaction-2"></script>
+    <script defer src="/assets/js/note/detail-renderer.js?v=interaction-1"></script>
+    <script defer src="/assets/js/note/detail-controller.js?v=surfaces-2"></script>
+    <script defer src="/assets/js/note/search.js?v=reading-8"></script>
+    <script defer src="/assets/js/note/view-controls.js?v=browse-8"></script>
+    <script defer src="/assets/js/note/list-renderer.js?v=surfaces-2"></script>
+    <script defer src="/assets/js/note/popular-tags.js?v=browse-7"></script>
+    <script defer src="/assets/js/note/archive-controller.js?v=interaction-2"></script>
   </body>
 </html>

@@ -60,6 +60,71 @@
     if (selector) directory.querySelector(selector)?.focus({ preventScroll: true });
   };
   const search = document.querySelector("#search");
+  window.bindDesignSearchInput = function (field, apply) {
+    let initialValue;
+    let commitTimer;
+    field.addEventListener("compositionstart", () => {
+      clearTimeout(commitTimer);
+      field.dataset.composing = "";
+      initialValue = field.value;
+    });
+    field.addEventListener("compositionend", () => {
+      delete field.dataset.composing;
+      // Some input methods send their last input before compositionend, others after it.
+      if (field.value !== initialValue) commitTimer = setTimeout(apply, 0);
+    });
+    field.addEventListener("input", (event) => {
+      if (event.isComposing || field.hasAttribute("data-composing")) return;
+      clearTimeout(commitTimer);
+      apply();
+    });
+  };
+
+  content.addEventListener("click", (event) => {
+    if (!event.target.closest("[data-edit-design-search]")) return;
+    event.stopPropagation();
+    if (!search.getClientRects().length) document.querySelector(".mobile-search").click();
+    search.focus();
+    search.select();
+  });
+
+  window.designEmptyResults = function (route, escapeHtml, savedCount) {
+    const params = new URLSearchParams(route.params);
+    const query = params.get("q")?.trim();
+    const area = route.view || (params.has("family") ? "studio" : "browse");
+    const base = "#/" + area + (route.id ? "/" + encodeURIComponent(route.id) : "");
+    const unusedSaved = area === "saved" && !savedCount;
+    params.delete("q");
+    params.delete("page");
+    const scope = base + (params.size ? "?" + params : "");
+    const filtered = [...params.keys()].some((key) => !["view", "display"].includes(key));
+    const narrow = area !== "browse" || route.id || filtered;
+    const link = (href, label) => `<a class="browse-notes" href="${escapeHtml(href)}">${label}</a>`;
+    let title, hint, actions;
+    if (unusedSaved) {
+      title = "No saved items yet";
+      hint = "Use the bookmark on a design you want to return to. It will appear here.";
+      actions = link("#/browse", "Browse all items");
+    } else if (query) {
+      title = `No results for “${query}”`;
+      hint = "Try a shorter name or a broader search term.";
+      const adjust = narrow
+        ? link("#/browse?" + new URLSearchParams({ q: query }), "Search all items")
+        : '<button type="button" class="browse-notes" data-edit-design-search>Edit search</button>';
+      actions = adjust + link(scope, "Clear search");
+    } else {
+      title = "No matching items";
+      hint = "Try another collection or widen the filters to see more items.";
+      actions = filtered ? link(base, "Clear filters") : link("#/browse", "Browse all items");
+    }
+    const icons = window.AppIcons;
+    const symbol = unusedSaved ? icons.ICONS.actions.bookmark : icons.ICONS.navigation.search;
+    return `<section class="catalog-empty" aria-labelledby="catalog-empty-title">
+      ${icons.renderIcon(symbol)}
+      <div><h2 id="catalog-empty-title" aria-live="polite">${escapeHtml(title)}</h2>
+      <p>${hint}</p><div class="empty-actions">${actions}</div></div></section>`;
+  };
+
   function warmTitles() {
     window.DesignCatalogData?.loadTitles("low")?.catch(() => {});
   }
@@ -76,14 +141,13 @@
   }
   window.addEventListener("message", homePreviewReady);
 
-  function showSearchLinks(query, route, translations) {
+  function showSearchLinks(query, route, translations, stillPending) {
     const list = document.createElement("nav");
     list.className = "name-directory";
     list.setAttribute("aria-label", "Matching titles");
-    content.append(list);
     const back = new URLSearchParams({ back: "all?" + route.params });
     function update() {
-      if (!list.isConnected || list.contains(document.activeElement)) return;
+      if (!stillPending() || list.contains(document.activeElement)) return;
       const links = window.DesignCatalogData.titleMatches(query, translations).map(
         ({ id, title }) => {
           const link = document.createElement("a");
@@ -95,7 +159,10 @@
           return row;
         },
       );
-      list.replaceChildren(...links);
+      if (links.length) {
+        list.replaceChildren(...links);
+        if (!list.isConnected) content.replaceChildren(list);
+      }
     }
     update();
     window.DesignCatalogData.loadTitles("high")
@@ -124,10 +191,51 @@
   };
 
   let renderNumber = 0;
+  const status = document.getElementById("design-route-status") || document.createElement("p");
+  if (!status.isConnected) {
+    status.className = "design-route-status sr-only";
+    status.setAttribute("role", "status");
+    content.before(status);
+  }
+  let waitTimer;
+  let previewTimer;
+  let waitingPreview;
+  let heldContent = [];
+
+  function finishWait(announce = false) {
+    clearTimeout(waitTimer);
+    clearTimeout(previewTimer);
+    waitingPreview = null;
+    const wasVisible =
+      !status.classList.contains("sr-only") && Number(getComputedStyle(status).opacity) > 0;
+    status.classList.add("sr-only");
+    status.removeAttribute("data-entry");
+    status.textContent =
+      announce && wasVisible
+        ? (content.querySelector("h1")?.textContent || "View") + " ready."
+        : "";
+    for (const element of heldContent) element.inert = false;
+    heldContent = [];
+    content.removeAttribute("aria-busy");
+  }
+
+  window.addEventListener("message", (event) => {
+    if (event.data?.type !== "form-archive:detail-ready") return;
+    const frame = content.querySelector("#official-preview > iframe");
+    if (!frame || event.source !== frame.contentWindow) return;
+    frame.dataset.prepared = "";
+    if (frame === waitingPreview) finishWait(true);
+  });
+
   window.beginDesignRoute = function () {
     tileObserver?.disconnect();
-    renderNumber++;
-    content.removeAttribute("aria-busy");
+    const number = ++renderNumber;
+    if (status.hasAttribute("data-entry")) {
+      // The initial document and its first async route share one continuous wait.
+      queueMicrotask(() => {
+        if (renderNumber === number) finishWait(true);
+      });
+    } else finishWait();
   };
   window.renderDesignCollection = function (
     route,
@@ -145,11 +253,34 @@
     let quickLinks;
     let rendering = false;
     const pending = window.DesignCatalogData.prepare(route, saved, families);
+    const waitsForRender = route.view === "stories" || route.view === "asset";
+    if (pending && !directory.firstElementChild)
+      navigation(route.view === "browse" ? route.id || "browse" : "");
+    if (pending || waitsForRender) {
+      const links = [...directory.querySelectorAll("a[data-nav]")];
+      const destination =
+        links.find((link) => link.hash === target) ||
+        links.find((link) => link.hash === target.split("?")[0]);
+      const name =
+        window.DesignCatalogData.title(route.id) ||
+        destination?.querySelector("span")?.textContent ||
+        { asset: "item", stories: "Storybook", palettes: "palette tools" }[route.view] ||
+        "collection";
+      if (pending && destination && !destination.hasAttribute("aria-current"))
+        navigation(destination.dataset.nav);
+      const label = globalSearch ? "Loading all search results…" : "Opening " + name + "…";
+      function showWait() {
+        if (!isCurrent()) return;
+        status.textContent = label;
+        status.classList.remove("sr-only");
+      }
+      if (status.hasAttribute("data-entry")) showWait();
+      else waitTimer = setTimeout(showWait, 180);
+    }
 
     function render() {
       if (!isCurrent() || target !== location.hash) return;
       rendering = true;
-      content.removeAttribute("aria-busy");
       const focusedLink = quickLinks?.contains(document.activeElement) && document.activeElement;
       const result = show(isCurrent);
       if (focusedLink) {
@@ -166,6 +297,24 @@
       }
       const heading = content.querySelector("h1");
       if (heading) document.title = heading.textContent + " · Chocheetah";
+      if (waitsForRender && result)
+        return Promise.resolve(result).then(() => {
+          if (!isCurrent()) return;
+          const frame =
+            route.view === "asset" &&
+            content.querySelector("#official-preview > iframe:not([data-prepared])");
+          if (!frame) {
+            finishWait(true);
+            return;
+          }
+          // The controls are usable while the first interactive frame finishes painting.
+          content.removeAttribute("aria-busy");
+          waitingPreview = frame;
+          previewTimer = setTimeout(() => {
+            if (frame === waitingPreview) status.textContent = "Waiting for the preview…";
+          }, 5000);
+        });
+      finishWait(true);
       return result;
     }
 
@@ -173,7 +322,7 @@
       // A live asset may normalize its own invalid example URL before a later
       // resource fails. The render still owns recovery for that selection.
       if (!isCurrent() || (!rendering && target !== location.hash)) return;
-      content.removeAttribute("aria-busy");
+      finishWait();
       const message = document.createElement("p");
       message.setAttribute("role", "alert");
       message.textContent = error.message;
@@ -185,21 +334,16 @@
     }
 
     if (pending) {
-      if (!directory.firstElementChild) navigation("browse", "Design library");
-      const status = document.createElement("p");
-      status.setAttribute("role", "status");
-      const title = window.DesignCatalogData.index.get(route.id)?.title;
-      status.textContent =
-        route.view === "asset"
-          ? "Opening " + (title || "item") + "…"
-          : route.view === "palettes"
-            ? "Opening palette tools…"
-            : globalSearch
-              ? "Loading all search results…"
-              : "Loading items…";
-      content.replaceChildren(status);
-      if (globalSearch) quickLinks = showSearchLinks(query, route, translations);
-      else content.setAttribute("aria-busy", "true");
+      content.setAttribute("aria-busy", "true");
+      // Retain the last view until there are real matches or a definitive result.
+      for (const element of content.children) {
+        if (!element.inert) {
+          heldContent.push(element);
+          element.inert = true;
+        }
+      }
+      if (globalSearch)
+        quickLinks = showSearchLinks(query, route, translations, () => isCurrent() && !rendering);
       pending.then(render).catch(showError);
     } else {
       try {
@@ -233,6 +377,15 @@
   new ResizeObserver(placeMarker).observe(directory);
 
   function sendTheme(frame) {
+    if (frame.matches('.official-frame > iframe[src*="#p=loading&"]')) {
+      const preview = frame.contentDocument;
+      if (preview && preview.URL !== "about:blank") {
+        preview.documentElement.style.backgroundColor = getComputedStyle(
+          document.documentElement,
+        ).getPropertyValue("--page-background");
+        frame.dataset.canvasReady = "";
+      }
+    }
     frame.contentWindow?.postMessage(
       { type: "form-archive:appearance", dark: document.documentElement.dataset.theme === "dark" },
       "*",

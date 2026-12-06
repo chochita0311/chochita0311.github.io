@@ -8,6 +8,38 @@ The rollout replaced the featured first note with equal rows, added the root hom
 
 The December review exercised note navigation, search, both editions, Design variants and bookmarks, home playback and reduced motion in desktop Chrome. Responsive checks used selected screens at 320, 390, 700, 860, 861, 1059, 1060 and 1440 CSS pixels. On December 3 the closeout repeated Home, Notes and Design flows at 320, 390 and 1440 pixels, opened all 46 Design directory destinations in each edition, and reproduced the 18,837 packaged files from the Form Archive build and site-owned legacy entry. Individual specimen interactions were sampled, including the Dot Pattern variant switch. Physical iOS and Safari remain unverified.
 
+## December 5 reading and navigation refinements
+
+The owner selected the light note list composition for both editions. The list now pairs each title with its summary, with a tag picker above the results. The reader centers its text and outline as a group and keeps an explicitly selected end section active. The Notes menu uses ink and a rule for the previewed branch. Design keeps the previous collection visible during a request and gives longer waits a small status indicator. The [constitution](../../policies/design/design-constitution.md) owns the interaction and motion details.
+
+The December 5 follow-up added searchable tag suggestions and partial-word search. The owner found section and code counts unhelpful in the list. That iteration showed collection changes and marked the last opened note in the results. The December 6 refinement moved that shortcut to the sidebar. Navigation gained a short hover dwell and a fixed boundary between Collections and Popular tags. The light reader paired graphite code examples with neutral tags and ruled tables. Loader specimens matched the page canvas, and a cold filtered Design route waited for its real breadcrumb.
+
+The December 5 browse study recorded the original count-based list, the Blocks preview and a guide reload. In the revised list, opening a note kept the Popular tags heading at the same height. A test with 36 additional categories and 38 additional collections kept the selected collection in view. Desktop Chrome and its mobile viewport also exercised short queries, partial matches and empty-state actions. On the Interface & UX guide, an 800ms data delay showed the loading status in both motion settings. A fast reload painted the final breadcrumb directly.
+
+## December 6 browse refinements
+
+The narrow list sets the width for both views. The December 6 comparison paired the previous and revised screens in both editions and tested grouping the same results under collection headings. In the grouped prototype, the first grid page left two cells empty after the single Database note. In global and category results, each record links to its collection and carries the query, tag and view, even when every match is from one collection. Within an explicitly selected collection, the heading gives its name once. The sidebar’s Last opened shortcut reopens the last successfully opened note.
+
+At a 1440px viewport, changing the view previously moved each edge by about 57px. Both result views now measure 968px and share the same footer edges. The number of notes per page is chosen above the items. The spacing between Collections and Popular tags keeps their positions independent. Desktop Chrome exercised forty additional fixture categories, duplicate display names, keyboard selection, both editions and the Design search recovery actions. Responsive checks covered widths from 320px to 1920px, including the mobile drawer. Physical touch devices and Safari were outside this check.
+
+## Notes controls and reader feedback
+
+The return visit used the English grid and Call by Value reader. The comparison exercised the same seven interactions in both editions and included a working card. The desktop toolbar originally mixed 32px, 34px and 36px controls. The revised outer height is 36px. The category marker starts outside the disclosure arrow and its label. The inset Notes menu shows real collection counts.
+
+Desktop Chrome exercised note and code clipboard writes, denied and delayed writes, source hover and keyboard dismissal, tag-filter navigation and stationary card targets with reduced motion. Chrome touch emulation exercised both source toggle states, tag links and the 44px page-size menu.
+
+## Notes surfaces and copy timing
+
+The initial study paired the owner’s preferred category treatment from the Notes menu with an underlined hover on dark reader tags. The paired captures used the MySQL reader and the same six notes in the grid. The Notes sidebar applied the menu treatment to open branches. Light tags gained a neutral face and cobalt hover. The grid cast its shadow below each card and moved its links with the face.
+
+For that study, desktop Chrome compared the reference copy button with the note and code buttons at 23 interaction checkpoints each, including the hover boundary, repeat activation, error expiry and dismissal. Additional checks covered a late write after navigation, real clipboard contents, light and dark card geometry, keyboard focus, reduced motion and the Library drawer under touch emulation.
+
+In the follow-up review, three dark card treatments were compared at the same grid dimensions. The first revision lit the upper-left part of the card face. On the full grid the owner found the lighter panels too prominent. The final treatment uses the page’s Carbon color across the face, a fine top edge and a short shadow below. Reader tags use color and edge feedback in both editions. The note-body button shows its copy result, while code blocks also show a pre-copy hint. The [constitution](../../policies/design/design-constitution.md) records the current interaction rules.
+
+At 1440 × 900 in desktop Chrome, the light grid matched its original capture pixel for pixel and the dark grid matched the chosen same-color treatment. On hover the face and its links moved 2px while the outer grid cell stayed in place. Reduced motion kept the face still. Keyboard checks exercised the separate note and collection links and the return path. A 390px viewport showed the single-column list without horizontal overflow.
+
+The final browser checks followed a scoped search link in both the mounted list and a fresh tab. After an empty Grid search crossed the mobile breakpoint, its scope and recovery links now opened List in both cases. A six-note fixture exercised title, tag and body ranking, Korean composition, and exact one-character tags with case and width variants. A separate tag-picker check selected a tag named `constructor`. In the filtered Design guide, a fast load painted the final content directly. Holding its data request for one second made the status visible with reduced motion enabled.
+
 ## Historical first-shell plan from April 2026
 
 The following sections preserve the original planning snapshot. Its data paths, open questions and next actions describe the first shell at that time.

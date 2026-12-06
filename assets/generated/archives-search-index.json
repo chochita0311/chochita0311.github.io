@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "generatedAt": "2026-04-20T06:18:45.545Z",
+  "generatedAt": "2026-12-05T12:38:55.309Z",
   "tokenizer": {
     "normalization": "NFKC lowercase",
     "pattern": "[a-z0-9]+|[가-힣]+",
-    "partialMatch": false,
+    "partialMatch": true,
     "filters": {
       "excludeNumericOnly": true,
       "excludeSingleCharacter": true,

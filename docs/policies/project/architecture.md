@@ -38,16 +38,16 @@
 - Landing:
   - `assets/js/landing/main.js` populates recent notes on the root home and manages muted film playback, visibility, reduced motion and the pause control. The home serves `assets/home-nebula.mp4`, a 1280 × 720 web encode of `assets/landing-entry-main.mp4`, with `assets/home-nebula.jpg` as its poster. The home search submits a GET request to Notes with the query in the URL.
 - Notes:
-  - `assets/js/note/archive-controller.js` owns note archive state, data boot, location synchronization, sidebar handoff, and list/detail orchestration.
+  - `assets/js/note/archive-controller.js` owns note archive state, data boot, location synchronization, sidebar handoff, Last opened storage and lookup, and list/detail orchestration.
   - `assets/js/note/list-renderer.js` owns note list card markup, empty-state markup, and list page rendering.
   - `assets/js/note/view-controls.js` owns note archive view-mode, page-size, responsive list fallback, and pagination controls.
-  - `assets/js/note/popular-tags.js` owns repeated-tag counting, popular-tag chip rendering, and popular-tag selection behavior.
+  - `assets/js/note/popular-tags.js` owns archive-wide popular-tag counts and shortcuts, plus the searchable tag picker and its counts within the current results.
   - `assets/js/note/search.js` owns note search control and execution orchestration against the generated note search index.
   - `assets/js/note/detail-renderer.js` owns note Markdown parsing and rendered body construction.
-  - `assets/js/note/detail-controller.js` owns note-detail utility interactions such as breadcrumb handoff, copy-body action wiring, and table-of-contents focus behavior and reference disclosures.
+  - `assets/js/note/detail-controller.js` owns breadcrumb navigation, the scoped clipboard feedback for note and code buttons, table-of-contents focus behavior and reference disclosures.
 - Design:
   - `archive/design/elements/library/route-app.js` routes the Form Archive workspace, handles search submission and stores bookmarks. Its companion `route-catalog.js` renders the directory, search results, specimen variants and code views.
-  - `assets/js/design/catalog-data.js` loads and caches the data needed for the selected route. `assets/js/design/archive-controller.js` owns pending and failed navigation, keyboard focus during loading, legacy atlas links, specimen appearance and the active directory marker.
+  - `assets/js/design/catalog-data.js` loads and caches the data needed for the selected route. `assets/js/design/archive-controller.js` owns pending and failed navigation, input-method composition, search recovery states, keyboard focus during loading, legacy atlas links, specimen appearance and the active directory marker.
 - Shared:
   - `assets/js/shared/icons.js` owns the shared icon registry and Material Symbols rendering helper used by the runtime.
 
@@ -145,7 +145,7 @@
 ## Maintenance Flow
 
 - Add or update notes under `NOTES/`.
-- Regenerate `assets/generated/archives-index.json` and `assets/generated/archives-search-index.json` after note additions, moves, metadata changes, or content edits that affect search.
+- Regenerate `assets/generated/archives-index.json` and `assets/generated/archives-search-index.json` after note additions, moves, metadata changes or body edits that affect the search index or fallback summary. The reader builds its outline from the opened Markdown file.
 - Regenerate `sitemap.xml` after note additions, moves, or note URL pattern changes.
 - Update `robots.txt` if the sitemap filename or published domain changes.
 - Keep the visible category and collection structure aligned with the archive tree.

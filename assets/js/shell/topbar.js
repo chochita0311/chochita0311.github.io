@@ -3,61 +3,95 @@
   const toggle = document.getElementById("topbar-collections-toggle");
   const panel = document.getElementById("topbar-categories-panel");
   let active = null;
-  let hoverTimer;
   let pinned = false;
-  let loadingMenu = false;
+  let hoverDismissed = false;
+  let menuRequested = false;
+  let menuTimer;
+  let branchTimer;
+  let pendingBranch = null;
+  function cancelMenuTimer() {
+    clearTimeout(menuTimer);
+    menuTimer = null;
+  }
+  function cancelBranch() {
+    clearTimeout(branchTimer);
+    pendingBranch = null;
+  }
   function show(open) {
+    cancelMenuTimer();
+    cancelBranch();
+    const wasClosed = panel.hidden;
     toggle.setAttribute("aria-expanded", String(open));
+    panel.inert = !open;
     panel.hidden = !open;
     if (open) {
-      choose(active);
+      choose(wasClosed ? null : active);
       fillMenu();
     } else {
       pinned = false;
-      clearTimeout(hoverTimer);
-      choose(null);
+      active = null;
+      for (const entry of branches.values()) entry.toggle.setAttribute("aria-expanded", "false");
     }
   }
   function menuLink(label, href, category, collection) {
     const link = document.createElement("a");
     link.href = href;
-    link.textContent = label;
+    const name = document.createElement("span");
+    name.className = "menu-label";
+    name.textContent = label;
+    link.append(name);
     if (category) link.dataset.topbarCategory = category;
     if (collection) link.dataset.topbarCollection = collection;
     return link;
+  }
+  function appendNoteCount(link, count) {
+    const number = document.createElement("small");
+    number.className = "menu-note-count";
+    number.textContent = String(count);
+    number.setAttribute("aria-hidden", "true");
+    link.setAttribute("aria-description", count === 1 ? "1 note" : count + " notes");
+    link.append(number);
   }
   const scopeList = document.createElement("div");
   scopeList.className = "menu-scopes";
   const branches = new Map();
   const all = menuLink("All notes", window.ArchiveRoutes.buildArchiveHomePath());
   all.className = "menu-overview";
-  all.addEventListener("pointerenter", () => choose(null));
-  all.addEventListener("focus", () => choose(null));
+  all.insertAdjacentHTML(
+    "afterbegin",
+    window.AppIcons.renderIcon(window.AppIcons.ICONS.navigation.notes),
+  );
+  all.addEventListener("pointerenter", cancelBranch);
   const directory = document.createElement("div");
   directory.className = "menu-directory";
   panel.append(all, scopeList, directory);
 
   function choose(branch) {
-    clearTimeout(hoverTimer);
-    active = branch;
+    cancelBranch();
+    const category = document.querySelector(".sidebar__group[data-current-branch]")?.dataset
+      .categoryName;
+    active =
+      branch ||
+      [...branches.values()].find((entry) => entry.name === category) ||
+      branches.values().next().value;
     for (const entry of branches.values()) {
       const selected = entry === active;
       entry.group.toggleAttribute("data-current", selected);
       entry.list.toggleAttribute("data-current", selected);
-      entry.list.inert = Boolean(active && !selected);
+      entry.list.inert = !selected;
       entry.toggle.setAttribute("aria-expanded", String(!panel.hidden && !entry.list.inert));
     }
   }
 
   async function fillMenu() {
-    if (loadingMenu || branches.size) return;
-    loadingMenu = true;
+    if (menuRequested) return;
+    menuRequested = true;
     try {
       const taxonomy = window.ArchiveTaxonomy;
       const mobile = document.querySelector("[data-mobile-note-menu]");
-      for (const [index, category] of taxonomy
-        .buildCategoryArchive(await taxonomy.loadNoteIndex())
-        .entries()) {
+      const notes = await taxonomy.loadNoteIndex();
+      appendNoteCount(all, notes.length);
+      for (const [index, category] of taxonomy.buildCategoryArchive(notes).entries()) {
         const group = document.createElement("div");
         group.className = "menu-branch";
         const link = menuLink(
@@ -76,21 +110,24 @@
         list.setAttribute("aria-label", category.name + " collections");
         button.setAttribute("aria-controls", list.id);
         for (const collection of category.collections) {
-          list.append(
-            menuLink(
-              taxonomy.displayName(collection.name),
-              window.ArchiveRoutes.buildCollectionPath(category.name, collection.name),
-              category.name,
-              collection.name,
-            ),
+          const destination = menuLink(
+            taxonomy.displayName(collection.name),
+            window.ArchiveRoutes.buildCollectionPath(category.name, collection.name),
+            category.name,
+            collection.name,
           );
+          appendNoteCount(destination, collection.noteCount);
+          list.append(destination);
         }
-        const branch = { group, list, toggle: button };
+        const branch = { name: category.name, group, list, toggle: button };
         branches.set(group, branch);
         group.append(link, button);
         directory.append(list);
         scopeList.append(group);
-        button.addEventListener("click", () => choose(active === branch ? null : branch));
+        button.addEventListener("click", () => {
+          choose(branch);
+          list.querySelector("a")?.focus();
+        });
         if (mobile) {
           const section = document.createElement("div");
           section.append(
@@ -100,23 +137,22 @@
           mobile.append(section);
         }
       }
-      choose(active);
+      choose(panel.hidden ? null : active);
     } catch {
       // All notes remains a usable destination while the index is unavailable.
-    } finally {
-      loadingMenu = false;
+      menuRequested = false;
     }
   }
   scopeList.addEventListener("pointerover", (event) => {
     if (event.pointerType === "touch") return;
-    const group = event.target.closest(".menu-branch, a");
-    if (!group) return;
-    const next = branches.get(group.closest(".menu-branch")) || null;
-    clearTimeout(hoverTimer);
-    if (!active || next === active) choose(next);
-    else hoverTimer = setTimeout(() => choose(next), 90);
+    const branch = branches.get(event.target.closest(".menu-branch"));
+    if (!branch || branch === active) return cancelBranch();
+    if (pendingBranch === branch) return;
+    cancelBranch();
+    pendingBranch = branch;
+    branchTimer = setTimeout(() => choose(branch), 90);
   });
-  scopeList.addEventListener("pointerleave", () => clearTimeout(hoverTimer));
+  scopeList.addEventListener("pointerleave", cancelBranch);
   scopeList.addEventListener("focusin", (event) => {
     if (event.target.matches("a"))
       choose(branches.get(event.target.closest(".menu-branch")) || null);
@@ -157,14 +193,21 @@
   });
   document.getElementById("topbar-categories-trigger").addEventListener("click", () => show(false));
   toggle.addEventListener("click", () => {
-    pinned = !pinned;
+    pinned = panel.hidden;
+    hoverDismissed = !pinned && root.matches(":hover");
     show(pinned);
   });
-  root.addEventListener("pointerenter", (event) => {
-    if (event.pointerType !== "touch") show(true);
+  root.addEventListener("pointerenter", cancelMenuTimer);
+  root.addEventListener("pointermove", (event) => {
+    if (event.pointerType !== "touch" && panel.hidden && !menuTimer && !hoverDismissed)
+      menuTimer = setTimeout(() => show(true), 110);
   });
   root.addEventListener("pointerleave", () => {
-    if (!pinned && !root.contains(document.activeElement)) show(false);
+    hoverDismissed = false;
+    cancelMenuTimer();
+    cancelBranch();
+    if (!panel.hidden && !pinned && !root.contains(document.activeElement))
+      menuTimer = setTimeout(() => show(false), 200);
   });
   root.addEventListener("focusout", (event) => {
     if (!root.contains(event.relatedTarget)) show(false);
@@ -173,11 +216,13 @@
     if (!root.contains(event.target)) show(false);
   });
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && !panel.hidden) {
-      event.preventDefault();
-      show(false);
-      toggle.focus();
-    }
+    if (event.key !== "Escape") return;
+    if (root.matches(":hover")) hoverDismissed = true;
+    cancelMenuTimer();
+    if (panel.hidden) return;
+    event.preventDefault();
+    show(false);
+    toggle.focus();
   });
   panel.addEventListener("click", (event) => {
     const link = event.target.closest("a");

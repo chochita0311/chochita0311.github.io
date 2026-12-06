@@ -846,10 +846,7 @@ async function loadNoteData(notePath, fetchPrefix = "") {
     body,
     title,
     summary: attributes.summary || extractSummary(body, fallbackTitle),
-    tags:
-      Array.isArray(attributes.tags) && attributes.tags.length > 0
-        ? attributes.tags.map(window.ArchiveTaxonomy.displayName)
-        : [],
+    tags: Array.isArray(attributes.tags) ? attributes.tags : [],
     references: extractReferences(body),
     rendered: renderMarkdown(body, { primaryTitle: title }),
   };

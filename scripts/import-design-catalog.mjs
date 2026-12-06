@@ -87,6 +87,37 @@ app = replaceRequired(
   "function renderRoute() {\n  window.beginDesignRoute();",
 );
 
+app = replaceRequired(
+  app,
+  'field.addEventListener("input", () => {',
+  "window.bindDesignSearchInput(field, () => {",
+);
+app = replaceRequired(
+  app,
+  '  field.value = ["","studio","saved",',
+  '  if (!field.hasAttribute("data-composing")) field.value = ["","studio","saved",',
+);
+app = replaceRequired(
+  app,
+  'document.querySelector("#shell-search").onsubmit = event => {\n  event.preventDefault();',
+  'document.querySelector("#shell-search").onsubmit = event => {\n  event.preventDefault();\n  if (field.hasAttribute("data-composing")) return;',
+);
+const designEmptyResults = "window.designEmptyResults(current,esc,saved.size)";
+for (const upstreamEmpty of [
+  `'<div class="empty"><p>No palettes match your search.</p><button class="text-action" data-palette-reset>Show all palettes</button></div>'`,
+  `'<div class="empty">No sources found.</div>'`,
+  `'<p class="empty">No links match your search.</p>'`,
+  `'<div class="empty">' + empty + '</div>'`,
+]) {
+  app = replaceRequired(app, upstreamEmpty, designEmptyResults);
+}
+app = replaceRequired(
+  app,
+  `  const empty = isSaved && !saved.size ? '<p>Save an element with its bookmark to find it here.</p><a class="link" href="#/">Browse all elements</a>' : '<p>No matching elements.</p><button class="text-action" data-reset>Clear filters</button>';
+`,
+  "",
+);
+
 let gallery = await readFile(join(source, "library/catalog.js"), "utf8");
 gallery = replaceRequired(gallery, "<h1>Form Archive</h1>", "<h1>Design library</h1>");
 gallery = replaceRequired(
@@ -107,6 +138,17 @@ gallery = replaceRequired(
   "window.updateDesignDirectory('<div class=\"nav-group\">'",
 );
 gallery = replaceRequired(gallery, "+studioNav;", "+studioNav);");
+gallery = replaceRequired(
+  gallery,
+  '    document.querySelector("#crumb").innerHTML=',
+  '    if(caption===undefined)return;\n    document.querySelector("#crumb").innerHTML=',
+);
+gallery = replaceRequired(gallery, "    navigation(trail.section,r.title);\n", "");
+gallery = replaceRequired(
+  gallery,
+  '    document.getElementById("crumb").innerHTML=trail.links',
+  '    navigation(trail.section,r.title);\n    document.getElementById("crumb").innerHTML=trail.links',
+);
 gallery = replaceRequired(
   gallery,
   'document.querySelectorAll("[data-thumb]").forEach(async el=>{',
@@ -180,6 +222,32 @@ gallery = replaceRequired(
   gallery,
   "Promise.resolve(action).catch(e=>{main.innerHTML='<p role=\"alert\">'+esc(e.message)+'</p>';});",
   "window.renderDesignCollection(current,saved,familyKeys,show,navigation,translations);",
+);
+
+gallery = replaceRequired(
+  gallery,
+  '    field.value=current.params.get("q")||"";',
+  '    if(!field.hasAttribute("data-composing"))field.value=current.params.get("q")||"";',
+);
+gallery = replaceRequired(
+  gallery,
+  '    if(from==="motion" || (!from && current.id==="motion")){\n      host.innerHTML=motionDirectory',
+  '    if(!(topic ? topic.rows : rows).length){host.innerHTML=window.designEmptyResults(current,esc,saved.size);return;}\n    if(from==="motion" || (!from && current.id==="motion")){\n      host.innerHTML=motionDirectory',
+);
+gallery = replaceRequired(
+  gallery,
+  '+(!rows.length?\'<p class="empty">\'+(isSaved&&!saved.size?"Save an element with its bookmark to find it here.":"No matching items.")+\'</p>\':"")',
+  "",
+);
+gallery = replaceRequired(
+  gallery,
+  '    if(!group && !q.length && !params.has("list")',
+  '    if(!found.length){host.innerHTML=window.designEmptyResults(current,esc,saved.size);return;}\n    if(!group && !q.length && !params.has("list")',
+);
+gallery = replaceRequired(
+  gallery,
+  "+(found.length?'':'<p class=\"empty\">No matching stories.</p>')",
+  "",
 );
 
 // Build a complete, matched runtime and index before making the new shelf available.

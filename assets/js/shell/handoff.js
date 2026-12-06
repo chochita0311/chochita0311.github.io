@@ -40,6 +40,11 @@
         detail: {
           category: url.searchParams.get("category"),
           collection: url.searchParams.get("collection"),
+          tag: url.searchParams.get("tag"),
+          query: url.searchParams.get("q") || "",
+          focusResults: Boolean(
+            link.closest(".empty-actions, .note-card__context, .note-tag, #archive-scope-parent"),
+          ),
         },
       }),
     );

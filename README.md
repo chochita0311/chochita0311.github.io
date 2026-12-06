@@ -4,9 +4,11 @@ Lightweight static Markdown archive site for browsing and reading personal study
 
 ## Project Overview
 - The Chocheetah signature opens the home page with entrances to Notes and Design, recent writing, and a search field that opens results in Notes. The muted film plays when the page is visible and the browser permits autoplay. Use the film button to pause or play. With reduced motion enabled, the poster is shown until you press Play.
-- Home, Notes and Design share two editions. Cobalt light uses regular display titles and stacked descriptions. Satellite dark uses bold titles and parallel columns on wide indexes. The site follows the system appearance on the first visit and remembers a manual selection across pages.
-- The collection shelf opens the current branch. Hover a category or use its arrow to explore another branch. On narrow screens, the Library button opens the same collections and tag filters.
-- The Design tab opens the design library. Use the left directory or search by pattern name. The right workspace shows category indexes, palettes, live variants and their source code. Use the breadcrumb or browser Back to return to a collection.
+- Home, Notes and Design share two editions. Cobalt light uses regular display titles and stacked descriptions. Satellite dark uses bold titles. Both editions place each note’s summary below its title. List rows and grid cards show the same summary and collection. Select a result’s collection to narrow your current search or tag filter. Inside a chosen collection, the name appears once, in the heading or above the search title. Use **Last opened** in the Notes sidebar to return to the most recent note opened in this browser. The site follows the system appearance on the first visit and remembers a manual selection across pages.
+- Collections and Popular tags have separate scroll areas. The collection shelf opens the current branch. Hover a category or use its arrow to explore another branch. Choose the number of notes per page above the results and turn pages below them. Open **Tags** above the notes for suggestions and counts in the current collection or search results. Type a tag name or browse the full list. Selecting a tag in the sidebar or in a note opens all notes with that tag. On narrow screens the tag picker stays above the list and the Library button opens the collection shelf.
+- In the reader, hover over a source count or activate it to open its links. A single source links directly. After copying the note body or a code block, its button shows a check for two seconds. Moving away or pressing Escape dismisses the “Copied!” label immediately.
+- Notes search finds parts of words of two or more characters in titles, tags and note text, including Korean. A single character can match an indexed tag exactly. Title matches appear first. An unfinished query gets a typing hint. A search with no matches offers ways to edit or clear it and, where applicable, broaden the scope.
+- The Design tab opens the design library. Use the left directory or search by pattern name. The right workspace shows category indexes, palettes, live variants and their source code. Design search waits for composed text such as Korean input. From a search with no matches, edit the term, widen the search when available or clear the term within the same scope. If Saved has no bookmarks yet, it explains how to save a specimen and links to all items. Use the breadcrumb or browser Back to return to a collection.
 - Durable Markdown archive currently organized under `NOTES/`
 - Current verified content shape: `NOTES/<category>/<collection>/<note>.md`
 - GitHub Pages must serve the repo as static files so runtime `.md` fetches keep working
@@ -74,7 +76,7 @@ Notes:
 - Keep category and collection names searchable and understandable.
 - Use `docs/policies/archive/note/note-maintenance-workflow.md` for add, move, import, and regeneration steps.
 - Use `docs/policies/archive/note/note-data-contract.md` for note frontmatter and generated-data expectations.
-- Regenerate `assets/generated/archives-index.json` after note or folder changes with `node scripts/generate-archives-index.mjs`.
+- Run `node scripts/generate-archives-index.mjs` after editing a note or moving a folder. It rebuilds both the browse and search indexes.
 - Regenerate `sitemap.xml` after note additions, moves, or URL-shape changes with `node scripts/generate-sitemap.mjs`.
 - Keep `robots.txt` aligned to the published sitemap location so crawlers can discover `sitemap.xml`.
 - Update the UI or supporting docs in the same turn when the visible archive structure changes.

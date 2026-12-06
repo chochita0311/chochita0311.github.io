@@ -28,6 +28,7 @@ This directory holds the repository's durable policy docs and active planning ar
 - `docs/policies/archive/`: archive-domain workflow, contracts, search rules, and rendering rules
 - `docs/policies/archive/note/note-maintenance-workflow.md`: single workflow for adding, importing, moving, and regrouping notes
 - `docs/policies/archive/note/note-data-contract.md`: note schema, `id` rules, and generated-data contract
+- [Archive search contract](policies/archive/note/archive-search-contract.md) covers indexed fields, eligible terms, ranking and filter links.
 - [Workflow Governance](policies/harness/workflow-governance.md) defines how to select and switch flows, check authority and account for resource use.
 - `docs/policies/harness/execution-loop-governance.md`: delivery control, failure and return routing, and execution artifact ownership
 - `docs/policies/harness/execution-profiles.md`: profile selection, surface-lane, and evaluator routing rules
