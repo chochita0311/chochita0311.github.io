@@ -9,9 +9,8 @@
     const label = film.paused ? "Play film" : "Pause film";
     toggle.setAttribute("aria-label", label);
     toggle.title = label;
-    icon.textContent = film.paused
-      ? window.AppIcons.ICONS.actions.play
-      : window.AppIcons.ICONS.actions.pause;
+    const { ICONS, glyphFor } = window.AppIcons;
+    icon.textContent = glyphFor(film.paused ? ICONS.actions.play : ICONS.actions.pause);
   }
   function syncPlayback() {
     const wantsPlayback = playbackChoice ?? !motion.matches;

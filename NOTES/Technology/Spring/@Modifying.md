@@ -53,7 +53,7 @@ int deleteExpired(@Param("cutoff") Instant cutoff);
 
 다음은 Spring Data JPA 4.1.3, Hibernate ORM 7.4.15.Final, H2 2.4.240에서 서로 다른 두 저장소 메서드를 실행한 결과다. 각 쓰기 트랜잭션의 JPA flush 모드를 `COMMIT`으로 두고, 먼저 다른 테이블의 관리 중인 문서 이름을 `old`에서 `pending`으로 바꿨다.
 
-| 이어서 실행한 저장소 메서드 | 벌크문 실행 뒤 같은 문서를 재조회한 결과 |
+| 이어서 실행한 저장소 메서드 <!-- row-header --> | 벌크문 실행 뒤 같은 문서를 재조회한 결과 |
 | --- | --- |
 | `deleteExpired`로 토큰 1건 삭제, clear만 요청 | 원래 문서 객체는 분리되고, DB에서 다시 읽은 문서의 이름은 `old`였다. 쿼리 전에 DB로 보내지 않은 변경이 사라졌다. |
 | `deactivateUsers`로 사용자 1명 갱신, flush와 clear 모두 요청 | 다시 읽은 문서의 이름은 `pending`이었다. 먼저 읽은 사용자 객체는 여전히 `active=true`였고 재조회한 객체만 `false`였다. |

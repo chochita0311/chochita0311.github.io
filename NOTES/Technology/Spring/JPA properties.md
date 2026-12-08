@@ -32,7 +32,7 @@ logging.level.org.hibernate.SQL=DEBUG
 
 바인딩한 값까지 필요하면 실제 Hibernate 버전에 맞는 **한 줄**을 추가한다.
 
-| Hibernate 버전 | Spring Boot 설정 |
+| Hibernate 버전 <!-- row-header --> | Spring Boot 설정 |
 | --- | --- |
 | 5.x | `logging.level.org.hibernate.type.descriptor.sql.BasicBinder=TRACE` |
 | 6.x 및 7.x | `logging.level.org.hibernate.orm.jdbc.bind=TRACE` |

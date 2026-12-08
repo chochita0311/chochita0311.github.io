@@ -288,16 +288,20 @@
       }),
     );
   });
-  function selectScope(category, collection) {
-    if (selection.category === category && selection.collection === collection) return;
-    clearTimeout(hoverTimer);
-    hovered = hoverTarget = focused = null;
-    manualExpansion.clear();
-    selection = { category, collection };
+  function selectScope(category, collection, revealCategory) {
+    if (selection.category === category && selection.collection === collection) {
+      if (!revealCategory) return;
+      manualExpansion.delete(mount.querySelector("[data-current-branch]"));
+    } else {
+      clearTimeout(hoverTimer);
+      hovered = hoverTarget = focused = null;
+      manualExpansion.clear();
+      selection = { category, collection };
+    }
     markSelection();
   }
   window.addEventListener("sidebar:set-selection", (event) => {
-    selectScope(event.detail.category, event.detail.collection);
+    selectScope(event.detail.category, event.detail.collection, event.detail.revealCategory);
   });
   window.addEventListener("sidebar:clear-selection", () => {
     selectScope(null, null);

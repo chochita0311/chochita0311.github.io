@@ -21,7 +21,7 @@ S3 클라이언트 빈이 생성돼도 배포 환경에서 객체 읽기가 거�
 
 Spring Cloud AWS는 Spring Boot의 자동 구성으로 자격 증명과 리전을 찾는 공통 구성, 서비스별 AWS SDK 클라이언트와 Spring 연동 기능을 제공한다. 같은 SDK 설정을 빈마다 되풀이할 필요가 줄어든다. 애플리케이션이 수행하는 작업에 따라 클래스패스에 넣을 스타터를 고른다.
 
-| 애플리케이션이 할 일 | 필요한 연동 |
+| 애플리케이션이 할 일 <!-- row-header --> | 필요한 연동 |
 | --- | --- |
 | 공통 AWS 클라이언트 구성 | `io.awspring.cloud:spring-cloud-aws-starter`가 자격 증명·리전 등의 공통 구성을 제공한다. |
 | 파일 저장·조회 | S3 스타터(`spring-cloud-aws-starter-s3`)로 S3 클라이언트를 주입받는다. |
@@ -77,7 +77,7 @@ String readGreeting(S3Client s3, String bucket) {
 }
 ```
 
-| 배포 후 달라진 조건 | 구분할 결과 |
+| 배포 후 달라진 조건 <!-- row-header --> | 구분할 결과 |
 | --- | --- |
 | 올바른 리전·유효한 자격 증명·읽기 권한·내용이 `hello`인 객체 | 메서드가 `hello`를 반환 |
 | 같은 객체와 리전, 요청 주체에게 필요한 `s3:GetObject` 권한이 없음 | 서명된 요청이 S3에 도달한 뒤 `403 AccessDenied`가 날 수 있음 |

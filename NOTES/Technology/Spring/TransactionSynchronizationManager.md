@@ -22,7 +22,7 @@ updated: 2026-12-07
 
 ### 현재 문맥에 무엇을 보관하는가
 
-| 알고 싶은 것 | 읽을 정보 |
+| 알고 싶은 것 <!-- row-header --> | 읽을 정보 |
 | --- | --- |
 | Spring이 현재 스레드에 실제 트랜잭션을 활성 상태로 표시했는가 | `isActualTransactionActive()` |
 | 어떤 트랜잭션 설정이 노출됐는가 | 이름, 읽기 전용 여부, 격리 수준. 이름과 격리 수준은 명시되지 않을 수도 있다. |
@@ -33,7 +33,7 @@ updated: 2026-12-07
 
 다음은 데이터 소스 트랜잭션 매니저가 기본 동기화 설정을 쓰는 경우다.
 
-| 상태를 확인한 위치 | `isActualTransactionActive()`의 예상값 |
+| 상태를 확인한 위치 <!-- row-header --> | `isActualTransactionActive()`의 예상값 |
 | --- | --- |
 | 데이터 소스 트랜잭션 매니저가 실제 트랜잭션을 시작한 호출 스레드 | `true` |
 | `@Async`가 작업을 넘긴 별도 스레드, 그곳에서 트랜잭션을 시작하지 않음 | `false` |
@@ -66,7 +66,7 @@ tx.executeWithoutResult(status -> {
 });
 ```
 
-| 전파 설정 | `isActualTransactionActive()` | `afterCommit()` 호출 | JDBC 커밋 |
+| 전파 설정 <!-- row-header --> | `isActualTransactionActive()` | `afterCommit()` 호출 | JDBC 커밋 |
 | --- | --- | --- | --- |
 | `SUPPORTS` | `false` | 1회 | 0회 |
 | `REQUIRED` | `true` | 1회 | 1회 |

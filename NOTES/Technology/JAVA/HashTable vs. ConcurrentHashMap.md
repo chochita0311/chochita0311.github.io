@@ -49,7 +49,7 @@ boolean shared = first == second;  // true
 
 ### 어떤 원자 연산을 고를까
 
-| 한 키에서 끝내야 하는 작업 | `ConcurrentHashMap` 연산 |
+| 한 키에서 끝내야 하는 작업 <!-- row-header --> | `ConcurrentHashMap` 연산 |
 | --- | --- |
 | 없을 때만 세션을 만들어 등록 | `computeIfAbsent(key, factory)` |
 | 이미 준비한 후보 값을 없을 때만 등록 | `putIfAbsent(key, value)` |

@@ -36,7 +36,7 @@ String lazy  = name.orElseGet(() -> fallback());
 
 아래는 호출식을 각각 한 번 실행할 때의 결과다.
 
-| `name`의 값 | `orElse(fallback())` | `orElseGet(() -> fallback())` |
+| `name`의 값 <!-- row-header --> | `orElse(fallback())` | `orElseGet(() -> fallback())` |
 | --- | --- | --- |
 | `Optional.of("kim")` | `"kim"` 반환, 로그 1회 | `"kim"` 반환, 로그 없음 |
 | `Optional.empty()` | `"guest"` 반환, 로그 1회 | `"guest"` 반환, 로그 1회 |

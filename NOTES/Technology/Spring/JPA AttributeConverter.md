@@ -19,7 +19,7 @@ updated: 2026-12-07
 
 ## 1. `@Enumerated`와 `AttributeConverter`의 차이
 
-| 매핑 | 무엇이 저장되나? | 무엇을 바꾸면 기존 행의 의미가 달라지나? |
+| 매핑 <!-- row-header --> | 무엇이 저장되나? | 무엇을 바꾸면 기존 행의 의미가 달라지나? |
 | --- | --- | --- |
 | `@Enumerated(ORDINAL)` | `@EnumeratedValue`를 지정하지 않으면 enum 선언 순번 | 앞이나 중간에 상수를 추가하거나 순서를 바꾸는 경우 |
 | `@Enumerated(STRING)` | `@EnumeratedValue`를 지정하지 않으면 상수 이름 | 기존 상수의 이름을 변경하는 경우 |

@@ -7,7 +7,7 @@ tags:
   - spring
   - java
 created: 2026-04-20
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Batch Writes with JdbcTemplate
@@ -29,34 +29,57 @@ void insert(JdbcTemplate jdbc, List<Integer> ids) {
 }
 ```
 
-| 커밋 경계 | 실행할 코드 | 실패 뒤 남는 ID |
-| --- | --- | --- |
-| 전체가 한 트랜잭션 | `tx.executeWithoutResult(s -> insert(jdbc, List.of(1, 2, 3, 3)))` | 없음 |
-| 앞의 두 행을 먼저 커밋 | `tx.executeWithoutResult(s -> insert(jdbc, List.of(1, 2)))`가 반환된 뒤 `tx.executeWithoutResult(s -> insert(jdbc, List.of(3, 3)))` 호출 | `1`, `2` |
+Spring JDBC 7.0.11과 H2 2.4.240에서 중복 키 예외가 트랜잭션 콜백 밖으로 전달되도록 했다. 두 실행 모두 JDBC 배치에 넣는 최대 건수는 2다.
 
-Spring JDBC 7.0.11과 H2 2.4.240에서 중복 키 예외를 트랜잭션 콜백 밖으로 전달한 결과다. 두 실행 모두 JDBC 배치에 넣는 최대 건수는 2다. 첫 실행에서는 첫 배치가 성공해도 아직 커밋되지 않았고, 둘째 실행에서는 첫 트랜잭션이 이미 끝났다. 재시작할 때 앞에서부터 다시 넣는다면 두 번째 방식에서는 기존 `1`과 `2`를 어떻게 처리할지도 정해야 한다.
+| 커밋 경계 <!-- row-header --> | 실패 뒤 남는 ID |
+| --- | --- |
+| 네 행을 한 트랜잭션으로 처리 | 없음 |
+| 앞의 두 행을 먼저 커밋 | `1`, `2` |
+
+네 행을 한 번의 콜백에서 넣으면 첫 배치가 성공해도 트랜잭션은 열린 상태다. 두 번째 배치에서 예외가 발생하면 트랜잭션 전체가 롤백되어 첫 배치의 두 행도 남지 않는다.
+
+```java
+tx.executeWithoutResult(s ->
+    insert(jdbc, List.of(1, 2, 3, 3)));
+```
+
+앞의 두 행을 먼저 커밋하려면 첫 호출이 반환된 뒤 두 번째 트랜잭션을 시작한다. 두 번째 호출이 실패해도 첫 트랜잭션이 넣은 `1`과 `2`는 남는다.
+
+```java
+tx.executeWithoutResult(s -> insert(jdbc, List.of(1, 2)));
+tx.executeWithoutResult(s -> insert(jdbc, List.of(3, 3)));
+```
+
+두 번째 방식으로 재시작할 때 앞에서부터 다시 넣는다면 이미 저장된 두 ID를 어떻게 처리할지도 정해야 한다.
 
 ## 2. 배치 크기와 MySQL 드라이버의 SQL 재작성
 
 배치가 작으면 왕복 절감이 적고, 크게 잡으면 드라이버에 쌓아 둘 매개변수와 문장 크기가 늘어난다. 수백 행은 시험할 출발점이다. 폭이 넓은 행과 좁은 행에서 같은 배치 크기가 같은 메모리를 쓰지는 않는다.
 
-MySQL Connector/J의 `rewriteBatchedStatements=true`는 조건을 충족한 INSERT를 여러 행이 있는 문장으로 바꿀 수 있다. 입력 행, SQL, 배치 크기, 커밋 간격, 풀 크기를 고정하고 이 옵션만 바꿔 전송 횟수와 경과 시간을 비교한다. 위 H2 사례에서 확인한 것은 실패 뒤 남는 행이다. MySQL의 처리량은 대상 DB에서 측정한다.
+MySQL Connector/J의 `rewriteBatchedStatements=true`는 조건을 충족한 INSERT를 여러 행이 있는 문장으로 바꿀 수 있다. 그 효과는 다음과 같이 측정한다.
+
+1. 같은 입력 행과 SQL을 준비하고 배치 크기, 커밋 간격, 풀 크기를 고정한다.
+2. 대상 MySQL DB에서 재작성 옵션만 켜고 끄며 실행한다. 두 실행의 전송 횟수와 경과 시간을 비교한다.
+
+위 H2 실험은 실패 뒤 어떤 행이 남는지 확인한 사례다. MySQL 처리량은 대상 DB에서 얻은 측정값으로 판단한다.
 
 ### UPDATE 배치와 WHERE 조건 설계
 
-같은 값을 조건에 맞는 모든 행에 적용한다면 `UPDATE ... WHERE ...` 하나로 표현할 수 있다. 행마다 새 값이 다르면 매개변수만 다른 개별 UPDATE를 배치로 보낼 수 있다. 범위가 넓어 많은 행을 잠근다면 키 범위를 나누거나, 임시 테이블에 변경할 키와 값을 넣어 조인하는 방식도 비교한다. 같은 트랜잭션에서 전송 배치만 나누면 앞에서 변경한 행의 잠금은 커밋까지 유지될 수 있다.
+같은 값을 조건에 맞는 모든 행에 적용한다면 `UPDATE ... WHERE ...` 하나로 표현할 수 있다. 행마다 새 값이 다르면 매개변수만 다른 개별 UPDATE를 배치로 보낼 수 있다.
+
+범위가 넓어 많은 행을 잠근다면 키 범위를 나누거나, 임시 테이블에 변경할 키와 값을 넣어 조인하는 방식도 비교한다. 같은 트랜잭션에서 전송 배치만 나누면 앞에서 변경한 행의 잠금은 커밋까지 유지될 수 있다.
 
 ## 3. 대량 쓰기의 병목과 HikariCP 풀 크기
 
-writer 네 개가 각각 연결 하나를 쓰고 HikariCP의 `maximumPoolSize`가 2라면 둘은 먼저 연결을 얻은 작업이 반납하기를 기다린다. 연결 획득 시간과 SQL 실행 시간을 나눠 본다. DB CPU·디스크·네트워크가 이미 포화면 풀과 writer를 늘려도 처리량이 늘기보다 경합과 문맥 전환이 증가할 수 있다. 쓰기마다 유지할 인덱스의 수와 커밋 빈도도 DB 실행 시간에 영향을 준다.
+writer 네 개가 각각 연결 하나를 쓰고 HikariCP의 `maximumPoolSize`가 2라면 둘은 먼저 연결을 얻은 작업이 반납하기를 기다린다. 연결 획득 시간과 SQL 실행 시간을 나눠 본다.
+
+DB CPU·디스크·네트워크가 이미 포화면 풀과 writer를 늘려도 처리량이 늘기보다 경합과 문맥 전환이 증가할 수 있다. 쓰기마다 유지할 인덱스의 수와 커밋 빈도도 DB 실행 시간에 영향을 준다.
 
 ### HikariCP와 Connector/J에서 설정할 항목
 
-| 확인할 비용 | 설정과 판단 |
-| --- | --- |
-| 동시 연결과 트랜잭션 | `maximumPoolSize`는 DB가 감당할 동시 작업 수에 맞춘다. 풀의 `autoCommit` 기본값과 트랜잭션 관리자가 요구하는 모드가 언제 전환되는지도 확인한다. |
-| 반복되는 prepare | `cachePrepStmts=true`로 캐시를 켜고 `prepStmtCacheSize`와 `prepStmtCacheSqlLimit`로 연결별 캐시의 개수와 대상 SQL 길이를 조정할 수 있다. `useServerPrepStmts=true`는 서버 측 prepare를 사용하도록 하는 별도 옵션이다. |
-| 불필요한 자동 커밋 변경 요청 | `elideSetAutoCommits=true`는 서버가 이미 원하는 상태일 때 같은 `SET autocommit`을 다시 보낼 비용을 줄일 수 있다. 이 옵션과 애플리케이션의 커밋 경계는 별도로 정한다. |
+- **동시 연결과 트랜잭션.** `maximumPoolSize`는 DB가 감당할 동시 작업 수에 맞춘다. 풀의 `autoCommit` 기본값과 트랜잭션 관리자가 요구하는 모드가 언제 전환되는지도 확인한다.
+- **반복되는 prepare.** `cachePrepStmts=true`로 캐시를 켜고 `prepStmtCacheSize`와 `prepStmtCacheSqlLimit`로 연결별 캐시의 개수와 대상 SQL 길이를 조정할 수 있다. `useServerPrepStmts=true`는 서버 측 prepare를 사용하도록 하는 별도 옵션이다.
+- **불필요한 자동 커밋 변경 요청.** `elideSetAutoCommits=true`는 서버가 이미 원하는 상태일 때 같은 `SET autocommit`을 다시 보낼 비용을 줄일 수 있다. 이 옵션과 애플리케이션의 커밋 경계는 별도로 정한다.
 
 ## 4. MyBatis·JPA에서도 확인할 배치 경계
 

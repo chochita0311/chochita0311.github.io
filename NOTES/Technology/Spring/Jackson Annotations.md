@@ -28,7 +28,7 @@ public record UserResponse(
 }
 ```
 
-| 직렬화할 값 | 기본 매퍼에 위 어노테이션을 적용한 JSON |
+| 직렬화할 값 <!-- row-header --> | 기본 매퍼에 위 어노테이션을 적용한 JSON |
 | --- | --- |
 | `new UserResponse("kim", null)` | `{"user_name":"kim"}` |
 | `new UserResponse("kim", "")` | `{"user_name":"kim","email":""}` |
@@ -37,7 +37,7 @@ public record UserResponse(
 
 ## 자주 쓰는 Jackson 어노테이션
 
-| JSON 계약에서 바꿀 부분 | 어노테이션 | 적용할 때 볼 점 |
+| JSON 계약에서 바꿀 부분 <!-- row-header --> | 어노테이션 | 적용할 때 볼 점 |
 | --- | --- | --- |
 | 외부 필드 이름 | `@JsonProperty("user_name")` | Java 이름 `name`을 유지한 채 JSON에서 읽고 쓸 이름을 정한다. |
 | 특정 속성 제외 | `@JsonIgnore` | 요청에서도 읽지 않고 응답에도 내보내지 않을 속성에 쓴다. |

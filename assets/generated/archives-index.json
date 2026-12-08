@@ -962,6 +962,21 @@
     "path": "NOTES/Technology/Spring/HTTP Calls with WebClient.md"
   },
   {
+    "id": 71,
+    "title": "Batch Writes with JdbcTemplate",
+    "summary": "배치 크기는 묶을 매개변수 세트 수를, 커밋 경계는 실패 뒤 남는 변경을, 풀 크기는 동시에 빌릴 연결 수를 정함",
+    "tags": [
+      "technology",
+      "spring",
+      "java"
+    ],
+    "created": "2026-04-20",
+    "updated": "2026-12-08",
+    "category": "Technology",
+    "collection": "Spring",
+    "path": "NOTES/Technology/Spring/Jdbc Batch.md"
+  },
+  {
     "id": 31,
     "title": "Dependency Injection in Abstract Classes",
     "summary": "의존성은 구체 빈의 생성자에서 부모 생성자로 넘기는 방식을 우선하고, 필요하면 상속한 setter로 주입함",
@@ -1010,21 +1025,6 @@
     "category": "Technology",
     "collection": "Spring",
     "path": "NOTES/Technology/Spring/Spring Request Mapping.md"
-  },
-  {
-    "id": 71,
-    "title": "Batch Writes with JdbcTemplate",
-    "summary": "배치 크기는 묶을 매개변수 세트 수를, 커밋 경계는 실패 뒤 남는 변경을, 풀 크기는 동시에 빌릴 연결 수를 정함",
-    "tags": [
-      "technology",
-      "spring",
-      "java"
-    ],
-    "created": "2026-04-20",
-    "updated": "2026-12-07",
-    "category": "Technology",
-    "collection": "Spring",
-    "path": "NOTES/Technology/Spring/Jdbc Batch.md"
   },
   {
     "id": 64,

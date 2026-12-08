@@ -20,7 +20,7 @@ updated: 2026-12-07
 
 컨트롤러의 URL 목록만으로는 어느 메서드가 선택될지 알 수 없다. 같은 경로의 요청에 대해 다음 조건을 함께 읽는다.
 
-| 조건 | 요청과 맞춰 볼 값 |
+| 조건 <!-- row-header --> | 요청과 맞춰 볼 값 |
 | --- | --- |
 | path와 HTTP 메서드 | 클래스·메서드의 최종 경로와 `GET`, `POST` 등의 방식 |
 | `consumes` | 클라이언트가 보낸 본문의 미디어 타입(`Content-Type`) |
@@ -48,7 +48,7 @@ class PetController {
 
 다른 매핑이 없고 기본 콘텐츠 협상, 예외 처리와 JSON 메시지 변환기를 쓰며 본문은 유효하다고 하자. 같은 `POST /api/pets`를 아래와 같이 구분할 수 있다.
 
-| 요청 `Content-Type` | 응답으로 허용한 `Accept` | 결과 |
+| 요청 `Content-Type` <!-- row-header --> | 응답으로 허용한 `Accept` <!-- row-header --> | 결과 |
 | --- | --- | --- |
 | `application/json` | `application/json` | `addPet`이 선택되고 JSON으로 응답 |
 | `text/plain` | `application/json` | `415 Unsupported Media Type` |

@@ -42,7 +42,7 @@ class SharedSessionConfig {}
 
 두 인스턴스에 같은 쿠키가 도착하고 세션은 만료되지 않았으며, 다른 네임스페이스에는 그 ID가 없다고 가정한다.
 
-| A가 저장한 위치 | B가 조회한 위치 | B의 `request.getSession(false)` |
+| A가 저장한 위치 | B가 조회한 위치 <!-- row-header --> | B의 `request.getSession(false)` |
 | --- | --- | --- |
 | 같은 DB의 `sample:sessions` | `sample:sessions` | A가 저장한 세션과 속성을 읽음 |
 | 같은 DB의 `sample:sessions` | `sample:other` | 해당 ID를 찾지 못해 `null` |

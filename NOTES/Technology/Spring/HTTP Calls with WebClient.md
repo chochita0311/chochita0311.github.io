@@ -34,7 +34,7 @@ Mono<Item> findItem(WebClient client, String id) {
 }
 ```
 
-| 응답 | 호출자가 받는 신호 |
+| 응답 <!-- row-header --> | 호출자가 받는 신호 |
 | --- | --- |
 | 200과 유효한 JSON 한 건 | `Item` 한 건 |
 | 204 또는 본문 없는 200 | `IllegalStateException` |

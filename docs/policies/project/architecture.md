@@ -11,7 +11,7 @@
 - The site is a static web app built with HTML, CSS, and JavaScript.
 - `index.html` is the responsive site home linking to Notes, Design and recent writing.
 - `archive/index.html` is the canonical archive browse shell.
-- `archive/note/index.html` is the canonical note-list and note-detail shell.
+- `archive/note/index.html` is the canonical note-list and note-detail shell. Both Notes entry files serve the same browse and reader markup and scripts. Keep shared UI changes in both files and retain each entry’s own canonical and Open Graph URLs.
 - `archive/design/index.html` owns the `Design` collection archive surface at `/archive/design/`.
 - The four entry pages share a 25-pixel cheetah mark. The served SVG keeps the original 256-pixel photograph, circular crop and geometry, with a quality-88 JPEG inside. The original SVG contains the PNG master. [Served mark](../../../assets/cheetah-mark.svg) · [Image master](../../../assets/favicon.svg)
 - `.nojekyll` keeps GitHub Pages from transforming note Markdown into `.html`, which preserves runtime fetches to `NOTES/**/*.md`.
@@ -31,20 +31,20 @@
   - `assets/js/archive/route.js` owns canonical archive path parsing and URL generation for the browser runtime.
 - Shell:
   - `assets/js/shell/bootstrap.js` chooses the active appearance before paint, synchronizes explicit choices across tabs.
-  - `assets/js/shell/sidebar.js` renders the Notes rail from the generated index, opens the current category, and coordinates category previews with the disclosure buttons. Visiting a new scope reveals its category. Exploring another branch preserves the current selection.
-  - `assets/js/shell/topbar.js` renders the topbar notes taxonomy menu from the generated note index.
+  - `assets/js/shell/sidebar.js` renders the Notes rail from the generated index, opens the current category, and coordinates category previews with the disclosure buttons. Visiting a new scope or successfully opening a different note reveals its category. Exploring another branch preserves the current selection.
+  - `assets/js/shell/topbar.js` builds the header’s Notes menu from the generated note index. It also fills the Notes collection links in the Home and Design drawers.
   - `assets/js/shell/library.js` places the current section’s directory in the mobile Library dialog and manages the compact search control.
   - `assets/js/shell/handoff.js` routes Notes links through the mounted archive, resets the Design index when reselected and leaves cross-document navigation to the browser.
 - Landing:
   - `assets/js/landing/main.js` populates recent notes on the root home and manages muted film playback, visibility, reduced motion and the pause control. The home serves `assets/home-nebula.mp4`, a 1280 × 720 web encode of `assets/landing-entry-main.mp4`, with `assets/home-nebula.jpg` as its poster. The home search submits a GET request to Notes with the query in the URL.
 - Notes:
-  - `assets/js/note/archive-controller.js` owns note archive state, data boot, location synchronization, sidebar handoff, Last opened storage and lookup, and list/detail orchestration.
+  - `assets/js/note/archive-controller.js` owns note archive state, data boot, location synchronization, sidebar handoff, Last opened storage and lookup, and list/detail orchestration. It tracks the mounted history entry while another note loads so a superseded request cannot change the view or its return destination.
   - `assets/js/note/list-renderer.js` owns note list card markup, empty-state markup, and list page rendering.
   - `assets/js/note/view-controls.js` owns note archive view-mode, page-size, responsive list fallback, and pagination controls.
   - `assets/js/note/popular-tags.js` owns archive-wide popular-tag counts and shortcuts, plus the searchable tag picker and its counts within the current results.
   - `assets/js/note/search.js` owns note search control and execution orchestration against the generated note search index.
   - `assets/js/note/detail-renderer.js` owns note Markdown parsing and rendered body construction.
-  - `assets/js/note/detail-controller.js` owns breadcrumb navigation, the scoped clipboard feedback for note and code buttons, table-of-contents focus behavior and reference disclosures.
+  - `assets/js/note/detail-controller.js` owns breadcrumb navigation, clipboard feedback, Contents focus and reference disclosures. It makes overflowing code and tables keyboard reachable and keeps a compact leading row header visible while a table scrolls.
 - Design:
   - `archive/design/elements/library/route-app.js` routes the Form Archive workspace, handles search submission and stores bookmarks. Its companion `route-catalog.js` renders the directory, search results, specimen variants and code views.
   - `assets/js/design/catalog-data.js` loads and caches the data needed for the selected route. `assets/js/design/archive-controller.js` owns pending and failed navigation, input-method composition, search recovery states, keyboard focus during loading, legacy atlas links, specimen appearance and the active directory marker.

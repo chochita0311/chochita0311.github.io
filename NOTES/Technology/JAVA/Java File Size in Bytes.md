@@ -33,7 +33,7 @@ long legacyBytes = report.toFile().length();
 
 ### 빈 파일과 사라진 파일 구별하기
 
-| 조회 시점의 상태 | `File.length()` | `Files.size(path)` |
+| 조회 시점의 상태 <!-- row-header --> | `File.length()` | `Files.size(path)` |
 | --- | --- | --- |
 | 일반 파일에 0바이트가 있음 | `0` | `0` |
 | 지정한 파일이 사라짐 | `0` | `IOException`으로 실패 |

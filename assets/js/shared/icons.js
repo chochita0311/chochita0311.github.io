@@ -34,6 +34,40 @@
     },
   };
 
+  // The shell font maps each character to its Material outline. System fonts show
+  // the character itself if the font is delayed or unavailable.
+  const glyphs = {
+    left_panel_open: "◧",
+    close: "×",
+    library_books: "▤",
+    arrow_forward: "→",
+    arrow_back: "←",
+    arrow_outward: "↗",
+    format_list_bulleted: "≡",
+    grid_view: "▦",
+    expand_more: "⌄",
+    chevron_right: "›",
+    chevron_left: "‹",
+    search: "⌕",
+    play_arrow: "▶",
+    pause: "‖",
+    light_mode: "☀",
+    dark_mode: "☾",
+    check: "✓",
+    content_copy: "⧉",
+    ios_share: "⇧",
+    bookmark: "★",
+    more_horiz: "…",
+    sell: "#",
+    menu_book: "▥",
+    memory: "▣",
+    folder: "▱",
+  };
+
+  function glyphFor(name) {
+    return Object.hasOwn(glyphs, name) ? glyphs[name] : name;
+  }
+
   function escapeAttribute(value) {
     return String(value)
       .replace(/&/g, "&amp;")
@@ -55,11 +89,12 @@
       attributes.push('aria-hidden="true"');
     }
 
-    return `<span ${attributes.join(" ")}>${escapeAttribute(name)}</span>`;
+    return `<span ${attributes.join(" ")}>${escapeAttribute(glyphFor(name))}</span>`;
   }
 
   global.AppIcons = {
     ICONS,
+    glyphFor,
     renderIcon,
   };
 })(window);

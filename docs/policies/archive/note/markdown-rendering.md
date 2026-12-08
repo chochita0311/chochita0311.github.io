@@ -41,8 +41,10 @@
 - The reader uses the note title as its H1. Body lines beginning with `# ` are skipped. An underlined level-one heading is rendered unless its text matches the supplied primary title.
 - Contents includes levels two through four, including underlined level-two headings. Levels five and six appear in the article only.
 - A number written in an outline heading appears in both the article and Contents. For a level-two heading such as `## 1. Prepare inputs`, the reader also preserves the former fragment `#prepare-inputs` if it is available. The alias requires digits followed by a period and whitespace.
+- An HTTP(S) link in a heading is clickable in the article. Contents shows its label and moves focus to the heading when selected.
 - For compatibility, always put a space after the `#` markers.
 - Alternate heading syntax using underline markers such as `===` or `---` is supported for level 1 and level 2 headings.
+- In section headings an inline code span takes the heading’s typography. A literal and its attached Korean particle stay together when they fit on a line. Long names can wrap at member, path and identifier boundaries. These break opportunities preserve the spelling, copied text and fragment target. Body literals and fenced examples keep their own styles.
 
 ### Paragraphs
 - Plain text lines are merged into paragraphs until a block boundary is reached.
@@ -69,7 +71,7 @@
 - Nested blockquotes and multi-paragraph blockquotes are not guaranteed to render the same way as a full Markdown engine.
 
 ### Code Blocks
-- Supported fenced code blocks:
+- Open and close a code block with three backticks at the start of a line. The opening line can name the language. If the closing fence is missing, the reader omits the unfinished block through the end of the note. Tildes and indented fences are outside the supported syntax.
 
 ~~~~md
 ```java
@@ -77,11 +79,11 @@ System.out.println("hello");
 ```
 ~~~~
 
-- The header shows the language, or `Code` for an unlabeled fence. The button uses “Copy code” as its action tooltip and accessible name before copying. It copies the code with its indentation. Wide code scrolls inside a keyboard-focusable region.
+- The header shows the language, or `Code` for an unlabeled fence. The button uses “Copy code” as its action tooltip and accessible name before copying. It copies the displayed source with its indentation, quotation marks, zero-width spaces and other literal characters. Internal line breaks use LF. Wide code scrolls inside a keyboard-focusable region.
 - The separate “Copy note” button copies the body Markdown, omitting frontmatter and leading whitespace.
 - The shell aliases `bash`, `sh`, `zsh`, `shell`, `console`, and `terminal` use a terminal-style card labeled `Terminal`. The `md` label displays as `Markdown`.
 - The renderer applies lightweight syntax highlighting for `bash`-style fences, `java`, `json`, `yml` / `yaml`, `sql`, and `diff`.
-- Highlighting is intentionally partial and regex-based rather than full parser-level highlighting.
+- Java highlighting recognizes keywords, annotations, conventional capitalized type names, method calls and method references. Quoted strings, text blocks and comments retain their literal contents.
 - Other labels render as generic code cards with the label shown in the header.
 
 ### Inline Formatting
@@ -105,15 +107,17 @@ System.out.println("hello");
 - Supported basic pipe tables:
 
 ```md
-| Column | Meaning |
-| --- | --- |
-| A | First value |
-| B | Second value |
+| Algorithm <!-- row-header --> | Comparisons |
+| --- | ---: |
+| Merge | 5 |
+| Insertion | 8 |
 ```
 
-- Header alignment markers such as `:---`, `---:`, or `:---:` are tolerated by parsing, but the current renderer does not apply alignment-specific styles.
+- The first row supplies column headers. Append `<!-- row-header -->` to each column heading whose values identify the case. Above, the algorithm names the row to which the count belongs. The key can appear anywhere, including the second column. When several fields identify a row together, mark each one. Each data cell is associated with its own column and every marked, nonempty key in its row. An empty key remains a data cell. With no markers, all body cells are ordinary data. The comment is invisible in GitHub Markdown.
+- Use `---:` for comparable quantities, `:---:` for centered values, and `---` or `:---` for start alignment. Keep identifiers such as `001` with the text alignment.
 - Keep each row on one line with a pipe at each end. Every interior pipe starts a new cell, even inside backticks or after a backslash. Put expressions containing a literal pipe in an example below the table.
-- Wide tables scroll inside their own keyboard-focusable region.
+- Columns size to their contents. A short key stays on one line when the table frame can fit the key and its cell padding. Sentence-length descriptions wrap. Separate comparisons with a spaced slash, as in `O(n log n) / O(n²)`. Each term can also have its own inline formatting. A slash inside one code literal or link stays part of that literal or link. Place long executable examples below the table with the matching case name.
+- A wide comparison scrolls inside a named keyboard-focusable region. When a marked first column takes up at most a quarter of the frame, its populated row headers stay visible during horizontal scrolling. A wider first column scrolls with the table. Tables that fit follow the ordinary reading order.
 
 ### Special Project-Specific Patterns
 - Standalone bold-only blocks and numbered bold labels can serve as legacy headings. A bold continuation stays in the paragraph. The legacy `**- question**` form creates a level-three heading and outline entry even after paragraph text.
@@ -148,17 +152,44 @@ tags:
   - definition lists
   - reliable nested or multi-paragraph blockquote behavior
   - broad language-aware code highlighting beyond the current lightweight `bash` / `java` / `json` / `yml` / `yaml` / `sql` / `diff` support
-  - table cell alignment styling
   - multi-line table cells
 
 ## Authoring Guidance
 - Prefer simple, explicit Markdown.
-- Use frontmatter `summary` instead of relying on body extraction when the note matters for browse quality.
+- Supply a frontmatter `summary` for new and normalized notes. For a legacy note without one, the generator derives the browse summary from the body. [Note data contract](./note-data-contract.md#generated-data-contract)
 - Use `##`, `###`, and `####` headings for structure that should appear in the reading outline.
 - Keep tables simple and single-line per row.
 - Use fenced code blocks in the note body when you want terminal-style or code-card presentation in the reading view.
 - Prefer ` ```bash ` or a similar shell label for command snippets that should look like terminal examples.
 - Avoid depending on advanced GitHub-specific Markdown features unless the renderer is upgraded first.
+
+## Renderer checks
+
+| After changing | Run from the repository root | Check |
+| --- | --- | --- |
+| Fenced code or syntax colors | `node scripts/check-note-code.mjs` | Token classes in language fixtures and a comparison of every indexed note’s fenced examples with its Markdown, including quotes and HTML-sensitive characters |
+| Inline links or References | `node scripts/check-note-links.mjs` | Fixtures for body and References destinations, including punctuation, nested brackets and fragment identifiers |
+| Heading or table parsing | `node scripts/check-note-tables.mjs` | Fixtures for heading wording and targets, column alignment attributes and explicit row and column header associations |
+
+### Note reading tasks
+
+Open the notes below in the local preview. Keep the note text and the available article width fixed when comparing treatments. Use the project’s typography rules and the shared table checks to judge what renders. [Note reading and typography](../../design/design-constitution.md#note-reading-and-typography) · [Scrollable table frame and fill](../../design/design-evaluation.md#scrollable-table-frame-and-fill)
+
+| Reading task | What to verify on the rendered note |
+| --- | --- |
+| Compare two rows in *Sorting Algorithms and Stability*. | Find the worst-case time for 병합 and 퀵, then the condition for 병합 to be stable. Follow each value back to its row and column. Inspect actual line breaks in 방식 and 버블, including after horizontal scrolling. |
+| Look up a key in *MySQL Index and Query Planning*. | Read `PRI`, `UNI` and `MUL` as whole keys and find which row explains the composite `UNIQUE(category_id, code)` case. Check the rendered header associations in the accessibility tree for both axes when both identify the value. |
+| Enter a mixed-script section through Contents. | Follow “3. GROUP BY와 filesort” in the MySQL note. In both appearances, its SQL, Korean particle and plain Latin word should read as one heading, with the next subheading visibly subordinate. Compare it with the inline SQL and fenced example below. Check the exact text, semantic code span, fragment target and focus. At phone width, enlarge the JDBC heading containing `JdbcTemplate.batchUpdate()`. Check that the dot and parentheses remain legible and where the name breaks relative to its Korean particle. |
+| Read a sentence-length row label and a paired example. | In *findById vs. getReferenceById*, allow the first-column sentences to wrap and keep the two columns in view when their contents fit at a readable size. In *Batch Writes with JdbcTemplate*, trace each commit boundary from the short result table to its matching call. In *How Much Can You Handle?*, trace one speaking prompt to its vocabulary and example answer. |
+| Copy a highlighted example. | Use **Copy code** on a shell command in *JVM DNS Cache TTL*, the SQL predicate in *Storing JSON with JPA and Hibernate*, and a Java call in *findById vs. getReferenceById*. Paste each into plain text and compare it with the fenced source, including quotes, indentation and line breaks. In both appearances, check that types and method calls are distinguishable in the Java example. |
+
+Exercise a wide layout with Contents beside the article, an intermediate layout with Contents above it, and a 320 CSS pixel viewport. Record the actual article width. For each table inspect the header, a compact body label and the longest explanation. Check available cell width after padding and the actual line breaks. Splitting a short key that could fit whole fails even if the page and table both fit. Where the comparison scrolls, reach the far column by keyboard and touch, recover its row and column context, and continue down the surrounding article. A table that fits should keep the ordinary Tab order. Include another note outside these examples when changing a shared style.
+
+In both appearances, check 200% text enlargement, system font fallback and user text-spacing overrides. Test text and icon fonts separately so an icon’s fallback label cannot conceal the source of page overflow. Look for clipped glyphs, covered lines, a lost label or a heading detached from its text. Test a line height of 1.5, spacing after paragraphs of 2em, letter spacing of 0.12em and word spacing of 0.16em together where the writing system uses them. [WCAG guidance on resizing text](https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html) · [WCAG text-spacing test values](https://www.w3.org/WAI/WCAG22/Understanding/text-spacing.html)
+
+Select and copy a numbered, mixed-script heading and compare the plain text with its visible wording, including the space after the number. For tables, include a linked short key, a key outside the first column, and a leading key whose first body row is empty. Follow a value to each header in a compound key. When a narrow comparison keeps its leading key visible during scrolling, check that the far column can still be read.
+
+The reading tasks above can be checked directly in the browser. If a separate reader study is requested, compare the same lookup task across treatments and record time, wrong answers and visual preference separately from the layout observations. In a mobile table study, readers preferred row borders and alternating shading. Measured task times were similar with and without these treatments. [Tensmeyer et al., mobile table readability study](https://research.adobe.com/publication/web-table-formatting-affects-readability-on-mobile-devices/)
 
 ## Compatibility Rule
 - If rendering behavior changes in `assets/js/note/detail-renderer.js`, update this document in the same change.

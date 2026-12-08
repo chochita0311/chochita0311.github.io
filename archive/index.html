@@ -22,8 +22,8 @@
     <link href="/assets/cheetah-mark.svg" rel="icon" type="image/svg+xml" />
     <meta name="color-scheme" content="light dark" />
     <script src="/assets/js/shell/bootstrap.js?v=reading-3"></script>
-    <link href="/assets/css/app.css?v=notes-rail-2" rel="stylesheet" />
-    <link href="/assets/css/note/detail.css?v=reading-2" rel="stylesheet" />
+    <link href="/assets/css/app.css?v=reading-6" rel="stylesheet" />
+    <link href="/assets/css/note/detail.css?v=reading-6" rel="stylesheet" />
   </head>
   <body>
     <a href="#main" class="skip-link">Skip to content</a>
@@ -52,7 +52,7 @@
             type="button"
           >
             <span aria-hidden="true" class="icon icon--material material-symbols-outlined"
-              >expand_more</span
+              >⌄</span
             >
           </button>
           <div id="topbar-categories-panel" class="nav-dropdown__panel" hidden></div>
@@ -68,7 +68,7 @@
           aria-label="Open library"
         >
           <span aria-hidden="true" class="icon icon--material material-symbols-outlined"
-            >left_panel_open</span
+            >◧</span
           >
         </button>
         <button
@@ -79,14 +79,14 @@
           aria-label="Search notes"
         >
           <span aria-hidden="true" class="icon icon--material material-symbols-outlined"
-            >search</span
+            >⌕</span
           >
         </button>
         <label class="search-field search-field--topbar" id="shell-search"
           ><span
             aria-hidden="true"
             class="icon icon--material material-symbols-outlined search-field__icon"
-            >search</span
+            >⌕</span
           ><input
             id="archive-search-input"
             class="search-field__input"
@@ -103,7 +103,7 @@
             title="Light mode"
           >
             <span aria-hidden="true" class="icon icon--material material-symbols-outlined"
-              >light_mode</span
+              >☀</span
             >
           </button>
           <button
@@ -114,7 +114,7 @@
             title="Dark mode"
           >
             <span aria-hidden="true" class="icon icon--material material-symbols-outlined"
-              >dark_mode</span
+              >☾</span
             >
           </button>
         </div>
@@ -125,18 +125,18 @@
         <h2 id="library-title">Library</h2>
         <button class="icon-button" type="button" data-close-library aria-label="Close library">
           <span aria-hidden="true" class="icon icon--material material-symbols-outlined"
-            >close</span
+            >×</span
           >
         </button>
       </header>
       <nav class="drawer-routes" aria-label="Sections">
-        <a href="/archive/note/">Notes</a><a href="/archive/design/">Design</a>
+        <a href="/archive/note/" aria-current="location">Notes</a><a href="/archive/design/">Design</a>
       </nav>
     </dialog>
     <aside class="sidebar note-library" data-library-panel aria-label="Note library">
       <a href="/archive/" class="sidebar-link all-notes"
         ><span aria-hidden="true" class="icon icon--material material-symbols-outlined"
-          >library_books</span
+          >▤</span
         >
         All notes <span class="library-count" id="all-notes-count"></span
       ></a>
@@ -178,7 +178,7 @@
               >
                 <span id="archive-tag-label">Tags</span>
                 <span aria-hidden="true" class="icon icon--material material-symbols-outlined"
-                  >expand_more</span
+                  >⌄</span
                 >
               </button>
               <div
@@ -190,7 +190,7 @@
               >
                 <label class="tag-panel__search">
                   <span aria-hidden="true" class="icon icon--material material-symbols-outlined"
-                    >search</span
+                    >⌕</span
                   >
                   <input
                     id="archive-tag-query"
@@ -222,7 +222,7 @@
                 <span
                   class="icon icon--material material-symbols-outlined archive-page-size__icon"
                   aria-hidden="true"
-                  >expand_more</span
+                  >⌄</span
                 >
               </button>
               <div
@@ -243,7 +243,7 @@
                 type="button"
               >
                 <span aria-hidden="true" class="icon icon--material material-symbols-outlined"
-                  >format_list_bulleted</span
+                  >≡</span
                 >
               </button>
               <button
@@ -255,7 +255,7 @@
                 type="button"
               >
                 <span aria-hidden="true" class="icon icon--material material-symbols-outlined"
-                  >grid_view</span
+                  >▦</span
                 >
               </button>
             </div>
@@ -276,7 +276,7 @@
         <header class="note-detail__utility">
           <a class="reader-back" href="/archive/" id="reader-back"
             ><span class="icon icon--material material-symbols-outlined" aria-hidden="true"
-              >arrow_back</span
+              >←</span
             ><span>All notes</span></a
           >
           <div class="note-detail__actions" aria-label="Note actions">
@@ -287,7 +287,7 @@
               type="button"
             >
               <span aria-hidden="true" class="icon icon--material material-symbols-outlined"
-                >content_copy</span
+                >⧉</span
               >
             </button>
           </div>
@@ -301,6 +301,17 @@
             </div>
           </header>
           <div class="note-detail__layout">
+            <aside class="note-detail__rail" aria-label="Table of contents">
+              <details class="outline-disclosure" open>
+                <summary>
+                  Contents <span id="outline-count"></span
+                  ><span aria-hidden="true" class="icon icon--material material-symbols-outlined"
+                    >⌄</span
+                  >
+                </summary>
+                <div id="note-outline"></div>
+              </details>
+            </aside>
             <div class="note-detail__column">
               <dl class="note-detail__facts">
                 <div>
@@ -318,17 +329,6 @@
               </dl>
               <div class="note-detail__content" id="note-content"></div>
             </div>
-            <aside class="note-detail__rail" aria-label="Table of contents">
-              <details class="outline-disclosure" open>
-                <summary>
-                  Contents <span id="outline-count"></span
-                  ><span aria-hidden="true" class="icon icon--material material-symbols-outlined"
-                    >expand_more</span
-                  >
-                </summary>
-                <div id="note-outline"></div>
-              </details>
-            </aside>
           </div>
           <div class="note-detail__footer-layer">
             <footer class="note-detail__footer" id="note-detail-nav"></footer>
@@ -339,18 +339,18 @@
         <div class="archive-footer__controls" id="archive-footer-panel"></div>
       </footer>
     </main>
-    <script defer src="/assets/js/shared/icons.js?v=reading-3"></script>
+    <script defer src="/assets/js/shared/icons.js?v=reading-6"></script>
     <script defer src="/assets/js/archive/route.js?v=library-6"></script>
-    <script defer src="/assets/js/shell/sidebar.js?v=notes-rail-2"></script>
-    <script defer src="/assets/js/shell/topbar.js?v=notes-navigation-1"></script>
+    <script defer src="/assets/js/shell/sidebar.js?v=reading-5"></script>
+    <script defer src="/assets/js/shell/topbar.js?v=reading-5"></script>
     <script defer src="/assets/js/shell/library.js?v=notes-navigation-1"></script>
     <script defer src="/assets/js/shell/handoff.js?v=notes-navigation-1"></script>
-    <script defer src="/assets/js/note/detail-renderer.js?v=interaction-2"></script>
-    <script defer src="/assets/js/note/detail-controller.js?v=interaction-4"></script>
+    <script defer src="/assets/js/note/detail-renderer.js?v=reading-7"></script>
+    <script defer src="/assets/js/note/detail-controller.js?v=reading-7"></script>
     <script defer src="/assets/js/note/search.js?v=reading-8"></script>
     <script defer src="/assets/js/note/view-controls.js?v=browse-8"></script>
     <script defer src="/assets/js/note/list-renderer.js?v=surfaces-2"></script>
     <script defer src="/assets/js/note/popular-tags.js?v=browse-7"></script>
-    <script defer src="/assets/js/note/archive-controller.js?v=interaction-3"></script>
+    <script defer src="/assets/js/note/archive-controller.js?v=reading-8"></script>
   </body>
 </html>

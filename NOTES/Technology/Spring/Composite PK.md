@@ -85,14 +85,14 @@ public class Book {
 
 두 방식 모두 키 값으로 `equals`와 `hashCode`를 정의해야 한다. `AccountId` record의 기본 동등성에는 계좌 번호와 유형이 모두 포함되고, `BookId`의 구현 역시 제목과 언어를 함께 사용한다. 자바에서의 동등성은 키를 저장하는 DB 열의 동등성 규칙과 일치해야 한다. 위 `BookId`와 record 예제는 대소문자가 다른 문자열을 구별하는 키를 전제로 한다. DB가 대소문자를 무시하고 같은 값으로 취급한다면 단순 문자열 동등성을 그대로 쓸 수 없다.
 
-| 적용 규격 | 사용할 수 있는 복합 키 타입 |
+| 적용 규격 <!-- row-header --> | 사용할 수 있는 복합 키 타입 |
 | --- | --- |
 | Jakarta Persistence 3.1 | public 클래스에 public 무인자 생성자가 있어야 하며 `Serializable`을 구현한다. |
 | Jakarta Persistence 3.2 | 일반 클래스는 비추상 타입이고 public 또는 protected 무인자 생성자가 필요하다. record는 무인자 생성자를 요구하지 않는다. 모든 키 타입에 public 선언이나 `Serializable` 구현을 요구하지 않는다. |
 
 ## 5. `@IdClass`와 `@EmbeddedId` 중 어떤 방식을 고를까?
 
-| 코드에서 필요한 표현 | 선택에 영향을 주는 점 |
+| 코드에서 필요한 표현 <!-- row-header --> | 선택에 영향을 주는 점 |
 | --- | --- |
 | 엔티티에서 계좌 유형처럼 키 구성 요소를 직접 읽는다 | `@IdClass`는 `a.accountType`처럼 속성 경로가 짧다. 이름과 타입을 ID 클래스와 엔티티 양쪽에 맞춰야 한다. |
 | 엔티티 안에서도 식별자 전체를 값 객체로 다룬다 | `@EmbeddedId`는 엔티티에 키 속성 하나를 두고 `b.bookId.language`처럼 탐색한다. 키 내부의 구성을 한 타입에서 볼 수 있다. |

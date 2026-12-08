@@ -48,7 +48,7 @@ ApplicationRunner startupRunner(DemoCatalog catalog) {
 }
 ```
 
-| `app.startup.enabled` | 실행 인자 | 결과 |
+| `app.startup.enabled` <!-- row-header --> | 실행 인자 <!-- row-header --> | 결과 |
 | --- | --- | --- |
 | 누락 또는 `false` | `--mode=seed demo` | runner 빈이 등록되지 않는다. |
 | `true` | `demo` | runner는 실행되지만 `mode` 값이 없어 적재하지 않는다. |

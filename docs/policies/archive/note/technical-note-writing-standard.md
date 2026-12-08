@@ -2,6 +2,8 @@
 
 Use this guide to write, import, revise, or review a technical note. Start with the question that brings someone to the page. A reader should leave able to do something specific, from looking up a unit to diagnosing a failure or defending a design choice. For an import or revision, first inventory the questions and evidence in the source. [Reviewing learning depth](#reviewing-learning-depth)
 
+When reviewing the rendered note, check that a reader can recognize its row labels, scan its headings and connect an example to its result at desktop and phone widths. The design constitution owns these visual rules. [Note reading and typography](../../design/design-constitution.md#note-reading-and-typography) · [Rendered reading tasks](./markdown-rendering.md#note-reading-tasks)
+
 ## How Much Belongs in One Note?
 
 Identify the reader, what they already know, and what they need from this note. For someone meeting the subject for the first time, name the prerequisites and introduce unfamiliar terms when they first matter. Someone looking up a rule needs to find its name and see the condition under which it applies. [Google Technical Writing on audience](https://developers.google.com/tech-writing/one/audience) · [Diátaxis on choosing a documentation form](https://diataxis.fr/compass/)
@@ -42,6 +44,8 @@ Read two neighboring titles on their own, then swap their summaries. If both sum
 Open a short lookup with its answer. For a longer chapter, state the situation, the central answer or expected outcome, and the condition that explains it before the first section. For a walkthrough, show what success will look like before the steps. For a comparison, a short table can introduce the choices. Where Contents already lists the sections, the opening can go straight to the substance. [Google Technical Writing on opening a document](https://developers.google.com/tech-writing/one/documents)
 
 Arrange sections in the order the reader needs the information. Use descriptive headings for questions a returning reader might ask. Nest a prerequisite, variation, or failure mode under the topic it qualifies. Keep an exception next to the rule it changes. Use short paragraphs to explain causes, numbered steps when order matters, and a table when alternatives share comparison criteria. Start each step of a procedure with an action. Use consistent terms and name the actor when ownership affects the outcome. [W3C on headings and navigation](https://www.w3.org/WAI/tutorials/page-structure/headings/) · [Microsoft on writing procedures](https://learn.microsoft.com/en-us/style-guide/procedures-instructions/writing-step-by-step-instructions)
+
+When one field or a combination of fields identifies a row in a comparison table, mark the corresponding column headings. When a long code sample crowds the outcome out of a comparison table, put the sample below the table and name the matching case. [Table syntax and row headers](./markdown-rendering.md#tables)
 
 ## Examples and Evidence
 

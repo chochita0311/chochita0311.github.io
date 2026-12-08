@@ -35,9 +35,19 @@
   --focus-color: var(--accent);
   --backdrop: rgb(9 9 11 / 42%);
   --art-ground: var(--carbon);
-  --syntax-string: #206653;
-  --syntax-value: #704986;
-  --syntax-remove: #92404d;
+  --code-surface: #292a2d;
+  --code-edge: var(--code-surface);
+  --code-rule: rgb(255 255 255 / 16%);
+  --code-ink: var(--chalk);
+  --code-muted: #c1c1c4;
+  --syntax-keyword: #a9c5ff;
+  --syntax-string: #add8c2;
+  --syntax-value: #dfc2ed;
+  --syntax-remove: #f1b4b9;
+  --tooltip-surface: #252a32;
+  --tooltip-ink: #f6f7f9;
+  --tooltip-edge: rgb(255 255 255 / 16%);
+  --tooltip-shadow: 0 2px 5px rgb(0 0 0 / 14%);
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
@@ -67,6 +77,12 @@
   --card-surface: var(--surface-rail);
   --surface-rail: var(--carbon-rail);
   --link-ink: var(--signal);
+  --code-surface: var(--surface-chip);
+  --code-edge: var(--surface-divider);
+  --code-rule: var(--surface-divider);
+  --code-ink: var(--page-text);
+  --code-muted: var(--page-text-muted);
+  --syntax-keyword: var(--link-ink);
   --syntax-string: #a4d5c4;
   --syntax-value: #cfb6e7;
   --syntax-remove: #f0acb5;

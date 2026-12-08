@@ -23,12 +23,16 @@ def write_subset(font, filename, codepoints):
 
 
 def shell_icons():
-    registry = (ROOT / "assets/js/shared/icons.js").read_text().split("function escapeAttribute")[0]
-    names = set(re.findall(r':\s*"([a-z0-9_]+)"', registry))
+    registry = (ROOT / "assets/js/shared/icons.js").read_text()
+    semantic_keys, symbol_map = registry.split("const glyphs = {")
+    names = set(re.findall(r':\s*"([a-z0-9_]+)"', semantic_keys))
+    fallbacks = dict(re.findall(r'^\s*([a-z0-9_]+): "(.)",', symbol_map.split("};")[0], re.M))
+    if set(fallbacks) != names or len(set(fallbacks.values())) != len(names):
+        raise ValueError("Each registered Material Symbol needs a distinct fallback character")
     font = TTFont(FONTS / "material-symbols.woff2", recalcTimestamp=False)
     cmap = font.getBestCmap()
     sequences = {tuple(cmap[ord(char)] for char in name): name for name in names}
-    found = set()
+    found = {}
     # Keep the exact registered ligatures. Subsetting the alphabet alone would retain
     # thousands of other icon names formed from the same letters.
     for lookup in font["GSUB"].table.LookupList.Lookup:
@@ -40,14 +44,20 @@ def shell_icons():
                     name = sequences.get((first, *ligature.Component))
                     if name:
                         keep.append(ligature)
-                        found.add(name)
+                        found[name] = ligature.LigGlyph
                 if keep:
                     table.ligatures[first] = keep
                 else:
                     del table.ligatures[first]
-    if not names or names != found:
-        raise ValueError(f"Unresolved icon names: {names - found}")
-    write_subset(font, "shell-symbols.woff2", {ord(char) for name in names for char in name})
+    if not names or names != found.keys():
+        raise ValueError(f"Unresolved icon names: {names - found.keys()}")
+    aliases = {ord(fallbacks[name]): glyph for name, glyph in found.items()}
+    for table in font["cmap"].tables:
+        if table.isUnicode() and table.format in (4, 12):
+            table.cmap.update(aliases)
+    # Retain ligatures for cached pages that still contain their spelled-out names.
+    alphabet = {ord(char) for name in names for char in name}
+    write_subset(font, "shell-symbols.woff2", alphabet | aliases.keys())
 
 
 def latin_text():

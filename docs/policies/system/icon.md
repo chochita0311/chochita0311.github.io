@@ -18,14 +18,14 @@
 ## Registry Rules
 - Add new icons to `window.AppIcons.ICONS` before using them in runtime code.
 - Use semantic keys such as navigation, actions, and categories instead of scattering raw glyph names.
-- Keep fallback icons explicit inside the registry rather than hidden in component code.
+- Pair each registered Material name with a distinct Unicode fallback in the registry. The subset maps it to the Material outline. A system font displays the character while the subset loads or if it fails. Use `glyphFor(name)` when changing a mounted icon’s text.
 
 ## Markup Rules
 - Use the shared rendering pattern from `window.AppIcons.renderIcon(...)` in JavaScript-generated markup.
-- Static HTML should follow the same class pattern:
+- Static HTML should use the same classes and place the registry’s single Unicode character inside the span. The search control uses this markup.
 
 ```html
-<span class="icon icon--material material-symbols-outlined" aria-hidden="true">search</span>
+<span class="icon icon--material material-symbols-outlined" aria-hidden="true">⌕</span>
 ```
 
 - Treat decorative icons as hidden from assistive technology by default.

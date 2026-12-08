@@ -74,7 +74,14 @@ img {
   justify-content: center;
 }
 .material-symbols-outlined {
-  font: normal var(--icon-md)/1 "Material Symbols Outlined";
+  inline-size: 1em;
+  block-size: 1em;
+  overflow: hidden;
+  font:
+    normal var(--icon-md)/1 "Material Symbols Outlined",
+    "Apple Symbols",
+    "Segoe UI Symbol",
+    sans-serif;
   letter-spacing: normal;
   text-transform: none;
   white-space: nowrap;

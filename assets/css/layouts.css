@@ -67,6 +67,11 @@
 .note-library .sidebar__tags {
   padding-block-start: var(--space-4);
 }
+@media (min-width: 861px) {
+  .note-library .last-opened-note {
+    margin-block-start: auto;
+  }
+}
 .archive-main {
   margin-left: var(--shell-sidebar-width);
   min-width: 0;

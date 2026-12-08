@@ -165,7 +165,7 @@
 }
 @media (min-width: 1060px) {
   :root[data-theme="dark"] .design-workspace {
-    :where(.directory-heading, header.lead, .detail-head > div):has(> p) {
+    :where(.directory-heading, header.lead):has(> p) {
       display: grid;
       grid-template-columns: var(--index-columns);
       align-items: baseline;
@@ -174,13 +174,6 @@
       > p {
         margin: 0;
       }
-    }
-    .detail-head > div {
-      flex: 1;
-      min-width: 0;
-    }
-    .detail-head .eyeline {
-      grid-column: 1 / -1;
     }
   }
 }

@@ -42,7 +42,7 @@ WebFlux 애플리케이션은 같은 계열의 `springdoc-openapi-starter-webflu
 
 ## 3. 문서와 UI의 기본 경로
 
-| 대상 | 기본 경로 | 경로 변경 속성 | 비활성화 속성 |
+| 대상 <!-- row-header --> | 기본 경로 | 경로 변경 속성 | 비활성화 속성 |
 | --- | --- | --- | --- |
 | OpenAPI JSON | `/v3/api-docs` | `springdoc.api-docs.path` | `springdoc.api-docs.enabled=false` |
 | Swagger UI 진입점 | `/swagger-ui.html` | `springdoc.swagger-ui.path` | `springdoc.swagger-ui.enabled=false` |

@@ -8,12 +8,17 @@
   let menuRequested = false;
   let menuTimer;
   let branchTimer;
+  let pendingBranch = null;
+  let departure = null;
+  let travelX = 0;
   function cancelMenuTimer() {
     clearTimeout(menuTimer);
     menuTimer = null;
   }
   function cancelBranch() {
     clearTimeout(branchTimer);
+    pendingBranch = null;
+    departure = null;
   }
   function show(open) {
     cancelMenuTimer();
@@ -141,15 +146,38 @@
       menuRequested = false;
     }
   }
-  function previewAtRest(event) {
-    if (event.pointerType === "touch") return;
-    cancelBranch();
-    if (directory.querySelector("a:focus-visible")) return;
-    const branch = branches.get(event.target.closest(".menu-branch"));
-    if (branch && branch !== active) branchTimer = setTimeout(() => choose(branch), 150);
+  function movingTowardCollections(x, y) {
+    if (!departure || x <= travelX) return false;
+    const edge = active.list.getBoundingClientRect();
+    const progress = (x - departure.x) / (edge.left - departure.x);
+    if (progress <= 0 || progress > 1) return false;
+    // Keep the current links accessible while crossing a sibling toward their near edge.
+    const top = departure.y + (edge.top - departure.y) * progress;
+    const bottom = departure.y + (edge.bottom - departure.y) * progress;
+    if (y < top || y > bottom) return false;
+    travelX = x;
+    return true;
   }
-  scopeList.addEventListener("pointerover", previewAtRest);
-  scopeList.addEventListener("pointermove", previewAtRest);
+  function previewBranch(event) {
+    if (event.pointerType === "touch") return;
+    const branch = branches.get(event.target.closest(".menu-branch"));
+    if (!branch || directory.querySelector("a:focus-visible")) {
+      cancelBranch();
+      return;
+    }
+    if (branch === active) {
+      cancelBranch();
+      departure = { x: event.clientX, y: event.clientY };
+      travelX = event.clientX;
+      return;
+    }
+    if (branch === pendingBranch && !movingTowardCollections(event.clientX, event.clientY)) return;
+    clearTimeout(branchTimer);
+    pendingBranch = branch;
+    branchTimer = setTimeout(() => choose(branch), 150);
+  }
+  scopeList.addEventListener("pointerover", previewBranch);
+  scopeList.addEventListener("pointermove", previewBranch);
   scopeList.addEventListener("pointerleave", cancelBranch);
   directory.addEventListener("focusin", cancelBranch);
   scopeList.addEventListener("focusin", (event) => {

@@ -18,7 +18,7 @@ updated: 2026-12-07
 
 빈이 생성되고 의존성을 주입받으면 Spring은 빈 자체의 초기화 콜백을 호출할 수 있다. 상태를 검증하거나 소유한 자원을 준비할 때 쓰는 지점이다. 실행 중인 리스너나 워커에는 작업을 받기 시작하는 시점과 마지막 작업을 끝내는 시점도 있다. 정상 종료에서는 실행 중인 컴포넌트를 정지시킨 뒤 싱글턴을 소멸시키므로, 정지와 소멸 가운데 어디서 자원이 필요한지 구분해야 한다.
 
-| 다루는 시점 | 사용할 수 있는 수단 | 예 |
+| 다루는 시점 <!-- row-header --> | 사용할 수 있는 수단 | 예 |
 | --- | --- | --- |
 | 의존성 주입 뒤 빈 초기화 | `@PostConstruct`, `InitializingBean.afterPropertiesSet()`, `@Bean(initMethod = "…")` | 주입된 설정을 확인하고 자원을 준비한다. |
 | 컨텍스트에서 작업 수신 시작·정지 | `Lifecycle`, 자동 시작·단계 조율이 필요하면 `SmartLifecycle` | 메시지 수신을 멈추고 처리한 위치를 기록한다. |
@@ -155,7 +155,7 @@ try (var context = new AnnotationConfigApplicationContext(WorkerConfig.class)) {
 
 JDK 17, Spring Framework 7.0.11, Spring Data Redis 4.1.2, Redis 7.4.2에서 각 실행 전에 키를 `41`로 되돌렸다. 첫 실행은 2절의 소멸 콜백으로, 두 번째는 3절의 원래 `stop()`으로 `completed(42)`를 실행한다. 세 번째는 원래 워커에서 `completed` 호출만 생략한다. 컨텍스트를 닫은 뒤 별도 연결에서 `redis-cli GET sample:checkpoint`로 읽은 결과다.
 
-| 쓰기를 맡은 콜백 | Redis 쓰기 시점 | 종료 뒤 값 |
+| 쓰기를 맡은 콜백 <!-- row-header --> | Redis 쓰기 시점 | 종료 뒤 값 |
 | --- | --- | --- |
 | `@PreDestroy` | 팩토리가 이미 정지해 연결 요청에서 `IllegalStateException` 발생 | `41` |
 | 워커의 `stop(Runnable)` | 팩토리가 실행 중일 때 `SET` 완료 | `42` |
@@ -173,7 +173,7 @@ Spring Boot의 웹 서버가 graceful shutdown을 시작하면 새 요청의 유
 
 Spring은 한 phase의 빈들에 정지를 요청한 뒤 그 단계의 완료 신호를 기다린다. 워커가 비동기 쓰기를 예약하고 즉시 반환한다고 하자. 워커 빈에 `@DependsOn("redisConnectionFactory")`를 직접 선언하고 phase별 대기 한도를 500ms로 둔 경우다.
 
-| 워커 / 팩토리 phase | 마지막 쓰기와 완료 콜백 | 팩토리는 언제 멈출 수 있나? |
+| 워커 / 팩토리 phase <!-- row-header --> | 마지막 쓰기와 완료 콜백 <!-- row-header --> | 팩토리는 언제 멈출 수 있나? |
 | --- | --- | --- |
 | 0 / 0 | 워커가 반환한 뒤 100ms에 쓰기 시도 | 두 빈이 같은 단계다. 워커가 먼저 호출돼도 팩토리는 쓰기 전에 멈출 수 있다. |
 | 100 / 0 | 100ms에 쓰기를 마치고 콜백 호출 | 워커 단계가 끝나야 팩토리 단계로 넘어가므로 쓰는 동안 연결을 사용할 수 있다. |

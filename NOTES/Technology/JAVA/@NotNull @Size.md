@@ -45,7 +45,7 @@ public class SignupRequest {
 }
 ```
 
-| 입력 | 위반하는 제약 | 이유 |
+| 입력 <!-- row-header --> | 위반하는 제약 | 이유 |
 | --- | --- | --- |
 | `null` | `@NotNull` | `@Size`는 `null`을 허용함 |
 | `"a"` | `@Size` | 길이 1은 최솟값보다 작음 |

@@ -48,7 +48,7 @@ class SettlementService {
 
 정산 서비스가 요구하는 `transfer`는 `PayClient` 타입에 맞는 후보를 먼저 좁힌다. 카드 빈이 기본 후보여도 이 생성자에는 `transferClient`가 들어간다. 빈 이름을 한정자로 사용할 수도 있다. `transfer`처럼 별도의 역할 이름을 쓰면 구현 클래스나 빈 등록 이름이 바뀌어도 선택 기준을 유지할 수 있다. 프로젝트 안에서 같은 역할의 이름을 일관되게 쓴다.
 
-| 생성자에 요청한 의존성 | 주입 결과 |
+| 생성자에 요청한 의존성 <!-- row-header --> | 주입 결과 |
 | --- | --- |
 | `PayClient client` | 단일 값의 후보 중 유일한 `@Primary`인 `cardClient` |
 | `@Qualifier("transfer") PayClient client` | 한정자를 통과한 `transferClient` |

@@ -1,4 +1,4 @@
-const { ICONS, renderIcon } = window.AppIcons;
+const { ICONS, glyphFor, renderIcon } = window.AppIcons;
 
 function archiveListView() {
   return document.getElementById("archive-list-view");
@@ -166,7 +166,7 @@ const readerCopy = (() => {
         clearTimeout(expiry);
         message = "";
         delete button.dataset.copyState;
-        icon.textContent = ICONS.actions.copy;
+        icon.textContent = glyphFor(ICONS.actions.copy);
         button.setAttribute("aria-label", label);
         if (lastAnnouncement === button) status.textContent = "";
         renderTooltip();
@@ -220,7 +220,7 @@ const readerCopy = (() => {
           if (signal.aborted || current !== attempt) return;
           clearTimeout(expiry);
           message = copied ? "Copied!" : "Copy failed. Select the text and copy it manually.";
-          const glyph = copied ? ICONS.actions.checked : ICONS.actions.copy;
+          const glyph = glyphFor(copied ? ICONS.actions.checked : ICONS.actions.copy);
           if (icon.textContent !== glyph) icon.textContent = glyph;
           button.dataset.copyState = copied ? "copied" : "error";
           button.setAttribute("aria-label", copied ? subject + " copied" : label);
@@ -243,8 +243,21 @@ const readerCopy = (() => {
 })();
 
 const scrollableBlocks = new ResizeObserver((entries) => {
-  for (const { target } of entries) {
-    if (target.scrollWidth > target.clientWidth + 1) {
+  const blocks = new Set(
+    entries.map(({ target }) => (target.matches("table") ? target.parentElement : target)),
+  );
+  for (const target of blocks) {
+    const overflow = target.scrollWidth > target.clientWidth + 1;
+    const table = target.firstElementChild;
+    if (table?.matches("table")) {
+      const key = table.querySelector("tbody > tr > th[scope=row]:first-child");
+      // Keep the row name in view only when it leaves room to read the other columns.
+      target.toggleAttribute(
+        "data-pin-row-header",
+        overflow && key && key.offsetWidth <= target.clientWidth / 4,
+      );
+    }
+    if (overflow) {
       target.tabIndex = 0;
       target.setAttribute("role", "region");
       target.setAttribute(
@@ -264,7 +277,7 @@ function renderBody(html) {
   scrollableBlocks.disconnect();
   content.innerHTML = html;
   content
-    .querySelectorAll(".note-detail__code, .note-detail__table-wrap")
+    .querySelectorAll(".note-detail__code, .note-detail__table-wrap, .note-detail__table")
     .forEach((block) => scrollableBlocks.observe(block));
 }
 
@@ -272,8 +285,9 @@ function setArchiveMode(mode) {
   const showDetail = mode === "detail";
   document.getElementById("archive-load-status").hidden = true;
 
-  archiveListView().hidden = showDetail;
+  archiveListView().hidden = mode !== "list";
   archiveDetailView().hidden = !showDetail;
+  if (mode === "unavailable") archiveFooter().hidden = true;
   if (showDetail) document.querySelector(".all-notes")?.removeAttribute("aria-current");
   else {
     readerCopy.clear();
@@ -325,7 +339,7 @@ ${nextMarkup}`;
       link.addEventListener("click", (event) => {
         if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
-        onNavigate(Number.parseInt(link.dataset.noteNav, 10));
+        onNavigate(Number.parseInt(link.dataset.noteNav, 10), link);
       });
     });
 }
@@ -426,6 +440,11 @@ function dismissReaderDisclosure(event) {
 }
 document.addEventListener("click", dismissReaderDisclosure);
 document.addEventListener("keydown", dismissReaderDisclosure);
+outlineDisclosure.addEventListener("focusout", (event) => {
+  if (!outlineDesktop.matches && !outlineDisclosure.contains(event.relatedTarget)) {
+    outlineDisclosure.open = false;
+  }
+});
 let outlineTargets = [];
 let outlineFrame = 0;
 let outlineJump = null;
@@ -475,7 +494,7 @@ outlineDesktop.addEventListener("change", () => {
   markOutline();
 });
 function renderOutline(items) {
-  const { escapeHtml, summaryMarkup } = window.NoteDetailRenderer;
+  const { escapeHtml, outlineMarkup } = window.NoteDetailRenderer;
   outlineJump = null;
   outlineDisclosure.open = outlineDesktop.matches;
   outlineDisclosure.hidden = items.length === 0;
@@ -483,7 +502,7 @@ function renderOutline(items) {
   detailOutline().innerHTML = items
     .map(
       (item) =>
-        `<button type="button" data-note-outline-target="${escapeHtml(item.id)}" data-note-outline-level="${item.level}">${summaryMarkup(item.text)}</button>`,
+        `<button type="button" lang="${/[가-힣]/.test(item.text) ? "ko" : "en"}" data-note-outline-target="${escapeHtml(item.id)}" data-note-outline-level="${item.level}">${outlineMarkup(item.text)}</button>`,
     )
     .join("");
   outlineTargets = [...detailOutline().querySelectorAll("button")]

@@ -26,6 +26,12 @@
 .nav-link[aria-current] {
   color: var(--link-ink);
 }
+.nav-link[aria-current],
+.drawer-routes a[aria-current] {
+  text-decoration: underline;
+  text-decoration-thickness: var(--focus-size);
+  text-underline-offset: 0.3em;
+}
 .nav-dropdown {
   position: relative;
   display: flex;
@@ -156,6 +162,9 @@
   pointer-events: none;
 }
 @media (hover: hover) {
+  .menu-branch:not([data-current]):hover {
+    background: var(--surface-hover);
+  }
   .nav-dropdown__panel :is(.menu-overview, .menu-collections a):hover {
     color: var(--link-ink);
   }

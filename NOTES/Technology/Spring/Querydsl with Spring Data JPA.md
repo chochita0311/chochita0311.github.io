@@ -59,7 +59,7 @@ Q 타입이 없다는 **컴파일 오류**는 아래 processor 설정을, 빌드
 
 원본 Querydsl의 유지보수가 느려지며 생긴 OpenFeign 포크(`io.github.openfeign.querydsl`)는 모듈 좌표가 다르다. 선택한 배포판에 맞춰 JPA 모듈과 processor를 함께 설정한다. Spring Data는 포크를 best effort로 지원한다.
 
-| Spring Data JPA의 Jakarta Persistence 구성 예 | 실행에 쓸 JPA 모듈 | 빌드에 쓸 annotation processor |
+| Spring Data JPA의 Jakarta Persistence 구성 예 <!-- row-header --> | 실행에 쓸 JPA 모듈 | 빌드에 쓸 annotation processor |
 | --- | --- | --- |
 | 원본 `com.querydsl` | `querydsl-jpa`의 `jakarta` 분류자 | `querydsl-apt`의 `jakarta` 분류자 |
 | 포크 `io.github.openfeign.querydsl` | 분류자 없는 `querydsl-jpa` | `querydsl-apt`의 `jpa` 분류자 |

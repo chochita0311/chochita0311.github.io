@@ -1,5 +1,6 @@
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import path from "node:path";
+import vm from "node:vm";
 
 const repoRoot = process.cwd();
 const runtimeRoots = ["index.html", "archive", "assets/js"];
@@ -37,13 +38,6 @@ function escapeRegExp(value) {
   return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
-function collectRegistryIcons(filePath) {
-  const source = readFileSync(path.join(repoRoot, filePath), "utf8");
-  const matches = [...source.matchAll(/:\s*"([a-z0-9_]+)"/g)];
-
-  return [...new Set(matches.map((match) => match[1]))].sort();
-}
-
 function collectRuntimeFiles() {
   return runtimeRoots
     .flatMap((targetPath) => walk(targetPath))
@@ -62,9 +56,16 @@ function reportFailures(failures) {
 }
 
 const registryFile = "assets/js/shared/icons.js";
-const iconNames = collectRegistryIcons(registryFile);
+const context = { window: {} };
+vm.runInNewContext(readFileSync(path.join(repoRoot, registryFile), "utf8"), context);
+const { ICONS, glyphFor } = context.window.AppIcons;
+const iconNames = [...new Set(Object.values(ICONS).flatMap(Object.values))];
+const glyphs = new Set(iconNames.map(glyphFor));
 const runtimeFiles = collectRuntimeFiles();
 const failures = [];
+if (glyphs.size !== iconNames.length || [...glyphs].some((glyph) => [...glyph].length !== 1)) {
+  failures.push("Each registered icon must have its own single-character fallback.");
+}
 
 runtimeFiles.forEach((filePath) => {
   const source = readFileSync(path.join(repoRoot, filePath), "utf8");
@@ -85,11 +86,15 @@ runtimeFiles.forEach((filePath) => {
 
   if (filePath.endsWith(".html")) {
     const materialSpanMatches = [
-      ...source.matchAll(/<span[^>]*class="([^"]*material-symbols-outlined[^"]*)"[^>]*>/g),
+      ...source.matchAll(
+        /<span\b[^>]*class="([^"]*material-symbols-outlined[^"]*)"[^>]*>([\s\S]*?)<\/span\s*>/g,
+      ),
     ];
 
     materialSpanMatches.forEach((match) => {
       const classValue = match[1];
+      if (!glyphs.has(match[2].trim()))
+        failures.push(`${filePath} has an unregistered icon character: ${match[2].trim()}`);
 
       if (!classValue.includes("icon ") && !classValue.startsWith("icon")) {
         failures.push(

@@ -65,7 +65,7 @@ GET /note-search-products/_search
 
 응답의 `hits.hits`에서 `_id`를 확인한다. 기본 검색에서 예상하는 ID 집합은 `1`, `2`다. 같은 요청에서 `"match": { "title": "coffee grinder" }`를 `"match": { "title": { "query": "coffee grinder", "operator": "and" } }`로 교체하면 `1`만 남는다. 표는 포함 여부를 비교한다.
 
-| 제목 / 상태 | 기본 `or` | `and` |
+| 제목 / 상태 <!-- row-header --> | 기본 `or` | `and` |
 | --- | --- | --- |
 | `coffee grinder` / `published` | 포함 | 포함 |
 | `coffee cup` / `published` | 포함 | 제외. `grinder` 토큰이 없음 |

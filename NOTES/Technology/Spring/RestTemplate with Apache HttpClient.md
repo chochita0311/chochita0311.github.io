@@ -26,7 +26,7 @@ HTTP 호출이 늦어진 구간은 연결 풀 대기, 새 연결 수립, 응답 
 
 외부 서버로 GET을 보냈는데 한참 뒤에 실패한다. 라우트의 연결이 전부 사용 중이면 요청은 아직 서버로 나가지 않았을 수 있다. TCP 연결을 시도하다 실패한 경우, 연결한 뒤 상대의 응답이 멎은 경우와 기다리는 자원이 다르다.
 
-| 요청이 멈춘 구간 | 먼저 볼 신호 | Apache HttpClient 5.3 설정 |
+| 요청이 멈춘 구간 <!-- row-header --> | 먼저 볼 신호 | Apache HttpClient 5.3 설정 |
 | --- | --- | --- |
 | 풀에서 연결을 빌리기 전 | 해당 라우트의 임차 중·대기 중 연결 수 | `RequestConfig.Builder#setConnectionRequestTimeout` |
 | 새 연결을 수립할 때 | 풀에서 자리는 확보했지만 소켓 연결을 맺지 못함 | `ConnectionConfig.Builder#setConnectTimeout` |
@@ -89,7 +89,7 @@ Boot의 `RestTemplateBuilder`에 같은 팩토리를 지정할 수도 있다. �
 
 ### getForObject·postForEntity·exchange·execute 선택
 
-| 호출부에 필요한 정보 | 메서드 |
+| 호출부에 필요한 정보 <!-- row-header --> | 메서드 |
 | --- | --- |
 | GET 응답 본문 또는 단순 POST의 응답 엔티티 | `getForObject`는 본문, `postForEntity`는 상태·헤더를 포함한 `ResponseEntity`를 받는다. |
 | 요청 헤더·HTTP 메서드 지정, 상태·헤더·제네릭 응답 타입 처리 | `exchange`로 요청 엔티티를 넘기고, 목록 등은 `ParameterizedTypeReference`로 타입 인자를 보존한다. |

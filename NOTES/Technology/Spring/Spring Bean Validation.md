@@ -69,7 +69,7 @@ public int create(@RequestBody @Valid CreateUserRequest request,
 }
 ```
 
-| 컨트롤러 선언과 입력 | 실패 시점 | 예외와 HTTP 상태 |
+| 컨트롤러 선언과 입력 <!-- row-header --> | 실패 시점 | 예외와 HTTP 상태 |
 | --- | --- | --- |
 | `@RequestBody @Valid` DTO에 빈 이름. 메서드 반환값에만 `@Min(1)` 추가 | 본문 인자를 만들 때. 컨트롤러 호출 전 | `MethodArgumentNotValidException`, 400 |
 | 같은 요청에 유효한 이름을 보내고 컨트롤러가 `0` 반환 | 컨트롤러 실행 후 반환값 검사 | `HandlerMethodValidationException`, 500 |
@@ -91,7 +91,7 @@ public ResponseEntity<String> create(@RequestBody @Valid CreateUserRequest reque
 }
 ```
 
-| 이름과 수량 | 핸들러 본문 진입 | 응답을 결정한 곳 |
+| 이름과 수량 <!-- row-header --> | 핸들러 본문 진입 | 응답을 결정한 곳 |
 | --- | --- | --- |
 | 빈 이름, `qty=1` | 진입함 | DTO의 `name` 오류가 `errors`에 들어와 컨트롤러가 422를 반환한다. |
 | 유효한 이름, `qty=0` | 진입 전 중단 | 숫자 인자 자체의 `@Min` 위반으로 MVC가 `HandlerMethodValidationException`을 발생시켜 400을 반환한다. |

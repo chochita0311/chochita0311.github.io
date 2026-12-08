@@ -23,7 +23,7 @@ field.setAccessible(true);
 field.set(user, "changed");
 ```
 
-| 바꾼 조건 | 어느 줄까지 실행될까? |
+| 바꾼 조건 <!-- row-header --> | 어느 줄까지 실행될까? |
 | --- | --- |
 | `User`와 호출자가 같은 모듈이고 `name`이 쓰기 가능한 인스턴스 필드 | 세 줄이 모두 실행되어 `user`의 이름이 `"changed"`가 된다. |
 | `User`가 다른 이름 있는 모듈에 있고 패키지를 호출자에게 `exports`만 함 | `getDeclaredField`는 필드를 찾는다. `setAccessible(true)`에서 `InaccessibleObjectException`이 발생하여 쓰기까지 도달하지 않는다. 해당 패키지를 호출자에게 `opens`하면 이 접근 검사를 해제할 수 있다. |
