@@ -30,20 +30,20 @@
 
 ## Note Shape
 
-The example uses the authoring field order and the same values as the generated record below. [Spring Boot ApplicationRunner](../../../../NOTES/Technology/Spring/Spring%20Boot%20ApplicationRunner.md)
+This example shows the authoring field order using the stored values of an existing note. The generated record below uses the same values. For new or revised titles and summaries under `NOTES/Technology/`, follow the writing standard. [Spring Boot ApplicationRunner](../../../../NOTES/Technology/Spring/Spring%20Boot%20ApplicationRunner.md) · [Technical note writing standard](./technical-note-writing-standard.md)
 
 ```md
 ---
 id: 34
 title: "Spring Boot ApplicationRunner"
-summary: Spring Boot startup 직후 한 번 실행되는 작업을 `ApplicationRunner`로 구성할 때의 기준을 정리한 노트.
+summary: "기동 작업에서 파싱된 옵션은 `ApplicationRunner`로, 원본 문자열 배열은 `CommandLineRunner`로 받음"
 tags:
   - java
   - spring-boot
   - application-runner
   - startup
 created: 2026-04-05
-updated: 2026-04-05
+updated: 2026-12-07
 ---
 
 # Spring Boot ApplicationRunner
@@ -58,14 +58,13 @@ updated: 2026-04-05
   - `tags`
   - `created`
   - `updated`
-- New and normalized notes must follow this order exactly.
+- Authors must use this order for the fields present in new and normalized notes. Check that the numeric ID is positive and unique across the archive. The generator rejects missing or non-digit IDs but accepts reordered fields, zero and duplicate IDs. A successful build alone cannot establish a note’s identity.
 - Required:
   - `id`
     - stable, unique positive integer
     - source-of-truth note identity
     - generated outputs must use this numeric `id` directly
-    - existing notes are assigned in current menu order
-    - new notes must use the next available integer after the current maximum `id`
+    - follow the [ID rules](#id-rules) when adding or moving a note
   - `title`
     - primary display title for lists and reading view
   - `summary`
@@ -115,10 +114,10 @@ updated: 2026-04-05
   {
     "id": 34,
     "title": "Spring Boot ApplicationRunner",
-    "summary": "Spring Boot startup 직후 한 번 실행되는 작업을 `ApplicationRunner`로 구성할 때의 기준을 정리한 노트.",
+    "summary": "기동 작업에서 파싱된 옵션은 `ApplicationRunner`로, 원본 문자열 배열은 `CommandLineRunner`로 받음",
     "tags": ["java", "spring-boot", "application-runner", "startup"],
     "created": "2026-04-05",
-    "updated": "2026-04-05",
+    "updated": "2026-12-07",
     "category": "Technology",
     "collection": "Spring",
     "path": "NOTES/Technology/Spring/Spring Boot ApplicationRunner.md"
@@ -137,10 +136,9 @@ updated: 2026-04-05
 - Tag click:
   - filter notes by exact tag match
 - Reading:
-  - list metadata comes from the index
-  - note body still comes from the Markdown source or generated HTML later
-- Bookmarks:
-  - store only note `id`s in browser storage and resolve them against the index
+  - the reader resolves the note ID to its Markdown path through the browse index
+  - the opened file supplies the title, summary, tags, publication date, body and Contents. A future reader could serve generated HTML.
+- The current Notes shortcut remembers one Last opened ID. The bookmark contract below applies if saving multiple notes is introduced.
 
 ## Bookmark Contract
 
@@ -173,10 +171,10 @@ updated: 2026-04-05
 
 ## ID Rules
 
-- `id` must stay stable across renames where possible.
+- Keep the same `id` when a note is renamed, moved or reordered. A deliberate identity split is the exception. [Moving notes between collections](./note-maintenance-workflow.md#move-notes-between-collections)
 - `id` is a numeric source identifier, not a slug.
-- Existing notes were assigned numeric IDs in current menu order during the initial migration.
-- New notes should receive the next available integer after the current maximum `id`.
+- During the initial migration, notes received IDs in the order they appeared in the menu at the time.
+- Assign each new note the next integer after the current maximum `id`.
 - Do not keep a parallel `slug`, `legacy_id`, or other secondary identifier field unless a future approved plan adds it explicitly.
 
 ## Working Guidance

@@ -31,20 +31,25 @@
     trigger.setAttribute("aria-expanded", "true");
   });
   drawer.onclose = () => trigger.setAttribute("aria-expanded", String(drawer.open));
-  drawer.addEventListener("click", (event) => {
-    if (event.target.closest("a, [data-close-library], [data-popular-tag]")) {
-      drawer.close();
-    } else if (event.target === drawer) {
-      const box = drawer.getBoundingClientRect();
-      if (
-        event.clientX < box.left ||
-        event.clientX > box.right ||
-        event.clientY < box.top ||
-        event.clientY > box.bottom
-      )
+  // Release the modal before a route link tries to focus the results behind it.
+  drawer.addEventListener(
+    "click",
+    (event) => {
+      if (event.target.closest("a, [data-close-library], [data-popular-tag]")) {
         drawer.close();
-    }
-  });
+      } else if (event.target === drawer) {
+        const box = drawer.getBoundingClientRect();
+        if (
+          event.clientX < box.left ||
+          event.clientX > box.right ||
+          event.clientY < box.top ||
+          event.clientY > box.bottom
+        )
+          drawer.close();
+      }
+    },
+    { capture: true },
+  );
   searchToggle?.addEventListener("click", () => showSearch(!search.classList.contains("is-open")));
   document.addEventListener("click", (event) => {
     if (

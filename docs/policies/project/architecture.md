@@ -31,7 +31,7 @@
   - `assets/js/archive/route.js` owns canonical archive path parsing and URL generation for the browser runtime.
 - Shell:
   - `assets/js/shell/bootstrap.js` chooses the active appearance before paint, synchronizes explicit choices across tabs.
-  - `assets/js/shell/sidebar.js` renders the Notes rail from the generated index and owns disclosure state for the active, hovered or keyboard-selected group.
+  - `assets/js/shell/sidebar.js` renders the Notes rail from the generated index, opens the current category, and coordinates category previews with the disclosure buttons. Visiting a new scope reveals its category. Exploring another branch preserves the current selection.
   - `assets/js/shell/topbar.js` renders the topbar notes taxonomy menu from the generated note index.
   - `assets/js/shell/library.js` places the current section’s directory in the mobile Library dialog and manages the compact search control.
   - `assets/js/shell/handoff.js` routes Notes links through the mounted archive, resets the Design index when reselected and leaves cross-document navigation to the browser.
@@ -145,8 +145,8 @@
 ## Maintenance Flow
 
 - Add or update notes under `NOTES/`.
-- Regenerate `assets/generated/archives-index.json` and `assets/generated/archives-search-index.json` after note additions, moves, metadata changes or body edits that affect the search index or fallback summary. The reader builds its outline from the opened Markdown file.
-- Regenerate `sitemap.xml` after note additions, moves, or note URL pattern changes.
+- The browse and search indexes derive from the notes. The reader builds its outline from the opened Markdown file. The sitemap consumes the browse index for its URLs and last-modified dates. Follow the [note maintenance workflow](../archive/note/note-maintenance-workflow.md#core-workflow) to rebuild and verify them after note changes.
+- Regenerate `sitemap.xml` from the current browse index when the note URL pattern changes.
 - Update `robots.txt` if the sitemap filename or published domain changes.
 - Keep the visible category and collection structure aligned with the archive tree.
 - Verify the app against a local HTTP server before publishing.

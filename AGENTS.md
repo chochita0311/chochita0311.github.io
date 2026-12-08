@@ -47,8 +47,9 @@
 
 ## Notes And Data Rules
 - New durable note content belongs under `NOTES/`
+- When writing, importing, editing, or reviewing notes under `NOTES/Technology/`, follow the [technical note writing standard](docs/policies/archive/note/technical-note-writing-standard.md).
 - Keep folders and filenames easy to search and understand
-- If the UI still depends on local JSON preview data, keep that data aligned when a task requires parity
+- After changing a note or its path, rebuild and verify the browse index, search index and sitemap using the [note maintenance workflow](docs/policies/archive/note/note-maintenance-workflow.md#core-workflow).
 
 ## Documentation Rules
 - When behavior, structure, setup, or workflow changes, update the relevant Markdown docs in the same turn

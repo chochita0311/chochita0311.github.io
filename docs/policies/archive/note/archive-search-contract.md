@@ -31,6 +31,7 @@
   - Markdown `body`
 - Do not rely on runtime Markdown fetch-and-scan for archive search.
 - Keep browse metadata in `archives-index.json` and reverse lookup terms in `archives-search-index.json`.
+- The listing summary is displayed from browse metadata. The generator also strips inline code and fenced examples from the body before indexing it. To check a visible identifier, normalize and tokenize the query first. For `event-streaming`, look in the search index’s `terms` map for tokens containing `event` or `streaming` and check their note IDs. For a single character, check for an eligible whole tag as described under [runtime matching](#runtime-matching).
 
 ## Identity Rule
 
@@ -53,7 +54,7 @@
 
 ## Runtime Matching
 
-- Store whole tokens once. At query time, match literal substrings of at least two characters anywhere in an indexed token, including Hangul. Eligible words in a multi-word query contribute a union of note IDs. Within the current scope, prioritize matching titles, then tags, then body-only hits. Preserve archive order for equally relevant notes.
+- Store whole tokens once. At query time, match literal substrings of at least two characters anywhere in an indexed token, including Hangul. Eligible words in a multi-word query contribute a union of note IDs. Within the current scope, rank candidates by a whole-title match, then the full query within a title, an eligible term within a title, a matching tag and finally the remaining body matches. Preserve archive order for equally relevant notes.
 - A single-character query can match a whole tag after NFKC normalization and lowercasing. Numeric-only input and the English stopwords below stay excluded. Keyword ranking uses the normalized tag text. Tag filters and their URLs use the exact stored tag value.
 - Input with no eligible token shows a typing or word-choice hint. A valid query with no matches shows the query and recovery actions. Clearing search preserves the active scope and tag. A failed index load has its own unavailable state.
 - A collection link on a result narrows the current query and carries its tag and view. The scope link above a search leaves the query and carries the tag and view back to that category or collection. Each link encodes its destination in its URL so a direct visit reproduces the same state.

@@ -1,58 +1,56 @@
 ---
 id: 42
-title: "Java File Size in Bytes"
-summary: "Java에서 파일 크기를 byte 단위로 구하는 대표 방법과 새 코드에서 `Files.size()`를 기본으로 보는 이유를 정리한 노트."
+title: "File Size in Bytes"
+summary: "새 코드에서는 `Files.size(path)`로 바이트 수를 구하고, 빈 파일과 없는 경로를 구분할 필요가 없으면 기존 `File`의 `length()`도 쓸 수 있음"
 tags:
   - technology
   - java
 created: 2026-04-20
-updated: 2026-04-20
+updated: 2026-12-07
 ---
-# Java File Size in Bytes
 
-파일 크기를 구하는 일 자체는 단순하지만, 자바에서는 오래된 `File` API를 쓸지 NIO의 `Path`/`Files` API를 쓸지 함께 결정하게 된다. 새 코드에서는 보통 NIO 쪽이 더 자연스럽다.
+# File Size in Bytes
+
+파일 크기를 검사할 때는 빈 파일과 읽을 수 없는 경로를 구별해야 한다. `Files.size(path)`는 크기를 구하지 못하면 예외를 주지만, `File.length()`가 돌려준 `0`만으로는 파일이 비었는지 존재하지 않는지 구분할 수 없다.
 
 ## 가장 흔한 두 가지 방법
 
 ```java
-long size1 = new File("report.csv").length();
-long size2 = Files.size(Path.of("report.csv"));
+Path report = Path.of("report.csv");
+long bytes = Files.size(report);
+long legacyBytes = report.toFile().length();
 ```
 
-둘 다 byte 단위 크기를 구할 수 있다. 하지만 새 코드 기준으로는 `Files.size(Path)`가 더 자주 권장된다.
+일반 파일에 UTF-8로 인코딩한 `가` 한 글자와 줄바꿈 한 바이트(`\n`)만 들어 있으면 두 결과는 모두 `4`다. 측정한 값은 파일 내용의 바이트 수다. 이를 글자 수나 파일시스템이 할당한 디스크 공간으로 해석하면 같은 파일에도 다른 답이 나온다.
 
 ## 왜 `Files.size()`를 기본으로 보나
-`Path` 기반 코드는 존재 여부 확인, 복사, 이동, 권한 조작 같은 다른 NIO API와 흐름이 맞는다. 따라서 크기 조회만 old IO 스타일로 따로 갈 이유가 크지 않다.
 
-예를 들어 아래처럼 파일 존재 확인과 함께 읽기 쉽다.
-
-```java
-Path path = Path.of("report.csv");
-if (Files.exists(path)) {
-    long size = Files.size(path);
-}
-```
+새 코드에서는 복사·이동·접근 권한 조회 등에 사용하던 `Path`를 `Files.size(path)`에 그대로 넘길 수 있다. 크기 조회가 실패하면 `IOException`을 처리하거나 호출자에게 전파할 수 있다. `Files.exists(path)`를 먼저 검사해도 그 직후 파일이 삭제되거나 접근 권한이 바뀔 수 있으므로 조회 자체의 예외 처리는 필요하다.
 
 ## `File.length()`도 틀린 것은 아니다
-레거시 코드나 단순 예제에서는 `File.length()`도 충분히 쓸 수 있다. 중요한 것은 새 코드에서 경로 처리 전반을 `Path` 중심으로 맞추는 편이 유지보수에 더 낫다는 점이다.
 
-## 주의할 점
-여기서 말하는 size는 "개별 파일 엔트리의 크기"다. 디렉터리 전체 용량 계산, 압축 해제 후 실제 사용량, sparse file 처리 같은 문제는 별도 주제다.
+기존 API가 이미 `File`을 전달하고 읽을 수 있는 일반 파일의 크기가 필요하면 `file.length()`를 쓸 수 있다. 성공할 때에는 같은 바이트 단위를 돌려준다. 빈 파일과 사라진 파일을 구별해야 할 때는 실패를 전달하는 방식이 선택을 가른다.
 
-또한 존재하지 않는 파일, 접근 권한 부족 같은 예외 상황은 항상 같이 다뤄야 한다.
+### 빈 파일과 사라진 파일 구별하기
 
-## 실무 기준
-- 새 코드: `Files.size(Path)` 우선
-- 레거시 `File` 중심 코드: `length()`도 허용
-- 디렉터리 용량 계산: 별도 순회 로직 필요
+| 조회 시점의 상태 | `File.length()` | `Files.size(path)` |
+| --- | --- | --- |
+| 일반 파일에 0바이트가 있음 | `0` | `0` |
+| 지정한 파일이 사라짐 | `0` | `IOException`으로 실패 |
 
-즉 이 주제는 API 선택보다 "무슨 크기를 알고 싶은가"를 먼저 분명히 하는 것이 중요하다.
+`length()`의 결과 `0`만 보고 유효한 빈 파일이라고 단정할 수 없다. 반대로 파일이 없을 때 다운로드를 중단해야 한다면 `Files.size`가 던진 예외를 정상 크기와 구별해 처리할 수 있다.
+
+## 디렉터리나 실제 디스크 사용량이 필요하면
+
+디렉터리 자체의 `size`나 `length` 결과는 내부 파일 크기의 합계가 아니다. 하위 파일의 **논리적 크기 합계**가 목적이면 디렉터리를 순회하고 대상 파일의 바이트 수를 각각 더한다. 희소 파일(sparse file)이나 파일시스템 압축을 쓰면 논리적 크기와 디스크에서 실제 점유한 공간이 다를 수 있다. ZIP에 `Files.size`를 호출하면 ZIP 파일 자체의 바이트 수가 나온다. 압축을 풀었을 때의 크기는 내부 항목을 따로 살펴야 한다.
 
 ## 파일 업로드/다운로드 문맥에서 자주 쓰인다
-업로드 제한 검사, 다운로드 응답 헤더 설정, 로그 파일 관리처럼 byte 단위 크기를 판단해야 하는 경우가 많다. 그래서 간단한 API라도 예외 처리와 존재 여부 확인을 함께 다루는 습관이 중요하다.
 
-## 정리
-파일 크기가 필요하면 `Files.size(Path)`를 먼저 떠올리면 된다. `File.length()`도 가능하지만, 새 코드 기준으로는 NIO 쪽이 더 일관되고 확장하기 쉽다.
+업로드한 파일의 제한이 4바이트면 위 파일은 경계에 맞고 `가` 한 글자를 더 쓰면 7바이트로 넘는다. 다운로드할 파일을 변환 없이 그대로 보낼 때는 그 길이를 응답의 `Content-Length`로 쓸 수 있다. 전송 전에 압축하거나 인코딩을 바꾸면 실제로 보낼 데이터의 길이가 달라진다. 로그 파일이 기준 크기에 도달했는지 판단할 때도 바이트 수를 쓰되, 쓰기 중인 파일은 조회한 시점 이후 더 커질 수 있다.
 
 ## References
+
 - [Techie Delight: Get file size in bytes in Java](https://www.techiedelight.com/get-file-size-bytes-java/)
+- [File.length](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/File.html#length%28%29)
+- [Files.size](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/file/Files.html#size%28java.nio.file.Path%29)
+- [RFC 9110 · HTTP Content-Length의 단위와 대상](https://www.rfc-editor.org/rfc/rfc9110.html#section-8.6)

@@ -2,7 +2,7 @@
 
 ## Purpose
 
-- Define the single operational workflow for adding, normalizing, moving, or regrouping notes in this repository.
+- Use this workflow to add, revise, import, move, or regroup notes in this repository.
 - Keep note-source edits, generated runtime assets, and crawl-discovery output aligned.
 - Reduce duplicated guidance across `README.md`, project workflow docs, and note contracts.
 
@@ -30,7 +30,7 @@
 
 ## Core Workflow
 
-1. Place or move the note under the correct `NOTES/<category>/<collection>/` path.
+1. Work from the repository root. Open the existing note or place it under the appropriate `NOTES/<category>/<collection>/` path.
 2. Normalize the filename so it is topic-based and searchable.
 3. Add or normalize frontmatter using the contract field order:
    - `id`
@@ -39,17 +39,16 @@
    - `tags`
    - `created`
    - `updated`
-4. Keep the Markdown body as the durable reading source.
+4. Keep the Markdown body as the durable reading source. For a revision, preserve the ID and set `updated` to the date of the meaningful change. For a Technology note, check the title, summary and technical sources against what the reader came to do. A short lookup can give the fact and its scope. When a claim depends on an example, check that the example shows the result. For a revised chapter, follow the original topics through Contents to their explanations, examples and qualifications. [Technical Note Writing Standard](./technical-note-writing-standard.md)
 5. If the note has source links, move them into a final `## References` section instead of leaving them scattered through the draft body.
-6. Regenerate the archive indexes:
-   - `node scripts/generate-archives-index.mjs`
-7. Regenerate the sitemap after the archive index is up to date:
-   - `node scripts/generate-sitemap.mjs`
-8. Verify that the affected category, collection, and note IDs appear in:
-   - `assets/generated/archives-index.json`
-   - `assets/generated/archives-search-index.json`
-   - `sitemap.xml`
-9. Update owner docs only if the repository structure or workflow changed.
+6. Rebuild the browse and search indexes, then generate the sitemap from the updated browse index. This refreshes the sitemap’s last-modified dates even when note URLs stay the same.
+
+   ```bash
+   node scripts/generate-archives-index.mjs && node scripts/generate-sitemap.mjs
+   ```
+
+7. Check the generated records and open the note in the local preview. [Verify changes](#verify-changes)
+8. Update owner docs only if the repository structure or workflow changed.
 
 ## Workflow Variants
 
@@ -60,12 +59,7 @@
 - Write a short `summary` for list/search preview.
 - Use normalized tags when they help search or filtering.
 - Set `created` and `updated` in `YYYY-MM-DD`.
-- Run:
-
-```bash
-node scripts/generate-archives-index.mjs
-node scripts/generate-sitemap.mjs
-```
+- Finish with the rebuild and preview steps in the [core workflow](#core-workflow).
 
 ### Import Or Normalize Raw Notes
 
@@ -86,9 +80,9 @@ node scripts/generate-sitemap.mjs
 ### Create Or Rename A Collection
 
 - Create or rename the folder under the owning category path in `NOTES/`.
-- Confirm the collection name is searchable and understandable in the visible UI.
-- Regenerate archive indexes so menu/search/runtime metadata pick up the new taxonomy.
-- Regenerate sitemap so crawlable collection URLs stay aligned.
+- Place at least one note in the collection for it to appear in the archive.
+- Follow the rebuild sequence in the [core workflow](#core-workflow). The browse index supplies the taxonomy for the menu and scoped search results, and the sitemap lists the collection URLs.
+- Find the collection under its category in the preview menu and check the displayed name.
 - Update user-facing or workflow docs if the taxonomy change is durable.
 
 ## Generated Outputs
@@ -102,10 +96,10 @@ node scripts/generate-sitemap.mjs
 
 ## Verify Changes
 
-- No note under `NOTES/` is missing numeric `id`.
-- New note paths appear in `assets/generated/archives-index.json`.
-- Search index generation completes without error.
-- `sitemap.xml` includes the affected collection and note URLs.
+- In `assets/generated/archives-index.json`, find exactly one record for the note’s positive ID. Check its path, category, collection and displayed metadata.
+- If the note contains an eligible search term, look it up in `assets/generated/archives-search-index.json` and check for the note ID. A move alone can leave these term-to-ID entries unchanged. [Archive Search Contract](./archive-search-contract.md)
+- In `sitemap.xml`, check the ID-based note URL, its expected last-modified date when available, and the affected category and collection URLs. A note with no usable date has no `lastmod` element. When the last note leaves a collection, its old collection URL drops out of the sitemap. Check direct Markdown links to the moved file as well.
+- Open the note from its listing in the [local preview](../../../../README.md#run-locally). Check the title and summary in both places, follow the Contents entries to their headings, and open the cited passages from References.
 - `robots.txt` still points at the published sitemap location when sitemap ownership changes.
 
 ## Common Failure Modes

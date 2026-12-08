@@ -1,37 +1,21 @@
 ---
 id: 31
-title: "Abstract Class DI"
-summary: "추상 클래스에서 Spring DI를 적용할 때 가능한 방식과 권장되지 않는 패턴을 정리한 노트."
-created: 2026-04-05
-updated: 2026-04-05
+title: "Dependency Injection in Abstract Classes"
+summary: "의존성은 구체 빈의 생성자에서 부모 생성자로 넘기는 방식을 우선하고, 필요하면 상속한 setter로 주입함"
 tags:
   - java
   - spring
   - dependency-injection
   - abstract-class
+created: 2026-04-05
+updated: 2026-12-08
 ---
 
-# Abstract Class DI
+# Dependency Injection in Abstract Classes
 
-## 한눈에 보기
-Spring은 추상 클래스 자체를 빈으로 만들지 않지만, 추상 클래스 안에 공통 의존성 주입 구조를 둘 수는 있다. 다만 어떤 방식으로 주입하느냐에 따라 안정성이 꽤 달라진다.
+`EmailNotifier`와 다른 알림 구현이 모두 `Clock`을 사용한다. Spring이 생성하는 대상은 구체 빈이다. 부모 클래스에서 시간을 읽는다면 구체 생성자가 받은 시계를 부모 생성자에 넘겨, 공통 상태는 부모에 두고 필수 의존성은 구체 타입을 만드는 곳에서 보이게 할 수 있다.
 
-## 가능한 방식
-가장 단순한 방식은 추상 클래스에 protected setter를 두고, 실제 하위 구현 빈에서 주입받는 것이다. 또는 하위 구현 클래스 생성자에서 부모 생성자로 의존성을 전달하는 방식도 가능하다.
-
-이 접근이 무난한 이유는 빈 등록 주체가 항상 구체 클래스라는 점을 분명히 유지하기 때문이다.
-
-## 권장되지 않는 패턴
-추상 클래스 필드에 직접 `@Autowired`를 붙이는 방식은 동작할 수는 있지만, 설계가 흐려지기 쉽다. 추상 클래스가 스스로 생성될 수 없는 객체인데도, 마치 주입 주체처럼 보이기 때문이다.
-
-특히 다음 문제가 생기기 쉽다.
-
-- 의존성 요구가 부모에 숨어서 읽기 어려워진다.
-- 생성자 기반 명시성이 떨어진다.
-- 테스트에서 하위 타입 구성 의도를 파악하기 어렵다.
-
-## 생성자 주입 관점
-생성자 주입을 선호한다면, 보통 구체 클래스 생성자가 의존성을 받고 이를 부모 생성자에 전달하는 구조가 가장 명확하다. 추상 클래스는 공통 동작과 상태만 소유하고, 실제 조립 책임은 구체 클래스가 진다는 점이 선명해진다.
+## 필수 의존성을 구체 클래스의 생성자로 주입하기
 
 ```java
 public abstract class AbstractNotifier {
@@ -50,18 +34,39 @@ public class EmailNotifier extends AbstractNotifier {
 }
 ```
 
-이 구조는 "조립은 구체 클래스에서, 공통 상태는 추상 클래스에서"라는 책임 분리가 가장 잘 드러난다.
+부모 생성자는 구체 인스턴스를 만드는 과정에서 자바의 `super(clock)` 호출로 실행된다. 부모 생성자 자체에 주입 어노테이션을 붙이는 것만으로 하위 클래스의 생성자 인자가 준비되지는 않는다.
 
-## setter 주입을 쓰는 이유
-Baeldung 사례처럼 추상 클래스에 final setter를 두고 하위 클래스에서 `@Autowired`로 호출하게 만드는 방식도 있다. 이 패턴은 부모 필드를 보호하면서 하위 클래스가 조립 책임을 지게 만든다는 점에서, 필드 주입보다 낫다.
+두 공개 클래스는 각각 별도 파일에 둔다. `EmailNotifier`에는 생성자가 하나뿐이므로 `@Autowired`를 생략할 수 있다. 컨테이너에는 `Clock` 타입 빈을 등록한다. 예를 들어 운영에서는 `@Bean Clock clock() { return Clock.systemUTC(); }`를 쓰고, 단위 테스트에서는 `new EmailNotifier(Clock.fixed(Instant.EPOCH, ZoneOffset.UTC))`처럼 시간을 고정할 수 있다. 두 경우 모두 `super(clock)`이 끝난 뒤에는 부모의 `final` 필드가 채워져 있다.
 
-## 왜 추상 클래스 직접 주입이 어색한가
-추상 클래스는 설계상 "공통 베이스"이지, 스스로 조립되어 사용되는 최종 객체가 아니다. 그런데 여기에 직접 주입 어노테이션이 많이 붙기 시작하면, 책임의 중심이 부모로 올라가면서 하위 구현이 무엇을 필요로 하는지 읽기 어려워진다.
+## 상속한 setter로 주입하기
 
-## 정리
-추상 클래스에서 DI가 아예 불가능한 것은 아니다. 다만 추상 클래스는 공통 동작을 제공하는 기반 타입일 뿐, 빈 조립의 주체는 아니다. 그래서 의존성은 가능하면 구체 클래스에서 명시적으로 받아 부모로 전달하거나, 최소한 하위 클래스가 호출하는 setter를 통해 주입하는 편이 더 읽기 쉽고 안전하다.
+```java
+abstract class ClockAware {
+    protected Clock clock;
+
+    @Autowired
+    protected final void setClock(Clock clock) {
+        this.clock = clock;
+    }
+}
+
+@Component
+class ScheduledNotifier extends ClockAware {
+}
+```
+
+Spring은 `ScheduledNotifier`를 만든 뒤 상속된 `setClock`을 호출한다. `final`은 하위 클래스가 주입 메서드를 재정의하지 못하게 한다. 이 경로에서는 생성자 안에서 아직 시계를 사용할 수 없다. 테스트에서 `new ScheduledNotifier()`로 직접 만들면 setter를 호출하기 전까지 `clock`은 null이다. 필요한 시계를 `super(clock)`으로 넘기는 방식은 이 차이를 없앤다.
+
+## 추상 클래스의 필드 주입에서 숨는 의존성
+
+부모 필드에 직접 `@Autowired`를 붙여도 구체 빈을 만들 때 주입할 수 있다. 다만 구체 생성자의 시그니처에는 요구 사항이 없고, 컨테이너 밖에서 만든 객체에는 자동 주입이 일어나지 않는다. 필수 항목의 누락을 생성 시점에 드러내고 싶은지, 생성 후 설정을 지원해야 하는지가 두 방식의 선택 기준이다.
+
+예를 들어 새 알림 구현을 직접 테스트할 때는 생성자 인자만 읽어도 필요한 시계를 알 수 있어야 한다. 필드 주입에서는 상속 계층을 열어 봐야 이 조건이 드러나고, 기본 생성에 성공해도 시간을 읽는 첫 동작에서 누락을 발견할 수 있다.
 
 ## References
-- [Baeldung: Using `@Autowired` in Abstract Classes](https://www.baeldung.com/spring-autowired-abstract-class)
-- [Use Spring’s Dependency Injection in Java abstract class](https://medium.com/@citizenACLV/use-springs-dependency-injection-in-java-abstract-class-2573c1b4c0d1)
-- [Example source code](https://gitlab.com/Lovegiver/springandabstractclass/-/blob/master/AnnotateAbstract-2/src/main/java/com/citizenweb/training/classes/AbstractMyClass.java?ref_type=heads)
+
+- [Spring의 생성자·setter 주입과 필수 의존성](https://docs.spring.io/spring-framework/reference/core/beans/dependencies/factory-collaborators.html)
+- [단일 생성자와 @Autowired 적용 위치](https://docs.spring.io/spring-framework/reference/core/beans/annotation-config/autowired.html)
+- [추상 클래스의 상속된 주입 메서드 예제](https://www.baeldung.com/spring-autowired-abstract-class)
+- [추상 클래스의 의존성 주입 예제](https://medium.com/@citizenACLV/use-springs-dependency-injection-in-java-abstract-class-2573c1b4c0d1)
+- [Spring 7.0.11에서 상속된 필드와 메서드의 주입을 확인하는 테스트](https://github.com/spring-projects/spring-framework/blob/v7.0.11/spring-beans/src/test/java/org/springframework/beans/factory/annotation/AutowiredAnnotationBeanPostProcessorTests.java#L283-L298)

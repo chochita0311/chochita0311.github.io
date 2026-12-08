@@ -1,7 +1,7 @@
 ---
 id: 66
 title: "Formatting JSON Dates"
-summary: "Spring Boot에서 JSON 날짜 포맷을 필드 단위와 전역 설정 단위로 어떻게 제어할지 정리한 노트."
+summary: "날짜 형식은 필드별로 `@JsonFormat`에, 공통 규칙은 Boot가 쓰는 매퍼의 타입별 설정에 두며, 오프셋을 보낼 때는 이를 담는 시간 타입을 선택함"
 tags:
   - technology
   - spring
@@ -10,104 +10,79 @@ tags:
   - json
   - datetime
 created: 2026-04-20
-updated: 2026-04-20
+updated: 2026-12-07
 ---
+
 # Formatting JSON Dates
 
-Spring Boot에서 날짜 포맷 문제는 보통 Jackson 직렬화 설정에서 생긴다.  
-핵심은 **필드별 포맷을 고정할지, 애플리케이션 전역 포맷을 둘지**, 그리고 `Date` 대신 `LocalDateTime` 같은 Java 8 time 타입을 어떻게 다룰지다.
+연락처의 생일은 `"2000-03-04"`, 마지막 수정 시각은 `"2026-06-01 09:15:07"`로 보내야 한다고 하자. 생일에는 시각이 필요 없고, 이 응답의 수정 시각에는 초가 필요하다. DTO에 두 표현을 각각 선언할 수 있다.
 
-## 한눈에 보기
-
-| 항목 | 설명 |
-| --- | --- |
-| 필드 단위 제어 | `@JsonFormat` |
-| 전역 기본 포맷 | `spring.jackson.*` 또는 `ObjectMapper` 커스터마이징 |
-| 권장 시간 타입 | `LocalDate`, `LocalDateTime` 등 Java Time API |
-| 주의점 | `spring.jackson.date-format`은 Java Time 타입에 바로 안 먹는 경우가 있음 |
-
-## 1. 왜 자주 꼬이나
-
-날짜는 아래 요소가 섞이면 금방 복잡해진다.
-
-- 직렬화 대상 타입이 `Date`인지 `LocalDateTime`인지
-- 필드마다 포맷이 다른지
-- timezone을 어디서 맞출지
-- 응답 전역 규칙이 필요한지
-
-그래서 먼저 "필드별 예외"와 "전역 기본값"을 나눠서 보는 게 좋다.
-
-## 2. 필드 단위 포맷: `@JsonFormat`
-
-특정 필드에만 포맷을 강하게 지정하고 싶으면 `@JsonFormat`이 가장 직접적이다.
+## 1. 필드 단위 포맷을 `@JsonFormat`으로 지정하기
 
 ```java
 public class Contact {
 
     @JsonFormat(pattern = "yyyy-MM-dd")
-    private LocalDate birthday;
+    public LocalDate birthday;
 
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-    private LocalDateTime lastUpdate;
+    public LocalDateTime lastUpdate;
 }
 ```
 
-이 방식은 다음 상황에 적합하다.
+## 2. Java Time API에서 날짜·시각·시간대를 고르는 기준
 
-- 특정 API 필드만 예외 포맷이 필요할 때
-- 화면 계약이 분명하고 DTO가 작을 때
+이 예제의 `LocalDateTime`과 패턴에는 시간대나 UTC 오프셋이 없다. `09:15`가 서로 다른 지역에서 같은 순간을 뜻해야 한다면 `Instant`나 오프셋을 담은 `OffsetDateTime`을 쓰고 JSON 표현에도 `Z` 또는 `+09:00` 등을 남긴다. 지역 시간대 자체가 계약이라면 `ZonedDateTime`을 선택하고 지역 ID도 전송할지 정한다. 포맷만 바꿔서는 원래 값에 없던 시간대를 복원할 수 없다.
 
-반대로 전역 포맷 정책까지 필드마다 흩뿌리면 유지보수가 어려워진다.
+생일은 어디서 읽어도 같은 달력 날짜여야 하므로 `LocalDate`에 맞는다. 반면 미래의 현지 영업 시작 시각처럼 어느 지역인지 별도 문맥으로 정하는 값에는 `LocalDateTime`이 맞을 수 있다. 서버의 기본 시간대를 암묵적으로 쓰면 테스트와 배포에서 같은 문자열을 다르게 해석할 수 있으므로, 순간을 주고받을 때는 입력과 응답 양쪽에서 시간대 계약을 정한다.
 
-## 3. 전역 포맷 설정
+## 3. 모든 DTO에서 같은 타입을 같은 형식으로 보내기
 
-기본 날짜 포맷을 한 번에 맞추고 싶으면 `application.properties`나 `application.yml`에서 Jackson 설정을 줄 수 있다.
+Boot 4의 기본 매퍼는 Jackson 3의 `tools.jackson.databind.json.JsonMapper`다. 다음 빈을 구성 클래스에 등록하면 Boot가 생성하는 매퍼에서 별도 필드 형식이 없는 `LocalDateTime`에도 같은 패턴을 적용할 수 있다.
+
+```java
+@Bean
+JsonMapperBuilderCustomizer localDateTimeFormat() {
+    return builder -> builder.withConfigOverride(LocalDateTime.class,
+        overrides -> overrides.setFormat(JsonFormat.Value.forPattern("yyyy-MM-dd HH:mm:ss")));
+}
+```
+
+`JsonMapperBuilderCustomizer`는 `org.springframework.boot.jackson.autoconfigure`, `JsonFormat`은 `com.fasterxml.jackson.annotation`에 있다. 예를 들어 `2026-06-01T09:15:07.987`을 쓰면 JSON에는 `"2026-06-01 09:15:07"`이 남고, 다시 읽은 값의 소수 초는 0이다. 날짜 형식 하나로 표현되지 않는 변환이라면 타입용 serializer와, 그 형식의 요청도 받아야 할 때 deserializer를 모듈에 함께 등록한다.
+
+공통 포맷이면 같은 어노테이션을 모든 DTO에 반복하기보다 매퍼 한 곳을 설정한다. 예외 응답을 확인할 때는 선택한 필드 외에 같은 타입의 다른 DTO도 직렬화해 전역 설정이 의도한 범위에만 적용됐는지 본다.
+
+## 4. Boot 3에서 `spring.jackson.date-format`을 바꿨는데 그대로라면
 
 ```properties
 spring.jackson.date-format=yyyy-MM-dd HH:mm:ss
 spring.jackson.time-zone=Asia/Seoul
 ```
 
-다만 참고 자료 기준으로 이 설정은 `java.util.Date`나 `Calendar`에는 편하게 적용되지만,  
-`LocalDate`, `LocalDateTime` 같은 Java 8 time 타입에는 기대대로 동작하지 않을 수 있다.
+Boot 3와 Jackson 2에서 이 설정은 `java.util.Date`와 `Calendar`에 사용하는 `DateFormat`과 시간대를 설정한다. `LocalDate`·`LocalDateTime`은 Java Time 모듈의 serializer를 사용하므로 이 설정만으로 `LocalDateTime`의 구분자가 `T`에서 공백으로 바뀌지 않는다. 한 필드만 다르면 위 `@JsonFormat`으로 지정한다. 공통 규칙이라면 `DateTimeFormatter`를 쓰는 타입별 serializer와 필요한 deserializer를 Boot의 `ObjectMapper`에 등록한다.
 
-그 경우에는 `ObjectMapper` 커스터마이징이 더 확실하다.
+기존 응답에 `Date`와 `LocalDateTime`이 섞여 있다면 대표 값을 하나씩 같은 HTTP 매퍼로 써 본다. 전자에서만 `Asia/Seoul`이 반영됐다고 해서 후자의 값에 오프셋이 생기는 것은 아니다.
 
-## 4. Java Time API를 기본으로 보는 이유
+Boot 3의 기본 Jackson 2 구성을 유지하면서 위 포맷을 적용하려면 설정 클래스에 다음 빈을 둔다. `Jackson2ObjectMapperBuilderCustomizer`는 `org.springframework.boot.autoconfigure.jackson`에서, 두 변환기는 Jackson 2의 `com.fasterxml.jackson.datatype.jsr310` 아래 `ser`와 `deser` 패키지에서 가져온다.
 
-`Date`보다 `LocalDate`, `LocalDateTime`, `ZonedDateTime` 쪽이 더 명확하고 안전하게 다루기 쉽다.
+```java
+@Bean
+Jackson2ObjectMapperBuilderCustomizer localDateTimeFormat() {
+    var format = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+    return builder -> {
+        builder.serializers(new LocalDateTimeSerializer(format));
+        builder.deserializers(new LocalDateTimeDeserializer(format));
+    };
+}
+```
 
-특히:
-
-- 날짜만 필요하면 `LocalDate`
-- 시간까지 필요하지만 timezone은 별도 컨텍스트에서 다루면 `LocalDateTime`
-- timezone 자체가 값의 일부면 `ZonedDateTime` 또는 `OffsetDateTime`
-
-처럼 역할이 나뉜다.
-
-실무적으로는 "무조건 `Date`를 계속 쓰기"보다 **도메인 의미에 맞는 java.time 타입을 선택한 뒤 직렬화 정책을 맞추는 편**이 좋다.
-
-## 5. 실무 체크포인트
-
-- DTO마다 포맷이 다르면 `@JsonFormat`
-- 서비스 전체 공통 규칙이면 `ObjectMapper` 또는 Jackson 전역 설정
-- timezone은 숨은 기본값으로 두지 말고 의도적으로 정한다
-- `Date`와 `LocalDateTime`이 섞여 있으면 응답 포맷이 일관적인지 점검한다
-
-## 6. 정리
-
-JSON 날짜 포맷 문제는 단순 문법보다 **타입 선택과 설정 위치**의 문제에 가깝다.
-
-정리하면:
-
-1. Java Time API를 우선 선택하고
-2. 예외 필드는 `@JsonFormat`
-3. 공통 규칙은 전역 설정
-4. timezone까지 포함한 응답 계약을 명확히 한다
-
-이 흐름으로 가는 편이 가장 덜 꼬인다.
+별도 필드 포맷이 없는 DTO에 앞의 수정 시각을 넣고 Boot가 주입한 `ObjectMapper`로 왕복한다. 출력 문자열은 `2026-06-01 09:15:07`이고 다시 읽은 값에는 원래의 `.987`이 남지 않는다. 초 단위 포맷으로 정한 API라면 입력과 출력 양쪽에서 같은 정밀도를 확인할 수 있다.
 
 ## References
 
-- https://www.baeldung.com/spring-boot-formatting-json-dates
-- https://velog.io/@yevini118/SpringBoot-Date-%EB%8C%80%EC%8B%A0-LocalDateTime-%EC%9D%84-%EC%82%AC%EC%9A%A9%ED%95%98%EC%9E%90
+- [Spring Boot 3.5 · 자동 구성된 Jackson 2 매퍼 사용자화](https://docs.spring.io/spring-boot/3.5/how-to/spring-mvc.html#howto.spring-mvc.customize-jackson-objectmapper)
+- [Spring Boot 4의 Jackson 자동 구성](https://docs.spring.io/spring-boot/reference/features/json.html)
+- [JsonMapperBuilderCustomizer](https://docs.spring.io/spring-boot/api/java/org/springframework/boot/jackson/autoconfigure/JsonMapperBuilderCustomizer.html)
+- [LocalDateTime이 표현하는 날짜와 시각](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/time/LocalDateTime.html)
+- [Boot 3의 JSON 날짜 포맷 예제](https://www.baeldung.com/spring-boot-formatting-json-dates)
+- [Date와 LocalDateTime의 사용 예](https://velog.io/@yevini118/SpringBoot-Date-%EB%8C%80%EC%8B%A0-LocalDateTime-%EC%9D%84-%EC%82%AC%EC%9A%A9%ED%95%98%EC%9E%90)

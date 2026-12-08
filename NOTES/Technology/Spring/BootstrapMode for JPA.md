@@ -1,7 +1,7 @@
 ---
 id: 61
-title: "BootstrapMode for JPA"
-summary: "Spring Data JPA repository bootstrap mode가 startup 시간과 초기화 시점에 어떤 영향을 주는지 정리한 노트."
+title: "BootstrapMode in Spring Data JPA"
+summary: "`DEFAULT`는 보통 기동 중, `LAZY`는 첫 사용 때, `DEFERRED`는 컨텍스트 갱신 시점에 저장소를 검증함"
 tags:
   - technology
   - spring
@@ -10,44 +10,50 @@ tags:
   - startup
   - bootstrap
 created: 2026-04-20
-updated: 2026-04-20
+updated: 2026-12-07
 ---
-# BootstrapMode for JPA
 
-Spring Data JPA는 애플리케이션 시작 시점에 repository bean을 어떻게 초기화할지 조절할 수 있다.  
-repository 수가 많거나 JPA 메타모델 검증 비용이 큰 애플리케이션에서는 이 설정이 startup 체감에 영향을 준다.
+# BootstrapMode in Spring Data JPA
 
-## 한눈에 보기
+`User` 엔티티의 `email`을 저장소 JPQL에 `u.emali`로 잘못 적었다. 저장소를 스캔해 등록하는 과정은 같아도, 인스턴스를 만들고 쿼리를 검증하는 시점은 모드마다 다르다. `DEFAULT`는 보통 기동 중에, `LAZY`는 첫 호출 때 오류가 드러난다. `DEFERRED`는 먼저 호출되지 않은 저장소까지 컨텍스트 갱신 때 검증하므로 첫 사용자 요청 전에 오타를 발견할 수 있다.
 
-| 모드 | 의미 |
-| --- | --- |
-| `DEFAULT` | repository를 eager하게 초기화 |
-| `LAZY` | 실제 첫 사용 시점에 초기화 |
-| `DEFERRED` | 애플리케이션 시작 과정에서는 미루고, 이후 지연 초기화 |
+## 1. 저장소 초기화가 기동 시간에 영향을 주는 이유
 
-## 1. 왜 보게 되나
+Spring Data는 저장소 인터페이스를 스캔해 빈 정의를 등록한다. 실제 저장소를 인스턴스화할 때에는 `EntityManager`를 통해 엔티티 메타데이터를 분석하고 선언한 쿼리를 검증할 수 있다. 저장소가 많거나 `EntityManagerFactory`를 만드는 데 오래 걸리면 이 과정이 다른 빈의 초기화까지 기다리게 할 수 있다.
 
-Spring Data는 startup 때 repository를 스캔하고 bean definition을 등록한다.  
-이 과정에서 JPA metamodel 접근, query validation, `EntityManager` 관련 초기화가 같이 발생할 수 있다.
+## 2. 잘못된 저장소가 처음 드러나는 시점
 
-repository가 많아질수록 이런 초기화가 startup 시간을 밀 수 있다.  
-그래서 `bootstrap-mode`는 단순 설정이 아니라 **startup 속도와 초기 검증 시점의 trade-off**를 조절하는 옵션으로 봐야 한다.
+| 모드 | 클라이언트가 준비될 때 | 저장소를 먼저 사용하는 코드가 없다면 |
+| --- | --- | --- |
+| `DEFAULT` | 일반적으로 저장소를 즉시 초기화한다. 명시적 `@Lazy`도 즉시 인스턴스가 필요한 빈이 있으면 초기화가 필요하다. | 컨텍스트 기동 중 오타가 드러난다. |
+| `LAZY` | 저장소를 지연 초기화하고 클라이언트에 지연 프록시를 주입한다. 필드에 보관만 해도 초기화되지는 않는다. | `@Query("select u from User u where u.emali = :email")`의 오류를 첫 저장소 호출자가 만날 수 있다. |
+| `DEFERRED` | 먼저 지연 프록시를 주입한다. 일찍 호출하면 그때 초기화한다. | 아무도 호출하지 않아도 `ContextRefreshedEvent` 때 남은 저장소를 초기화해 준비 완료 전에 오류가 드러난다. |
 
-## 2. 설정 방법
+### `DEFAULT`에서 오류를 먼저 발견하는 경우
 
-프로퍼티로 줄 수 있다.
+세 모드에서 검사하는 속성은 같다. `DEFAULT`는 대체로 이 검사를 기동 경로에서 끝내므로 서비스가 올라오면 검증 비용을 첫 사용자에게 넘기지 않는다. 모든 저장소를 기동 직후 써야 하는 서비스에는 단순한 출발점이다.
+
+### `LAZY` 저장소를 기동 중에 처음 호출하는 경우
+
+클라이언트가 주입받은 지연 프록시를 필드에 보관하기만 하면 저장소는 여전히 초기화되지 않는다. 그런데 그 빈의 초기화 메서드가 저장소 메서드를 **호출**하면 그 시점에 저장소를 초기화하고 선언 쿼리를 검증한다. 이 경우 `LAZY`에서도 첫 HTTP 요청이 오기 전, 애플리케이션이 준비되기 전에 `u.emali` 오타가 드러날 수 있다.
+
+### `DEFERRED`에서 준비 완료 전에 확인하는 범위
+
+컨텍스트 갱신 이벤트는 아직 호출되지 않은 저장소도 검증한다. 따라서 오타가 든 JPQL을 쓰는 테스트라면 `LAZY`로 기동만 성공한 경우와 `DEFERRED`로 준비 완료까지 진행한 경우의 결과가 다를 수 있다. 이 검증이 실제 DB의 모든 실행 조건을 검사하는 것은 아니다. 올바른 네이티브 SQL `select total from sales_report`라도 배포 계정에 권한이 없으면 해당 문장이 실행될 때 실패할 수 있다.
+
+## 3. 초기화 시점을 어디에서 설정할까?
+
+Boot 자동 구성에서는 다음 속성을 사용하고, 저장소를 직접 활성화하는 구성에서는 `@EnableJpaRepositories`의 속성으로 지정한다.
 
 ```properties
 spring.data.jpa.repositories.bootstrap-mode=default
 ```
 
-또는 설정 어노테이션에서도 지정할 수 있다.
-
 ```java
 @EnableJpaRepositories(bootstrapMode = BootstrapMode.DEFAULT)
 ```
 
-테스트에서는 `@DataJpaTest`에 붙여서 개별적으로 확인할 수도 있다.
+필요한 저장소만 초기화할 테스트라면 테스트 단위로 바꿀 수 있다.
 
 ```java
 @DataJpaTest(bootstrapMode = BootstrapMode.LAZY)
@@ -55,76 +61,14 @@ class RepositoryTest {
 }
 ```
 
-## 3. 각 모드의 차이
+## 4. 운영과 테스트에서 어떤 모드를 고를까?
 
-### 3-1. `DEFAULT`
+`EntityManagerFactory`를 비동기로 준비하지 않는 일반 서비스는 기본 모드에서 시작한다. 기동이 느리면 먼저 저장소 초기화가 실제 병목인지 확인한다. 팩토리를 백그라운드에서 준비한다면 `DEFERRED`로 다른 빈 초기화와 겹치게 하면서 준비 완료 전 검증도 마칠 수 있다. `LAZY`는 일부 저장소만 쓰는 테스트나 로컬 실행에서 유용하지만, 운영에서 적용하면 첫 호출이 초기화 비용과 오류를 부담할 수 있다.
 
-`DEFAULT`는 repository를 eager하게 초기화한다.  
-즉, 일반 Spring bean처럼 애플리케이션 시작 과정에서 준비해 두는 쪽이다.
-
-장점:
-
-- startup 직후 repository가 바로 준비됨
-- 초기화 문제를 빨리 발견하기 쉬움
-
-주의점:
-
-- repository 수가 많으면 startup이 느려질 수 있음
-
-### 3-2. `LAZY`
-
-`LAZY`는 bean definition은 등록하지만, 실제 repository 인스턴스 생성은 첫 사용 시점까지 미룬다.
-
-이 모드는 다음 상황에서 유용하다.
-
-- startup 시간을 줄이고 싶을 때
-- 모든 repository가 항상 바로 필요하지 않을 때
-- 테스트에서 지연 초기화 동작을 분리해서 보고 싶을 때
-
-대신 첫 호출 시점에 초기화 비용이 한 번 몰릴 수 있다.
-
-### 3-3. `DEFERRED`
-
-`DEFERRED`는 startup 중 즉시 eager 초기화를 하지 않고, 애플리케이션이 올라오는 흐름과 분리해 지연 초기화를 트리거한다.
-
-이 모드는 `DEFAULT`와 `LAZY`의 중간처럼 이해하면 편하다.
-
-| 관점 | 해석 |
-| --- | --- |
-| startup 체감 | `DEFAULT`보다 가벼울 수 있음 |
-| 첫 호출 부담 | `LAZY`처럼 완전히 첫 사용 시점까지 미루는 것과는 다름 |
-| 목적 | 초기 부팅 경로를 가볍게 하되 repository 준비를 너무 늦추지 않음 |
-
-## 4. 언제 어떤 모드를 볼까
-
-| 상황 | 더 자연스러운 선택 |
-| --- | --- |
-| 일반 서비스, repository 수 적음 | `DEFAULT` |
-| startup 최적화가 중요함 | `LAZY` 또는 `DEFERRED` 검토 |
-| 테스트에서 특정 repository만 늦게 쓰임 | `LAZY` |
-| 부팅 경로와 초기화 비용을 분리하고 싶음 | `DEFERRED` |
-
-## 5. 실무 포인트
-
-- startup이 느리다고 바로 bootstrap mode부터 바꾸기보다, 실제 병목이 repository 초기화인지 먼저 본다.
-- 지연 초기화는 startup 시간을 줄일 수 있지만, 문제 발견 시점을 늦출 수도 있다.
-- 선언형 query validation 시점이 바뀌면 장애 발견 타이밍도 달라질 수 있다.
-- 테스트 환경과 운영 환경의 bootstrap mode 차이도 의식해야 한다.
-
-## 6. 정리
-
-`BootstrapMode`는 JPA repository를 **언제 준비할지**를 조절하는 설정이다.
-
-핵심은 단순히 빠른 startup이 아니라:
-
-1. 초기화 비용을 언제 지불할지
-2. repository 관련 문제를 언제 발견할지
-3. startup 경로를 얼마나 가볍게 만들고 싶은지
-
-를 선택하는 것이다.
-
-repository가 많고 startup이 민감한 서비스라면 `DEFAULT`만 당연하게 두지 말고, `LAZY`와 `DEFERRED`를 같이 비교해서 볼 가치가 있다.
+테스트만 `LAZY`로 실행하고 해당 저장소를 한 번도 호출하지 않으면 운영의 기동 검증에서 드러날 오류를 놓칠 수 있다. 기동 속도와 첫 사용 지연을 비교할 때는 동일한 저장소가 초기화된 시점까지 측정했는지도 확인한다.
 
 ## References
 
 - https://www.baeldung.com/jpa-bootstrap-mode
+- [Spring Data JPA bootstrap modes](https://docs.spring.io/spring-data/jpa/reference/repositories/create-instances.html)
+- [DataJpaTest에서 지정할 수 있는 bootstrapMode](https://docs.spring.io/spring-boot/4.1/api/java/org/springframework/boot/data/jpa/test/autoconfigure/DataJpaTest.html)

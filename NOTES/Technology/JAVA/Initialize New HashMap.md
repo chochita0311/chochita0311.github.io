@@ -1,19 +1,19 @@
 ---
 id: 44
-title: "Initialize New HashMap"
-summary: "HashMap 초기화 방식을 mutable과 immutable 관점에서 나누고 double-brace initialization을 피해야 하는 이유를 정리한 노트."
+title: "HashMap vs. Map.of"
+summary: "수정할 맵은 `HashMap`을 쓰고, Java 9 이상에서 null 없는 고정 맵은 10쌍까지 `Map.of`, 그 이상은 `Map.ofEntries`로 생성함"
 tags:
   - technology
   - java
 created: 2026-04-20
-updated: 2026-04-20
+updated: 2026-12-07
 ---
-# Initialize New HashMap
 
-HashMap 초기화는 문법 선택 문제처럼 보이지만, 실제로는 "이 맵이 이후에 바뀌는가"를 먼저 결정하는 문제다. mutable map인지 immutable map인지가 초기화 방식보다 더 중요하다.
+# HashMap vs. Map.of
+
+초기값이 같아도 나중에 점수를 갱신할 맵과 고정된 점수표는 만드는 방법이 다르다. 전자에는 `HashMap`이 맞고, 후자에는 `Map.of`나 `Map.ofEntries`로 항목 변경을 금지할 수 있다.
 
 ## 가장 단순한 mutable 초기화
-수정이 예정돼 있다면 가장 읽기 쉬운 방식이 보통 가장 낫다.
 
 ```java
 Map<String, Integer> scores = new HashMap<>();
@@ -21,46 +21,53 @@ scores.put("kim", 95);
 scores.put("lee", 88);
 ```
 
-이 방식은 코드가 길어 보여도 "이 맵은 이후에도 바뀔 수 있다"는 의도가 분명하다.
+점수가 차례로 들어오거나 나중에 값이 바뀌면 빈 `HashMap`을 만들고 `put`으로 채운다. `scores.put("kim", 100)`은 같은 키의 점수를 `100`으로 교체한다. 외부에서 받은 맵의 항목 전체를 합칠 때는 `scores.putAll(incoming)`을 쓴다. 두 맵에 같은 키가 있으면 뒤에 합친 값이 남는다.
 
-## 작은 고정 값이면 immutable이 더 낫다
+## 엔트리를 바꾸지 않는 작은 맵
+
+고정 설정값, 상수 매핑, 테스트 입력처럼 초기값을 바꾸지 않을 때는 수정 불가(unmodifiable) 맵을 만들 수 있다. 고정 기준값과 그 기준으로 시작해 수정하는 작업용 맵을 함께 쓰는 예다.
 
 ```java
-Map<String, Integer> scores = Map.of(
-    "kim", 95,
-    "lee", 88
-);
+Map<String, Integer> defaults = Map.of("kim", 95, "lee", 88);
+Map<String, Integer> scores = new HashMap<>(defaults);
+
+scores.put("kim", 100);             // scores의 값만 100으로 교체
+int baseline = defaults.get("kim"); // 95
+// defaults.put("kim", 100);        // UnsupportedOperationException
 ```
 
-`Map.of(...)`는 고정된 설정값, 상수형 매핑, 테스트 fixture 같은 곳에서 읽기 좋고 수정 불가능하다는 의도도 바로 드러난다.
+### 고정된 항목이 몇 개인가?
 
-## singleton과 기존 컬렉션 API도 용도는 있다
-- `Collections.singletonMap(...)`: 엔트리가 하나일 때 간단
-- `Map.ofEntries(...)`: 항목이 많을 때 보기 좋음
-- 생성 후 `putAll(...)`: 외부 입력을 합치거나 단계별 조립이 필요할 때
+| 조건 | 만드는 방법 |
+| --- | --- |
+| 빈 맵 | `Map.of()` |
+| 1~10쌍 | `Map.of("kim", 95)`처럼 키와 값을 번갈아 전달 |
+| 11쌍 이상이거나 항목을 엔트리 단위로 적고 싶음 | `Map.ofEntries(Map.entry("kim", 95), ...)` |
 
-즉 중요한 것은 "한 줄로 줄이기"가 아니라 이후 변경 가능성과 용도에 맞는 표현을 고르는 것이다.
+`Map.of`와 `Map.ofEntries`는 Java 9부터 제공된다. `Map.of`의 오버로드는 최대 10쌍까지 받고, `Map.ofEntries`는 적은 항목에도 쓸 수 있다. 두 팩터리에 중복 키를 넘기면 `IllegalArgumentException`, null 키나 값이면 `NullPointerException`이 난다. 생성된 맵의 엔트리를 추가·교체·삭제하면 `UnsupportedOperationException`이 난다.
+
+### singleton과 기존 컬렉션 API도 용도는 있다
+
+Java 9 이전 코드에서 항목 하나만 고정하려면 `Collections.singletonMap("kim", 95)`로 수정 불가 맵을 만들 수 있다. 외부 입력과 초기값을 합친 뒤에도 계속 수정해야 한다면 `new HashMap<>(defaults)`와 `putAll`을 조합한다. 맵을 만들 때 몇 줄이 필요한지보다 그 뒤의 호출자가 어떤 변경을 할 수 있어야 하는지가 선택 기준이다.
+
+### 수정 불가 맵이 보장하는 범위
+
+고정되는 것은 **키와 값의 연결**이다. 값에 가변 리스트를 넣고 그 리스트에 원소를 추가하면 고정 맵을 통해 읽어도 변경이 보인다. `new HashMap<>(defaults)`도 연결을 복사할 뿐 키·값 객체까지 복제하지 않는다. 특히 키 객체의 `equals`·`hashCode`에 쓰는 필드를 바꾸면 같은 키로 조회하더라도 동작이 보장되지 않는다.
 
 ## double-brace initialization을 피하는 이유
-짧아 보여도 익명 클래스가 생성되고, 예상하지 못한 숨은 참조나 불필요한 클래스 로딩이 생길 수 있다.
 
 ```java
-Map<String, Integer> scores = new HashMap<>() {{
+Map<String, Integer> scores = new HashMap<String, Integer>() {{
     put("kim", 95);
     put("lee", 88);
 }};
 ```
 
-예전 예제에서는 자주 보였지만 지금 기준으로는 좋은 기본값이 아니다. 간결함에 비해 숨은 비용이 있고, 팀원이 코드를 읽을 때도 의도가 덜 분명하다.
-
-## 실무 기준
-- 수정 예정: `new HashMap<>()` 후 명시적으로 채우기
-- 작은 고정 값: `Map.of(...)`
-- 값이 많고 고정: `Map.ofEntries(...)`
-- double-brace: 지양
-
-## 정리
-HashMap 초기화에서 중요한 건 축약이 아니라 의도다. mutable/immutable 구분을 먼저 하고, double-brace 같은 우회 패턴은 피하는 편이 좋다.
+바깥 중괄호는 `HashMap`의 익명 하위 클래스를 정의하고 안쪽 중괄호는 인스턴스 초기화 블록을 연다. 항목 두 개를 넣기 위해 별도의 클래스가 생기고, 그 코드가 바깥 인스턴스의 상태를 참조하면 맵도 그 참조를 유지할 수 있다. 기존 `HashMap`을 채우거나 고정 맵 팩터리를 호출하는 방식은 이런 추가 타입 없이 같은 초기 항목을 표현한다.
 
 ## References
+
+- [JDK · 수정 불가 맵과 가변 원소](https://docs.oracle.com/en/java/javase/21/core/creating-immutable-lists-sets-and-maps.html)
 - [Baeldung: Initialize a HashMap in Java](https://www.baeldung.com/java-initialize-hashmap)
+- [JDK Map factories](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Map.html#unmodifiable)
+- [JDK Collections · 항목 하나짜리 singletonMap](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Collections.html#singletonMap(K,V))

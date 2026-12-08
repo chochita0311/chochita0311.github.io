@@ -23,17 +23,17 @@ Follow the local run instructions in `README.md`.
 
 ## Note Content Updates
 - Add durable note content under `NOTES/` using the current pattern `NOTES/<category>/<collection>/<note>.md`.
-- Use `docs/policies/archive/note/note-maintenance-workflow.md` for the operational add/move/import workflow.
-- Use the note metadata contract in `docs/policies/archive/note/note-data-contract.md` when adding or normalizing note frontmatter.
-- Use `docs/policies/archive/note/markdown-rendering.md` when changing supported Markdown body syntax or note authoring expectations.
+- Follow the [note maintenance workflow](../archive/note/note-maintenance-workflow.md#core-workflow) for additions, revisions, imports and moves. It gives the rebuild order and the checks for each generated artifact.
+- Use the [note data contract](../archive/note/note-data-contract.md) when adding or normalizing frontmatter.
+- Use the [Markdown rendering rules](../archive/note/markdown-rendering.md) for supported body syntax. For editorial changes under `NOTES/Technology/`, follow the [technical note writing standard](../archive/note/technical-note-writing-standard.md).
 - Keep folders and filenames searchable and understandable.
-- After note or folder changes, run `node scripts/generate-archives-index.mjs` to rebuild the browse and search indexes under `assets/generated/`.
-- Regenerate `sitemap.xml` with `node scripts/generate-sitemap.mjs` after note additions, moves, or note URL-shape changes, and only after the archive index is current.
+- After a note URL pattern changes, regenerate the sitemap from the current browse index.
 - Keep `robots.txt` pointing at the published sitemap URL.
 - Update the visible archive shell and owner docs when the category structure changes.
 
 ## Verification
 - Run the simplest verification that matches the change.
+- For a Technology revision, open the chapter from the local listing and test its Contents, cited passages and promised reader task. [Verify note changes](../archive/note/note-maintenance-workflow.md#verify-changes) · [Reviewing learning depth](../archive/note/technical-note-writing-standard.md#reviewing-learning-depth)
 - After icon, HTML shell, or icon-related JS changes, run `node scripts/check-icon-control.mjs` if the script matches the current runtime structure; otherwise use a targeted manual icon audit and record the fallback clearly.
 - When sitemap-related files change, verify that `sitemap.xml` is valid XML-shaped output with absolute site URLs and that `robots.txt` still points to the correct sitemap location.
 - After deployment, submit or recheck `https://chochita0311.github.io/sitemap.xml` in Google Search Console.

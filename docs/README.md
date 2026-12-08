@@ -24,10 +24,11 @@ This directory holds the repository's durable policy docs and active planning ar
 - `docs/agents/schemas/`: Improvement Record metadata schema
 - `docs/policies/project/`: project/runtime policy, architecture, and workflow rules
 - `docs/policies/project/architecture.md`: runtime file ownership including generated crawl-discovery assets such as `sitemap.xml` and `robots.txt`
-- `docs/policies/project/developer-guide.md`: maintenance workflow including archive-index and sitemap regeneration steps
+- For project-wide development and verification, see the [developer guide](policies/project/developer-guide.md).
 - `docs/policies/archive/`: archive-domain workflow, contracts, search rules, and rendering rules
-- `docs/policies/archive/note/note-maintenance-workflow.md`: single workflow for adding, importing, moving, and regrouping notes
-- `docs/policies/archive/note/note-data-contract.md`: note schema, `id` rules, and generated-data contract
+- Use the [note maintenance workflow](policies/archive/note/note-maintenance-workflow.md) to add, revise, import or move a note and verify the generated files.
+- For Korean and English Technology notes, the writing standard covers chapter scope and length, titles and summaries, engineering depth, and how to preserve original sections in Contents during revision. [Technical Note Writing Standard](policies/archive/note/technical-note-writing-standard.md)
+- The [note data contract](policies/archive/note/note-data-contract.md) defines frontmatter, numeric IDs and generated records. The [Markdown rendering rules](policies/archive/note/markdown-rendering.md) explain which headings enter Contents and how the reader displays links, tables and code.
 - [Archive search contract](policies/archive/note/archive-search-contract.md) covers indexed fields, eligible terms, ranking and filter links.
 - [Workflow Governance](policies/harness/workflow-governance.md) defines how to select and switch flows, check authority and account for resource use.
 - `docs/policies/harness/execution-loop-governance.md`: delivery control, failure and return routing, and execution artifact ownership
@@ -46,6 +47,7 @@ This directory holds the repository's durable policy docs and active planning ar
 - `docs/plans/fix/`: fix logs tied to evaluator findings
 - `docs/plans/heuristic/`: heuristic suggestion backlog records
 - `docs/plans/project/`: project direction and roadmap planning
+- The [Technology depth review](plans/project/technical-note-depth-review.md) records the decisions for all 78 chapters, the comparison with the original notes, the Contents repairs and verification of the engineering examples. The [earlier editorial review](plans/project/technical-note-editorial-review.md) preserves the title, summary and search findings for the original 67 notes.
 - `docs/plans/design/`: design sequencing, open decisions, and implementation history
 - [Design constitution](policies/design/design-constitution.md) and [Design library runtime](policies/project/architecture.md#design-collection-runtime) define the shared appearance and the working catalog.
 - [Library Pair adoption](plans/design/design-plan.md#library-pair-adoption) records the December rollout. The [October constellation study](plans/design/design-collection-session-summary.md) preserves the earlier canvas decisions and tests.

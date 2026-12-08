@@ -239,6 +239,9 @@
   overflow-wrap: anywhere;
   scroll-margin-top: calc(var(--shell-topbar-height) + var(--space-4));
 }
+.note-detail__section h2 > span[id] {
+  scroll-margin-top: inherit;
+}
 .note-detail__section h3 {
   font-size: 1.125rem;
 }

@@ -1,7 +1,7 @@
 ---
 id: 70
 title: "Jackson Annotations"
-summary: "Jackson 어노테이션으로 JSON 직렬화/역직렬화 형태를 어떻게 제어하는지 핵심만 정리한 노트."
+summary: "DTO의 필드명·null 생략은 `@JsonProperty`·`@JsonInclude`로 정하고, 공통 규칙은 `ObjectMapper`에 둠"
 tags:
   - technology
   - spring
@@ -9,29 +9,16 @@ tags:
   - jackson
   - json
 created: 2026-04-20
-updated: 2026-04-20
+updated: 2026-12-07
 ---
+
 # Jackson Annotations
 
-Jackson 어노테이션은 Java 객체와 JSON 사이의 매핑을 조절하는 가장 직접적인 수단이다.
+Java 필드 이름과 API의 JSON 키는 서로 다를 수 있고, 값이 없을 때 `null`을 보내는 것과 키를 생략하는 것도 다른 계약이다. 한 DTO의 예외는 어노테이션으로, 여러 DTO가 공유하는 기본값은 매퍼 설정으로 표현한다.
 
-## 한눈에 보기
-- 대상: DTO 단위 직렬화/역직렬화 규칙
-- 강점: 필드별 예외를 빠르게 표현
-- 자주 쓰는 것: `@JsonProperty`, `@JsonIgnore`, `@JsonInclude`, `@JsonFormat`, `@JsonCreator`
-- 함께 보는 것: 전역 `ObjectMapper` 설정
+## @JsonProperty와 @JsonInclude의 직렬화 결과
 
-## 자주 보는 어노테이션
-
-| 어노테이션 | 역할 |
-| --- | --- |
-| `@JsonProperty` | 필드 이름 지정 |
-| `@JsonIgnore` | 직렬화/역직렬화 제외 |
-| `@JsonInclude` | null 등 특정 값 제외 |
-| `@JsonFormat` | 날짜/시간 포맷 지정 |
-| `@JsonCreator` | 생성자 기반 역직렬화 제어 |
-
-## 간단한 예제
+외부 API가 사용자 이름을 `user_name`으로 받고, 이메일이 없으면 키 자체를 생략한다고 하자. Java에서 `name`이라는 이름을 그대로 쓰면서 이 계약을 DTO에 표현할 수 있다.
 
 ```java
 public record UserResponse(
@@ -41,33 +28,34 @@ public record UserResponse(
 }
 ```
 
-이런 식으로 DTO 단위에서 외부 JSON 계약을 바로 고정할 수 있다.
+| 직렬화할 값 | 기본 매퍼에 위 어노테이션을 적용한 JSON |
+| --- | --- |
+| `new UserResponse("kim", null)` | `{"user_name":"kim"}` |
+| `new UserResponse("kim", "")` | `{"user_name":"kim","email":""}` |
 
-## 언제 쓰나
+`@JsonProperty`는 JSON에서 사용할 이름을 지정한다. `@JsonInclude(NON_NULL)`의 기준은 값이 `null`인지다. 빈 문자열도 생략하는 계약이면 문자열 속성에 `NON_EMPTY`를 쓴다. 포함 여부는 직렬화 규칙이므로 요청에서 필수 값을 검사하는 일은 별도로 처리한다.
 
-- 외부 API 계약상 필드 이름이 다를 때
-- 응답에 불필요한 필드를 숨길 때
-- 날짜 포맷을 명시하고 싶을 때
-- immutable DTO를 생성자 기반으로 역직렬화할 때
+## 자주 쓰는 Jackson 어노테이션
 
-즉 어노테이션은 공통 정책보다는 "이 DTO만 예외가 있다"를 표현할 때 가장 강하다.
+| JSON 계약에서 바꿀 부분 | 어노테이션 | 적용할 때 볼 점 |
+| --- | --- | --- |
+| 외부 필드 이름 | `@JsonProperty("user_name")` | Java 이름 `name`을 유지한 채 JSON에서 읽고 쓸 이름을 정한다. |
+| 특정 속성 제외 | `@JsonIgnore` | 요청에서도 읽지 않고 응답에도 내보내지 않을 속성에 쓴다. |
+| 값에 따라 응답에서 생략 | `@JsonInclude` | `null`, 빈 문자열 등을 구분한다. 같은 Java 속성이 입력에서 허용되는지는 별도 계약이다. |
+| 날짜·시간 표현 | `@JsonFormat` | 예를 들어 `LocalDate` 속성 하나만 `yyyyMMdd`로 주고받는다면 그 속성에 패턴을 선언한다. |
+| 불변 DTO 생성 | `@JsonCreator` | 역직렬화에 쓸 생성자 또는 정적 팩토리를 지정한다. JSON 객체의 각 키를 인자에 연결해야 하면 인자에도 `@JsonProperty`를 붙일 수 있다. |
 
-## 실무 포인트
+## DTO 예외와 전역 기본값
 
-- DTO 계약을 로컬에서 빠르게 맞출 때는 어노테이션이 가장 편하다
-- 전역 정책까지 전부 어노테이션으로 풀면 관리가 어려워진다
-- 날짜 포맷처럼 공통 규칙은 전역 `ObjectMapper` 설정과 역할을 나눠 본다
+한 제휴 API에서만 `user_name`을 요구한다면 해당 DTO에 이름을 명시하면 된다. 여러 API가 같은 이름 규칙이나 날짜 형식을 공유하면 공통 `ObjectMapper`의 naming strategy와 직렬화 설정에 둔다. 이렇게 하면 기본 형식을 바꿀 때 같은 어노테이션이 붙은 필드를 DTO마다 찾아 수정할 필요가 줄어든다.
 
-특히 외부 API와 필드명 규칙이 다를 때 `@JsonProperty`는 매우 직접적이지만, 프로젝트 전체 naming strategy까지 매번 DTO에서 풀어내기 시작하면 오히려 중복이 커진다.
-
-## 왜 전역 설정과 나눠 봐야 하나
-필드 단위 예외는 어노테이션이 편하지만, 프로젝트 전체 규칙까지 전부 어노테이션으로 풀기 시작하면 DTO마다 설정이 흩어진다. 그래서 "로컬 예외는 어노테이션, 공통 정책은 `ObjectMapper`"라는 기준이 유지보수에 유리하다.
-
-## 정리
-
-Jackson 어노테이션은 **DTO 수준의 JSON 계약을 빠르게 고정하는 도구**로 이해하면 된다.  
-필드 단위 예외는 어노테이션, 공통 규칙은 전역 설정으로 나누는 편이 안정적이다. 즉 편한 도구지만, 전역 정책의 대체물로 보면 안 된다.
+Spring Boot 4의 기본 JSON 라이브러리인 Jackson 3에서는 `JsonMapper`를 빌더로 구성한다. 데이터 바인딩 클래스는 `tools.jackson.databind`에 있지만, 위의 속성 어노테이션은 `com.fasterxml.jackson.annotation` 패키지를 그대로 쓴다.
 
 ## References
+
+- [Jackson annotations · 이름 지정과 직렬화 계약](https://github.com/FasterXML/jackson-annotations)
+- [Jackson · NON_NULL과 NON_EMPTY](https://github.com/FasterXML/jackson-annotations/blob/2.21/src/main/java/com/fasterxml/jackson/annotation/JsonInclude.java)
+- [Spring Boot · 기본 JSON 매퍼](https://docs.spring.io/spring-boot/reference/features/json.html)
+- [Jackson 3 마이그레이션 가이드](https://github.com/FasterXML/jackson/blob/main/jackson3/MIGRATING_TO_JACKSON_3.md)
 
 - https://www.baeldung.com/jackson-annotations

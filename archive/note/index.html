@@ -22,8 +22,8 @@
     <link href="/assets/cheetah-mark.svg" rel="icon" type="image/svg+xml" />
     <meta name="color-scheme" content="light dark" />
     <script src="/assets/js/shell/bootstrap.js?v=reading-3"></script>
-    <link href="/assets/css/app.css?v=surfaces-3" rel="stylesheet" />
-    <link href="/assets/css/note/detail.css?v=surfaces-1" rel="stylesheet" />
+    <link href="/assets/css/app.css?v=notes-rail-2" rel="stylesheet" />
+    <link href="/assets/css/note/detail.css?v=reading-2" rel="stylesheet" />
   </head>
   <body>
     <a href="#main" class="skip-link">Skip to content</a>
@@ -140,11 +140,11 @@
         >
         All notes <span class="library-count" id="all-notes-count"></span
       ></a>
-      <section class="sidebar__section" aria-labelledby="collections-label">
+      <nav class="sidebar__section" aria-labelledby="collections-label">
         <h2 class="section-label" id="collections-label">Collections</h2>
-        <div class="sidebar__category-list" id="sidebar-categories"></div>
-      </section>
-      <section class="sidebar__section" aria-labelledby="popular-tags-label">
+        <ul class="sidebar__category-list" id="sidebar-categories"></ul>
+      </nav>
+      <section class="sidebar__section sidebar__tags" aria-labelledby="popular-tags-label">
         <h2 id="popular-tags-label" class="section-label">Popular tags</h2>
         <div class="tag-cloud" id="popular-tags"></div>
       </section>
@@ -281,7 +281,7 @@
           >
           <div class="note-detail__actions" aria-label="Note actions">
             <button
-              aria-label="Copy note body"
+              aria-label="Copy note"
               class="note-detail__action"
               data-note-action="copy"
               type="button"
@@ -341,16 +341,16 @@
     </main>
     <script defer src="/assets/js/shared/icons.js?v=reading-3"></script>
     <script defer src="/assets/js/archive/route.js?v=library-6"></script>
-    <script defer src="/assets/js/shell/sidebar.js?v=reading-8"></script>
-    <script defer src="/assets/js/shell/topbar.js?v=interaction-1"></script>
-    <script defer src="/assets/js/shell/library.js?v=reading-3"></script>
-    <script defer src="/assets/js/shell/handoff.js?v=interaction-2"></script>
-    <script defer src="/assets/js/note/detail-renderer.js?v=interaction-1"></script>
-    <script defer src="/assets/js/note/detail-controller.js?v=surfaces-2"></script>
+    <script defer src="/assets/js/shell/sidebar.js?v=notes-rail-2"></script>
+    <script defer src="/assets/js/shell/topbar.js?v=notes-navigation-1"></script>
+    <script defer src="/assets/js/shell/library.js?v=notes-navigation-1"></script>
+    <script defer src="/assets/js/shell/handoff.js?v=notes-navigation-1"></script>
+    <script defer src="/assets/js/note/detail-renderer.js?v=interaction-2"></script>
+    <script defer src="/assets/js/note/detail-controller.js?v=interaction-4"></script>
     <script defer src="/assets/js/note/search.js?v=reading-8"></script>
     <script defer src="/assets/js/note/view-controls.js?v=browse-8"></script>
     <script defer src="/assets/js/note/list-renderer.js?v=surfaces-2"></script>
     <script defer src="/assets/js/note/popular-tags.js?v=browse-7"></script>
-    <script defer src="/assets/js/note/archive-controller.js?v=interaction-2"></script>
+    <script defer src="/assets/js/note/archive-controller.js?v=interaction-3"></script>
   </body>
 </html>

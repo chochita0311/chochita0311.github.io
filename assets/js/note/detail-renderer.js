@@ -110,14 +110,65 @@ function extractSummary(markdown, fallbackTitle) {
   return `Study note for ${fallbackTitle}.`;
 }
 
-function extractReferences(markdown) {
-  const matches = markdown.match(/https?:\/\/[^\s)]+/g);
-
-  if (!matches) {
-    return [];
+function closingDelimiter(text, start, open, close) {
+  let depth = 1;
+  for (let i = start + 1; i < text.length && text[i] !== "\n"; i += 1) {
+    if (text[i] === open) depth += 1;
+    if (text[i] === close) {
+      depth -= 1;
+      if (depth === 0) return i;
+    }
   }
+  return -1;
+}
 
-  return [...new Set(matches)];
+function* externalLinks(text) {
+  const starts = /\[|https?:\/\/[^\s<>"`]+/g;
+  for (let match; (match = starts.exec(text));) {
+    const start = match.index;
+    if (match[0] === "[") {
+      const labelEnd = closingDelimiter(text, start, "[", "]");
+      if (labelEnd < 0 || text[labelEnd + 1] !== "(") continue;
+      const close = closingDelimiter(text, labelEnd + 1, "(", ")");
+      if (close < 0) continue;
+      const url = text.slice(labelEnd + 2, close);
+      if (!/^https?:\/\/[^\s<>"`]+$/.test(url)) continue;
+      starts.lastIndex = close + 1;
+      yield { start, end: close + 1, url, label: text.slice(start + 1, labelEnd) };
+      continue;
+    }
+
+    // In prose, keep parentheses inside a URL such as a Javadoc method anchor.
+    // The first unmatched closing parenthesis belongs to the surrounding text.
+    const candidate = match[0];
+    let depth = 0;
+    let length = 0;
+    for (const ch of candidate) {
+      if (ch === ")" && depth === 0) break;
+      if (ch === "(") depth += 1;
+      if (ch === ")") depth -= 1;
+      length += ch.length;
+    }
+    let url = candidate.slice(0, length).replace(/[.,;:!?]+$/, "");
+    const emphasis = url.match(/(\*{1,3}|_{1,3})$/)?.[0];
+    if (emphasis) {
+      const opener = text.lastIndexOf(emphasis, start - 1);
+      const inside = text.slice(opener + emphasis.length, start);
+      if (
+        opener >= 0 &&
+        (opener === 0 || /[\s([{>]/.test(text[opener - 1])) &&
+        !/^\s|\n/.test(inside)
+      ) {
+        url = url.slice(0, -emphasis.length);
+      }
+    }
+    starts.lastIndex = start + url.length;
+    yield { start, end: starts.lastIndex, url };
+  }
+}
+
+function extractReferences(markdown) {
+  return [...new Set(Array.from(externalLinks(markdown), (link) => link.url))];
 }
 
 function shortenReference(url) {
@@ -148,41 +199,38 @@ function slugifyHeading(value) {
     .replaceAll(/\s+/g, "-");
 }
 
-function applyInlineMarkdown(value) {
-  let output = escapeHtml(value);
-  const linkPlaceholders = [];
-
-  function renderExternalLink(url, label = url) {
-    return `<a href="${url}" target="_blank" rel="noreferrer">${label}</a>`;
-  }
-
-  function stashLink(html) {
-    const placeholder = `__NOTE_DETAIL_LINK_${linkPlaceholders.length}__`;
-    linkPlaceholders.push({ placeholder, html });
-    return placeholder;
-  }
-
+function formatInlineText(escapedText) {
+  const codeSpans = [];
+  let output = escapedText.replace(/`([^`]+)`/g, (_, code) => {
+    const index = codeSpans.length;
+    codeSpans.push(code);
+    return `<code:${index}>`;
+  });
   output = output.replace(/\*\*\*([^*]+)\*\*\*/g, "<strong><em>$1</em></strong>");
   output = output.replace(/___([^_]+)___/g, "<strong><em>$1</em></strong>");
   output = output.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
   output = output.replace(/__([^_]+)__/g, "<strong>$1</strong>");
   output = output.replace(/\*([^*\n]+)\*/g, "<em>$1</em>");
   output = output.replace(/_([^_]+)_/g, "<em>$1</em>");
-  output = output.replace(/`([^`]+)`/g, '<code class="note-detail__inline-code">$1</code>');
-  output = output.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, (_, label, url) =>
-    stashLink(renderExternalLink(url, label)),
+  return output.replace(
+    /<code:(\d+)>/g,
+    (_, index) => `<code class="note-detail__inline-code">${codeSpans[index]}</code>`,
   );
-  output = output.replace(/(https?:\/\/[^\s<]+)/g, (url) => {
-    const trailingPunctuation = url.match(/[.,;:!?]+$/)?.[0] || "";
-    const cleanUrl = trailingPunctuation ? url.slice(0, -trailingPunctuation.length) : url;
+}
 
-    return `${renderExternalLink(cleanUrl)}${trailingPunctuation}`;
-  });
-
-  return linkPlaceholders.reduce(
-    (currentOutput, link) => currentOutput.replaceAll(link.placeholder, link.html),
-    output,
-  );
+function applyInlineMarkdown(value) {
+  const links = [];
+  let text = "";
+  let offset = 0;
+  for (const { start, end, url, label } of externalLinks(value)) {
+    const href = escapeHtml(url);
+    const caption = label === undefined ? href : formatInlineText(escapeHtml(label));
+    text += escapeHtml(value.slice(offset, start)) + `<link:${links.length}>`;
+    links.push(`<a href="${href}" target="_blank" rel="noreferrer">${caption}</a>`);
+    offset = end;
+  }
+  text += escapeHtml(value.slice(offset));
+  return formatInlineText(text).replace(/<link:(\d+)>/g, (_, i) => links[i]);
 }
 
 function normalizeCodeFenceLabel(rawLabel) {
@@ -450,7 +498,7 @@ function renderCodeBlock(lines, label = "") {
     <figure class="note-detail__code-block${presentation.variantClass}">
       <figcaption class="note-detail__code-header">
         <span class="note-detail__code-label">${escapedLabel}</span>
-        <button type="button" class="code-copy" aria-label="Copy ${escapedLabel} code" title="Copy code">${window.AppIcons.renderIcon(window.AppIcons.ICONS.actions.copy)}</button>
+        <button type="button" class="code-copy" aria-label="Copy code" title="Copy code">${window.AppIcons.renderIcon(window.AppIcons.ICONS.actions.copy)}</button>
       </figcaption>
       <pre class="note-detail__code"><code>${highlightedCode}</code></pre>
     </figure>

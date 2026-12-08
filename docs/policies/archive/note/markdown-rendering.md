@@ -39,7 +39,8 @@
   - `##### Heading`
   - `###### Heading`
 - The reader uses the note title as its H1. Body lines beginning with `# ` are skipped. An underlined level-one heading is rendered unless its text matches the supplied primary title.
-- `##`, `###`, and `####` headings are added to the note outline rail.
+- Contents includes levels two through four, including underlined level-two headings. Levels five and six appear in the article only.
+- A number written in an outline heading appears in both the article and Contents. For a level-two heading such as `## 1. Prepare inputs`, the reader also preserves the former fragment `#prepare-inputs` if it is available. The alias requires digits followed by a period and whitespace.
 - For compatibility, always put a space after the `#` markers.
 - Alternate heading syntax using underline markers such as `===` or `---` is supported for level 1 and level 2 headings.
 
@@ -76,7 +77,8 @@ System.out.println("hello");
 ```
 ~~~~
 
-- The header shows the language, or `Code` for an unlabeled fence. A button copies the code with its indentation. Wide code scrolls inside a keyboard-focusable region.
+- The header shows the language, or `Code` for an unlabeled fence. The button uses “Copy code” as its action tooltip and accessible name before copying. It copies the code with its indentation. Wide code scrolls inside a keyboard-focusable region.
+- The separate “Copy note” button copies the body Markdown, omitting frontmatter and leading whitespace.
 - The shell aliases `bash`, `sh`, `zsh`, `shell`, `console`, and `terminal` use a terminal-style card labeled `Terminal`. The `md` label displays as `Markdown`.
 - The renderer applies lightweight syntax highlighting for `bash`-style fences, `java`, `json`, `yml` / `yaml`, `sql`, and `diff`.
 - Highlighting is intentionally partial and regex-based rather than full parser-level highlighting.
@@ -93,6 +95,9 @@ System.out.println("hello");
   - `` `inline code` ``
   - `[label](https://example.com)`
   - raw `https://example.com` links
+- Use an absolute HTTP(S) URL for a clickable link in a note body. To link to a section, append `#` and the rendered heading ID to the note’s full ID-based URL. For example, `## 1. Prepare inputs` adds `#1-prepare-inputs`. Choosing the section in Contents moves focus there and leaves the address bar as it was. Relative Markdown paths and fragment-only links display as text.
+- The References control collects each distinct HTTP(S) destination from the raw body, including recognized URLs in code examples. For article links, a label can contain balanced brackets, as in `[[Spring] guide](https://example.com/guide)`. Underscores and balanced parentheses in a URL, including method anchors such as `#afterCompletion(int)`, stay intact. A raw URL ends before surrounding sentence punctuation or an unmatched closing parenthesis.
+- Backticks preserve literal underscores and asterisks in inline code, including identifiers such as `retry_exponential_backoff`.
 - Prefer asterisk-based emphasis when compatibility matters.
 - Combined emphasis such as bold-plus-italic is supported in the basic triple-marker form shown above.
 
@@ -107,7 +112,7 @@ System.out.println("hello");
 ```
 
 - Header alignment markers such as `:---`, `---:`, or `:---:` are tolerated by parsing, but the current renderer does not apply alignment-specific styles.
-- Multi-line table cells are not supported.
+- Keep each row on one line with a pipe at each end. Every interior pipe starts a new cell, even inside backticks or after a backslash. Put expressions containing a literal pipe in an example below the table.
 - Wide tables scroll inside their own keyboard-focusable region.
 
 ### Special Project-Specific Patterns

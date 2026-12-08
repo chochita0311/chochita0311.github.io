@@ -1,77 +1,74 @@
 ---
 id: 34
 title: "Spring Boot ApplicationRunner"
-summary: Spring Boot startup 직후 한 번 실행되는 작업을 `ApplicationRunner`로 구성할 때의 기준을 정리한 노트.
-created: 2026-04-05
-updated: 2026-04-05
+summary: "기동 작업에서 파싱된 옵션은 `ApplicationRunner`로, 원본 문자열 배열은 `CommandLineRunner`로 받음"
 tags:
   - java
   - spring-boot
   - application-runner
   - startup
+created: 2026-04-05
+updated: 2026-12-07
 ---
+
 # Spring Boot ApplicationRunner
 
-`ApplicationRunner`는 Spring Boot 애플리케이션이 시작된 직후, 트래픽을 받기 전에 한 번 실행할 작업을 넣을 때 쓰는 훅이다.
+`java -jar app.jar --mode=seed demo`로 기동하면 어느 runner에서든 같은 명령을 받는다. `ApplicationRunner`에서는 `mode` 옵션 값과 위치 인자 `demo`를 따로 꺼낼 수 있다.
 
-## 한눈에 보기
+## `CommandLineRunner`와 인자 처리의 차이
 
-- startup 후 1회 실행 작업에 적합
-- `ApplicationArguments`를 받을 수 있음
-- 여러 runner가 있으면 `@Order`나 `Ordered`로 순서 제어 가능
+```java
+@Bean
+ApplicationRunner printStartupArgs() {
+    return args -> {
+        System.out.println(args.getOptionValues("mode")); // [seed]
+        System.out.println(args.getNonOptionArgs());      // [demo]
+    };
+}
+```
 
-## CommandLineRunner와 차이
+`CommandLineRunner`는 같은 실행에서 원본 문자열 배열 `["--mode=seed", "demo"]`를 받는다. 옵션에 따라 데모 데이터를 적재하려면 `ApplicationArguments`가 편하고, 다른 도구에 명령 인자를 그대로 넘긴다면 원본 배열을 쓰기 좋다.
 
-Spring Boot 공식 문서 기준으로 `ApplicationRunner`와 `CommandLineRunner`는 같은 성격의 startup hook이다.
+## `@ConditionalOnProperty`로 기동 작업을 선택하기
 
-| 인터페이스 | 차이 |
-| --- | --- |
-| `CommandLineRunner` | 문자열 배열 인자 사용 |
-| `ApplicationRunner` | `ApplicationArguments` 사용 |
+로컬에서는 데모 데이터를 적재하고 운영에서는 같은 애플리케이션을 적재 없이 시작할 수 있다. 환경별 설정은 runner 빈의 존재를, 해당 기동에 전달한 인자는 빈 안에서 실행할 작업을 결정한다.
 
-즉, 인자 파싱이 조금 더 풍부하게 필요하면 `ApplicationRunner`가 자연스럽다.
-
-핵심은 둘 다 "애플리케이션 부팅 직후 명시적 작업 단계를 만든다"는 점이다.
-
-## 언제 쓰나
-
-- 초기 데이터 적재
-- 캐시 warm-up
-- 외부 시스템 상태 점검
-- feature flag나 설정에 따라 선택적으로 수행되는 bootstrap 작업
-
-## 조건부 실행
-
-runner를 항상 띄우고 싶지 않다면 `@ConditionalOnProperty`와 같이 묶는 패턴이 실무에서 유용하다.
-
-Baeldung 정리 기준으로 `@ConditionalOnProperty`는 property가 존재하거나 특정 값을 가질 때만 bean 등록을 허용한다.
+다음 runner는 설정과 인자를 모두 검사한다. `DemoCatalog`는 데모 데이터 적재를 담당하는 애플리케이션 빈이다.
 
 ```java
 @Bean
 @ConditionalOnProperty(prefix = "app.startup", name = "enabled", havingValue = "true")
-ApplicationRunner startupRunner() {
-    return args -> { };
+ApplicationRunner startupRunner(DemoCatalog catalog) {
+    return args -> {
+        if (List.of("seed").equals(args.getOptionValues("mode"))
+                && args.getNonOptionArgs().contains("demo")) {
+            catalog.seedDemo();
+        }
+    };
 }
 ```
 
-이런 방식은 로컬/운영/배치 환경별로 startup 작업을 다르게 켜고 싶을 때 특히 유용하다.
+| `app.startup.enabled` | 실행 인자 | 결과 |
+| --- | --- | --- |
+| 누락 또는 `false` | `--mode=seed demo` | runner 빈이 등록되지 않는다. |
+| `true` | `demo` | runner는 실행되지만 `mode` 값이 없어 적재하지 않는다. |
+| `true` | `--mode=seed demo` | `mode` 값 목록이 정확히 `[seed]`이고 위치 인자에 `demo`가 있어 적재한다. |
 
-## 주의할 점
+같은 `--mode=seed` 옵션을 두 번 주면 값 목록이 `[seed, seed]`이므로 이 예제의 검사에는 통과하지 않는다.
 
-- startup time을 직접 늘릴 수 있다
-- 실패 시 애플리케이션 전체 기동 실패로 이어질 수 있다
-- “초기화 작업”과 “정기 작업”을 혼동하지 않아야 한다
-- 외부 시스템 호출이 길어지면 readiness와 기동 안정성에 영향을 준다
+## `@PostConstruct`와 runner의 실행 순서
 
-## `@PostConstruct`와 무엇이 다른가
-`@PostConstruct`는 bean 초기화 훅에 가깝고, `ApplicationRunner`는 애플리케이션 부팅 이후의 명시적 startup 단계에 가깝다. 여러 초기화 작업을 순서 있게 관리하거나, 조건부로 켜고 끄고 싶을 때는 runner 쪽이 더 표현력이 좋다.
+빈 자체를 준비하는 `@PostConstruct`는 각 빈의 초기화 때 호출된다. Boot는 컨텍스트를 갱신하고 `ApplicationStartedEvent`를 발행한 뒤 애플리케이션 runner들을 실행한다. 여러 runner의 순서가 중요하면 `@Order`나 `Ordered`를 사용한다. 모두 정상적으로 끝난 뒤 `ApplicationReadyEvent`와 `ACCEPTING_TRAFFIC` readiness 신호가 차례로 발행된다. readiness를 따르는 라우터는 준비 중인 인스턴스를 새 요청의 대상으로 고르지 않는다. 준비된 다른 인스턴스가 있으면 그쪽이 요청을 받을 수 있다. 하나도 없을 때 대기시킬지 오류를 반환할지는 라우터 설정에 달려 있다.
 
-## 정리
+예를 들어 빈 자신의 설정값을 검사해야 한다면 `@PostConstruct`가 그 빈의 준비 시점을 드러낸다. 애플리케이션 컨텍스트 갱신 뒤 초기 데이터를 적재하고 이어서 캐시를 예열해야 한다면 runner를 기동 작업으로 등록하고 두 작업의 순서를 정할 수 있다. 이때 캐시가 완성되어야 첫 요청을 처리할 수 있는지도 함께 판단한다.
 
-`ApplicationRunner`는 `@PostConstruct` 대체가 아니라, **애플리케이션 시작 직후의 명시적 bootstrap 단계**를 만드는 도구다.  
-필요하면 `@ConditionalOnProperty`와 함께 써서 환경별로 켜고 끄는 편이 좋다. 간단하지만 잘못 쓰면 startup time과 운영 안정성에 바로 영향을 준다.
+### 준비 완료, 기동 실패, 다중 인스턴스
+
+캐시 예열이나 외부 상태 점검이 오래 걸리면 준비 완료가 늦어지고, runner에서 처리하지 않은 예외가 전파되면 기동이 실패할 수 있다. runner는 인스턴스가 기동할 때마다 실행된다. 세 인스턴스에서 전체 한 번만 적재하려면 중복 삽입을 막는 키나 별도의 실행 주체가 필요하다. 정기적으로 되풀이할 일은 스케줄러에 맡긴다.
 
 ## References
 
-- https://docs.spring.io/spring-boot/reference/features/spring-application.html#features.spring-application.command-line-runner
-- https://www.baeldung.com/spring-conditionalonproperty
+- [SpringApplication의 runner와 기동 이벤트 순서](https://docs.spring.io/spring-boot/reference/features/spring-application.html)
+- [ConditionalOnProperty의 일치 조건](https://docs.spring.io/spring-boot/3.5/api/java/org/springframework/boot/autoconfigure/condition/ConditionalOnProperty.html)
+- [조건부 빈 등록 예제](https://www.baeldung.com/spring-conditionalonproperty)
+- [ApplicationRunner와 CommandLineRunner](https://docs.spring.io/spring-boot/reference/features/spring-application.html#features.spring-application.command-line-runner) · [Spring Boot 3.3의 기동 생명주기](https://docs.spring.io/spring-boot/3.3/reference/features/spring-application.html)

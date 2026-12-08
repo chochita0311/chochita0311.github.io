@@ -419,7 +419,7 @@
 
     if (replace) {
       syncCanonicalLink(nextUrl);
-      window.history.replaceState(entryState, "", nextUrl);
+      window.history.replaceState(entryState, "", nextUrl + (resolvedNoteId ? location.hash : ""));
       return;
     }
 
@@ -625,6 +625,16 @@
     if (options.scrollToTop) {
       title.focus({ preventScroll: true });
       scrollNoteDetailToTop();
+    } else if (options.skipHistory && location.hash) {
+      let id;
+      try {
+        id = decodeURIComponent(location.hash.slice(1));
+      } catch {
+        return;
+      }
+      const target = document.getElementById(id);
+      if (window.IndexNoteDetail.elements.detailContent().contains(target))
+        target.closest("h2, h3, h4, h5, h6")?.scrollIntoView({ behavior: "instant" });
     }
   }
 

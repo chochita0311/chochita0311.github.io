@@ -8,14 +8,12 @@
   let menuRequested = false;
   let menuTimer;
   let branchTimer;
-  let pendingBranch = null;
   function cancelMenuTimer() {
     clearTimeout(menuTimer);
     menuTimer = null;
   }
   function cancelBranch() {
     clearTimeout(branchTimer);
-    pendingBranch = null;
   }
   function show(open) {
     cancelMenuTimer();
@@ -143,22 +141,32 @@
       menuRequested = false;
     }
   }
-  scopeList.addEventListener("pointerover", (event) => {
+  function previewAtRest(event) {
     if (event.pointerType === "touch") return;
-    const branch = branches.get(event.target.closest(".menu-branch"));
-    if (!branch || branch === active) return cancelBranch();
-    if (pendingBranch === branch) return;
     cancelBranch();
-    pendingBranch = branch;
-    branchTimer = setTimeout(() => choose(branch), 90);
-  });
+    if (directory.querySelector("a:focus-visible")) return;
+    const branch = branches.get(event.target.closest(".menu-branch"));
+    if (branch && branch !== active) branchTimer = setTimeout(() => choose(branch), 150);
+  }
+  scopeList.addEventListener("pointerover", previewAtRest);
+  scopeList.addEventListener("pointermove", previewAtRest);
   scopeList.addEventListener("pointerleave", cancelBranch);
+  directory.addEventListener("focusin", cancelBranch);
   scopeList.addEventListener("focusin", (event) => {
     if (event.target.matches("a"))
       choose(branches.get(event.target.closest(".menu-branch")) || null);
   });
   panel.addEventListener("keydown", (event) => {
     const branch = branches.get(event.target.closest(".menu-branch"));
+    if (branch && event.key === "Tab" && event.shiftKey && event.target.matches("a")) {
+      const previous = branches.get(branch.group.previousElementSibling);
+      if (previous) {
+        event.preventDefault();
+        choose(previous);
+        previous.list.lastElementChild?.focus();
+      }
+      return;
+    }
     if (
       branch &&
       (event.key === "ArrowRight" ||
@@ -216,13 +224,14 @@
     if (!root.contains(event.target)) show(false);
   });
   document.addEventListener("keydown", (event) => {
-    if (event.key !== "Escape") return;
+    if (event.key !== "Escape" || event.defaultPrevented) return;
     if (root.matches(":hover")) hoverDismissed = true;
     cancelMenuTimer();
     if (panel.hidden) return;
     event.preventDefault();
+    const restoreFocus = root.contains(document.activeElement);
     show(false);
-    toggle.focus();
+    if (restoreFocus) toggle.focus();
   });
   panel.addEventListener("click", (event) => {
     const link = event.target.closest("a");

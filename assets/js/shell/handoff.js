@@ -42,9 +42,12 @@
           collection: url.searchParams.get("collection"),
           tag: url.searchParams.get("tag"),
           query: url.searchParams.get("q") || "",
-          focusResults: Boolean(
-            link.closest(".empty-actions, .note-card__context, .note-tag, #archive-scope-parent"),
-          ),
+          focusResults:
+            Boolean(
+              link.closest(".empty-actions, .note-card__context, .note-tag, #archive-scope-parent"),
+            ) ||
+            (event.detail === 0 &&
+              Boolean(link.closest(".nav-dropdown, .note-library, .drawer-routes"))),
         },
       }),
     );

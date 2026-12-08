@@ -1,70 +1,108 @@
 ---
 id: 78
 title: "Querydsl with Spring Data JPA"
-summary: "Querydsl의 타입 안전한 쿼리 모델과 Spring Data JPA와의 연결 방식을 정리한 노트."
+summary: "고정 조회는 보통 `@Query`로 충분하고, 동적 조건은 Q 타입과 `JPAQueryFactory`로 조합함"
 tags:
   - technology
   - spring
   - java
 created: 2026-04-20
-updated: 2026-04-20
+updated: 2026-12-07
 ---
+
 # Querydsl with Spring Data JPA
 
-## 한눈에 보기
-Querydsl은 문자열 JPQL 대신 타입 안전한 쿼리 모델을 제공하는 라이브러리다. 컴파일 시점에 생성된 Q 타입을 이용해 조건식, 조인, 정렬, 페이징을 자바 코드로 조합할 수 있어서, 동적 조건이 많은 조회에서 특히 강하다.
+회원 검색에 상태가 들어올 때만 `WHERE` 조건을 붙이려면 필드와 조건을 조합할 수 있어야 한다. Querydsl의 Q 타입은 필드 변경을 컴파일할 때 드러내 준다. 조건이 고정된 조회라면 같은 작업을 `@Query` 한 곳에 표현할 수 있다.
 
-## 왜 쓰는가
-복잡한 검색 화면이나 관리 기능에서는 조건 조합이 자주 바뀐다. 이때 메서드 이름 기반 쿼리는 금방 한계가 오고, 문자열 JPQL은 오타와 리팩터링 취약성이 크다. Querydsl은 이런 지점에서 다음 장점을 준다.
+## Q 타입으로 동적 WHERE 조건 조립하기
 
-- 필드명 변경 시 컴파일 오류로 드러난다.
-- 조건 조합을 함수처럼 분리하기 쉽다.
-- 동적 `where` 절 구성에 적합하다.
-- 정렬, 페이징, 조인을 일관된 문법으로 표현할 수 있다.
+회원 검색에서 상태를 생략하면 전체를, 상태를 주면 그 상태만 ID순으로 반환한다고 하자. Querydsl은 JPA 위에서 조건식·조인·정렬·페이징을 Java 코드로 조립할 수 있게 한다. `Member` 엔티티의 필드를 나타내는 `QMember`는 빌드의 JPA annotation processor가 생성한다.
 
-## 동작 방식
-핵심은 annotation processing으로 생성되는 Q 타입이다. 엔티티 `Member`가 있으면 `QMember`가 생기고, 이를 기준으로 `member.name.eq("...")` 같은 식을 작성한다. 즉 Querydsl은 ORM을 대체하는 것이 아니라, JPA/Hibernate 위에서 쿼리 표현 계층을 더 정교하게 만드는 도구다.
+```java
+List<Member> search(MemberStatus status) {
+    QMember member = QMember.member;
+    var query = queryFactory.selectFrom(member);
+    if (status != null) {
+        query.where(member.status.eq(status));
+    }
+    return query.orderBy(member.id.asc()).fetch();
+}
+```
 
-## 왜 Spring Data JPA와 잘 붙는가
-Spring Data JPA가 기본 CRUD와 repository 추상화를 담당하고, Querydsl이 복잡한 읽기 쿼리 조립을 담당하면 역할 분리가 자연스럽다. 즉 "쓰기 모델은 repository 기본 기능", "읽기 모델은 Querydsl 기반 custom repository" 식으로 나누기 좋다.
+ID 1·3이 `ACTIVE`, ID 2가 `INACTIVE`라면 `search(null)`의 예상 순서는 `1, 2, 3`이고 `search(ACTIVE)`는 `1, 3`이다. `null`일 때 조건을 생략한다는 계약을 메서드가 정했다. DB에서 상태가 `NULL`인 행만 찾으려면 `member.status.isNull()`이라는 별도 조건이 필요하다.
 
-## Spring Data JPA와 함께 쓰는 패턴
-실무에서는 보통 사용자 정의 repository 구현에 `JPAQueryFactory`를 주입해 사용한다. 단순 CRUD는 기본 repository에 두고, 동적 검색과 조인 로직은 Querydsl 구현체로 분리하면 역할이 명확해진다.
+문자열 JPQL 안에 적은 필드명은 Java 컴파일러가 검사할 수 없다. Q 타입을 다시 생성한 빌드에서는 이름이 바뀐 필드를 참조하거나 새 타입과 맞지 않는 값을 넘기는 표현식이 컴파일 오류로 드러난다. 조건이 늘면 상태·날짜 범위처럼 함께 바뀌는 식을 메서드로 분리해 조합할 수 있다.
 
-이 방식이 좋은 이유는 다음과 같다.
+## Spring Data JPA와 조회 전용 저장소 연결
 
-- 조회 전용 복잡 쿼리를 한 곳에 모을 수 있다.
-- 서비스 계층에서 조건 조합 세부사항이 사라진다.
-- 테스트와 리팩터링이 쉬워진다.
+Spring Data 저장소가 기본 CRUD를 맡고 검색 인터페이스를 함께 구현하도록 조합한다. 사용자 정의 조회 구현은 주입받은 `EntityManager`로 만든 `JPAQueryFactory`를 사용한다. 팩토리를 빈으로 등록했다면 생성자로 주입한다. 서비스는 검색 조건만 넘기므로 조인·정렬 규칙을 바꾸거나 조건별 결과를 검증할 곳이 정해진다. 엔티티의 생명주기와 실제 SQL 실행은 여전히 JPA 구현이 관리한다.
 
-## 날짜/함수 처리
-Querydsl은 타입 안전성을 주지만, DB 벤더 함수까지 완전히 추상화해주지는 않는다. 예를 들어 MySQL의 `DATE_FORMAT`처럼 벤더 함수를 써야 하는 경우 `Expressions.stringTemplate(...)` 같은 방식으로 함수 표현을 직접 넣게 된다.
+```java
+interface MemberSearch {
+    List<Member> search(MemberStatus status);
+}
 
-즉 Querydsl을 써도 다음은 여전히 남는다.
+interface MemberRepository extends JpaRepository<Member, Long>, MemberSearch {}
+```
 
-- DB 함수 의존성
-- 벤더별 날짜/문자열 함수 차이
-- 인덱스를 깨는 함수 적용 여부
+기본 구현 이름 규칙을 쓰면 `MemberSearchImpl`이 `MemberSearch`를 구현하고 위의 검색 메서드를 `public`으로 제공한다. 서비스는 같은 `MemberRepository`에서 기본 제공 `save`와 직접 구현한 `search`를 호출할 수 있다. 검색을 바꿀 때는 새 조건을 넣은 결과와 생략한 결과를 이 인터페이스를 통해 비교한다.
 
-그래서 "타입 안전"과 "DB 독립성"을 같은 말로 보면 안 된다.
+예를 들어 저장소가 스캔되는 패키지에 `MemberSearchImpl`을 두고, 그 클래스의 생성자 `MemberSearchImpl(EntityManager em)`에서 `this.queryFactory = new JPAQueryFactory(em)`을 대입한다. 앞 코드의 `search`가 이 필드를 사용한다. 서비스의 `@Transactional(readOnly = true)` 메서드를 프록시를 통해 호출하고 그 안에서 `memberRepository.search(MemberStatus.ACTIVE)`를 실행하면, 같은 영속성 단위의 검색이 서비스 트랜잭션에 참여한다.
 
-## 언제 과하고 언제 적절한가
-조건이 단순하고 정적인 조회라면 `@Query`만으로 충분한 경우가 많다. 반면 조건 조합이 자주 바뀌고 검색 화면이 복잡할수록 Querydsl 쪽이 유지보수성이 좋아진다. 결국 Querydsl의 가치는 문법 예쁨보다 "복잡한 동적 조회를 버틸 구조"를 준다는 데 있다.
+Q 타입이 없다는 **컴파일 오류**는 아래 processor 설정을, 빌드는 성공하고 저장소 조립 때 `search`를 파생 메서드로 해석하는 **기동 오류**는 프래그먼트 이름과 스캔 위치를 먼저 확인한다.
 
-## 한계
-Querydsl은 강력하지만 도입 비용이 있다.
+## @Query로 충분한 경우와 빌드 설정 비용
 
-- Q 타입 생성 설정이 필요하다.
-- 단순 조회에는 오히려 과할 수 있다.
-- 팀이 문법에 익숙하지 않으면 진입장벽이 있다.
+단순하고 고정된 조회 하나에는 파생 메서드나 `@Query`가 간결하다. 선택 조건 조합이 계속 늘어 메서드 이름과 쿼리가 반복될 때는 Q 타입 생성 설정을 유지하고 팀이 표현식 문법을 익히는 비용을 들일 이유가 생긴다.
 
-정적이고 간단한 쿼리라면 `@Query`만으로 충분한 경우도 많다.
+### 원본 Querydsl과 OpenFeign 포크의 Q 타입 생성 설정
 
-## 정리
-Querydsl은 복잡한 동적 조회를 다루는 데 가장 실용적인 선택지 중 하나다. 다만 "쿼리를 자바 코드로 쓴다"는 장점보다, Q 타입을 기반으로 조건을 조립하고 repository 읽기 모델을 분리하기 좋다는 점이 더 중요하다. 날짜 함수 같은 DB 특화 표현은 결국 벤더 의존성을 남기므로 그 경계는 따로 인식해야 한다.
+원본 Querydsl의 유지보수가 느려지며 생긴 OpenFeign 포크(`io.github.openfeign.querydsl`)는 모듈 좌표가 다르다. 선택한 배포판에 맞춰 JPA 모듈과 processor를 함께 설정한다. Spring Data는 포크를 best effort로 지원한다.
+
+| Spring Data JPA의 Jakarta Persistence 구성 예 | 실행에 쓸 JPA 모듈 | 빌드에 쓸 annotation processor |
+| --- | --- | --- |
+| 원본 `com.querydsl` | `querydsl-jpa`의 `jakarta` 분류자 | `querydsl-apt`의 `jakarta` 분류자 |
+| 포크 `io.github.openfeign.querydsl` | 분류자 없는 `querydsl-jpa` | `querydsl-apt`의 `jpa` 분류자 |
+
+두 경우 모두 예제는 processor 경로에 `jakarta.persistence-api`를 둔다. JPA 모듈만 추가하면 쿼리 클래스는 사용할 수 있어도 애플리케이션 엔티티의 Q 타입이 생성되지 않을 수 있다. 깨끗한 빌드에서 `QMember`가 생성되는지 확인한다.
+
+다음은 Jakarta 엔티티를 쓰는 프로젝트에서 **원본 Querydsl 5.1.0**을 선택한 Gradle 예다. JPA API 버전은 프로젝트의 영속성 규격에 맞춘다. 빌드 뒤 `build/generated/sources/annotationProcessor/java/main` 아래에서 엔티티와 같은 패키지의 `QMember.java`를 찾는다.
+
+```groovy
+dependencies {
+    implementation 'com.querydsl:querydsl-jpa:5.1.0:jakarta'
+    annotationProcessor 'com.querydsl:querydsl-apt:5.1.0:jakarta'
+    annotationProcessor 'jakarta.persistence:jakarta.persistence-api:3.1.0'
+}
+```
+
+## DB 전용 날짜 함수와 인덱스
+
+```java
+var yearMonth = Expressions.stringTemplate(
+    "function('date_format', {0}, {1})", member.createdAt, "%Y-%m"
+);
+```
+
+`member.createdAt`은 Q 타입이 검사하지만 `date_format` 함수 이름과 `%Y-%m`은 MySQL의 계약이다. DB를 바꾸면 같은 Java 코드가 컴파일돼도 그 함수가 DB에서 실행되는지, 반환하는 문자열이 같은지 확인해야 한다.
+
+### 월 표시와 날짜 범위 필터를 나누기
+
+월 표시값을 만들 때는 `DATE_FORMAT`이 2026년 4월 30일을 `2026-04`로 바꿔 준다. 2026년 4월의 행을 **찾는** 일이라면 날짜 타입을 유지한 채 시작은 포함하고 다음 달 시작은 제외하는 범위도 표현할 수 있다. 다음은 `createdAt`이 `LocalDateTime`인 예다.
+
+```java
+var from = LocalDateTime.of(2026, 4, 1, 0, 0);
+query.where(member.createdAt.goe(from), member.createdAt.lt(from.plusMonths(1)));
+```
+
+이 조건은 4월 30일 오후의 행을 포함하고 5월 1일 0시의 행을 제외한다. 함수 비교와 범위 비교에서 같은 결과가 나오는지 확인한 뒤 실제 MySQL 실행 계획으로 날짜 열 인덱스 사용 여부를 비교한다.
 
 ## References
-- [Querydsl Reference](http://querydsl.com/static/querydsl/4.0.1/reference/ko-KR/html_single/#d0e120)
+
+- [MySQL · DATE_FORMAT의 포맷 문자열](https://dev.mysql.com/doc/refman/8.4/en/date-and-time-functions.html#function_date-format)
+- [Spring Data JPA의 Querydsl 지원과 빌드 설정](https://docs.spring.io/spring-data/jpa/reference/repositories/core-extensions.html)
+- [Querydsl 4.0.1 한국어 레퍼런스](http://querydsl.com/static/querydsl/4.0.1/reference/ko-KR/html_single/#d0e120)
 - [Querydsl GitHub](https://github.com/querydsl/querydsl)
 - [Baeldung: Intro to Querydsl](https://www.baeldung.com/intro-to-querydsl)
 - [Querydsl에서 datetime을 DATE_FORMAT 하여 사용하는 방법](https://green-joo.tistory.com/51)
+- [Spring Data JPA · 사용자 정의 저장소 프래그먼트와 Impl 이름 규칙](https://docs.spring.io/spring-data/jpa/reference/repositories/custom-implementations.html)

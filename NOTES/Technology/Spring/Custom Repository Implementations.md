@@ -1,7 +1,7 @@
 ---
 id: 63
-title: "Custom Repository Implementations"
-summary: "Spring Data JPA에서 기본 CRUD repository에 커스텀 동작을 붙일 때 fragment 기반으로 확장하는 방식을 정리한 노트."
+title: "Custom Repository Fragments in Spring Data JPA"
+summary: "공통 동작을 인터페이스와 구현으로 묶어 필요한 저장소마다 같은 프래그먼트를 조합함"
 tags:
   - technology
   - spring
@@ -10,69 +10,46 @@ tags:
   - repository
   - extension
 created: 2026-04-20
-updated: 2026-04-20
+updated: 2026-12-07
 ---
-# Custom Repository Implementations
 
-Spring Data JPA는 단순 CRUD와 파생 쿼리만으로 끝나지 않는 경우가 많다.  
-복잡한 조회, 외부 검색 연동, 저장 동작 오버라이드가 필요하면 repository에 커스텀 구현을 붙이게 된다.
+# Custom Repository Fragments in Spring Data JPA
 
-## 한눈에 보기
+`UserRepository`의 기본 CRUD를 쓰면서 활성 사용자만 읽는 메서드를 직접 구현하려면, 어느 인터페이스의 이름에 `Impl`을 붙여야 할까? Spring Data는 저장소에 조합할 기능을 **프래그먼트 인터페이스와 그 구현**으로 연결한다.
 
-| 항목 | 설명 |
-| --- | --- |
-| 목적 | 기본 repository에 직접 구현한 동작 추가 |
-| 현재 권장 방식 | fragment 기반 조합 |
-| 피해야 할 방식 | 예전 단일 구현체 이름 매칭에 과도하게 의존하는 방식 |
-| 장점 | 재사용 가능, 여러 repository에 공통 확장 가능, Spring bean처럼 주입 가능 |
+## 1. 저장소 프래그먼트가 필요한 경우
 
-## 1. 왜 필요한가
+단순 CRUD와 파생 쿼리로 해결되는 일은 기본 저장소가 담당한다. 조건을 조합하는 복잡한 조회, JDBC와 외부 검색을 함께 쓰는 데이터 접근, 여러 저장소에서 공유할 저장 규칙이 생기면 그 기능만 프래그먼트로 분리할 수 있다. 기본 CRUD와 Querydsl 같은 기능도 같은 저장소에 조합할 수 있어 호출자는 하나의 저장소 인터페이스를 사용한다.
 
-기본 repository만으로 부족한 대표 사례:
-
-- Querydsl이나 JPQL로도 표현이 애매한 복합 조회
-- 검색 시스템, JDBC, 외부 API와 함께 동작하는 repository 계층
-- 기본 `save()`나 특정 데이터 접근 정책을 공통으로 덮어쓰고 싶은 경우
-
-이럴 때 repository를 서비스처럼 별도 분리할 수도 있지만, **repository 책임에 가까운 로직**이라면 커스텀 fragment가 자연스럽다.
-
-## 2. 현재 권장 모델: fragment 기반 조합
-
-Spring Data 공식 문서 기준으로 예전의 "repository 이름 + `Impl`" 패턴 기반 단일 구현체 탐지는 이제 권장되지 않는다.  
-대신 **fragment 기반 programming model**을 쓰는 쪽이 권장된다.
-
-예시는 이런 구조다.
+## 2. 인터페이스·구현·저장소를 연결하기
 
 ```java
-interface UserRepository extends CrudRepository<User, Long>, CustomizedUserRepository {
+interface CustomizedUserRepository {
+    List<User> findActiveUsers();
 }
-```
 
-```java
 class CustomizedUserRepositoryImpl implements CustomizedUserRepository {
-    // custom implementation
+    private final EntityManager em;
+
+    CustomizedUserRepositoryImpl(EntityManager em) {
+        this.em = em;
+    }
+
+    @Override
+    public List<User> findActiveUsers() {
+        return em.createQuery("select u from User u where u.active = true", User.class)
+            .getResultList();
+    }
 }
+
+interface UserRepository extends CrudRepository<User, Long>, CustomizedUserRepository {}
 ```
 
-핵심은 repository가 하나의 구현체가 아니라, **기본 repository + 추가 fragment들의 조합**으로 구성된다는 점이다.
+`UserRepository`는 `CrudRepository`와 `CustomizedUserRepository`를 함께 상속한다. 기본 접미사 `Impl`을 붙일 대상은 프래그먼트 인터페이스이므로 구현 이름은 `CustomizedUserRepositoryImpl`이다. 과거에는 저장소 이름에서 `UserRepositoryImpl` 하나를 찾았으나 이 단일 구현 관례는 deprecated다.
 
-## 3. fragment 방식의 장점
+## 3. 여러 저장소에서 공통 동작 재사용하기
 
-| 장점 | 설명 |
-| --- | --- |
-| 재사용 | 같은 fragment를 여러 repository가 함께 사용할 수 있음 |
-| 조합성 | CRUD, Querydsl, custom behavior를 함께 합칠 수 있음 |
-| Spring 친화성 | 구현체가 일반 Spring bean처럼 DI, AOP 적용 가능 |
-| 우선순위 | custom fragment가 base behavior를 덮어쓸 여지가 있음 |
-
-공식 문서에서도 custom implementation은 Spring Data 자체에 의존하지 않는 일반 Spring bean일 수 있다고 본다.  
-즉, `JdbcTemplate`, 외부 검색 서비스, 다른 bean을 주입받아 써도 된다.
-
-## 4. 여러 repository에서 공통으로 쓰기
-
-fragment 방식의 장점은 한 repository 전용 구현에 그치지 않는다는 점이다.
-
-예를 들어 공통 저장 정책을 만들 수도 있다.
+구현은 의존성을 주입받고 AOP도 적용할 수 있는 일반 Spring 빈으로 만들 수 있다. 예제는 `EntityManager`를 받지만 JDBC나 검색 서비스도 사용할 수 있다. 여러 저장소가 같은 조회나 저장 정책을 공유한다면 해당 저장소들이 같은 프래그먼트 인터페이스를 확장한다. 예를 들어 다음 인터페이스를 실제 구현과 함께 조합하면 기본 `save`의 시그니처를 재사용할 수 있다.
 
 ```java
 interface CustomizedSave<T> {
@@ -80,27 +57,52 @@ interface CustomizedSave<T> {
 }
 ```
 
-이걸 여러 repository가 같이 확장하면, 저장 전처리나 공통 정책을 한 군데에서 재사용할 수 있다.
+가령 위 `UserRepository`와 별도의 `DocumentRepository`가 동일한 저장 전처리를 사용한다면 두 인터페이스의 상속 선언은 다음과 같다. `CustomizedSaveImpl<T>`에 구현을 한 번 두고 필요한 저장소에만 조합한다.
 
-## 5. 주의할 점
+```java
+interface UserRepository extends CrudRepository<User, Long>,
+        CustomizedUserRepository, CustomizedSave<User> {}
 
-- 예전 단일 커스텀 구현 naming pattern은 오래된 관성으로만 쓰지 않는 편이 낫다.
-- fragment 이름과 구현 클래스 postfix 규칙은 지켜야 자동 감지가 자연스럽다.
-- 커스텀 구현이 많아지면 repository 책임이 비대해질 수 있으니 범위를 조절해야 한다.
-- business rule이 강한 로직은 repository fragment보다 service가 더 적절할 수 있다.
+interface DocumentRepository extends CrudRepository<Document, Long>,
+        CustomizedSave<Document> {}
+```
 
-## 6. 정리
+### 기본 `save`와 같은 시그니처의 우선순위
 
-Spring Data JPA에서 커스텀 repository 구현의 핵심은 "기본 repository를 버리고 직접 구현한다"가 아니라, **필요한 기능 조각을 fragment로 덧붙이는 것**이다.
+시그니처가 겹치면 사용자 정의 프래그먼트가 기본 저장소 구현보다 우선한다. 사용자 정의 프래그먼트끼리 겹치면 저장소 인터페이스에 선언한 순서도 영향을 준다. 기본 `save`까지 자동으로 연이어 실행되지는 않으므로 전처리와 실제 저장이 모두 필요하다면 커스텀 구현이 저장 동작까지 책임져야 한다. 변경하려는 책임이 서비스의 업무 규칙이면 저장소의 `save` 자체를 덮어쓸 필요가 있는지 먼저 본다.
 
-즉:
+예를 들어 모든 해당 엔티티의 저장 전처리는 공통 구현에 둘 수 있다. 반면 주문 승인과 알림 발송처럼 여러 작업을 조율하는 정책까지 `save`에 넣으면 어떤 저장소 호출이 업무를 시작하는지 알기 어려워진다. 이 경우 서비스가 저장과 후속 동작의 순서를 드러내는 편이 낫다.
 
-1. 기본 CRUD는 기본 repository에 맡기고
-2. 커스텀 데이터 접근 로직만 fragment로 분리하고
-3. 공통 확장은 여러 repository에서 재사용
+## 4. 이름이 맞는데 구현을 찾지 못한다면
 
-하는 방향이 가장 유지보수에 유리하다.
+예를 들어 탐색 기준 패키지가 `example.accounts.repository`인 경우, 그 아래의 `CustomizedUserRepositoryImpl`은 자동 탐색 대상이다. 구현만 형제 패키지 `example.shared`로 옮기면 이름이 같아도 범위에서 벗어난다. 구현을 기준 패키지 아래로 되돌리면 다시 탐색할 수 있다.
+
+### 기본 `Impl` 접미사를 변경한 구성
+
+저장소 구성이 기본 탐색 규칙을 변경했다면 패키지와 함께 접미사를 맞춰야 한다.
+
+```java
+@Configuration
+@EnableJpaRepositories(basePackages = "example.accounts.repository",
+        repositoryImplementationPostfix = "Custom")
+class RepositoryConfig {}
+```
+
+이 구성에서는 `CustomizedUserRepository`의 구현 이름이 `CustomizedUserRepositoryCustom`이어야 설정된 이름 규칙에 맞는다. `CustomizedUserRepositoryImpl`을 그대로 두고 패키지만 옮겨도 `Custom` 접미사로 바뀌지는 않는다.
+
+Spring Data JPA 4.1.3과 H2 2.4.240에서 활성·비활성 사용자 한 명씩을 넣고 `Custom` 접미사로 등록했을 때, `findActiveUsers()`는 활성 사용자 한 명을 반환했다. 호출 횟수만 기록하는 공통 `CustomizedSaveCustom` 구현에는 사용자 저장소와 문서 저장소의 `save()`가 각각 한 번씩 전달됐다. 같은 구현을 둔 채 설정의 접미사만 `Different`로 바꾸자 기동 중 `findActiveUsers`를 엔티티 속성으로 해석할 수 없다는 `PropertyReferenceException`이 원인으로 나타났다. 구현을 연결하지 못한 메서드를 파생 쿼리로 해석한 결과다.
+
+### 외부 JAR의 프래그먼트 등록
+
+여러 애플리케이션이 공유하는 JAR라면 인터페이스와 구현을 외부 패키지에서 사용할 수 있게 공개한다. 예를 들어 Spring Data JPA 4.1에서는 JAR의 `META-INF/spring.factories`에 다음 매핑을 둘 수 있다.
+
+```properties
+example.accounts.repository.CustomizedUserRepository=example.shared.CustomizedUserRepositoryImpl
+```
+
+연결 여부는 저장소의 공개 메서드를 호출해 확인한다. 활성·비활성 사용자를 하나씩 넣었을 때 `userRepository.findActiveUsers()`가 활성 사용자 한 명만 돌려줘야 한다. 구현 빈이 목록에 보인다는 사실만으로는 그 저장소의 호출이 프래그먼트에 전달됐는지 판단할 수 없다.
 
 ## References
 
-- https://docs.spring.io/spring-data/jpa/reference/repositories/custom-implementations.html
+- [Spring Data JPA 프래그먼트의 조합과 우선순위](https://docs.spring.io/spring-data/jpa/reference/repositories/custom-implementations.html)
+- [Spring Data JPA 4.1의 외부 프래그먼트 등록](https://docs.spring.io/spring-data/jpa/reference/4.1/repositories/custom-implementations.html)

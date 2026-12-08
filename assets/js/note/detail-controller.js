@@ -150,7 +150,6 @@ const readerCopy = (() => {
 
     function bindButton(button, getText, subject) {
       const label = button.getAttribute("aria-label");
-      const actionHint = button.classList.contains("code-copy") ? label : "";
       const icon = button.querySelector(".icon");
       button.removeAttribute("title");
       let message,
@@ -159,7 +158,7 @@ const readerCopy = (() => {
 
       function renderTooltip() {
         if (anchor !== button) return;
-        const text = message || (button.matches(":hover, :focus-visible") && actionHint);
+        const text = message || (button.matches(":hover, :focus-visible") && label);
         if (text) placeTooltip(button, text);
         else dismiss();
       }
@@ -493,6 +492,16 @@ function renderOutline(items) {
       heading: document.getElementById(button.dataset.noteOutlineTarget),
     }))
     .filter((entry) => entry.heading);
+  // A reader may have linked to the section before its author added a chapter number.
+  for (const { heading } of outlineTargets) {
+    if (heading.tagName !== "H2" || !/^\d+\.\s/u.test(heading.textContent)) continue;
+    const previousId = heading.id.replace(/^\d+-/u, "");
+    if (!previousId || document.getElementById(previousId)) continue;
+    const anchor = document.createElement("span");
+    anchor.id = previousId;
+    anchor.append(...heading.childNodes);
+    heading.append(anchor);
+  }
   markOutline();
 }
 detailOutline().addEventListener("click", (event) => {

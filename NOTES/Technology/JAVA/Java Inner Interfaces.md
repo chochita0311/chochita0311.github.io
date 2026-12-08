@@ -1,27 +1,25 @@
 ---
 id: 45
-title: "Java Inner Interfaces"
-summary: "Java 내부 인터페이스가 캡슐화와 API 경계 표현에 어떻게 쓰이는지와 언제 top-level 타입으로 분리해야 하는지 정리한 노트."
+title: "Nested Interfaces"
+summary: "한 타입에 귀속된 콜백은 공개 호출자가 여러 패키지에 있어도 그 타입 안에 두고, 독립된 계약을 여러 타입이 공유하면 최상위 인터페이스로 분리함"
 tags:
   - technology
   - java
 created: 2026-04-20
-updated: 2026-04-20
+updated: 2026-12-07
 ---
-# Java Inner Interfaces
 
-내부 인터페이스는 특정 타입 안에서만 의미 있는 계약을 소유 타입 가까이에 둘 수 있게 해 준다. 핵심은 "이 인터페이스가 전역 개념이 아니라, 이 클래스나 타입의 문맥 안에서만 의미가 있다"는 점을 구조로 드러내는 것이다.
+# Nested Interfaces
+
+`JobRunner.Callback`이라는 이름은 누가 그 콜백을 호출하는지 알려 준다. 외부 패키지에서도 구현할 수 있게 할지와, 여러 타입이 공유하는 독립 계약으로 분리할지는 서로 다른 설계 결정이다.
 
 ## 어디에 잘 맞나
-- 내부 콜백
-- 제한된 전략 인터페이스
-- 특정 타입이 제공하는 확장 포인트
 
-이런 경우에는 top-level 인터페이스로 분리하는 것보다 내부에 두는 편이 더 응집력이 있다.
+특정 타입이 호출할 내부 콜백, 그 타입 전용의 전략이나 확장 포인트는 소유 타입 가까이에 두면 누가 그 계약을 호출하는지 이름만으로 알 수 있다. 다음 완료 콜백은 `JobRunner`가 작업을 마치는 시점에 사용한다.
 
 ```java
 public class JobRunner {
-    interface Callback {
+    public interface Callback {
         void onComplete(String result);
     }
 
@@ -31,26 +29,35 @@ public class JobRunner {
 }
 ```
 
-위 인터페이스는 `JobRunner` 문맥 안에서만 의미가 있다. 이런 계약을 굳이 패키지 전역 타입으로 꺼내면 오히려 범위가 넓어 보일 수 있다.
+다른 패키지에서도 `new JobRunner().run(System.out::println)`을 호출하면 `done`이 출력된다. 구현 타입을 명시할 때는 `JobRunner.Callback`을 쓴다. 멤버 인터페이스는 암묵적으로 `static`이다. `run`을 호출할 때는 `JobRunner` 인스턴스가 필요하지만, `Callback`을 구현하거나 콜백 값을 만드는 데는 바깥 인스턴스가 필요하지 않다.
 
 ## 언제 분리해야 하나
-반대로 여러 패키지에서 재사용되거나, 특정 클래스와 독립된 도메인 의미를 가지기 시작하면 별도 top-level 타입이 더 자연스럽다. 내부 인터페이스는 가까운 문맥에는 좋지만, 재사용 범위가 넓어질수록 결합을 숨기는 방향으로 작용할 수 있다.
 
-예를 들어 결제 시스템 전반에서 쓰는 `PaymentGateway` 계약을 어떤 한 클래스 안에 넣어 두는 것은 오히려 문맥을 잘못 표현하는 셈이다.
+공개된 `JobRunner`의 완료를 기다리는 호출자가 여러 패키지에 생겨도 콜백을 호출하는 주체와 `result`의 의미는 그대로다. 이때 `JobRunner.Callback`이라는 이름은 여전히 계약의 소유자를 알려 준다.
+
+반대로 주문·환불·정산이 각각 같은 결제 게이트웨이와 통신한다면 `PaymentGateway`에는 어느 한 구현에서 독립한 의미가 있다. 이를 한 구현 안에 중첩하면 다른 모듈도 계약을 쓰기 위해 그 구현의 이름을 거쳐야 한다. 독립된 계약을 공유하는 경우에는 최상위 인터페이스로 분리하면 각 모듈이 공통 타입에 직접 의존할 수 있다.
 
 ## 접근 제어도 같이 생각해야 한다
-내부 인터페이스는 public, protected, private 범위를 통해 노출 수준을 세밀하게 조절하기 좋다. 그래서 "확장 포인트는 있지만 외부 전역 개념은 아님"을 표현할 때 특히 유용하다.
+
+`JobRunner`처럼 **클래스**의 멤버 인터페이스는 `private`, 패키지 전용, `protected`, `public` 중에서 고른다. 예제에서는 다른 패키지에서도 공개 `run`에 콜백을 넘길 수 있도록 매개변수 타입도 공개했다. 같은 패키지만 호출한다면 메서드와 타입의 접근 범위를 함께 줄일 수 있다.
+
+### 소유 타입을 인터페이스로 바꾸면
+
+```java
+public interface JobApi {
+    interface Callback {           // 암묵적으로 public static
+        void onComplete(String result);
+    }
+}
+```
+
+`JobApi`에 접근할 수 있는 호출자는 `JobApi.Callback`에도 접근할 수 있다. 여기에 `private interface Callback`이나 `protected interface Callback`을 선언하면 컴파일되지 않는다. 구현 안에 감춰야 하는 계약이라면 구현 클래스의 비공개 멤버나 패키지 전용 최상위 타입에 두고, 공개 메서드가 그 숨긴 타입을 매개변수로 요구하지 않게 설계한다.
 
 ## 과하게 중첩하면 생기는 문제
-내부 인터페이스가 많아질수록 타입 이름이 길어지고 탐색성이 떨어질 수 있다. 그래서 응집도를 높인다는 이유로 무조건 중첩하는 것은 오히려 역효과다. "이 계약을 이 타입 밖에서 독립적으로 생각할 수 있는가"를 기준으로 분리 여부를 판단하는 편이 좋다.
 
-## 실무 기준
-- 특정 클래스에 강하게 귀속된 콜백/전략: inner interface
-- 여러 모듈이 공유하는 계약: top-level interface
-- 라이브러리 공개 API: 불필요한 중첩보다 명시적 분리 우선
-
-## 정리
-내부 인터페이스는 "작고 가까운 계약"을 표현할 때 좋다. 하지만 범용 계약까지 내부에 넣으면 구조가 답답해지므로, 범위가 넓어질 때는 분리하는 편이 맞다.
+중첩이 여러 겹이면 외부 호출자가 원하는 계약을 찾을 때마다 소유 타입의 계층을 따라가야 한다. 공개 라이브러리에서는 다른 구현에서도 그 이름만으로 의미가 통하는지 살펴본다. 특정 러너가 호출하는 `Callback`은 러너 옆에서 찾기 쉽고, 여러 서비스가 사용하는 `PaymentGateway`는 독립된 공개 타입으로 검색하고 구현하기 쉽다.
 
 ## References
+
+- [Java 언어 명세 · 인터페이스의 멤버 타입](https://docs.oracle.com/javase/specs/jls/se21/html/jls-9.html#jls-9.5)
 - [Baeldung: A Guide to Inner Interfaces in Java](https://www.baeldung.com/java-inner-interfaces)

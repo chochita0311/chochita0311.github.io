@@ -1,55 +1,55 @@
 ---
 id: 50
-title: "OrElse vs OrElseGet"
-summary: "`Optional.orElse()`와 `orElseGet()`의 eager/lazy 평가 차이와 부작용 위험을 정리한 노트."
+title: "Optional.orElse() vs. orElseGet()"
+summary: "기본값이 이미 있으면 `orElse()`를, 계산 비용이나 부작용이 있으면 값이 비었을 때만 계산하는 `orElseGet()`을 씀"
 tags:
   - technology
   - java
 created: 2026-04-20
-updated: 2026-04-20
+updated: 2026-12-07
 ---
-# `orElse` vs `orElseGet`
 
-`Optional.orElse()`와 `orElseGet()`은 결과만 보면 비슷해 보이지만, 평가 시점이 다르다. 이 차이를 모르고 쓰면 성능 문제나 의도치 않은 부작용이 생길 수 있다.
+# Optional.orElse() vs. orElseGet()
 
-## 차이의 핵심
-- `orElse(value)`: 값이 있어도 `value`를 미리 평가한다
-- `orElseGet(supplier)`: 값이 비어 있을 때만 supplier를 실행한다
+`Optional`에 이름이 있으면 두 메서드 모두 그 이름을 반환한다. 둘 중 어느 쪽을 쓸지 결정하려면 반환값과 기본값을 **계산한 횟수**를 따로 살펴야 한다.
 
-## 예제로 보면 바로 드러난다
+## `orElse`와 `orElseGet`의 평가 시점
 
-```java
-String name = Optional.of("kim")
-    .orElse(expensiveFallback());
-```
+`orElse(value)`는 기본값 자체를 인자로 받는다. Java는 호출 전에 인자를 먼저 평가하므로 `orElse(fallback())`에서는 이름이 이미 있어도 `fallback()`을 실행한다. `orElseGet(supplier)`는 기본값을 만들 함수를 받고, `Optional`이 비었을 때 그 함수의 `get()`을 호출한다.
 
-위 코드는 Optional 안에 값이 있어도 `expensiveFallback()`을 먼저 실행한다.
+### 같은 반환값에 로그가 몇 번 남을까?
+
+기본값을 만드는 함수가 호출될 때마다 로그 한 줄을 남긴다고 하자.
 
 ```java
-String name = Optional.of("kim")
-    .orElseGet(() -> expensiveFallback());
+static String fallback() {
+    System.out.println("fallback");
+    return "guest";
+}
 ```
 
-이 경우에는 Optional이 비어 있을 때만 fallback이 실행된다.
+```java
+Optional<String> name = Optional.of("kim");
+String eager = name.orElse(fallback());
+String lazy  = name.orElseGet(() -> fallback());
+```
 
-## 흔한 오해
-둘의 차이를 "성능 최적화 팁" 정도로만 보는 경우가 많다. 하지만 실제로는 부작용 제어 문제이기도 하다. fallback 메서드가 로그를 남기거나 외부 호출을 하면, `orElse()`는 값이 있어도 그 작업을 수행해 버린다.
+아래는 호출식을 각각 한 번 실행할 때의 결과다.
 
-## 언제 체감되나
-기본값이 단순 상수면 둘 차이가 거의 없다. 하지만 DB 조회, 객체 생성, 외부 메서드 호출이 들어가면 eager/lazy 차이가 분명해진다.
+| `name`의 값 | `orElse(fallback())` | `orElseGet(() -> fallback())` |
+| --- | --- | --- |
+| `Optional.of("kim")` | `"kim"` 반환, 로그 1회 | `"kim"` 반환, 로그 없음 |
+| `Optional.empty()` | `"guest"` 반환, 로그 1회 | `"guest"` 반환, 로그 1회 |
 
-즉 비용뿐 아니라 부작용도 문제다. fallback 메서드가 로그를 남기거나 상태를 바꾸는 코드라면, `orElse()`는 Optional에 값이 있어도 그 로직을 실행해 버릴 수 있다.
+## 계산 비용과 부작용이 달라지는 경우
 
-## 실무 기준
-- 상수/가벼운 기본값: `orElse()`
-- 메서드 호출, 객체 생성, 외부 의존성 접근: `orElseGet()`
-- fallback에 부작용이 있으면 거의 항상 `orElseGet()` 우선
+기본값이 DB 조회 결과이거나 새로 만들어야 하는 객체라면 이름이 이미 있는 요청에서도 조회·생성 비용이 발생할 수 있다. 로그 기록, 외부 호출, 상태 변경은 반환 문자열만 확인하는 테스트로 놓치기 쉽다. 예를 들어 기본값 조회가 예외를 던지면 `orElse(fallback())`는 이미 있는 `"kim"`을 반환하기도 전에 실패한다. 같은 상황에서 `orElseGet(() -> fallback())`는 이름이 있으면 조회 함수를 호출하지 않는다.
 
-## 기억하기 쉬운 기준
-fallback을 변수처럼 이미 들고 있으면 `orElse()`도 자연스럽다. 반면 계산해야 하는 값이면 거의 항상 `orElseGet()`이 더 안전하다. 즉 값이냐, 계산이냐로 나누면 실수가 줄어든다.
+## 준비된 기본값과 필요할 때 만드는 기본값
 
-## 정리
-기본값이 계산 비용 없는 상수면 `orElse()`도 괜찮다. 하지만 비용이 있거나 부작용 가능성이 있으면 `orElseGet()`을 기본으로 보는 편이 실수를 줄인다.
+상수나 이미 들고 있는 값은 `name.orElse("guest")`처럼 넘기면 된다. 값을 구하는 작업을 빈 경우로 한정하려면 DB 조회나 객체 생성을 `orElseGet`에 건네는 함수 **안에** 둔다. 먼저 `String value = fallback();`를 실행해 두고 `orElseGet(() -> value)`를 쓰면 함수가 나중에 값을 반환하더라도 비용과 부작용은 이미 발생한 뒤다.
 
 ## References
+
+- [JDK · Optional.orElse와 orElseGet](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Optional.html)
 - [Baeldung: `orElse()` vs `orElseGet()`](https://www.baeldung.com/java-optional-or-else-vs-or-else-get)

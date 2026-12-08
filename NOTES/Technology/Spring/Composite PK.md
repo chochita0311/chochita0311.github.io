@@ -1,7 +1,7 @@
 ---
 id: 62
-title: "Composite PK"
-summary: "JPA에서 복합 기본 키를 모델링할 때 @IdClass와 @EmbeddedId를 어떻게 비교해야 하는지 정리한 노트."
+title: "Composite Keys with @IdClass and @EmbeddedId"
+summary: "키 필드를 엔티티에 직접 두려면 `@IdClass`를, 값 객체 하나로 묶으려면 `@EmbeddedId`를 씀"
 tags:
   - technology
   - spring
@@ -9,38 +9,24 @@ tags:
   - jpa
   - primary-key
   - entity-design
+  - pk
 created: 2026-04-20
-updated: 2026-04-20
+updated: 2026-12-07
 ---
-# Composite PK
 
-복합 기본 키는 두 개 이상의 컬럼을 합쳐서 하나의 식별자로 쓰는 경우다.  
-JPA에서는 주로 `@IdClass`와 `@EmbeddedId` 두 방식으로 표현한다.
+# Composite Keys with @IdClass and @EmbeddedId
 
-## 한눈에 보기
+한 계좌를 `(accountNumber, accountType)`으로 식별한다면 계좌 번호만 같은 두 행을 다른 계좌로 구분해야 한다. 레거시 테이블, 여러 열로 이루어진 자연 키, 연결 테이블처럼 스키마가 이런 식별 규칙을 가질 때 JPA는 그 키를 두 모양으로 표현한다.
 
-| 항목 | 설명 |
-| --- | --- |
-| 목적 | 여러 컬럼 조합으로 엔티티 식별 |
-| 대표 방식 | `@IdClass`, `@EmbeddedId` |
-| 잘 맞는 경우 | 레거시 스키마, 자연 키, 다대다 연결 테이블 성격의 모델 |
-| 주의점 | equals/hashCode, 식별자 클래스 설계, 조회/매핑 가독성 |
+## 1. 복합 키가 필요한 스키마
 
-## 1. 언제 보게 되나
+같은 `accountNumber`에 다른 `accountType`을 허용하는 기존 테이블에서 번호 하나만 `@Id`로 선언하면 서로 다른 계좌를 같은 식별자로 다루게 된다. 회원과 그룹의 연결을 표현하는 테이블도 한 회원이 여러 그룹에 속하고 한 그룹에 여러 회원이 있으므로, 같은 가입을 두 번 허용하지 않는다면 두 ID의 조합에 유일성이 필요하다. 이 유일성이 곧 기본 키인지, 별도 대리 키와 유일 제약으로 표현할지는 스키마 설계에서 정한다.
 
-보통은 단일 surrogate key를 더 많이 쓰지만, 아래 상황에서는 복합 키가 남는다.
+## 2. 키 필드를 엔티티에서 직접 읽는 `@IdClass`
 
-- 기존 레거시 테이블이 이미 복합 키로 설계된 경우
-- 의미 있는 자연 키 조합을 그대로 유지해야 하는 경우
-- 연결 테이블 성격이 강한 엔티티에서 키 자체가 조합인 경우
-
-## 2. JPA에서의 두 가지 방식
-
-Baeldung 정리 기준으로 JPA는 두 방식을 제공한다.
-
-### 2-1. `@IdClass`
-
-식별자 클래스를 별도로 만들고, 엔티티 필드에도 같은 키 컬럼을 다시 선언하는 방식이다.
+```java
+public record AccountId(String accountNumber, String accountType) {}
+```
 
 ```java
 @Entity
@@ -54,22 +40,38 @@ public class Account {
 }
 ```
 
-특징:
+두 타입은 별도 파일에 둔다. 위처럼 기본 타입으로 이루어진 키는 엔티티의 각 `@Id`에 식별자 타입의 이름과 타입이 대응해야 한다. JPQL에서 계좌 유형은 `a.accountType`이다. 식별자 속성을 두 곳에 선언하므로 하나를 바꾸면 다른 쪽도 맞춰야 한다. 예제의 record 식별자는 Jakarta Persistence 3.2와 이를 지원하는 구현체를 전제로 한다.
 
-- 엔티티에서 키 필드를 바로 드러내기 쉽다
-- 대신 키 필드를 식별자 클래스와 엔티티에 중복 선언한다
-
-### 2-2. `@EmbeddedId`
-
-식별자 클래스를 `@Embeddable`로 만들고, 엔티티에서는 그 값을 하나의 임베디드 키로 감싼다.
+## 3. 키를 하나의 값으로 다루는 `@EmbeddedId`
 
 ```java
 @Embeddable
 public class BookId implements Serializable {
     private String title;
     private String language;
-}
 
+    public BookId() {}
+
+    public BookId(String title, String language) {
+        this.title = title;
+        this.language = language;
+    }
+
+    @Override
+    public boolean equals(Object other) {
+        if (!(other instanceof BookId id)) return false;
+        return Objects.equals(title, id.title)
+            && Objects.equals(language, id.language);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(title, language);
+    }
+}
+```
+
+```java
 @Entity
 public class Book {
     @EmbeddedId
@@ -77,56 +79,28 @@ public class Book {
 }
 ```
 
-특징:
+`Book`은 `bookId` 하나로 식별된다. JPQL에서 언어를 조건에 넣을 때는 `b.bookId.language`처럼 키 안의 속성으로 들어간다. `new BookId("Guide", "en")` 두 개는 값이 같고, 두 번째 인자만 `"ko"`로 바꾸면 다른 키다. 매핑을 바꿔도 테이블에서 식별자를 구성하는 컬럼 수는 같다.
 
-- 키를 하나의 값 객체처럼 묶어 표현할 수 있다
-- 엔티티가 조금 더 구조적으로 보일 수 있다
+## 4. 동등성과 규격 버전
 
-## 3. 공통 규칙
+두 방식 모두 키 값으로 `equals`와 `hashCode`를 정의해야 한다. `AccountId` record의 기본 동등성에는 계좌 번호와 유형이 모두 포함되고, `BookId`의 구현 역시 제목과 언어를 함께 사용한다. 자바에서의 동등성은 키를 저장하는 DB 열의 동등성 규칙과 일치해야 한다. 위 `BookId`와 record 예제는 대소문자가 다른 문자열을 구별하는 키를 전제로 한다. DB가 대소문자를 무시하고 같은 값으로 취급한다면 단순 문자열 동등성을 그대로 쓸 수 없다.
 
-복합 키 클래스는 몇 가지 조건을 만족해야 한다.
+| 적용 규격 | 사용할 수 있는 복합 키 타입 |
+| --- | --- |
+| Jakarta Persistence 3.1 | public 클래스에 public 무인자 생성자가 있어야 하며 `Serializable`을 구현한다. |
+| Jakarta Persistence 3.2 | 일반 클래스는 비추상 타입이고 public 또는 protected 무인자 생성자가 필요하다. record는 무인자 생성자를 요구하지 않는다. 모든 키 타입에 public 선언이나 `Serializable` 구현을 요구하지 않는다. |
 
-- `public`이어야 함
-- 기본 생성자가 있어야 함
-- `Serializable`이어야 함
-- `equals()`와 `hashCode()`를 구현해야 함
+## 5. `@IdClass`와 `@EmbeddedId` 중 어떤 방식을 고를까?
 
-이 부분을 놓치면 매핑은 얼추 되어 보여도 런타임에서 문제가 생기기 쉽다.
+| 코드에서 필요한 표현 | 선택에 영향을 주는 점 |
+| --- | --- |
+| 엔티티에서 계좌 유형처럼 키 구성 요소를 직접 읽는다 | `@IdClass`는 `a.accountType`처럼 속성 경로가 짧다. 이름과 타입을 ID 클래스와 엔티티 양쪽에 맞춰야 한다. |
+| 엔티티 안에서도 식별자 전체를 값 객체로 다룬다 | `@EmbeddedId`는 엔티티에 키 속성 하나를 두고 `b.bookId.language`처럼 탐색한다. 키 내부의 구성을 한 타입에서 볼 수 있다. |
 
-## 4. 어떤 방식을 고를까
-
-| 기준 | `@IdClass` | `@EmbeddedId` |
-| --- | --- | --- |
-| 키 필드 접근 | 엔티티 필드로 바로 접근 | 임베디드 객체를 한 번 거침 |
-| 표현 방식 | 키가 엔티티에 펼쳐짐 | 키를 하나의 값으로 묶음 |
-| 중복 선언 | 있음 | 상대적으로 적음 |
-| 읽는 느낌 | 단순하고 직접적 | 구조적이고 값 객체 친화적 |
-
-실무적으로는:
-
-- 키 필드를 바로 드러내고 싶으면 `@IdClass`
-- 키를 하나의 도메인 값처럼 묶고 싶으면 `@EmbeddedId`
-
-정도로 보면 된다.
-
-## 5. 주의할 점
-
-- 복합 키는 조회 메서드 시그니처와 코드 가독성을 복잡하게 만들 수 있다.
-- 연관관계까지 섞이면 매핑이 금방 어려워진다.
-- 새 스키마를 설계하는 입장이라면 정말 복합 키가 필요한지 먼저 의심하는 편이 좋다.
-
-즉, 복합 키는 "지원되는 기능"이지만, 항상 좋은 기본값은 아니다.
-
-## 6. 정리
-
-JPA에서 복합 키를 다뤄야 한다면 핵심은 `@IdClass`와 `@EmbeddedId` 중 무엇이 더 예쁜지가 아니라:
-
-1. 현재 스키마 제약을 얼마나 잘 반영하는지
-2. 키를 필드 집합으로 볼지 값 객체로 볼지
-3. 이후 조회/연관관계 코드가 얼마나 복잡해질지
-
-를 같이 보는 것이다.
+두 방식 모두 식별자 객체 전체를 조회 인자로 쓸 수 있다. 차이는 엔티티 안에서도 그 객체로 소유하는지, 각 속성을 펼쳐 소유하는지다. 새 스키마라면 해당 조합이 실제 식별 규칙인지 확인하고, 단일 대리 키를 쓸 때와 비교해 조회·다른 엔티티의 외래 키에 몇 개의 값을 전달해야 하는지 살핀다. 부모와의 연관관계가 키의 일부라면 일반 필드의 이름·타입 대응만으로는 설명되지 않는 파생 식별자 규칙도 확인해야 한다.
 
 ## References
 
 - https://www.baeldung.com/jpa-composite-primary-keys
+- [Jakarta Persistence 3.2 §2.4.1](https://jakarta.ee/specifications/persistence/3.2/jakarta-persistence-spec-3.2.html)
+- [Jakarta Persistence 3.1, Primary Keys and Entity Identity](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1.html)

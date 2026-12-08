@@ -1,58 +1,70 @@
 ---
 id: 43
-title: "HashTable vs. ConcurrentHashMap"
-summary: "`Hashtable`과 `ConcurrentHashMap`의 동시성 모델 차이와 실무에서 `ConcurrentHashMap`이 기본 선택이 되는 이유를 정리한 노트."
+title: "Hashtable vs. ConcurrentHashMap"
+summary: "여러 스레드가 읽고 갱신할 새 맵에는 `ConcurrentHashMap`을 우선하고, 한 키의 조회와 초기화는 `computeIfAbsent`로 묶음"
 tags:
   - technology
   - java
+  - computeifabsent
 created: 2026-04-20
-updated: 2026-04-20
+updated: 2026-12-07
 ---
-# Hashtable vs ConcurrentHashMap
 
-둘 다 동시성 환경에서 map을 다루는 타입이지만 설계 철학이 다르다. `Hashtable`은 오래된 synchronized 컬렉션이고, `ConcurrentHashMap`은 높은 동시성과 실무 사용성을 목표로 만든 현대적인 구현이다.
+# Hashtable vs. ConcurrentHashMap
+
+두 스레드가 같은 키를 동시에 처음 보았을 때, `get`과 `put`이 각각 안전해도 둘 다 초기값을 만들 수 있다. `ConcurrentHashMap`에서는 이 두 동작을 `computeIfAbsent`로 묶을 수 있다.
 
 ## 차이의 핵심
-`Hashtable`은 메서드 단위로 넓게 동기화하는 구조라 경쟁이 많아질수록 쉽게 병목이 된다. 반면 `ConcurrentHashMap`은 더 세밀한 동시성 제어와 원자 연산을 제공해 읽기/쓰기 혼합 환경에서 훨씬 유리하다.
 
-## API 차이도 중요하다
-실무에서는 잠금 방식만큼 원자 연산 API가 중요하다.
+`Hashtable`은 일반적인 조회와 갱신을 인스턴스 단위로 동기화한다. 같은 테이블에 두 스레드가 접근하면 서로 다른 키를 처리할 때도 같은 잠금을 두고 기다릴 수 있다. `ConcurrentHashMap`의 일반적인 조회는 잠금을 요구하지 않고 여러 갱신이 동시에 진행될 수 있다. 읽기와 쓰기가 섞인 새 캐시·세션 저장소·등록부에는 이 차이가 선택 기준이다. 기존 인터페이스가 `Hashtable` 타입을 요구하면 호환성도 고려한다.
 
-```java
-ConcurrentHashMap<String, Session> sessions = new ConcurrentHashMap<>();
-sessions.computeIfAbsent(userId, key -> createSession(key));
-```
+## 한 키에 대해 생성과 등록을 묶기
 
-이 코드는 "없을 때만 생성"을 map 차원에서 원자적으로 수행한다. 반면 일반 map이나 오래된 synchronized map 패턴은 아래처럼 check-then-act 경쟁 상태를 만들기 쉽다.
+세션이 없을 때 하나만 만들려는 다음 코드는 개별 메서드가 동기화된 `Hashtable`에서도 경쟁할 수 있다.
 
 ```java
-if (!map.containsKey(userId)) {
-    map.put(userId, createSession(userId));
+if (!sessions.containsKey(userId)) {
+    sessions.put(userId, new Session(userId));
 }
 ```
 
-멀티스레드 환경에서는 두 스레드가 동시에 `containsKey()`를 통과할 수 있다. 그래서 `ConcurrentHashMap`은 단순 thread-safe map이 아니라, 동시성 패턴을 안전하게 표현하는 API를 같이 제공한다는 점이 중요하다.
+스레드 A가 키가 없다고 확인하고 `put`하기 전에 B도 같은 확인을 끝낼 수 있다. 둘 다 세션을 만든 뒤 나중의 `put`이 앞의 세션을 교체한다. 조회와 등록이라는 두 메서드 사이에 다른 스레드가 들어갈 수 있기 때문이다.
 
-## `Hashtable`이 뒤처지는 이유
-- 메서드 전체를 넓게 동기화
-- 동시성 친화적인 원자 조합 API가 부족
-- 현대 자바 코드에서 선택할 이유가 거의 없음
+```java
+record Session(String userId) {}
 
-즉 `Hashtable`은 "동기화된 옛날 map"에 가깝고, `ConcurrentHashMap`은 "멀티스레드에서 실제로 쓰기 좋은 map"에 가깝다.
+ConcurrentHashMap<String, Session> sessions = new ConcurrentHashMap<>();
+Session first = sessions.computeIfAbsent("u1", Session::new);
+Session second = sessions.computeIfAbsent("u1", Session::new);
+boolean shared = first == second;  // true
+```
+
+`ConcurrentHashMap.computeIfAbsent`는 한 키의 조회·계산·등록을 원자적으로 수행한다. 매핑이 유지되는 동안 후속 호출은 기존 세션을 받는다. 맵 선언만 `Hashtable<String, Session> sessions = new Hashtable<>();`로 바꿔도 두 번째 호출이 저장된 매핑을 읽으므로 같은 객체를 받는다.
+
+차이는 `"u1"`을 계산하는 동안 다른 스레드가 `"u2"`를 조회할 때 드러난다. OpenJDK 21의 `Hashtable.computeIfAbsent`는 계산 중 인스턴스의 잠금을 잡는다. `Hashtable.get`도 같은 잠금을 기다리고, `ConcurrentHashMap.get`은 일반적으로 다른 키의 계산이 끝날 때까지 기다릴 필요가 없다.
 
 ## `ConcurrentHashMap`을 쓸 때 주의할 점
-동시성 친화적이라고 해서 모든 복합 연산이 자동으로 안전해지는 것은 아니다. 여러 단계 연산을 따로 나누면 여전히 경쟁 상태가 생길 수 있다. 그래서 `compute`, `merge`, `putIfAbsent`처럼 map이 제공하는 원자 연산을 적극적으로 써야 한다.
 
-## null 처리 차이도 실무에서 중요하다
-`ConcurrentHashMap`은 `null` key와 `null` value를 허용하지 않는다. 반면 오래된 map 구현에 익숙하면 이 차이를 놓치기 쉽다. 동시성 환경에서는 "값이 없음"과 "키가 없음"을 명확히 나누는 편이 안전하기 때문에, 이 제약 자체가 오히려 장점으로 작용하기도 한다.
+계산 함수가 `null`을 돌려주면 값을 등록하지 않으므로 다음 호출이 다시 계산할 수 있다. 계산에 실패해 예외가 전달되거나, 등록된 세션을 나중에 제거해도 키가 비면 다시 계산할 수 있다. 한 번의 초기화가 프로세스 전체에서 영원히 한 번만 실행된다고 기대하면 안 된다. 계산 중에는 다른 갱신이 기다릴 수 있으므로 함수는 짧게 유지하고 그 안에서 같은 맵을 변경하지 않는다.
 
-## 실무 기준
-- 새 코드의 concurrent map 기본값: `ConcurrentHashMap`
-- 레거시 `Hashtable`: 특별한 호환성 사유가 없으면 신규 사용 지양
-- 캐시, 세션, in-memory registry: `computeIfAbsent` 등 원자 연산과 함께 사용
+### 어떤 원자 연산을 고를까
 
-## 정리
-둘 다 thread-safe처럼 보이지만 현대 자바에서는 사실상 `ConcurrentHashMap`이 기본 선택이다. `Hashtable`은 역사적으로 중요하고, `ConcurrentHashMap`은 실무적으로 중요하다.
+| 한 키에서 끝내야 하는 작업 | `ConcurrentHashMap` 연산 |
+| --- | --- |
+| 없을 때만 세션을 만들어 등록 | `computeIfAbsent(key, factory)` |
+| 이미 준비한 후보 값을 없을 때만 등록 | `putIfAbsent(key, value)` |
+| 현재 값의 유무를 보고 새 값 계산 | `compute(key, function)` |
+| 첫 건은 1로 넣고 후속 건은 기존 횟수에 1을 더함 | `merge(key, 1, Integer::sum)` |
+
+`putIfAbsent(key, new Session(key))`는 기존 값이 있어도 호출 전에 후보 객체를 만든다. 생성 비용까지 피하고 싶을 때는 `computeIfAbsent`가 맞다. 두 키의 상태가 함께 바뀌어야 하는 규칙은 한 키 연산 여러 번을 호출해도 원자적이지 않다. 그 규칙을 읽고 쓰는 모든 경로가 함께 따르는 동기화 경계를 정해야 한다.
+
+## 두 맵의 null 처리
+
+`Hashtable`과 `ConcurrentHashMap`은 모두 null 키와 null 값을 거절한다. 따라서 `get(key) == null`이면 **그 조회 시점**에 매핑이 없었다는 뜻이다. 이후 값이 여전히 없는지까지 보장하지 않으므로, 그 결과에 따라 등록하려면 조회와 대입을 위의 조건부 연산으로 묶는다.
 
 ## References
+
+- [OpenJDK 21 · Hashtable의 get과 computeIfAbsent 구현](https://github.com/openjdk/jdk/blob/jdk-21-ga/src/java.base/share/classes/java/util/Hashtable.java)
+- [JDK ConcurrentHashMap · computeIfAbsent의 원자성과 계산 함수의 제약](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ConcurrentHashMap.html#computeIfAbsent%28K,java.util.function.Function%29)
 - [Baeldung: Hashtable vs ConcurrentHashMap](https://www.baeldung.com/java-hashtable-vs-concurrenthashmap)
+- [JDK Hashtable](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Hashtable.html)

@@ -41,6 +41,7 @@
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
+  scrollbar-gutter: stable;
   background: var(--page-background);
   border-right: var(--edge) solid var(--surface-divider);
   padding: var(--space-5) var(--space-3) var(--space-8);
@@ -49,25 +50,22 @@
 .nav-group + .nav-group {
   margin-top: var(--space-6);
 }
-.note-library,
-.library-drawer .note-library {
-  display: grid;
-  grid-template-rows:
-    auto minmax(0, min(44%, var(--collection-height, 13.5rem))) minmax(0, 1fr)
-    auto;
-  gap: var(--space-4);
-}
-.note-library .sidebar__section {
+.note-library {
   display: flex;
   flex-direction: column;
-  min-height: 0;
+  gap: var(--space-4);
+}
+.note-library > * {
+  flex: none;
+}
+.note-library .sidebar__section {
   margin: 0;
 }
-.note-library :is(.sidebar__category-list, .tag-cloud) {
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  scrollbar-width: thin;
-  scrollbar-gutter: stable;
+.note-library > nav {
+  min-block-size: 50%;
+}
+.note-library .sidebar__tags {
+  padding-block-start: var(--space-4);
 }
 .archive-main {
   margin-left: var(--shell-sidebar-width);
@@ -397,9 +395,12 @@ body:has(.library-drawer[open]) {
 }
 .library-drawer[open]:has(.note-library) {
   display: grid;
-  grid-template-rows: auto auto minmax(15rem, 1fr);
-  --collection-height: 18rem;
+  grid-template-rows: auto auto minmax(0, 1fr);
   background: var(--page-background);
+}
+.library-drawer .note-library {
+  min-height: 0;
+  overflow-y: auto;
 }
 @media (max-width: 1023px) {
   .archive-hero__controls .archive-view-toggle {

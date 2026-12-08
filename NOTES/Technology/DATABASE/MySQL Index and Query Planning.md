@@ -1,7 +1,7 @@
 ---
 id: 36
 title: "MySQL Index and Query Planning"
-summary: "MySQL에서 인덱스 활용 조건, `GROUP BY` 정렬 비용, 부분 문자열 검색 전략을 실행 계획 관점에서 정리한 노트."
+summary: "비교값의 타입을 컬럼에 맞추고, `EXPLAIN`으로 인덱스 접근 경로와 추가 정렬 여부를 확인함"
 tags:
   - technology
   - database
@@ -9,191 +9,231 @@ tags:
   - indexing
   - query-optimization
 created: 2026-04-20
-updated: 2026-04-20
+updated: 2026-12-07
 ---
+
 # MySQL Index and Query Planning
 
-MySQL을 볼 때 중요한 건 "인덱스가 있다"보다 **어떤 비교 방식과 실행 계획에서 인덱스를 실제로 활용할 수 있는가**다.  
-실무에서는 같은 `WHERE`, `GROUP BY`, `LIKE` 조건이라도 비교 타입, 정렬 필요 여부, 검색 패턴에 따라 성능 차이가 크게 난다.
+인덱스를 만든 문자열 열에 `WHERE code = 10000001`을 쓰면, 실행 계획에 인덱스 이름이 나와도 처음부터 끝까지 훑을 수 있다. MySQL이 관계형 테이블에서 SQL로 필요한 행을 찾는 비용은 **조건식으로 읽을 범위를 좁힐 수 있는지**, 그리고 **찾은 뒤 그룹화나 정렬이 얼마나 더 필요한지**에 달려 있다.
 
-## 한눈에 보기
+## 1. 인덱스와 `MUL`의 의미
 
-| 항목 | 설명 |
-| --- | --- |
-| 한 줄 정의 | 관계형 데이터를 저장하고 SQL로 조회하는 범용 DBMS |
-| 실무 핵심 | 인덱스를 만들었는지보다 인덱스를 탈 수 있는 쿼리인지가 더 중요 |
-| 자주 보는 이슈 | 타입 변환으로 인한 인덱스 미사용, `GROUP BY` 정렬 비용, `%keyword%` 검색 |
-| 바로 확인할 것 | `EXPLAIN`, 조건식의 타입 일치, `ORDER BY` 필요 여부, 검색 패턴 |
+### PRI, UNI, MUL을 읽는 법
 
-## 목차
+`SHOW COLUMNS`의 `Key`는 열에 걸린 키의 성격을 보여 준다. 한 열에 여러 표시가 적용되면 `PRI`, `UNI`, `MUL` 순서로 하나만 표시한다.
 
-1. MySQL을 볼 때의 기본 관점
-2. 인덱스와 `MUL`의 의미
-3. 인덱스를 못 타는 대표 사례
-4. `GROUP BY`와 filesort
-5. 부분 문자열 검색과 trigram 관점
-6. 실무 체크리스트
-7. 정리
-8. References
+| 표시 | 의미 | 해석할 때 볼 조건 |
+| --- | --- | --- |
+| `PRI` | 기본 키 또는 복합 기본 키의 구성 열 | 기본 키가 없는 테이블에서는 `NULL`을 허용하지 않는 고유 인덱스가 `PRI`로 보일 수도 있다. |
+| `UNI` | 고유 인덱스의 선두 열. 보통 단일 열 키의 값이 고유함을 나타낸다. | `NULL`을 허용하면 여러 행의 값이 `NULL`일 수 있다. |
+| `MUL` | 같은 값이 여러 행에 나올 수 있는 인덱스의 선두 열 | 일반 인덱스나 외래 키를 지원하는 인덱스에서 흔히 본다. `UNIQUE(category_id, code)`도 두 값의 **조합**이 고유하므로 `category_id`는 `MUL`일 수 있다. |
 
-## 1. MySQL을 볼 때의 기본 관점
+빈칸도 주의해서 읽는다. 인덱스가 없는 열일 수 있고, 복합 비고유 인덱스의 두 번째 이후 열일 수도 있다. 인덱스 전체의 구성은 `SHOW INDEX`의 `Key_name`, `Seq_in_index`, `Column_name`, `Non_unique`를 함께 본다.
 
-MySQL에서 성능을 이야기할 때는 보통 아래 세 가지를 같이 본다.
+### category_id 조회와 인덱스 유지 비용
 
-| 관점 | 질문 |
-| --- | --- |
-| 접근 경로 | 원하는 행을 인덱스로 좁혀서 찾는가, 아니면 많이 읽는가 |
-| 정렬/집계 비용 | 결과를 만들기 위해 임시 테이블이나 filesort가 필요한가 |
-| 조건 표현 방식 | 비교 타입, 함수 사용, 검색 패턴 때문에 인덱스를 못 타고 있지 않은가 |
-
-즉, 인덱스 설계와 쿼리 작성은 따로 떨어진 문제가 아니다.  
-**스키마에 있는 인덱스가 쿼리의 비교 방식과 맞아야 실행 계획에서 이점이 나온다.**
-
-## 2. 인덱스와 `MUL`의 의미
-
-`SHOW COLUMNS`나 관리 도구에서 `MUL`이 보이면, 그 컬럼이 **중복을 허용하는 인덱스의 일부**라는 뜻으로 이해하면 된다.
-
-| 키 표시 | 의미 |
-| --- | --- |
-| `PRI` | 기본 키 |
-| `UNI` | 고유 인덱스 |
-| `MUL` | 중복 가능한 일반 인덱스 또는 다중 행이 연결될 수 있는 인덱스 |
-
-`MUL`은 "좋은 인덱스"라는 뜻이 아니라, **고유성을 강제하지 않는 인덱스 상태**를 보여 주는 표시다.  
-외래 키 컬럼이나 자주 필터링하는 일반 컬럼에서 흔히 본다.
-
-예를 들어 다음과 같은 인덱스는 `category_id`에 중복을 허용한다.
+아래 스키마에서 같은 분류를 가진 사용자는 여러 명일 수 있다. 조회에 쓰는 `category_idx`는 중복을 허용하고 `email_uq`는 이메일의 고유성을 검사한다.
 
 ```sql
-CREATE TABLE example_table (
-    id INT AUTO_INCREMENT,
-    name VARCHAR(100),
-    category_id INT,
+CREATE TABLE users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    category_id INT NOT NULL,
+    email VARCHAR(255),
     INDEX category_idx (category_id),
-    PRIMARY KEY (id)
-);
+    INDEX name_idx (name),
+    UNIQUE INDEX email_uq (email)
+) ENGINE=InnoDB;
+
+INSERT INTO users (name, category_id, email) VALUES
+    ('Foo', 7, 'foo@example.org'),
+    ('foo', 7, NULL),
+    ('Kim', 9, NULL);
+
+SHOW COLUMNS FROM users;
+SHOW INDEX FROM users;
+EXPLAIN SELECT id, name FROM users WHERE category_id = 7;
 ```
 
-이런 인덱스는 `WHERE category_id = ?` 같은 조회에는 유리하지만, 인덱스가 많아질수록 쓰기 비용은 늘어난다.
+이 스키마에서 `id`는 `PRI`, `email`은 `UNI`, `category_id`는 `MUL`이다. `category_idx` 덕분에 7이 있는 구간으로 접근할 수 있지만, 거의 모든 행이 분류 7이라면 다른 계획이 더 저렴할 수 있다. 삽입·삭제와 인덱스 열 변경 때는 인덱스 엔트리도 유지해야 하고 저장 공간도 든다. 어떤 필터를 얼마나 자주 실행하며 몇 행으로 줄일 수 있는지가 인덱스를 추가할 기준이다.
 
-## 3. 인덱스를 못 타는 대표 사례
+## 2. 인덱스를 못 타는 대표 사례
 
-### 3-1. 비교 타입이 컬럼 타입과 어긋나는 경우
+### 비교 타입이 컬럼 타입과 어긋나는 경우
 
-MySQL은 숫자와 문자열을 비교할 때 자동 타입 변환을 수행한다.  
-문제는 **상수 쪽이 아니라 컬럼 쪽이 변환되는 경우**다.
+우편번호 코드는 외형이 숫자여도 앞자리 0을 구분해야 할 수 있다. 다음 테이블의 `code`는 그 문자열을, `code_serial_num`은 별도로 부여한 정수 번호를 담는다.
 
 ```sql
-SELECT * FROM zipcode WHERE code_serial_num = '10000001';
-SELECT * FROM zipcode WHERE code = 10000001;
+CREATE TABLE zipcode (
+    id INT PRIMARY KEY,
+    code VARCHAR(16) NOT NULL,
+    code_serial_num INT NOT NULL,
+    INDEX idx_code (code),
+    INDEX idx_serial (code_serial_num)
+) ENGINE=InnoDB;
+
+INSERT INTO zipcode (id, code, code_serial_num) VALUES
+    (1, '10000001', 10000001),
+    (2, '010000001', 10000002);
+
+SELECT id, code FROM zipcode WHERE code = '10000001';
+SELECT id, code FROM zipcode WHERE code = 10000001;
+SELECT id, code FROM zipcode WHERE code_serial_num = '10000001';
 ```
 
-위 두 쿼리는 겉보기엔 비슷하지만 의미가 다르다.
+첫 쿼리는 정확한 문자열을 가진 ID 1만 찾는다. 둘째 쿼리에서는 두 문자열 모두 숫자 10000001이 되어 ID 1과 2가 함께 일치한다. 서로 다른 문자열이 같은 숫자로 해석될 수 있으므로, `idx_code`에서 문자열 한 값만 찾아서는 이 비교를 끝낼 수 없다. 셋째처럼 정수 열에 숫자로 해석 가능한 문자열 상수를 비교하면 정수 키로 찾을 수 있다. 이 예에서는 `code_serial_num`이 10000001인 ID 1이다. 애플리케이션의 `WHERE code = ?`에는 문자열을, `WHERE code_serial_num = ?`에는 정수를 바인딩하면 의도한 비교 의미도 드러난다.
 
-| 쿼리 형태 | 가능성이 큰 동작 |
-| --- | --- |
-| 숫자 컬럼 = 문자열 상수 | 상수를 숫자로 바꿔 비교하므로 인덱스 활용 가능성이 높음 |
-| 문자열 컬럼 = 숫자 상수 | 컬럼 값을 숫자로 바꿔 비교하게 되어 인덱스를 못 탈 수 있음 |
-
-실무적으로는 다음처럼 기억하면 편하다.
-
-- 비교 상수 타입을 컬럼 타입에 맞춘다.
-- 문자열 컬럼에 숫자 리터럴을 바로 비교하지 않는다.
-- 실행 계획은 감으로 보지 말고 `EXPLAIN`으로 확인한다.
-
-### 3-2. 인덱스 컬럼에 함수를 적용하는 경우
-
-인덱스는 보통 정렬된 값 범위를 기준으로 빠르게 좁혀 간다.  
-그런데 `WHERE LOWER(name) = 'foo'`처럼 컬럼 값을 가공해 버리면, 원래 정렬 상태를 그대로 활용하기 어려워진다.
-
-핵심은 다음 한 줄이다.
-
-> 인덱스를 만들었더라도, 조건식이 컬럼 값을 변형하는 방식이면 MySQL이 전체를 더 많이 읽게 될 수 있다.
-
-## 4. `GROUP BY`와 filesort
-
-MySQL에서는 `GROUP BY`가 단순 그룹화로 끝나지 않고, 정렬 비용까지 같이 붙는 경우가 있다.  
-실행 계획의 `Extra`에서 `Using temporary; Using filesort`가 보이면 임시 테이블과 정렬 작업이 같이 발생한 것이다.
+### EXPLAIN으로 키 조회와 전체 인덱스 스캔 구분하기
 
 ```sql
-EXPLAIN SELECT * FROM user GROUP BY name;
-EXPLAIN SELECT * FROM user GROUP BY name ORDER BY NULL;
+EXPLAIN SELECT id, code FROM zipcode WHERE code = '10000001';
+EXPLAIN SELECT id, code FROM zipcode WHERE code = 10000001;
 ```
 
-참고한 사례에서는 `ORDER BY NULL`을 추가했을 때 `filesort`가 빠지고 `Using temporary`만 남았다.  
-즉, **업무적으로 정렬이 필요 없는 GROUP BY라면 정렬 비용을 줄일 여지가 있다**는 뜻이다.
+다음은 같은 스키마에 데이터가 더 많이 쌓였을 때 가능한 **실행 계획을 읽는 예시**다. `rows`는 옵티마이저의 추정치로, 위 두 행을 넣고 측정한 값과는 다르다. InnoDB의 보조 인덱스에는 기본 키가 함께 있으므로 `idx_code` 안에서 `id`와 `code`를 모두 얻을 수 있다.
 
-| 상황 | 의미 |
-| --- | --- |
-| `GROUP BY`만 사용 | MySQL이 정렬까지 수행할 수 있음 |
-| `GROUP BY ... ORDER BY NULL` | 정렬이 불필요함을 명시해 filesort를 피할 수 있는 경우가 있음 |
+| 비교할 값 | type | key | rows(추정) | 엔진이 하려는 일 |
+| --- | --- | --- | ---: | --- |
+| 문자열 `'10000001'` | `ref` | `idx_code` | 2 | 해당 키 범위를 찾아 같은 값을 가진 엔트리만 읽음 |
+| 숫자 `10000001` | `index` | `idx_code` | 10000 | 필요한 열을 포함한 인덱스를 처음부터 훑으며 값을 변환해 검사 |
 
-다만 이건 "항상 붙여야 하는 문법"이 아니라, **결과를 정렬된 상태로 받아야 하는지 먼저 판단한 뒤** 적용해야 한다.
-
-## 5. 부분 문자열 검색과 trigram 관점
-
-### 5-1. 접두 검색과 부분 검색은 다르다
-
-일반 B-Tree 인덱스는 앞에서부터 비교해 범위를 좁혀 가는 데 강하다.  
-그래서 아래 둘은 체감 차이가 크다.
+`key`는 **어느 인덱스를 읽는지**, `type`은 **어떻게 접근하는지** 알려 준다. 위 두 행은 인덱스 이름이 같아도 읽을 범위가 다르다. 다음처럼 조건은 그대로 두고 조회 열만 늘리면 `idx_code`에 없는 `code_serial_num`도 가져와야 한다.
 
 ```sql
-WHERE fqdn LIKE 'rs.drown%'
-WHERE fqdn LIKE '%drown%'
+EXPLAIN SELECT * FROM zipcode WHERE code = '10000001';
+EXPLAIN SELECT * FROM zipcode WHERE code = 10000001;
 ```
 
-접두 검색은 인덱스 정렬 순서를 활용하기 쉽지만, `%drown%`처럼 앞이 비어 있는 검색은 **어디에서 일치할지 모르기 때문에** 훨씬 많은 행이나 인덱스 엔트리를 읽게 된다.
+데이터 분포·통계·필요한 열에 따라 옵티마이저는 `ALL`(테이블 스캔)을 선택할 수도 있다. 우편번호 예시의 출처에서도 `SELECT *`로 문자열 열을 숫자와 비교한 쿼리에 테이블 스캔이 관찰됐다. MySQL 8.0.18 이상에서 직접 실행해도 되는 읽기 쿼리는 `EXPLAIN ANALYZE`로 연산별 실제 행 수와 시간도 확인할 수 있다.
 
-### 5-2. substring 검색이 정말 중요하면 별도 전략이 필요하다
+### 인덱스 컬럼에 함수를 적용하는 경우
 
-참고한 trigram 사례는 문자열을 3글자 조각으로 나눠 별도 인덱스 테이블로 관리하는 접근을 보여 준다.
-
-예를 들어 `"drown"`은 다음 trigram으로 나눌 수 있다.
-
-```text
-dro, row, own
+```sql
+EXPLAIN SELECT id FROM users WHERE name = 'foo';
+EXPLAIN SELECT id FROM users WHERE LOWER(name) = 'foo';
 ```
 
-이 값을 별도 테이블에 저장해 두면, `%drown%`를 바로 전체 스캔하는 대신:
+`name_idx`가 정렬한 것은 원래 `name` 값이다. 둘째 쿼리는 각 값을 소문자로 바꾼 결과를 찾으므로 원본 인덱스에서 바로 해당 값의 범위를 찾기 어렵다. 먼저 열의 문자 비교 규칙(collation)과 요구사항을 맞춰 본다. 열의 동등 비교가 이미 원하는 대소문자 무시 규칙을 제공한다면 첫 조건을 쓸 수 있다. 열이 대소문자를 구분하는데 `Foo`와 `foo`를 모두 찾으려는 경우라면, `LOWER`를 빼면 `Foo`가 결과에서 빠진다.
 
-1. `dro`, `row`, `own`을 모두 가진 후보 ID를 먼저 찾고
-2. 그 결과를 원본 테이블과 조인하고
-3. 마지막에 실제 `LIKE '%drown%'`로 검증
+가공한 값 자체를 반복해서 찾는 경우에는 MySQL 8.0.13 이상에서 일치하는 표현식에 함수 인덱스를 만들 수 있다. 아래 인덱스를 선택한 환경에서는 두 번째 `EXPLAIN`을 다시 실행해 선택된 키와 추정 행 수를 비교한다.
 
-하는 식으로 범위를 크게 줄일 수 있다.
+```sql
+CREATE INDEX name_lower_idx ON users ((LOWER(name)));
+```
 
-이 전략은 다음 상황에서 특히 의미가 있다.
+## 3. `GROUP BY`와 filesort
 
-| 상황 | 추천 관점 |
-| --- | --- |
-| 접두 검색 위주 | 기본 인덱스 + `LIKE 'prefix%'` |
-| 문서형 자연어 검색 | Full-text 또는 검색 엔진 검토 |
-| 도메인, 식별자, 코드 조각 검색 | n-gram/trigram 같은 별도 색인 전략 검토 |
+### 그룹화만 필요한 경우와 결과 순서가 필요한 경우
 
-## 6. 실무 체크리스트
+이름별 사용자 수를 계산하는 일과 이를 이름순으로 반환하는 일은 별도 요구사항이다. 아래처럼 그룹 키와 집계값만 선택하면 `ONLY_FULL_GROUP_BY`에서도 어느 값을 돌려주는지가 명확하다.
 
-- `EXPLAIN`에서 실제 접근 경로와 `rows`, `Extra`를 먼저 본다.
-- 컬럼 타입과 비교 상수 타입을 맞춘다.
-- 인덱스 컬럼에 함수나 변환을 걸지 않는 쪽으로 먼저 쿼리를 정리한다.
-- `GROUP BY`는 그룹화만 필요한지, 정렬까지 필요한지 분리해서 본다.
-- `%keyword%` 검색이 핵심 기능이면 일반 인덱스만으로 해결하려 하지 않는다.
-- 일반 인덱스는 읽기를 빠르게 하지만, 쓰기 비용과 저장 비용을 늘린다는 점을 같이 본다.
+```sql
+SELECT name, COUNT(*) AS users_per_name
+FROM users
+GROUP BY name;
 
-## 7. 정리
+SELECT name, COUNT(*) AS users_per_name
+FROM users
+GROUP BY name
+ORDER BY name;
+```
 
-MySQL 성능의 출발점은 "인덱스가 있다"가 아니라 **현재 쿼리가 그 인덱스를 탈 수 있게 작성되었는가**다.
+순서가 필요할 때는 `ORDER BY`를 명시한다. `EXPLAIN`의 `Extra`에서 `Using temporary`는 중간 결과를 담을 임시 테이블을, `Using filesort`는 별도 정렬 단계를 뜻한다. 두 표시가 함께 나올 수도 있다. `filesort`는 정렬할 값이 메모리에 들어가면 디스크 파일 없이도 수행될 수 있다.
 
-특히 아래 세 가지는 반복해서 마주친다.
+### 예전 ORDER BY NULL의 효과와 MySQL 8.0
 
-1. 타입 변환 때문에 인덱스를 못 타는 조건
-2. `GROUP BY`에서 불필요하게 발생하는 정렬 비용
-3. `%keyword%` 형태의 부분 문자열 검색을 일반 인덱스로 해결하려는 시도
+MySQL 5.7 이하에서는 일부 조건에서 `GROUP BY`가 그룹 키를 암묵적으로 정렬했다. **2010년에 공개된 사례**에서 `name` 인덱스가 없는 `user` 테이블의 `SELECT * FROM user GROUP BY name` 계획에는 `Using temporary; Using filesort`가 나왔다. `ORDER BY NULL`을 덧붙인 뒤에는 `Using temporary`만 남았다. 글에 정확한 서버 버전은 적혀 있지 않다.
 
-그래서 MySQL 노트는 기능 목록보다도, **실행 계획을 어떻게 읽고 어떤 조건이 비용을 키우는지**를 중심으로 보는 편이 실무적으로 더 도움이 된다.
+아래 두 문장은 이 차이를 비교하기 위한 집계 예제다. 원 사례의 `SELECT *`로 비집계 열까지 선택하면 그룹 키에 종속되지 않은 열 때문에 `ONLY_FULL_GROUP_BY`에서 거부될 수 있다.
+
+```sql
+EXPLAIN SELECT name, COUNT(*) FROM users GROUP BY name;
+EXPLAIN SELECT name, COUNT(*) FROM users GROUP BY name ORDER BY NULL;
+```
+
+MySQL 8.0 계열에서는 암묵적 결과 정렬을 끄려고 `ORDER BY NULL`을 붙일 필요가 없다. 그룹을 만드는 데 임시 테이블이나 별도 정렬을 쓰는지는 여전히 실제 계획에서 확인한다. 순서가 요구사항이라면 그 절을 유지한 상태에서 인덱스 순서를 이용할 수 있는지 본다.
+
+## 4. 부분 문자열 검색과 trigram 색인
+
+### 접두 검색과 부분 검색은 다르다
+
+`name LIKE 'blue%'`는 시작 문자열이 정해져 B-tree의 정렬 순서로 범위를 좁힐 수 있다. `name LIKE '%blue%'`는 어디서 일치할지 몰라 이 패턴만으로 시작 범위를 정하기 어렵다. 도메인 이름에서도 같은 차이를 볼 수 있다.
+
+```sql
+CREATE TABLE domains (
+    id INT PRIMARY KEY,
+    fqdn VARCHAR(253) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    INDEX fqdn_idx (fqdn)
+) ENGINE=InnoDB;
+
+INSERT INTO domains (id, fqdn) VALUES
+    (1, 'rs.drown.example'),
+    (2, 'dro.row.own.example');
+
+EXPLAIN SELECT fqdn FROM domains WHERE fqdn LIKE 'rs.drown%';
+EXPLAIN SELECT fqdn FROM domains WHERE fqdn LIKE '%drown%';
+```
+
+Dan Drown의 2021년 사례에서는 두 계획 모두 같은 도메인 인덱스 이름이 나왔다. 접두 조건은 `type=range`에 추정 1행, 중간 조건은 `type=index`에 추정 2,000,866행이었다. 이는 해당 데이터에서의 계획이다. 위의 작은 테이블에서는 옵티마이저의 선택이 달라질 수 있다.
+
+### trigram으로 후보를 찾고 원문으로 검증하기
+
+중간 문자열 검색이 빈번하면 원본을 세 글자씩 한 칸 옮겨 자른 **trigram**을 별도 테이블에 색인할 수 있다. `drown`에서 나오는 검색 조각은 `dro`, `row`, `own`이다. 아래 예제는 앞의 두 도메인에서 이 검색어와 관련된 여섯 색인 행만 채운다.
+
+```sql
+CREATE TABLE domain_trigram (
+    gram CHAR(3) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    domain_id INT NOT NULL,
+    PRIMARY KEY (gram, domain_id)
+) ENGINE=InnoDB;
+
+INSERT INTO domain_trigram (gram, domain_id) VALUES
+    ('dro', 1), ('row', 1), ('own', 1),
+    ('dro', 2), ('row', 2), ('own', 2);
+
+SELECT d.id, d.fqdn
+FROM domains AS d
+JOIN (
+    SELECT domain_id
+    FROM domain_trigram
+    WHERE gram IN ('dro', 'row', 'own')
+    GROUP BY domain_id
+    HAVING COUNT(*) = 3
+) AS candidate ON candidate.domain_id = d.id
+WHERE d.fqdn LIKE '%drown%';
+```
+
+1. 안쪽 쿼리는 세 조각을 **모두** 가진 후보 ID 1과 2를 고른다. 기본 키가 `(gram, domain_id)`라서 같은 조각이 같은 ID에서 두 번 세어지지 않는다. 다른 검색어로 바꿀 때는 중복을 뺀 서로 다른 조각의 개수에 `HAVING` 조건을 맞춘다.
+2. 후보 ID를 원본 도메인에 조인한다. `dro.row.own.example`에도 세 조각이 모두 있지만 점으로 떨어져 있다. 조각의 존재만으로는 원래 순서와 연속성을 확정할 수 없다.
+3. 마지막 `LIKE '%drown%'`이 원문을 검사하므로 ID 1의 `rs.drown.example`만 남는다. 후보가 충분히 적을 때 검사해야 할 원본 행이 줄어든다.
+
+사용자가 입력한 `%`와 `_` 자체를 찾는 검색이라면 마지막 검사에서도 두 문자를 문자 그대로 비교해야 한다. 예를 들어 `LIKE ? ESCAPE '!'`에는 입력의 `!`, `%`, `_`를 각각 `!!`, `!%`, `!_`로 바꾼 뒤 양끝에 `%`를 붙인 패턴을 바인딩한다. 검색어 `a_b`라면 `%a!_b%`가 `a_b`를 찾고 `axb`는 제외한다.
+
+임의 검색어를 받는 서비스는 각 문자열의 **모든** 서로 다른 3글자 조각을 같은 문자 비교 규칙으로 색인하고, 원본을 수정·삭제할 때도 반영한다. 색인이 누락되면 마지막 검증 단계로 보내야 할 후보 자체를 놓친다. 세 글자보다 짧은 검색어에는 trigram이 없으므로 짧은 입력을 허용한다면 직접 검사 등 별도 경로가 필요하다.
+
+### 검색 방식은 어떤 질문에 맞는가?
+
+| 찾는 대상 | 먼저 검토할 방식 | 확인할 비용이나 경계 |
+| --- | --- | --- |
+| 이름이나 코드의 접두사 | 기본 B-tree 인덱스와 `LIKE 'prefix%'` | 선행 와일드카드가 생기면 같은 범위 조회를 기대하기 어렵다. |
+| 단어를 기준으로 찾는 자연어 문서 | 전문 검색(FULLTEXT) 또는 검색 엔진 | 토큰 단위 검색이 원하는 언어와 단어 경계에 맞는지 확인한다. |
+| 도메인·식별자·코드 조각의 임의 부분 문자열 | 자주 쓰이는 기능이면 n-gram/trigram 보조 색인 | 후보 수와 원문 검사량을 측정하고, 색인 행 추가와 갱신·저장 비용을 함께 본다. |
+
+## 5. 실행 계획으로 병목을 좁히는 순서
+
+1. 대표 입력과 기대 결과를 정하고 `EXPLAIN`에서 `type`, `key`, 추정 `rows`, `Extra`를 함께 본다. 키를 찾아 소수 엔트리를 읽는지, 전체 인덱스나 테이블을 스캔하는지 구분한다.
+2. 조건에 쓰인 열의 타입과 실제 바인딩 타입을 대조한다. 우편번호처럼 앞자리 0이 의미 있는 값은 **결과 집합**도 함께 비교한다.
+3. 열에 함수나 변환을 적용했는지 본다. 원래 값으로 동등한 의미를 표현할 수 있는지, 가공값에 별도 인덱스가 필요한지 확인한다.
+4. 집계 결과에 정렬이 필요한지 결정한다. 필요한 `ORDER BY`는 유지하고, 임시 테이블과 정렬 비용은 각 계획에서 따로 읽는다.
+5. 접두·단어·임의 부분 검색 중 실제 요구사항에 맞는 방식을 정한다. trigram이면 후보 수와 원문 검증 후 결과 수를 구분한다.
+6. 한 조건을 바꾼 뒤 같은 데이터와 입력으로 결과와 계획을 다시 비교한다. 실행해도 되는 쿼리라면 `EXPLAIN ANALYZE`로 추정과 실제 행 수·시간을 대조하고, 읽기에서 줄인 비용이 쓰기와 저장 공간에 추가되는 비용을 정당화하는지 본다.
 
 ## References
 
-- https://www.basedash.com/blog/mul-key-in-mysql-a-guide
-- https://idea-sketch.tistory.com/51
-- https://intomysql.blogspot.com/2010/12/group-by-filesort.html
-- https://blog.dan.drown.org/database-substring-indexes/
+- [MySQL · SHOW COLUMNS의 PRI, UNI, MUL 판정](https://dev.mysql.com/doc/refman/8.0/en/show-columns.html)
+- [MySQL · EXPLAIN 출력과 접근 방식](https://dev.mysql.com/doc/refman/8.0/en/explain-output.html) · [EXPLAIN ANALYZE의 실행 통계](https://dev.mysql.com/doc/refman/8.0/en/explain.html)
+- [MySQL · 비교식의 타입 변환](https://dev.mysql.com/doc/refman/8.0/en/type-conversion.html) · [우편번호의 문자열·정수 비교 사례](https://idea-sketch.tistory.com/51)
+- [MySQL · 표현식에 대한 함수 인덱스](https://dev.mysql.com/doc/refman/8.4/en/create-index.html)
+- [MySQL · GROUP BY와 비집계 열](https://dev.mysql.com/doc/refman/8.0/en/group-by-handling.html) · [ORDER BY 최적화와 filesort](https://dev.mysql.com/doc/refman/8.0/en/order-by-optimization.html)
+- [2010년 GROUP BY의 filesort 관찰 사례](https://intomysql.blogspot.com/2010/12/group-by-filesort.html) · [MySQL 8.0.1의 암묵적 그룹 정렬 변경](https://dev.mysql.com/doc/relnotes/mysql/8.0/en/news-8-0-1.html)
+- [MySQL · 접두 조건과 인덱스 범위](https://dev.mysql.com/doc/refman/8.4/en/range-optimization.html) · [Dan Drown · 도메인 부분 문자열 색인](https://blog.dan.drown.org/database-substring-indexes/)

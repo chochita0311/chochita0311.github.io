@@ -1,7 +1,7 @@
 ---
 id: 69
-title: "JPA Properties"
-summary: "Spring Boot에서 JPA와 Hibernate 관련 properties를 어떻게 보고, SQL 로그를 어떤 조합으로 켤지 정리한 노트."
+title: "Hibernate SQL Logging in Spring Boot"
+summary: "SQL은 `org.hibernate.SQL`의 DEBUG로 수집하고, 바인딩 값은 필요할 때만 버전에 맞는 로거의 TRACE로 확인함"
 tags:
   - technology
   - spring
@@ -10,109 +10,71 @@ tags:
   - hibernate
   - logging
 created: 2026-04-20
-updated: 2026-04-20
+updated: 2026-12-07
 ---
-# JPA properties
 
-Spring Boot에서 JPA properties는 단순 옵션 모음이 아니라, **Hibernate 동작과 SQL 로그 가시성을 어떻게 조절할지**를 정하는 설정 집합이다.  
-실무에서는 특히 SQL 로그를 어느 수준까지 볼지에 대한 조합을 자주 다룬다.
+# Hibernate SQL Logging in Spring Boot
 
-## 한눈에 보기
+SQL 로그에 `where status = ?`가 보인다. 어떤 상태를 비교했는지는 왜 빠져 있을까? Hibernate는 준비된 SQL 문장과 JDBC에 바인딩한 값을 서로 다른 로거로 내보낸다. SQL만 DEBUG로 켜면 `?`가 남는 것이 정상이다.
 
-| 항목 | 설명 |
+## 1. JPA 설정과 로그 설정이 맡는 일
+
+Boot의 `spring.jpa.*`는 JPA 관련 설정이며, `spring.jpa.properties.hibernate.*`로는 제공자인 Hibernate에 속성을 전달한다. `logging.level.*`는 로그 시스템이 어떤 범주의 메시지를 어느 레벨에서 기록할지 정한다. 개발 중 SQL을 읽거나 느린 쿼리를 조사할 때는 실행 문장 자체가 필요한지, 파라미터까지 필요한지부터 나눈다.
+
+## 2. 문장과 값에 맞는 로거 고르기
+
+```properties
+# Hibernate 5.x, 6.x, 7.x의 SQL 문장
+logging.level.org.hibernate.SQL=DEBUG
+```
+
+### Hibernate 5와 6·7의 바인딩 TRACE
+
+바인딩한 값까지 필요하면 실제 Hibernate 버전에 맞는 **한 줄**을 추가한다.
+
+| Hibernate 버전 | Spring Boot 설정 |
 | --- | --- |
-| 대표 prefix | `spring.jpa.*`, `spring.jpa.properties.hibernate.*` |
-| 자주 보는 설정 | `show_sql`, `format_sql`, `use_sql_comments` |
-| 로그 레벨 연계 | `logging.level.org.hibernate.SQL`, 바인딩 파라미터 trace |
-| 주의점 | `show_sql`과 logger 출력은 성격이 다름 |
+| 5.x | `logging.level.org.hibernate.type.descriptor.sql.BasicBinder=TRACE` |
+| 6.x 및 7.x | `logging.level.org.hibernate.orm.jdbc.bind=TRACE` |
 
-## 1. 왜 정리해 둘 필요가 있나
+예를 들어 같은 조회에 `"ACTIVE"`와 `"INACTIVE"`를 차례로 넘기면 SQL 로그에는 동일한 `?`가 남는다. 바인딩 TRACE를 켠 실행에서는 파라미터 위치·타입·값을 별도 레코드로 볼 수 있다. SQL 문자열의 `?`가 실제 값으로 치환되는 방식은 아니다. 5.x 설정만 유지한 채 6.x로 옮겼다면 SQL은 계속 보이면서 바인딩만 사라질 수 있다. 버전과 해당 로거 레벨을 먼저 확인한다.
 
-JPA/Hibernate는 설정이 많지만, 실무에서 자주 손대는 건 크게 두 종류다.
+## 3. 출력 경로와 가독성 설정
 
-- 런타임 동작에 영향을 주는 ORM 설정
-- SQL을 얼마나 잘 보이게 할지에 대한 로그 설정
+표준 출력, 줄바꿈, SQL 주석은 각각 별도의 설정이다. 한 항목이 다른 항목까지 자동으로 활성화하지는 않는다.
 
-초기 개발이나 성능 분석, 장애 대응에서는 두 번째가 특히 중요하다.
-
-## 2. 가장 자주 보는 SQL 관련 옵션
-
-### 2-1. `show_sql`
+### `show_sql`로 표준 출력에 쓰기
 
 ```properties
 spring.jpa.properties.hibernate.show_sql=true
 ```
 
-이 설정은 Hibernate가 실행 SQL을 출력하게 한다.  
-참고 자료 기준으로 `show_sql`은 콘솔에 직접 보이는 방식이고, logger 설정과는 출력 경로 성격이 다를 수 있다.
+이 설정은 SQL을 표준 출력에 직접 쓴다. SQL 로거까지 켜면 한 실행이 두 경로로 출력될 수 있다. 거의 같은 SQL 두 줄이 보일 때는 실제 호출이 두 번 있었는지와 두 출력 경로가 모두 켜졌는지를 구분한다.
 
-### 2-2. `format_sql`
+### `format_sql`로 쿼리 구조 읽기
 
 ```properties
 spring.jpa.properties.hibernate.format_sql=true
 ```
 
-SQL을 여러 줄로 보기 좋게 포맷팅해 준다.  
-복잡한 쿼리를 읽을 때 훨씬 편하다.
+이 설정은 출력 SQL을 여러 줄로 정렬한다. 조인이나 서브쿼리가 긴 문장의 구조를 볼 때 유용하다. 바인딩 값 추적은 켜지지 않으므로 `where status = ?`의 값은 여전히 문장에서 보이지 않는다.
 
-### 2-3. `use_sql_comments`
+### `use_sql_comments`로 생성 경로 찾기
 
 ```properties
 spring.jpa.properties.hibernate.use_sql_comments=true
 ```
 
-Hibernate가 SQL에 코멘트를 붙여서 어느 엔티티/동작에서 나온 쿼리인지 파악하는 데 도움이 된다.
+Hibernate가 생성 SQL에 쿼리·작업의 출처를 추적하는 데 도움이 되는 주석을 붙인다. 여러 조회에서 비슷한 SQL이 발생할 때 어떤 쿼리에 해당하는지 연결할 단서가 된다.
 
-## 3. logger 설정과 같이 보기
+## 4. 로컬 진단과 운영 수집의 범위
 
-실무에서는 단순 `show_sql`보다 logger 기반으로 맞추는 쪽이 더 유연한 경우가 많다.
-
-```properties
-logging.level.org.hibernate.SQL=debug
-logging.level.org.hibernate.type.descriptor.sql=trace
-```
-
-이 조합은:
-
-- 실행 SQL 자체를 보고
-- 바인딩 파라미터까지 더 자세히 확인
-
-하는 데 유용하다.
-
-다만 환경에 따라 클래스 경로나 세부 logger 이름은 Hibernate 버전에 맞게 확인해야 한다.
-
-## 4. 추천 관점
-
-| 목적 | 추천 조합 |
-| --- | --- |
-| 로컬에서 SQL만 빠르게 보기 | `show_sql`, `format_sql` |
-| 실제 logger 체계로 관리 | `logging.level.org.hibernate.SQL=debug` |
-| 바인딩 값까지 추적 | SQL debug + 타입/바인딩 trace |
-| 운영 환경 | 필요한 범위만 제한적으로 사용 |
-
-즉, 개발 편의와 운영 안정성을 분리해서 생각해야 한다.
-
-## 5. 주의할 점
-
-- SQL 로그를 많이 켜면 로그량이 급증한다.
-- 운영 환경에서 trace 수준은 부담이 크다.
-- `show_sql`은 빠르게 보기 좋지만, logger 기반 수집과는 별개로 생각해야 한다.
-- 포맷팅과 코멘트는 가독성에는 좋지만 로그량도 늘린다.
-
-## 6. 정리
-
-JPA properties는 전부 외우는 것보다, **지금 내가 원하는 게 ORM 동작 제어인지 SQL 관찰성인지**를 먼저 구분하는 게 중요하다.
-
-특히 SQL을 볼 때는:
-
-1. `show_sql`
-2. `format_sql`
-3. `use_sql_comments`
-4. Hibernate logger level
-
-이 네 가지를 조합해 상황에 맞게 쓰는 것이 실무적으로 가장 자주 필요하다.
+로컬에서 문장만 잠깐 볼 때는 `show_sql`로 충분하다. 레벨·출력 대상·수집 범위를 제어할 때는 `show_sql`을 끄고 SQL 로거를 쓴다. 여러 줄 서식과 주석도 출력량을 늘린다. 바인딩 TRACE에는 실제 요청 값이 기록되므로 필요한 환경과 시간에 한정한다. SQL 모양만 필요한 분석에서는 바인딩이 필요 없다.
 
 ## References
 
-- https://zzang9ha.tistory.com/399
-- https://lannstark.tistory.com/14
+- [Hibernate의 SQL 로깅 옵션](https://docs.hibernate.org/orm/7.1/introduction/html_single/)
+- [Hibernate 7.1의 JDBC 바인딩 로거](https://docs.hibernate.org/orm/7.1/logging/logging.html)
+- [Hibernate 6.5의 로거 목록](https://docs.hibernate.org/orm/6.5/logging/logging.html)
+- [Hibernate 5.6 BasicBinder의 TRACE 구현](https://github.com/hibernate/hibernate-orm/blob/5.6.15/hibernate-core/src/main/java/org/hibernate/type/descriptor/sql/BasicBinder.java)
+- [Boot에서 Hibernate 로그 설정하기](https://zzang9ha.tistory.com/399) · [SQL 출력 옵션 예제](https://lannstark.tistory.com/14)
