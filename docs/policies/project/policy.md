@@ -10,6 +10,7 @@
   - static note browsing and reading
   - lightweight search and filtering
   - a home page for recent writing and access to both libraries
+  - an author profile for professional experience, engineering practice and education
   - browsing and trying design specimens, inspecting their code and saving selections locally
   - maintenance workflows that keep the archive usable over time
 - Out of scope unless explicitly planned:

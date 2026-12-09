@@ -9,11 +9,12 @@
 ## Runtime Entry Shells
 
 - The site is a static web app built with HTML, CSS, and JavaScript.
-- `index.html` is the responsive site home linking to Notes, Design and recent writing.
+- `index.html` is the responsive site home with Notes and Design entrances and recent writing. Its shared navigation links to About.
+- `about/index.html` owns the English author profile and its page metadata at `/about/`. It shares the site's appearance, primary navigation, Library drawer and Notes search.
 - `archive/index.html` is the canonical archive browse shell.
 - [Notes template](../../../scripts/templates/notes.html) supplies the shell for the generated Notes entrance, category, collection and article pages. The entrance at `archive/note/index.html` links to each category in its initial HTML. Each category, collection and article has its own HTML, canonical URL and Open Graph URL. The Notes and Archive entrances share the same reader controls. The [note data contract](../archive/note/note-data-contract.md#runtime-use) describes how the reader handles incoming URLs.
 - `archive/design/index.html` owns the `Design` collection archive surface at `/archive/design/`.
-- The four entry pages share a 25-pixel cheetah mark. The served SVG keeps the original 256-pixel photograph, circular crop and geometry, with a quality-88 JPEG inside. The original SVG contains the PNG master. [Served mark](../../../assets/cheetah-mark.svg) · [Image master](../../../assets/favicon.svg)
+- The entry pages share a 25-pixel cheetah mark. The served SVG keeps the original 256-pixel photograph, circular crop and geometry, with a quality-88 JPEG inside. The original SVG contains the PNG master. [Served mark](../../../assets/cheetah-mark.svg) · [Image master](../../../assets/favicon.svg)
 - `.nojekyll` keeps GitHub Pages from transforming note Markdown into `.html`, which preserves runtime fetches to `NOTES/**/*.md`.
 - The published shell no longer depends on Tailwind runtime output.
 
@@ -22,7 +23,7 @@
 - `scripts/generate-archives-index.mjs` builds the browse and search indexes and invokes `scripts/generate-note-pages.mjs` to render each Markdown article using the Notes shell and reader renderer. LinkeDOM is used at build time.
 - `assets/generated/archives-index.json` is the generated runtime archive index derived from `NOTES/`.
 - `assets/generated/archives-search-index.json` is the generated reverse search index derived from Markdown title, tags, and body content.
-- `sitemap.xml` is the generated crawl-discovery file for the root landing plus canonical archive browse and note-detail URLs.
+- `sitemap.xml` is the generated crawl-discovery file. [URL and modification date rules](../archive/note/note-maintenance-workflow.md#generated-outputs)
 - `robots.txt` is the crawl-entry file that keeps the published sitemap location discoverable to search crawlers.
 - Future browse, search, tag, and bookmark flows should consume generated note data rather than hand-maintained UI-only data.
 
@@ -33,7 +34,7 @@
 - Shell:
   - `assets/js/shell/bootstrap.js` chooses the active appearance before paint, synchronizes explicit choices across tabs.
   - `assets/js/shell/sidebar.js` renders the Notes rail from the generated index, opens the current category, and coordinates category previews with the disclosure buttons. Visiting a new scope or successfully opening a different note reveals its category. Exploring another branch preserves the current selection.
-  - `assets/js/shell/topbar.js` builds the header’s Notes menu from the generated note index. It also fills the Notes collection links in the Home and Design drawers.
+  - `assets/js/shell/topbar.js` builds the header’s Notes menu from the generated note index. It also fills the Notes collection links in the Home, About and Design drawers.
   - `assets/js/shell/library.js` places the current section’s directory in the mobile Library dialog and manages the compact search control.
   - `assets/js/shell/handoff.js` routes Notes links through the mounted archive, resets the Design index when reselected and leaves cross-document navigation to the browser.
 - Landing:
@@ -55,7 +56,7 @@
 
 ## CSS Ownership
 
-- `assets/css/app.css` is the shell entry stylesheet imported by active entry shells; it owns the shared stylesheet import order. The root home also loads `assets/css/home.css`.
+- `assets/css/app.css` is the shell entry stylesheet imported by active entry shells; it owns the shared stylesheet import order. Home also loads `assets/css/home.css` and About loads `assets/css/about.css`.
 - `assets/css/tokens.css` owns raw scales and reusable primitive values such as spacing, color bases, radius, typography scale, and shell dimensions.
 - `assets/css/base.css` owns browser-base element styling and shared base utility classes such as icon class primitives.
 - `assets/css/semantic.css` owns semantic variable mapping only, such as page-role colors and surfaces derived from tokens.
@@ -92,6 +93,7 @@
 
 - Entry shells:
   - `index.html`
+  - `about/index.html`
   - `archive/`
   - `archive/note/`
   - `archive/design/`
@@ -149,7 +151,7 @@
 ## Maintenance Flow
 
 - Add or update notes under `NOTES/`.
-- The browse and search indexes derive from the notes. The reader builds its outline from the opened Markdown file. The sitemap consumes the browse index for its URLs and last-modified dates. After a note or its URL pattern changes, follow the [note maintenance workflow](../archive/note/note-maintenance-workflow.md#core-workflow) to rebuild and verify the static pages, indexes and sitemap together.
+- The browse and search indexes derive from the notes. The reader builds its outline from the opened Markdown file. The sitemap generator adds the static entrances and uses the browse index for Notes categories, collections, articles and article revision dates. After a note or its URL pattern changes, follow the [note maintenance workflow](../archive/note/note-maintenance-workflow.md#core-workflow) to rebuild and verify the static pages, indexes and sitemap together.
 - Update `robots.txt` if the sitemap filename or published domain changes.
 - Keep the visible category and collection structure aligned with the archive tree.
 - Verify the app against a local HTTP server before publishing.

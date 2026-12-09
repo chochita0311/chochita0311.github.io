@@ -101,8 +101,8 @@
 - `assets/generated/archives-search-index.json`
   - reverse search index derived from title, tags, and body text
 - `sitemap.xml`
-  - include the canonical URL for each page readers can enter directly from search. These are the home and archive entrances, every Notes category and collection, and each article. Design contributes `/archive/design/` because specimens, filters and previews use fragments within that page. A future design case study can qualify when it has its own URL and standalone HTML.
-  - an article uses its own `updated` date, or its creation date when `updated` is absent. If the selected date is unusable, the entry omits `lastmod`. The home, browse pages and Design entrance also omit it because their own revision dates are not tracked.
+  - include the canonical URL for each page readers can enter directly from search. These are Home, About, the archive entrances, every Notes category and collection, and each article. Design contributes `/archive/design/` because specimens, filters and previews use fragments within that page. A future design case study can qualify when it has its own URL and standalone HTML.
+  - an article uses its own `updated` date, or its creation date when `updated` is absent. If the selected date is unusable, the entry omits `lastmod`. Home, About, browse pages and the Design entrance omit it because their own revision dates are untracked.
 
 ## Verify Changes
 

@@ -16,7 +16,7 @@
   - note search
   - note reading
   - note organization and long-term maintenance
-  - the home page and Design specimen library described in [Project Policy](docs/policies/project/policy.md)
+  - the home page, About profile and Design specimen library described in [Project Policy](docs/policies/project/policy.md)
 - Out of scope unless explicitly planned:
   - unrelated dashboard expansion
   - membership or upsell features

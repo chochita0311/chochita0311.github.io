@@ -100,7 +100,10 @@ const scopeUrls = urls.filter((url) =>
   ["note-category", "note-collection"].includes(routes.parsePathname(new URL(url).pathname).type),
 );
 assert.deepEqual(new Set(scopeUrls), new Set([...scopes.keys()].map(routes.canonicalUrl)));
-const entrances = ["/", "/archive/", "/archive/note/", "/archive/design/"].map(routes.canonicalUrl);
+const aboutPath = "/about/";
+const entrances = ["/", aboutPath, "/archive/", "/archive/note/", "/archive/design/"].map(
+  routes.canonicalUrl,
+);
 assert.deepEqual(new Set(urls), new Set([...entrances, ...scopeUrls, ...noteUrls]));
 for (const [path, articles] of scopes) {
   const canonical = routes.canonicalUrl(path);
@@ -136,6 +139,23 @@ for (const [path, articles] of scopes) {
 const home = parseHTML(await read("index.html")).document;
 const noteEntrance = home.querySelector(`.home-sections a[href="${routes.buildNoteListPath()}"]`);
 assert.ok(noteEntrance && !noteEntrance.closest("[hidden], [inert]"), "Notes link on Home");
+assert.ok(
+  home.querySelector(`.topbar__nav a[href="${aboutPath}"]`),
+  "About link in primary navigation",
+);
+assert.ok(
+  home.querySelector(`#library-dialog a[href="${aboutPath}"]`),
+  "About link in Library drawer",
+);
+assert.equal(
+  home.querySelector(`main a[href="${aboutPath}"]`),
+  null,
+  "About links belong in navigation",
+);
+const about = parseHTML(await read("about/index.html")).document;
+const aboutUrl = routes.canonicalUrl(aboutPath);
+assert.equal(about.querySelector('link[rel="canonical"]').getAttribute("href"), aboutUrl);
+assert.equal(about.querySelector('meta[property="og:url"]').content, aboutUrl);
 const shared = parseHTML(await read("archive/note/index.html")).document;
 const directory = shared.querySelector('main nav[aria-label="Note categories"]');
 assert.ok(directory && !directory.closest("[hidden], [inert]"), "Visible static category links");

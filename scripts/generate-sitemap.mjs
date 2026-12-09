@@ -37,6 +37,7 @@ function sitemapEntries(notes) {
   // Only articles have a source date for their own content.
   const paths = new Map([
     [routes.buildLandingPath(), null],
+    ["/about/", null],
     [routes.buildArchiveHomePath(), null],
     [routes.buildNoteListPath(), null],
     [routes.buildDesignPath(), null],

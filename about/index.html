@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Jung Soo Cho | Chocheetah</title>
+    <meta
+      name="description"
+      content="Jung Soo Cho, a backend engineer at eBay Japan working on data systems and building reusable AI workflows for design and engineering."
+    />
+    <meta property="og:title" content="Jung Soo Cho | Chocheetah" />
+    <meta
+      property="og:description"
+      content="Backend engineering, data systems, and how I use AI in my work."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://chochita0311.github.io/about/" />
+    <meta property="og:image" content="https://chochita0311.github.io/assets/og-cheetah.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://chochita0311.github.io/about/" />
+    <link rel="icon" type="image/svg+xml" href="/assets/cheetah-mark.svg" />
+    <meta name="color-scheme" content="light dark" />
+    <script src="/assets/js/shell/bootstrap.js?v=reading-3"></script>
+    <link rel="stylesheet" href="/assets/css/app.css?v=reading-6" />
+    <link rel="stylesheet" href="/assets/css/about.css?v=profile-4" />
+  </head>
+  <body>
+    <a href="#main" class="skip-link">Skip to content</a>
+    <nav class="topbar" aria-label="Primary">
+      <a class="brand-title" href="/" aria-label="Chocheetah home"
+        ><img src="/assets/cheetah-mark.svg" alt="" width="25" height="25" /><span
+          >Chocheetah<span class="brand-dot">.</span></span
+        ></a
+      >
+      <div class="topbar__nav">
+        <div class="nav-dropdown" id="topbar-categories">
+          <a
+            class="nav-link"
+            id="topbar-categories-trigger"
+            data-notes-route="/archive/note/"
+            href="/archive/note/"
+            >Notes</a
+          >
+          <button
+            class="nav-dropdown__trigger"
+            id="topbar-collections-toggle"
+            aria-controls="topbar-categories-panel"
+            aria-expanded="false"
+            aria-label="Browse note collections"
+            type="button"
+          >
+            <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌄</span>
+          </button>
+          <div id="topbar-categories-panel" class="nav-dropdown__panel" hidden></div>
+        </div>
+        <a class="nav-link" data-design-route href="/archive/design/">Design</a>
+        <a class="nav-link" href="/about/" aria-current="page">About</a>
+      </div>
+      <div class="topbar__end">
+        <button
+          class="icon-button library-trigger"
+          type="button"
+          aria-haspopup="dialog"
+          aria-controls="library-dialog"
+          aria-label="Open library"
+        >
+          <span aria-hidden="true" class="icon icon--material material-symbols-outlined">◧</span>
+        </button>
+        <button
+          class="icon-button mobile-search"
+          type="button"
+          aria-controls="shell-search"
+          aria-expanded="false"
+          aria-label="Search notes"
+        >
+          <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌕</span>
+        </button>
+        <form
+          action="/archive/note/"
+          method="get"
+          role="search"
+          class="search-field search-field--topbar"
+          id="shell-search"
+        >
+          <span
+            aria-hidden="true"
+            class="icon icon--material material-symbols-outlined search-field__icon"
+            >⌕</span
+          ><input
+            name="q"
+            class="search-field__input"
+            type="search"
+            placeholder="Search notes"
+            aria-label="Search notes"
+          />
+        </form>
+        <div class="appearance" role="group" aria-label="Appearance">
+          <button
+            data-appearance="light"
+            type="button"
+            aria-pressed="false"
+            aria-label="Light mode"
+            title="Light mode"
+          >
+            <span aria-hidden="true" class="icon icon--material material-symbols-outlined">☀</span>
+          </button>
+          <button
+            data-appearance="dark"
+            type="button"
+            aria-pressed="false"
+            aria-label="Dark mode"
+            title="Dark mode"
+          >
+            <span aria-hidden="true" class="icon icon--material material-symbols-outlined">☾</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+    <dialog class="library-drawer" id="library-dialog" aria-labelledby="library-title">
+      <header class="drawer-head">
+        <h2 id="library-title">Library</h2>
+        <button class="icon-button" type="button" data-close-library aria-label="Close library">
+          <span aria-hidden="true" class="icon icon--material material-symbols-outlined">×</span>
+        </button>
+      </header>
+      <nav class="drawer-routes" aria-label="Sections">
+        <a href="/archive/note/">Notes</a>
+        <a href="/archive/design/">Design</a>
+        <a href="/about/" aria-current="page">About</a>
+      </nav>
+      <details class="drawer-notes">
+        <summary>Note collections</summary>
+        <nav data-mobile-note-menu aria-label="Note collections"></nav>
+      </details>
+    </dialog>
+    <main id="main" class="about-main" tabindex="-1">
+      <header class="about-intro">
+        <div class="about-identity">
+          <h1>Jung Soo Cho<span class="brand-dot" aria-hidden="true">.</span></h1>
+          <p class="about-role">Backend engineer at eBay Japan</p>
+          <p class="about-background">
+            I make complex systems easier to work with. I keep decisions organized, check the
+            details, and see the changes I own through to production.
+          </p>
+        </div>
+        <section class="about-practice" aria-labelledby="working-with-ai">
+          <h2 id="working-with-ai">Engineering with AI</h2>
+          <p>
+            I build and maintain a personal AI harness with reusable skills for planning, building,
+            and reviewing changes. I refine the skills and checks when a project exposes a gap in
+            its instructions or handoffs.
+          </p>
+          <p>
+            I now use that workflow across product and interaction design, frontend, and backend
+            work. I carry design decisions and verification steps through implementation so I can
+            review a change and pick up the work later.
+          </p>
+          <a class="about-link" href="https://github.com/chochita0311/ai-assets"
+            >ai-assets on GitHub</a
+          >
+        </section>
+      </header>
+      <section class="about-section" aria-labelledby="experience">
+        <h2 id="experience">Experience</h2>
+        <div class="about-entries">
+          <article class="about-entry">
+            <header class="about-entry-heading">
+              <div class="about-organization">
+                <img
+                  class="about-mark"
+                  src="/assets/about/ebay.svg"
+                  alt=""
+                  width="64"
+                  height="64"
+                />
+                <h3>eBay Japan</h3>
+              </div>
+              <p class="about-date"><time datetime="2026-06">Jun 2026</time> – Present</p>
+            </header>
+            <div class="about-entry-body about-prose">
+              <p>
+                I maintain the systems that collect and aggregate marketplace events for reporting.
+                Recent work includes expanding event coverage, verifying downstream delivery, and
+                fixing schedule drift by aligning a recurring analytics job to minute boundaries.
+              </p>
+            </div>
+          </article>
+          <article class="about-entry">
+            <header class="about-entry-heading">
+              <div class="about-organization">
+                <img
+                  class="about-mark about-mark--flo"
+                  src="/assets/about/flo.png"
+                  alt=""
+                  width="64"
+                  height="64"
+                />
+                <div>
+                  <h3>FLO</h3>
+                  <p class="about-affiliation">Dreamus Company</p>
+                </div>
+              </div>
+              <p class="about-date">
+                <time datetime="2023-09-25">Sep 2023</time> –
+                <time datetime="2026-06">Jun 2026</time>
+              </p>
+            </header>
+            <div class="about-entry-body about-prose">
+              <p>
+                I helped modernize FLO’s metadata management platform. I worked on the design of
+                pipelines that moved album, track, and artist records between systems and built
+                asynchronous workflows for bulk imports and exports.
+              </p>
+              <p>
+                When a problem keeps coming back, I revisit the design behind it. Repeated database
+                lookups were slowing a high-volume statistics job, so I redesigned how it read and
+                grouped catalog data. The job ran faster, and I later moved it to Go. I aim for
+                designs that can hold up for at least five years as workloads grow.
+              </p>
+              <p>
+                In early 2026, I used AI to trace dependencies and break a legacy music-pipeline
+                refactor into stages. I checked the changes with tests and monitored the production
+                rollout.
+              </p>
+              <p>I earned the <strong>highest rating in my 2025 performance review</strong>.</p>
+            </div>
+          </article>
+          <article class="about-entry">
+            <header class="about-entry-heading">
+              <div class="about-organization">
+                <img
+                  class="about-mark"
+                  src="/assets/about/wapl.png"
+                  alt=""
+                  width="64"
+                  height="64"
+                />
+                <h3>Tmax WAPL</h3>
+              </div>
+              <p class="about-date">
+                <time datetime="2020-04">Apr 2020</time> – <time datetime="2023-09">Sep 2023</time>
+              </p>
+            </header>
+            <div class="about-entry-body about-prose">
+              <p>
+                I got my start building backend APIs for a collaboration product, including uploads,
+                previews, and large downloads. Fixing an out-of-memory failure during repeated
+                uploads taught me to trace a request all the way through resource cleanup.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section class="about-section" aria-labelledby="education">
+        <h2 id="education">Education</h2>
+        <div class="about-entries">
+          <article class="about-entry">
+            <header class="about-entry-heading">
+              <div class="about-organization">
+                <img
+                  class="about-mark"
+                  src="/assets/about/yonsei.png"
+                  alt=""
+                  width="64"
+                  height="64"
+                  loading="lazy"
+                />
+                <h3>Yonsei University</h3>
+              </div>
+            </header>
+            <div class="about-entry-body">
+              <div class="about-degree">
+                <header class="about-entry-heading">
+                  <h4>Master’s degree in Applied Statistics</h4>
+                  <p class="about-date">
+                    <time datetime="2015-03">Mar 2015</time> –
+                    <time datetime="2018-08">Aug 2018</time>
+                  </p>
+                </header>
+                <div class="about-degree-body about-prose">
+                  <p>
+                    I studied how to classify rare cases when most training examples belong to a
+                    more common class, combining sampling and ensemble methods in my thesis.
+                  </p>
+                  <a class="about-link" href="https://www.riss.kr/link?id=T14856569"
+                    >Master’s thesis · Partitioned random hybrid sampling boost</a
+                  >
+                </div>
+              </div>
+              <div class="about-degree">
+                <header class="about-entry-heading">
+                  <h4>Bachelor’s degree · Economics and Applied Statistics</h4>
+                  <p class="about-date">
+                    <time datetime="2009-03">Mar 2009</time> –
+                    <time datetime="2013-02">Feb 2013</time>
+                  </p>
+                </header>
+                <div class="about-degree-body about-prose">
+                  <p>
+                    I added Applied Statistics as a second major in the fall of my second year. I
+                    completed both majors while training with the Reserve Officers’ Training Corps
+                    (ROTC) during my junior and senior years.
+                  </p>
+                  <dl class="about-academic-results">
+                    <div>
+                      <dt>Academic distinction</dt>
+                      <dd>Graduated with honors</dd>
+                    </div>
+                    <div>
+                      <dt>GPA</dt>
+                      <dd>4.03 / 4.30</dd>
+                    </div>
+                  </dl>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="about-entry">
+            <header class="about-entry-heading">
+              <div class="about-organization">
+                <img
+                  class="about-mark"
+                  src="/assets/about/daeil.png"
+                  alt=""
+                  width="64"
+                  height="64"
+                  loading="lazy"
+                />
+                <div>
+                  <h3>Daeil Foreign Language High School</h3>
+                  <p class="about-affiliation">Department of Spanish</p>
+                </div>
+              </div>
+              <p class="about-date">
+                <time datetime="2003-03">Mar 2003</time> – <time datetime="2006-02">Feb 2006</time>
+              </p>
+            </header>
+          </article>
+        </div>
+      </section>
+    </main>
+    <script defer src="/assets/js/shared/icons.js?v=reading-6"></script>
+    <script defer src="/assets/js/archive/route.js?v=note-folders-2"></script>
+    <script defer src="/assets/js/shell/sidebar.js?v=note-folders-1"></script>
+    <script defer src="/assets/js/shell/topbar.js?v=reading-5"></script>
+    <script defer src="/assets/js/shell/library.js?v=notes-navigation-1"></script>
+  </body>
+</html>

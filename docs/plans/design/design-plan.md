@@ -4,6 +4,8 @@
 
 The December rollout and reader refinements below record delivered work. The Design entry and specimen-loading improvement shipped on December 3 and awaits owner acceptance against the measured results. The roadmap owns deferred project work. [Current design rules](../../policies/design/design-constitution.md) · [Design runtime](../../policies/project/architecture.md#design-collection-runtime) · [Loading feature](../feature/feat-0032-design-entry-and-specimen-loading.md) · [Roadmap](../project/roadmap.md)
 
+The English About profile is implemented at `/about/` and opens from the shared desktop navigation and compact Library drawer. Its plan owns the design rationale, changes from the first proposal, verification and deferred work. [About profile plan](about-profile-plan.md#implementation-and-verification)
+
 ## Library Pair adoption
 
 On December 2–3, 2026 the owner selected Cobalt light and Satellite dark for Home, Notes and Design. Both editions are implemented. The earlier aurora, notebook, archive-edition and Library Pair comparisons remain available in the local study index at `.artifacts/brand-direction/index.html`. The [creative brief](../../../DESIGN.md) explains the choice, and the [constitution](../../policies/design/design-constitution.md) governs both editions.

@@ -3,10 +3,11 @@ import path from "node:path";
 import vm from "node:vm";
 
 const repoRoot = process.cwd();
-const runtimeRoots = ["index.html", "archive", "assets/js"];
+const runtimeRoots = ["index.html", "about", "archive", "assets/js"];
 const rawIconOwners = new Set([
   "assets/js/shared/icons.js",
   "index.html",
+  "about/index.html",
   "archive/index.html",
   "archive/note/index.html",
   "archive/design/index.html",

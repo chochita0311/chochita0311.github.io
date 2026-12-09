@@ -8,4 +8,6 @@ Chocheetah is a place to find something worth reading again. The signature opens
 
 The aurora studies established an atmosphere the owner wanted to keep at the entrance. Reserving the nebula film for Home leaves a quiet surface for long notes and lets each specimen show its own colors. Both appearances come from the owner's Library Pair selection. The signature and the small accent marking the current location carry that identity into the libraries.
 
+About carries the library’s typography and ruled rhythm into a professional profile. The opening pairs the author’s approach to ownership and verification with the AI engineering practice he brings to that work. Experience and education use the same hierarchy so a reader can find organizations and dates quickly.
+
 The constellation studies let readers move between stars. The owner chose Form Archive’s left directory and right workspace so a reader can search by pattern name, follow a category, change a variant and inspect its code in one place. The accent line follows the selected directory row. The [design constitution](docs/policies/design/design-constitution.md) defines measurements, responsive rules and component roles.

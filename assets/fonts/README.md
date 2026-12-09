@@ -1,6 +1,6 @@
 # Self-hosted archive fonts
 
-The runtime declares these faces in [tokens.css](../css/tokens.css). All four entry pages use the same local files.
+The runtime declares these faces in [tokens.css](../css/tokens.css). The site entry pages use the same local files.
 
 | Family | Role | Files and license |
 | --- | --- | --- |
