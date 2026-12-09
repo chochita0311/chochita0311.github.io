@@ -8,6 +8,8 @@
 - Created: `2026-04-19`
 - Updated: `2026-04-19`
 
+This deferred draft preserves the April root-query reproductions. Recheck the reported flash on current canonical routes before using these observations to set a new feature boundary. [Current route contract](../../policies/archive/note/note-data-contract.md#id-rules) · [Deferred roadmap item](../project/roadmap.md#deferred-work)
+
 ## Request Summary
 
 - Remove first-load and refresh flashes so canonical archive screens do not briefly show incorrect placeholder, empty, or default shell states before the actual state is ready.
@@ -22,15 +24,15 @@
 - Golden sources:
   - none yet
 - Supporting docs:
-  - [roadmap.md](docs/plans/project/roadmap.md)
-  - [architecture.md](docs/policies/project/architecture.md)
-  - [prd-0006-archive-route-path-migration.md](docs/plans/prd/prd-0006-archive-route-path-migration.md)
-- Current implementation references:
-  - [index.html](index.html)
-  - [archive-content.js](assets/js/archive/content.js)
-  - [index-note-detail.js](assets/js/index-note-detail.js)
-  - [layouts.css](assets/css/layouts.css)
-  - [components.css](assets/css/components.css)
+  - [roadmap.md](../project/roadmap.md)
+  - [architecture.md](../../policies/project/architecture.md)
+  - [prd-0006-archive-route-path-migration.md](prd-0006-archive-route-path-migration.md)
+- Implementation references recorded for this PRD at `eee8121f`:
+  - [index.html](https://github.com/chochita0311/chochita0311.github.io/blob/eee8121f8c8e461f3438d33e4acd727960578873/index.html)
+  - [archive-content.js](https://github.com/chochita0311/chochita0311.github.io/blob/eee8121f8c8e461f3438d33e4acd727960578873/assets/js/archive/content.js)
+  - [index-note-detail.js](https://github.com/chochita0311/chochita0311.github.io/blob/eee8121f8c8e461f3438d33e4acd727960578873/assets/js/index-note-detail.js)
+  - [layouts.css](https://github.com/chochita0311/chochita0311.github.io/blob/eee8121f8c8e461f3438d33e4acd727960578873/assets/css/layouts.css)
+  - [components.css](https://github.com/chochita0311/chochita0311.github.io/blob/eee8121f8c8e461f3438d33e4acd727960578873/assets/css/components.css)
 
 ## Product Intent
 
@@ -38,7 +40,7 @@
 
 ## Confirmed Scope
 
-- Address first-load and refresh flashes after the canonical route model from [prd-0006-archive-route-path-migration.md](docs/plans/prd/prd-0006-archive-route-path-migration.md) is in place or sufficiently fixed for boot work.
+- Address first-load and refresh flashes after the canonical route model from [prd-0006-archive-route-path-migration.md](prd-0006-archive-route-path-migration.md) is in place or sufficiently fixed for boot work.
 - Cover canonical landing, archive, category, collection, and note-detail entries after route ownership is settled.
 - Eliminate flashes of incorrect landing visibility, default archive list state, default archive footer state, and other route-sensitive placeholder UI that should not appear before the route is resolved.
 - Consider topbar-search debounce feedback as part of the same route-stability track so topbar typing can feel responsive without showing misleading intermediate route states.
@@ -46,7 +48,7 @@
 - Allow `404.html`-based deep-link recovery planning if explicit static entry files alone are insufficient for GitHub Pages refresh stability on canonical nested paths.
 - Keep the final rendered state unchanged once boot completes; this work is about initial stability, not redesigning the archive UI.
 - Preserve the current static GitHub Pages runtime and client-rendered archive architecture.
-- Keep route-model definition, route-parser cleanup, and legacy query-route removal in [prd-0006-archive-route-path-migration.md](docs/plans/prd/prd-0006-archive-route-path-migration.md), with `404.html` fallback retained here only if canonical nested-path recovery still needs it.
+- Keep route-model definition, route-parser cleanup, and legacy query-route removal in [prd-0006-archive-route-path-migration.md](prd-0006-archive-route-path-migration.md), with `404.html` fallback retained here only if canonical nested-path recovery still needs it.
 
 ## Excluded Scope
 

@@ -12,7 +12,7 @@
 
 - Polish the public archive and note-detail surfaces through a coherent typography, sidebar navigation, note reference, and small-label alignment pass.
 - Adopt the recommended balanced font set for the GitHub Pages notes site: `Inter` and `Noto Sans KR` for UI/body text, with `Satoshi` for title and emotional display roles, while also correcting the observed navigation-orientation and detail-view polish issues recorded in this PRD.
-- Treat the typography change as a design-system update, not as an isolated CSS swap, because the current design constitution still locks `Manrope` as the core typeface.
+- The April proposal needed a design-system update because the constitution then locked `Manrope` as the core typeface. [Current typography rules](../../policies/design/design-constitution.md#note-reading-and-typography)
 
 ## Source Set
 

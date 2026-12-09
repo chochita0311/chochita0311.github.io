@@ -5,9 +5,11 @@
 - ID: `feat-0002`
 - Status: `passed`
 - Type: `foundation`
-- Parent PRD: [prd-0002-archive-discovery-and-navigation-refinement.md](docs/plans/prd/prd-0002-archive-discovery-and-navigation-refinement.md)
+- Parent PRD: [prd-0002-archive-discovery-and-navigation-refinement.md](../prd/prd-0002-archive-discovery-and-navigation-refinement.md)
 - Created: `2026-04-11`
 - Updated: `2026-04-11`
+
+The corrected April migration made the source Markdown `id` numeric and was accepted in the linked run. The earlier derived-ID attempt explains the return to planning described below. The current contract keeps the numeric record key and uses a separate URL slug. [Corrected run](../run/run-20260411-02-numeric-source-note-ids-and-search-contract.md#human-review-outcome) · [Current ID and URL contract](../../policies/archive/note/note-data-contract.md#id-rules)
 
 ## Goal
 
@@ -50,8 +52,10 @@
 
 ## State Expectations
 
+These are the expectations when the earlier interpretation returned to planning on April 11.
+
 - Default:
-  - current implementation is treated as invalidated for feat-0002 acceptance
+  - the earlier derived-ID implementation was invalidated for feat-0002 acceptance
 - Loading:
   - planning may redefine generator and content updates after the corrected contract is approved
 - Empty:
@@ -63,15 +67,15 @@
 
 ## Dependencies
 
-- Parent PRD [prd-0002-archive-discovery-and-navigation-refinement.md](docs/plans/prd/prd-0002-archive-discovery-and-navigation-refinement.md)
-- Existing note metadata guidance in [note-data-contract.md](docs/policies/archive/note/note-data-contract.md)
-- Existing generator entry point in [generate-archives-index.mjs](scripts/generate-archives-index.mjs)
+- Parent PRD [prd-0002-archive-discovery-and-navigation-refinement.md](../prd/prd-0002-archive-discovery-and-navigation-refinement.md)
+- Existing note metadata guidance in [note-data-contract.md](../../policies/archive/note/note-data-contract.md)
+- Existing generator entry point in [generate-archives-index.mjs](../../../scripts/generate-archives-index.mjs)
 
 ## Likely Affected Surfaces
 
-- [note-data-contract.md](docs/policies/archive/note/note-data-contract.md)
-- [architecture.md](docs/policies/project/architecture.md)
-- [generate-archives-index.mjs](scripts/generate-archives-index.mjs)
+- [note-data-contract.md](../../policies/archive/note/note-data-contract.md)
+- [architecture.md](../../policies/project/architecture.md)
+- [generate-archives-index.mjs](../../../scripts/generate-archives-index.mjs)
 - `CATEGORIES/**/*.md`
 - `assets/generated/archives-index.json`
 
@@ -93,8 +97,9 @@
 
 ## Harness Trace
 
-- Active spec doc: [spec-0002-numeric-source-note-ids-and-search-contract.md](docs/plans/spec/spec-0002-numeric-source-note-ids-and-search-contract.md)
-- Latest evaluator report: [eval-0002-functional-numeric-source-note-ids-and-search-contract.md](docs/plans/evaluation/eval-0002-functional-numeric-source-note-ids-and-search-contract.md)
+- Accepted corrective run: [run-20260411-02](../run/run-20260411-02-numeric-source-note-ids-and-search-contract.md)
+- Active spec doc: [spec-0002-numeric-source-note-ids-and-search-contract.md](../spec/spec-0002-numeric-source-note-ids-and-search-contract.md)
+- Latest evaluator report: [eval-0002-functional-numeric-source-note-ids-and-search-contract.md](../evaluation/eval-0002-functional-numeric-source-note-ids-and-search-contract.md)
 - Latest fix note:
 
 ## Continuity Notes

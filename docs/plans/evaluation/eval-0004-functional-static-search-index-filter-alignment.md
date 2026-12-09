@@ -8,9 +8,11 @@
 - Result: `PASS`
 - Run ID: `run-20260412-02`
 - Attempt: `2`
-- Feature: [feat-0004-static-search-index-foundation.md](docs/plans/feature/feat-0004-static-search-index-foundation.md)
-- Spec: [spec-0004-static-search-index-foundation.md](docs/plans/spec/spec-0004-static-search-index-foundation.md)
+- Feature: [feat-0004-static-search-index-foundation.md](../feature/feat-0004-static-search-index-foundation.md)
+- Spec: [spec-0004-static-search-index-foundation.md](../spec/spec-0004-static-search-index-foundation.md)
 - Created: `2026-04-12`
+
+This report records the corrective filtering pass for `run-20260412-02`. The evaluation and spec label it Attempt 2, and the corrective run labels its recorded attempt Attempt 1. The records leave the numbering relationship unresolved. [Corrective run](../run/run-20260412-02-static-search-index-filter-alignment.md#attempts) · [Initial evaluation](eval-0004-functional-static-search-index-foundation.md)
 
 ## Scope
 

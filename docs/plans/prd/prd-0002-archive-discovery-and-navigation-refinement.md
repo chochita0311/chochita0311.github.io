@@ -52,13 +52,13 @@
 - Golden sources:
   - None supplied beyond the human request.
 - Supporting docs:
-  - [roadmap.md](docs/plans/project/roadmap.md)
-  - [architecture.md](docs/policies/project/architecture.md)
-  - [note-data-contract.md](docs/policies/archive/note/note-data-contract.md)
-- Current implementation references:
-  - [index.html](index.html)
-  - [archive-content.js](assets/js/archive/content.js)
-  - [sidebar.js](assets/js/sidebar.js)
+  - [roadmap.md](../project/roadmap.md)
+  - [architecture.md](../../policies/project/architecture.md)
+  - [note-data-contract.md](../../policies/archive/note/note-data-contract.md)
+- Implementation references recorded for this PRD at `4e510400`:
+  - [index.html](https://github.com/chochita0311/chochita0311.github.io/blob/4e5104006b73b911dc0caac7292f9f06da27f9f0/index.html)
+  - [archive-content.js](https://github.com/chochita0311/chochita0311.github.io/blob/4e5104006b73b911dc0caac7292f9f06da27f9f0/assets/js/archive-content.js)
+  - [sidebar-categories.js](https://github.com/chochita0311/chochita0311.github.io/blob/4e5104006b73b911dc0caac7292f9f06da27f9f0/assets/js/sidebar-categories.js)
 
 ## Product Intent
 

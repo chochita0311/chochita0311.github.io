@@ -5,7 +5,7 @@
 - ID: `feat-0003`
 - Status: `passed`
 - Type: `product`
-- Parent PRD: [prd-0002-archive-discovery-and-navigation-refinement.md](docs/plans/prd/prd-0002-archive-discovery-and-navigation-refinement.md)
+- Parent PRD: [prd-0002-archive-discovery-and-navigation-refinement.md](../prd/prd-0002-archive-discovery-and-navigation-refinement.md)
 - Created: `2026-04-11`
 - Updated: `2026-04-11`
 
@@ -70,18 +70,18 @@
 
 ## Dependencies
 
-- Parent PRD [prd-0002-archive-discovery-and-navigation-refinement.md](docs/plans/prd/prd-0002-archive-discovery-and-navigation-refinement.md)
-- Current archive rendering in [archive-content.js](assets/js/archive/content.js)
-- Current sidebar category rendering in [sidebar.js](assets/js/sidebar.js)
-- Current archive shell in [index.html](index.html)
+- Parent PRD [prd-0002-archive-discovery-and-navigation-refinement.md](../prd/prd-0002-archive-discovery-and-navigation-refinement.md)
+- Recorded archive rendering in [archive-content.js](https://github.com/chochita0311/chochita0311.github.io/blob/4e5104006b73b911dc0caac7292f9f06da27f9f0/assets/js/archive-content.js)
+- Recorded sidebar category rendering in [sidebar-categories.js](https://github.com/chochita0311/chochita0311.github.io/blob/4e5104006b73b911dc0caac7292f9f06da27f9f0/assets/js/sidebar-categories.js)
+- Recorded archive shell in [index.html](https://github.com/chochita0311/chochita0311.github.io/blob/4e5104006b73b911dc0caac7292f9f06da27f9f0/index.html)
 
 ## Likely Affected Surfaces
 
-- [index.html](index.html)
-- [archive-content.js](assets/js/archive/content.js)
-- [sidebar.js](assets/js/sidebar.js)
-- [layouts.css](assets/css/layouts.css)
-- [components.css](assets/css/components.css)
+- [index.html](https://github.com/chochita0311/chochita0311.github.io/blob/4e5104006b73b911dc0caac7292f9f06da27f9f0/index.html)
+- [archive-content.js](https://github.com/chochita0311/chochita0311.github.io/blob/4e5104006b73b911dc0caac7292f9f06da27f9f0/assets/js/archive-content.js)
+- [sidebar-categories.js](https://github.com/chochita0311/chochita0311.github.io/blob/4e5104006b73b911dc0caac7292f9f06da27f9f0/assets/js/sidebar-categories.js)
+- [layouts.css](https://github.com/chochita0311/chochita0311.github.io/blob/4e5104006b73b911dc0caac7292f9f06da27f9f0/assets/css/layouts.css)
+- [components.css](https://github.com/chochita0311/chochita0311.github.io/blob/4e5104006b73b911dc0caac7292f9f06da27f9f0/assets/css/components.css)
 
 ## Pass Or Fail Checks
 
@@ -107,8 +107,8 @@
 
 ## Harness Trace
 
-- Active spec doc: [spec-0003-archive-controls-and-popular-tag-filtering.md](docs/plans/spec/spec-0003-archive-controls-and-popular-tag-filtering.md)
-- Latest evaluator report: [eval-0003-functional-archive-controls-and-popular-tag-filtering.md](docs/plans/evaluation/eval-0003-functional-archive-controls-and-popular-tag-filtering.md)
+- Active spec doc: [spec-0003-archive-controls-and-popular-tag-filtering.md](../spec/spec-0003-archive-controls-and-popular-tag-filtering.md)
+- Latest evaluator report: [eval-0003-functional-archive-controls-and-popular-tag-filtering.md](../evaluation/eval-0003-functional-archive-controls-and-popular-tag-filtering.md)
 - Latest fix note:
 
 ## Continuity Notes

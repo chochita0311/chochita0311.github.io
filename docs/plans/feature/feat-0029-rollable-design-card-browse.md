@@ -12,6 +12,8 @@
 - Created: `2026-05-02`
 - Updated: `2026-05-02`
 
+This feature describes the May orbital-card browser. The run records its implementation and checks, and the project architecture describes the current library. [May run](../run/run-20260502-02-rollable-design-card-browse.md) · [Current Design runtime](../../policies/project/architecture.md#design-collection-runtime)
+
 ## Goal
 
 - Product feature:

@@ -12,6 +12,8 @@
 - Created: `2026-05-02`
 - Updated: `2026-05-02`
 
+The May prototype selected `/archive/design/` for its first-pass route and static specimen contract. The current library reuses that address with its own data contract. [May implementation](../run/run-20260502-01-design-surface-route-and-content-contract.md) · [Current Design runtime](../../policies/project/architecture.md#design-collection-runtime)
+
 ## Goal
 
 - Foundation feature:

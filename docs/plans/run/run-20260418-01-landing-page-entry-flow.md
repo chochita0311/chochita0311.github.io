@@ -4,9 +4,9 @@
 
 - ID: `run-20260418-01`
 - Status: `passed`
-- Feature: [feat-0010-landing-page-entry-flow.md](docs/plans/feature/feat-0010-landing-page-entry-flow.md)
-- Parent PRD: [prd-0005-landing-entry-and-wide-screen-content-spacing.md](docs/plans/prd/prd-0005-landing-entry-and-wide-screen-content-spacing.md)
-- Active Spec: [spec-0006-landing-page-entry-flow.md](docs/plans/spec/spec-0006-landing-page-entry-flow.md)
+- Feature: [feat-0010-landing-page-entry-flow.md](../feature/feat-0010-landing-page-entry-flow.md)
+- Parent PRD: [prd-0005-landing-entry-and-wide-screen-content-spacing.md](../prd/prd-0005-landing-entry-and-wide-screen-content-spacing.md)
+- Active Spec: [April 18 scroll-scrubbed landing spec](https://github.com/chochita0311/chochita0311.github.io/blob/a02f3af97fe21ede22caa2b170c5d88faf9171d3/docs/plans/spec/spec-0006-landing-page-entry-flow.md)
 - Created: `2026-04-18`
 - Updated: `2026-04-19`
 
@@ -28,17 +28,17 @@
   - `tmp/sample.html`
   - `tmp/Video_Generation_With_Specific_Effects.mp4`
 - Relevant policies:
-  - [architecture.md](docs/policies/project/architecture.md)
-  - [design-constitution.md](docs/policies/design/design-constitution.md)
+  - [architecture.md](../../policies/project/architecture.md)
+  - [design-constitution.md](../../policies/design/design-constitution.md)
 - Optional skills or tools expected:
   - Stitch references already generated in the current exploration thread
 
 ## Current Artifacts
 
-- Spec: [spec-0006-landing-page-entry-flow.md](docs/plans/spec/spec-0006-landing-page-entry-flow.md)
-- Design evaluation: [eval-0010-design-landing-page-entry-flow.md](docs/plans/evaluation/eval-0010-design-landing-page-entry-flow.md)
-- Functional evaluation: [eval-0010-functional-landing-page-entry-flow.md](docs/plans/evaluation/eval-0010-functional-landing-page-entry-flow.md)
-- UX heuristic evaluation: [eval-0010-ux-landing-page-entry-flow.md](docs/plans/evaluation/eval-0010-ux-landing-page-entry-flow.md)
+- Spec: [April 18 scroll-scrubbed landing spec](https://github.com/chochita0311/chochita0311.github.io/blob/a02f3af97fe21ede22caa2b170c5d88faf9171d3/docs/plans/spec/spec-0006-landing-page-entry-flow.md)
+- Design evaluation: [eval-0010-design-landing-page-entry-flow.md](../evaluation/eval-0010-design-landing-page-entry-flow.md)
+- Functional evaluation: [eval-0010-functional-landing-page-entry-flow.md](../evaluation/eval-0010-functional-landing-page-entry-flow.md)
+- UX heuristic evaluation: [eval-0010-ux-landing-page-entry-flow.md](../evaluation/eval-0010-ux-landing-page-entry-flow.md)
 - Fix log:
 - Heuristic backlog:
 
@@ -51,6 +51,8 @@
   - accept feat-0010 as passed
 
 ## Attempts
+
+This pass covers the interaction-isolation fix while the landing still used scroll-scrubbed media. The later visibility-triggered playback change is recorded in the revised spec. [April 19 playback revision](../spec/spec-0006-landing-page-entry-flow.md#continuity-notes)
 
 - Attempt 1:
   - status: `passed`

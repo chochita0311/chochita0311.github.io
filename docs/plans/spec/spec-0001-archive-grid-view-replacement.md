@@ -5,8 +5,8 @@
 - ID: `spec-0001`
 - Status: `approved`
 - Run ID: `run-20260411-01`
-- Parent Feature: [feat-0001-archive-grid-view-replacement.md](docs/plans/feature/feat-0001-archive-grid-view-replacement.md)
-- Parent PRD: [prd-0001-archive-grid-view-replacement.md](docs/plans/prd/prd-0001-archive-grid-view-replacement.md)
+- Parent Feature: [feat-0001-archive-grid-view-replacement.md](../feature/feat-0001-archive-grid-view-replacement.md)
+- Parent PRD: [prd-0001-archive-grid-view-replacement.md](../prd/prd-0001-archive-grid-view-replacement.md)
 - Created: `2026-04-11`
 - Updated: `2026-04-20`
 
@@ -17,14 +17,14 @@
   - add a grid view that can be toggled from the archive screen
   - keep left, top, and bottom shell areas unchanged
   - do not add currently missing features or data
-- Parent feature: [feat-0001-archive-grid-view-replacement.md](docs/plans/feature/feat-0001-archive-grid-view-replacement.md)
-- Parent PRD: [prd-0001-archive-grid-view-replacement.md](docs/plans/prd/prd-0001-archive-grid-view-replacement.md)
+- Parent feature: [feat-0001-archive-grid-view-replacement.md](../feature/feat-0001-archive-grid-view-replacement.md)
+- Parent PRD: [prd-0001-archive-grid-view-replacement.md](../prd/prd-0001-archive-grid-view-replacement.md)
 - Golden sources:
   - `tmp/ai-generated-grid.html`
 - Relevant policies or contracts:
-  - [architecture.md](docs/policies/project/architecture.md)
-  - [design-constitution.md](docs/policies/design/design-constitution.md)
-  - [note-data-contract.md](docs/policies/archive/note/note-data-contract.md)
+  - [architecture.md](../../policies/project/architecture.md)
+  - [design-constitution.md](../../policies/design/design-constitution.md)
+  - [note-data-contract.md](../../policies/archive/note/note-data-contract.md)
 
 ## Implementation Goal
 
@@ -61,10 +61,10 @@
 
 ## Affected Surfaces
 
-- [index.html](index.html)
-- [assets/css/layouts.css](assets/css/layouts.css)
-- [assets/css/components.css](assets/css/components.css)
-- [assets/js/archive/content.js](assets/js/archive/content.js)
+- [index.html](https://github.com/chochita0311/chochita0311.github.io/blob/71a2e7078d321c748c816e03b6245727e6ae4b9a/index.html)
+- [assets/css/layouts.css](https://github.com/chochita0311/chochita0311.github.io/blob/71a2e7078d321c748c816e03b6245727e6ae4b9a/assets/css/layouts.css)
+- [assets/css/components.css](https://github.com/chochita0311/chochita0311.github.io/blob/71a2e7078d321c748c816e03b6245727e6ae4b9a/assets/css/components.css)
+- [assets/js/archive-content.js](https://github.com/chochita0311/chochita0311.github.io/blob/71a2e7078d321c748c816e03b6245727e6ae4b9a/assets/js/archive-content.js)
 
 ## State And Interaction Contract
 

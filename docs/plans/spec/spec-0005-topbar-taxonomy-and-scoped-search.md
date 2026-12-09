@@ -6,24 +6,24 @@
 - Status: `approved`
 - Run ID: `run-20260412-03`
 - Attempt: `1`
-- Parent Feature: [feat-0005-topbar-taxonomy-and-scoped-search.md](docs/plans/feature/feat-0005-topbar-taxonomy-and-scoped-search.md)
-- Parent PRD: [prd-0002-archive-discovery-and-navigation-refinement.md](docs/plans/prd/prd-0002-archive-discovery-and-navigation-refinement.md)
+- Parent Feature: [feat-0005-topbar-taxonomy-and-scoped-search.md](../feature/feat-0005-topbar-taxonomy-and-scoped-search.md)
+- Parent PRD: [prd-0002-archive-discovery-and-navigation-refinement.md](../prd/prd-0002-archive-discovery-and-navigation-refinement.md)
 - Created: `2026-04-12`
 - Updated: `2026-04-12`
 
 ## Source Set
 
 - Human-approved feature:
-  - [feat-0005-topbar-taxonomy-and-scoped-search.md](docs/plans/feature/feat-0005-topbar-taxonomy-and-scoped-search.md)
+  - [feat-0005-topbar-taxonomy-and-scoped-search.md](../feature/feat-0005-topbar-taxonomy-and-scoped-search.md)
 - Parent PRD:
-  - [prd-0002-archive-discovery-and-navigation-refinement.md](docs/plans/prd/prd-0002-archive-discovery-and-navigation-refinement.md)
+  - [prd-0002-archive-discovery-and-navigation-refinement.md](../prd/prd-0002-archive-discovery-and-navigation-refinement.md)
 - Golden sources:
-  - current archive shell in [index.html](index.html)
-  - current archive runtime in [archive-content.js](assets/js/archive/content.js)
+  - April archive shell in [index.html](https://github.com/chochita0311/chochita0311.github.io/blob/4e5104006b73b911dc0caac7292f9f06da27f9f0/index.html)
+  - current archive runtime in [archive-content.js](https://github.com/chochita0311/chochita0311.github.io/blob/4e5104006b73b911dc0caac7292f9f06da27f9f0/assets/js/archive-content.js)
 - Relevant policies or contracts:
-  - [note-data-contract.md](docs/policies/archive/note/note-data-contract.md)
-  - [archive-search-contract.md](docs/policies/archive/note/archive-search-contract.md)
-  - [architecture.md](docs/policies/project/architecture.md)
+  - [note-data-contract.md](../../policies/archive/note/note-data-contract.md)
+  - [archive-search-contract.md](../../policies/archive/note/archive-search-contract.md)
+  - [architecture.md](../../policies/project/architecture.md)
 
 ## Implementation Goal
 
@@ -52,12 +52,12 @@
 
 ## Affected Surfaces
 
-- [index.html](index.html)
-- [archive-content.js](assets/js/archive/content.js)
-- [sidebar.js](assets/js/sidebar.js)
-- [topbar.js](assets/js/topbar.js)
-- [components.css](assets/css/components.css)
-- generated [archives-search-index.json](assets/generated/archives-search-index.json)
+- [index.html](https://github.com/chochita0311/chochita0311.github.io/blob/4e5104006b73b911dc0caac7292f9f06da27f9f0/index.html)
+- [archive-content.js](https://github.com/chochita0311/chochita0311.github.io/blob/4e5104006b73b911dc0caac7292f9f06da27f9f0/assets/js/archive-content.js)
+- [sidebar-categories.js](https://github.com/chochita0311/chochita0311.github.io/blob/4e5104006b73b911dc0caac7292f9f06da27f9f0/assets/js/sidebar-categories.js)
+- [topbar-taxonomy.js](https://github.com/chochita0311/chochita0311.github.io/blob/4e5104006b73b911dc0caac7292f9f06da27f9f0/assets/js/topbar-taxonomy.js)
+- [components.css](https://github.com/chochita0311/chochita0311.github.io/blob/4e5104006b73b911dc0caac7292f9f06da27f9f0/assets/css/components.css)
+- generated [archives-search-index.json](https://github.com/chochita0311/chochita0311.github.io/blob/4e5104006b73b911dc0caac7292f9f06da27f9f0/assets/generated/archives-search-index.json)
 
 ## State And Interaction Contract
 

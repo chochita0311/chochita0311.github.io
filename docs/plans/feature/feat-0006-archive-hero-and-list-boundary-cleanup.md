@@ -5,7 +5,7 @@
 - ID: `feat-0006`
 - Status: `draft`
 - Type: `product`
-- Parent PRD: [prd-0003-archive-list-density-and-footer-separator-cleanup.md](docs/plans/prd/prd-0003-archive-list-density-and-footer-separator-cleanup.md)
+- Parent PRD: [prd-0003-archive-list-density-and-footer-separator-cleanup.md](../prd/prd-0003-archive-list-density-and-footer-separator-cleanup.md)
 - Created: `2026-04-18`
 - Updated: `2026-04-18`
 
@@ -64,32 +64,32 @@
   - archive list initializes without a broken top gap or orphaned hero wrapper space
 - Empty:
   - empty archive states still render coherently without depending on the removed hero copy block
-- Error:
-  - if the archive browse-index relocation requires runtime replacement, the resulting path must fail in a bounded and intentional way rather than leaving the archive shell half-rendered
+- Earlier browse-index relocation option:
+  - If this option had required a runtime replacement, it would have needed a bounded, intentional failure path that kept the archive shell coherent. The corrected April scope keeps the existing browse index and generator active.
 - Success:
   - archive list spacing is tighter, the footer boundary reads cleanly, the hero-copy config is parked in `stale/`, and the browse flow still works through the active note index
 
 ## Dependencies
 
-- Parent PRD [prd-0003-archive-list-density-and-footer-separator-cleanup.md](docs/plans/prd/prd-0003-archive-list-density-and-footer-separator-cleanup.md)
-- Current archive shell in [index.html](index.html)
-- Current archive styles in [layouts.css](assets/css/layouts.css) and [components.css](assets/css/components.css)
-- Current archive browse runtime in [archive-content.js](assets/js/archive/content.js) and [sidebar.js](assets/js/sidebar.js)
-- Current generated archive browse artifact in [archives-index.json](assets/generated/archives-index.json)
-- Current generator script in [generate-archives-index.mjs](scripts/generate-archives-index.mjs)
-- Removed hero-copy config now preserved at [archive-descriptions.json](stale/assets/config/archive-descriptions.json)
+- Parent PRD [prd-0003-archive-list-density-and-footer-separator-cleanup.md](../prd/prd-0003-archive-list-density-and-footer-separator-cleanup.md)
+- Recorded archive shell in [index.html](https://github.com/chochita0311/chochita0311.github.io/blob/5ff7b3896ebca31de61a5f57d736636e0fa97095/index.html)
+- Recorded archive styles in [layouts.css](https://github.com/chochita0311/chochita0311.github.io/blob/5ff7b3896ebca31de61a5f57d736636e0fa97095/assets/css/layouts.css) and [components.css](https://github.com/chochita0311/chochita0311.github.io/blob/5ff7b3896ebca31de61a5f57d736636e0fa97095/assets/css/components.css)
+- April archive browse runtime in [archive-content.js](https://github.com/chochita0311/chochita0311.github.io/blob/5ff7b3896ebca31de61a5f57d736636e0fa97095/assets/js/archive-content.js) and [sidebar-categories.js](https://github.com/chochita0311/chochita0311.github.io/blob/5ff7b3896ebca31de61a5f57d736636e0fa97095/assets/js/sidebar-categories.js)
+- Recorded generated archive browse artifact in [archives-index.json](https://github.com/chochita0311/chochita0311.github.io/blob/5ff7b3896ebca31de61a5f57d736636e0fa97095/assets/generated/archives-index.json)
+- Recorded generator script in [generate-archives-index.mjs](https://github.com/chochita0311/chochita0311.github.io/blob/5ff7b3896ebca31de61a5f57d736636e0fa97095/scripts/generate-archives-index.mjs)
+- The April draft parked [archive-descriptions.json](https://github.com/chochita0311/chochita0311.github.io/blob/9f229f24cddc726e0188f69651548175e30fd78d/stale/assets/config/archive-descriptions.json). The owner approved removing that copy and its restore note in May. [Removal record](../refactoring/logs/2026-05-03_stale-parked-asset-removal-batch.md)
 
 ## Likely Affected Surfaces
 
-- [index.html](index.html)
-- [layouts.css](assets/css/layouts.css)
-- [components.css](assets/css/components.css)
-- [archive-content.js](assets/js/archive/content.js)
-- [sidebar.js](assets/js/sidebar.js)
-- [topbar.js](assets/js/topbar.js)
-- [architecture.md](docs/policies/project/architecture.md)
-- [developer-guide.md](docs/policies/project/developer-guide.md)
-- [note-data-contract.md](docs/policies/archive/note/note-data-contract.md)
+- [index.html](https://github.com/chochita0311/chochita0311.github.io/blob/5ff7b3896ebca31de61a5f57d736636e0fa97095/index.html)
+- [layouts.css](https://github.com/chochita0311/chochita0311.github.io/blob/5ff7b3896ebca31de61a5f57d736636e0fa97095/assets/css/layouts.css)
+- [components.css](https://github.com/chochita0311/chochita0311.github.io/blob/5ff7b3896ebca31de61a5f57d736636e0fa97095/assets/css/components.css)
+- [archive-content.js](https://github.com/chochita0311/chochita0311.github.io/blob/5ff7b3896ebca31de61a5f57d736636e0fa97095/assets/js/archive-content.js)
+- [sidebar-categories.js](https://github.com/chochita0311/chochita0311.github.io/blob/5ff7b3896ebca31de61a5f57d736636e0fa97095/assets/js/sidebar-categories.js)
+- [topbar-taxonomy.js](https://github.com/chochita0311/chochita0311.github.io/blob/5ff7b3896ebca31de61a5f57d736636e0fa97095/assets/js/topbar-taxonomy.js)
+- [architecture.md](../../policies/project/architecture.md)
+- [developer-guide.md](../../policies/project/developer-guide.md)
+- [note-data-contract.md](../../policies/archive/note/note-data-contract.md)
 - `stale/`
 
 ## Pass Or Fail Checks

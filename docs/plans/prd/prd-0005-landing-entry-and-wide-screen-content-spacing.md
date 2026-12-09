@@ -111,6 +111,8 @@
 
 ## Acceptance Envelope
 
+The landing motion criteria below record the original April scroll-scrubbed treatment. On April 19, the feature moved to visibility-triggered autoplay with a separate scroll handoff into the list. Use the feature and spec for that later April contract. [Revised feature](../feature/feat-0010-landing-page-entry-flow.md#continuity-notes) · [Revised spec](../spec/spec-0006-landing-page-entry-flow.md#continuity-notes)
+
 - Visiting `chochita0311.github.io/` no longer drops the user directly into the archive list as the first visible product state.
 - The product presents a landing-first shell experience inside the current content canvas with a clear path into the note archive.
 - The topbar and left sidebar remain visible while the landing experience is shown.

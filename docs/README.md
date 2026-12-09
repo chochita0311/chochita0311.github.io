@@ -25,7 +25,7 @@ This directory holds the repository's durable policy docs and active planning ar
 - `docs/policies/project/`: project/runtime policy, architecture, and workflow rules
 - `docs/policies/project/architecture.md`: runtime file ownership, including the generated `sitemap.xml` and the separately maintained `robots.txt`
 - For project-wide development and verification, see the [developer guide](policies/project/developer-guide.md).
-- For sitemap submission, Google indexing checks and dated findings, see [Sitemap operations](policies/project/sitemap-operations.md).
+- [Sitemap operations](policies/project/sitemap-operations.md#배포와-제출) covers deployment, submission and Google indexing checks. The [December 9 verification](policies/project/sitemap-operations.md#2026-12-09-검증-기록) records the observed rollout and reporting results.
 - `docs/policies/archive/`: archive-domain workflow, contracts, search rules, and rendering rules
 - Use the [note maintenance workflow](policies/archive/note/note-maintenance-workflow.md) to add, revise, import or move a note and verify the generated files.
 - For Korean and English Technology notes, the writing standard covers chapter scope and length, titles and summaries, engineering depth, and how to preserve original sections in Contents during revision. [Technical Note Writing Standard](policies/archive/note/technical-note-writing-standard.md)
@@ -49,7 +49,7 @@ This directory holds the repository's durable policy docs and active planning ar
 - `docs/plans/heuristic/`: heuristic suggestion backlog records
 - `docs/plans/project/`: project direction and roadmap planning
 - The [Technology depth review](plans/project/technical-note-depth-review.md) records the decisions for all 78 chapters, the comparison with the original notes, the Contents repairs and verification of the engineering examples. The [earlier editorial review](plans/project/technical-note-editorial-review.md) preserves the title, summary and search findings for the original 67 notes.
-- `docs/plans/design/`: design sequencing, open decisions, and implementation history
+- `docs/plans/design/`: design sequencing, open decisions, and implementation history. [Current design work](plans/design/design-plan.md#current-work)
 - [Design constitution](policies/design/design-constitution.md) and [Design library runtime](policies/project/architecture.md#design-collection-runtime) define the shared appearance and the working catalog.
 - [Library Pair adoption](plans/design/design-plan.md#library-pair-adoption) records the December rollout. The [October constellation study](plans/design/design-collection-session-summary.md) preserves the earlier canvas decisions and tests.
 - `docs/plans/refactoring/`: refactor tracks, inventories, and implementation plans

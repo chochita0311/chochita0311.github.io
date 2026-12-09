@@ -5,7 +5,7 @@
 - ID: `feat-0009`
 - Status: `draft`
 - Type: `product`
-- Parent PRD: [prd-0004-archive-navigation-and-label-polish.md](docs/plans/prd/prd-0004-archive-navigation-and-label-polish.md)
+- Parent PRD: [prd-0004-archive-navigation-and-label-polish.md](../prd/prd-0004-archive-navigation-and-label-polish.md)
 - Created: `2026-04-18`
 - Updated: `2026-04-18`
 
@@ -65,18 +65,18 @@
 
 ## Dependencies
 
-- Parent PRD [prd-0004-archive-navigation-and-label-polish.md](docs/plans/prd/prd-0004-archive-navigation-and-label-polish.md)
-- Current archive rendering in [archive-content.js](assets/js/archive/content.js)
-- Current grid-card styling in [components.css](assets/css/components.css) and [layouts.css](assets/css/layouts.css)
-- Current archive shell in [index.html](index.html)
+- Parent PRD [prd-0004-archive-navigation-and-label-polish.md](../prd/prd-0004-archive-navigation-and-label-polish.md)
+- Recorded archive rendering in [archive-content.js](https://github.com/chochita0311/chochita0311.github.io/blob/522717e75b50c0d1cb5064c34072ef4feb0391e5/assets/js/archive-content.js)
+- Recorded grid-card styling in [components.css](https://github.com/chochita0311/chochita0311.github.io/blob/522717e75b50c0d1cb5064c34072ef4feb0391e5/assets/css/components.css) and [layouts.css](https://github.com/chochita0311/chochita0311.github.io/blob/522717e75b50c0d1cb5064c34072ef4feb0391e5/assets/css/layouts.css)
+- Recorded archive shell in [index.html](https://github.com/chochita0311/chochita0311.github.io/blob/522717e75b50c0d1cb5064c34072ef4feb0391e5/index.html)
 
 ## Likely Affected Surfaces
 
-- [assets/js/archive/content.js](assets/js/archive/content.js)
-- [assets/css/components.css](assets/css/components.css)
-- [assets/css/layouts.css](assets/css/layouts.css)
-- [index.html](index.html)
-- [docs/policies/project/developer-guide.md](docs/policies/project/developer-guide.md)
+- [archive-content.js](https://github.com/chochita0311/chochita0311.github.io/blob/522717e75b50c0d1cb5064c34072ef4feb0391e5/assets/js/archive-content.js)
+- [assets/css/components.css](https://github.com/chochita0311/chochita0311.github.io/blob/522717e75b50c0d1cb5064c34072ef4feb0391e5/assets/css/components.css)
+- [assets/css/layouts.css](https://github.com/chochita0311/chochita0311.github.io/blob/522717e75b50c0d1cb5064c34072ef4feb0391e5/assets/css/layouts.css)
+- [index.html](https://github.com/chochita0311/chochita0311.github.io/blob/522717e75b50c0d1cb5064c34072ef4feb0391e5/index.html)
+- [docs/policies/project/developer-guide.md](../../policies/project/developer-guide.md)
 
 ## Pass Or Fail Checks
 

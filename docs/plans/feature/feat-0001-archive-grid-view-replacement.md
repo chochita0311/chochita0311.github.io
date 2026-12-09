@@ -5,7 +5,7 @@
 - ID: `feat-0001`
 - Status: `passed`
 - Type: `product`
-- Parent PRD: [prd-0001-archive-grid-view-replacement.md](docs/plans/prd/prd-0001-archive-grid-view-replacement.md)
+- Parent PRD: [prd-0001-archive-grid-view-replacement.md](../prd/prd-0001-archive-grid-view-replacement.md)
 - Created: `2026-04-11`
 - Updated: `2026-04-20`
 
@@ -66,15 +66,15 @@
 
 ## Dependencies
 
-- Existing archive-note data contract in [note-data-contract.md](docs/policies/archive/note/note-data-contract.md)
-- Existing archive rendering flow in [archive-content.js](assets/js/archive/content.js)
-- Existing shell and layout structure in [index.html](index.html) and [layouts.css](assets/css/layouts.css)
+- Existing archive-note data contract in [note-data-contract.md](../../policies/archive/note/note-data-contract.md)
+- Existing archive rendering flow in [archive-content.js](https://github.com/chochita0311/chochita0311.github.io/blob/71a2e7078d321c748c816e03b6245727e6ae4b9a/assets/js/archive-content.js)
+- Existing shell and layout structure in [index.html](https://github.com/chochita0311/chochita0311.github.io/blob/71a2e7078d321c748c816e03b6245727e6ae4b9a/index.html) and [layouts.css](https://github.com/chochita0311/chochita0311.github.io/blob/71a2e7078d321c748c816e03b6245727e6ae4b9a/assets/css/layouts.css)
 
 ## Likely Affected Surfaces
 
-- [index.html](index.html)
-- [layouts.css](assets/css/layouts.css)
-- [archive-content.js](assets/js/archive/content.js)
+- [index.html](https://github.com/chochita0311/chochita0311.github.io/blob/71a2e7078d321c748c816e03b6245727e6ae4b9a/index.html)
+- [layouts.css](https://github.com/chochita0311/chochita0311.github.io/blob/71a2e7078d321c748c816e03b6245727e6ae4b9a/assets/css/layouts.css)
+- [archive-content.js](https://github.com/chochita0311/chochita0311.github.io/blob/71a2e7078d321c748c816e03b6245727e6ae4b9a/assets/js/archive-content.js)
 
 ## Pass Or Fail Checks
 
@@ -98,12 +98,12 @@
 
 ## Harness Trace
 
-- Active run doc: [run-20260411-01-archive-grid-view-replacement.md](docs/plans/run/run-20260411-01-archive-grid-view-replacement.md)
-- Active spec doc: [spec-0001-archive-grid-view-replacement.md](docs/plans/spec/spec-0001-archive-grid-view-replacement.md)
+- Active run doc: [run-20260411-01-archive-grid-view-replacement.md](../run/run-20260411-01-archive-grid-view-replacement.md)
+- Active spec doc: [spec-0001-archive-grid-view-replacement.md](../spec/spec-0001-archive-grid-view-replacement.md)
 - Latest evaluator reports:
-  - [eval-0001-design-archive-grid-view-replacement.md](docs/plans/evaluation/eval-0001-design-archive-grid-view-replacement.md)
-  - [eval-0001-functional-archive-grid-view-replacement.md](docs/plans/evaluation/eval-0001-functional-archive-grid-view-replacement.md)
-  - [eval-0001-ux-archive-grid-view-replacement.md](docs/plans/evaluation/eval-0001-ux-archive-grid-view-replacement.md)
+  - [eval-0001-design-archive-grid-view-replacement.md](../evaluation/eval-0001-design-archive-grid-view-replacement.md)
+  - [eval-0001-functional-archive-grid-view-replacement.md](../evaluation/eval-0001-functional-archive-grid-view-replacement.md)
+  - [eval-0001-ux-archive-grid-view-replacement.md](../evaluation/eval-0001-ux-archive-grid-view-replacement.md)
 - Latest fix note:
 
 ## Continuity Notes

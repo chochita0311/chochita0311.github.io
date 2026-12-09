@@ -78,8 +78,7 @@
 - Keep the same `id` unless you deliberately split the note’s identity. Keep its `slug` if available in the destination collection, and choose a distinct slug if it is already in use there.
 - If the previous path was published, append it to the `aliases` list in frontmatter. For example, moving a note from Java to Spring can retain `/archive/note/technology/java/reading-jvm-options/` as an alias. If the note returns to a former path, remove that new canonical path from `aliases`. Each remaining alias points directly to the current article after a rebuild.
 - Update `updated` when the move is meaningful archive maintenance.
-- Regenerate archive indexes.
-- Regenerate sitemap after the archive indexes are current.
+- Follow the [core workflow](#core-workflow) to regenerate the articles, archive indexes and sitemap in order, then verify the current and previous addresses.
 
 ### Create Or Rename A Collection
 
@@ -110,6 +109,7 @@
 - In `assets/generated/archives-index.json`, find exactly one record for the note’s positive ID. Check its Markdown source path, displayed metadata and the category, collection and slug that form its public URL.
 - If the note contains an eligible search term, look it up in `assets/generated/archives-search-index.json` and check for the note ID. A move alone can leave these term-to-ID entries unchanged. [Archive Search Contract](./archive-search-contract.md)
 - In `sitemap.xml`, check the slug-based note URL, its expected last-modified date when available, and the affected category and collection URLs. A note with no usable date has no `lastmod` element. When the last note leaves a collection, its old collection URL drops out of the sitemap. Check direct Markdown links to the moved file as well.
+- After moving a published note, open each retained alias in the local preview and confirm that it leads directly to the current article.
 - Open the note from its listing in the [local preview](../../../../README.md#run-locally). Check the title and summary in both places, follow the Contents entries to their headings, and open the cited passages from References.
 - When changing Notes entrance routing, open a valid category query with a fragment and verify the destination retains it. Try an unknown category with the index available, then open plain Notes with the index request blocked. The first case should explain the missing selection. The second should leave the category links usable.
 - `robots.txt` still points at the published sitemap location when sitemap ownership changes.

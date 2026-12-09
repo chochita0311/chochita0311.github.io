@@ -7,17 +7,20 @@
 
 ## Near-Term Priorities
 
-- Recheck the December 9 sitemap submission and the representative article’s index status around December 16, 2026 (suggested). If needed, request indexing once each for Home, the Notes entrance and a representative article. Record the dates and results in the [sitemap operations policy](../../policies/project/sitemap-operations.md).
-- The separately deferred route-boot stabilization pass has no date recorded here.
-- Defer the custom GitHub Pages 404 page to a future design pass. A mistyped path such as `/archive/not/technology` currently shows the default server error. When picking this up, design a way back to the library and verify that the missing path still returns HTTP 404.
-- Defer the guestbook. GitHub Pages serves static files, so a shared guestbook needs somewhere to store submissions. Decide where messages will live, how the owner will moderate them and whether individual notes should accept comments. The reference post embeds the giscus client in its HTML. That service stores comments in GitHub Discussions. [Reference post](https://adonaiohesed.github.io/posts/waybackurls/) · [giscus](https://giscus.app/)
-- Defer visitor statistics and public counters. The Tistory example displays a site-wide visitor total. The reference GitHub Pages post includes a Busuanzi page-view element and a GA4 tag in its HTML. On this site, decide whether to count visitors or page views, whether to use GA4 for owner reports, and which totals, if any, to display on Home or individual notes. [Tistory example](https://inpa.tistory.com/) · [GitHub Pages example](https://adonaiohesed.github.io/posts/waybackurls/)
+- Recheck the December 9 sitemap submission and the representative article’s index status around December 16, 2026 (suggested). If needed, request indexing once each for Home, the Notes entrance and a representative article. Compare against the December 9 verification and add the new dates and results to the same document. [December 9 sitemap verification](../../policies/project/sitemap-operations.md#2026-12-09-검증-기록)
 - Reduce ambiguity between Markdown archive content and UI preview data.
 - Keep the generated note index simple for now while preparing the runtime for future archive growth.
 - Keep the generated archive index field set under review so it stays lean for current browse needs without blocking future features such as bookmarks, tag search, and richer sorting.
 - Evaluate whether indexing summaries or taxonomy terms would add useful searches beyond the current fields and scope filters.
 - Keep repository docs clean, separated, and easy to navigate.
 - Continue simplifying the app toward a clearer personal notes experience.
+
+## Deferred Work
+
+- Route-boot stabilization remains deferred without a scheduled date. The draft records the original reproduction and the prerequisites for a new pass. [Route-boot PRD](../prd/prd-0008-initial-route-render-flash-elimination.md)
+- Defer the custom GitHub Pages 404 page to a future design pass. A mistyped path such as `/archive/not/technology` currently shows the default server error. When picking this up, design a way back to the library and verify that the missing path still returns HTTP 404.
+- Defer the guestbook. GitHub Pages serves static files, so a shared guestbook needs somewhere to store submissions. Decide where messages will live, how the owner will moderate them and whether individual notes should accept comments. The reference post embeds the giscus client in its HTML. That service stores comments in GitHub Discussions. [Reference post](https://adonaiohesed.github.io/posts/waybackurls/) · [giscus](https://giscus.app/)
+- Defer visitor statistics and public counters. The Tistory example displays a site-wide visitor total. The reference GitHub Pages post includes a Busuanzi page-view element and a GA4 tag in its HTML. On this site, decide whether to count visitors or page views, whether to use GA4 for owner reports, and which totals, if any, to display on Home or individual notes. [Tistory example](https://inpa.tistory.com/) · [GitHub Pages example](https://adonaiohesed.github.io/posts/waybackurls/)
 
 ## Longer-Term Direction
 - Improve the connection between `NOTES/` content and the browser runtime.

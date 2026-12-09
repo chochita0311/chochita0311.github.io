@@ -1,5 +1,7 @@
 # Technology Note Depth Review
 
+This record follows the December 7–8 work on 78 chapters. Use the [December 8 guide check](#december-8-check-of-the-writing-and-maintenance-guides) and [verification of the seven corrections](#verification-of-the-seven-corrections) for the latest observations in this review. The [published-master audit](#audit-against-the-published-master) compares the 67 chapters with published counterparts and reviews 11 additions separately. The [Contents repair](#source-coverage-and-contents-repair) compares intermediate working versions. [Earlier 67-note editorial review](technical-note-editorial-review.md)
+
 ## December 8 check of the writing and maintenance guides
 
 The archive retained the IDs and paths of all 67 Technology notes at the published comparison revision and added 11 chapters. Six reviewers checked the authoring, data, rendering, search and navigation guidance against the working site and the preceding review records. One listing summary still obscured a choice. The WebClient example treats a bodyless 200 as a contract error and a 404 as an empty result. A 204 is empty only under the second example contract. The revised summary now carries that condition into the listing. [WebClient example](../../../NOTES/Technology/Spring/HTTP%20Calls%20with%20WebClient.md) · [Technical Note Writing Standard](../../policies/archive/note/technical-note-writing-standard.md)

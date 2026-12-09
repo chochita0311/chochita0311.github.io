@@ -93,7 +93,7 @@ Not every feature serves the same role in the harness workflow.
 - Move the rule into `docs/policies/` instead when it becomes a durable repo-wide rule rather than a request-local planning outcome.
 
 ## Feature Rules
-- Create one feature document for each loop-sized unit approved from a PRD.
+- Once the human owner approves the parent PRD, create one draft feature document per proposed loop-sized unit. The human owner reviews those drafts and approves the chosen feature boundary before spec work, implementation, or evaluation.
 - Human intervention is expected and desirable while feature boundaries are still being proposed.
 - Proposed features may be split, merged, reordered, deferred, or rejected before approval.
 - Every feature should declare a `Type` of `product` or `foundation`.

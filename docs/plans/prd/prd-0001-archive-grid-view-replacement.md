@@ -21,13 +21,13 @@
 - Golden sources:
   - `tmp/ai-generated-grid.html`
 - Supporting docs:
-  - [architecture.md](docs/policies/project/architecture.md)
-  - [design-constitution.md](docs/policies/design/design-constitution.md)
-  - [note-data-contract.md](docs/policies/archive/note/note-data-contract.md)
-- Current implementation references:
-  - [index.html](index.html)
-  - [layouts.css](assets/css/layouts.css)
-  - [archive-content.js](assets/js/archive/content.js)
+  - [architecture.md](../../policies/project/architecture.md)
+  - [design-constitution.md](../../policies/design/design-constitution.md)
+  - [note-data-contract.md](../../policies/archive/note/note-data-contract.md)
+- Implementation references recorded for this PRD at `71a2e707`:
+  - [index.html](https://github.com/chochita0311/chochita0311.github.io/blob/71a2e7078d321c748c816e03b6245727e6ae4b9a/index.html)
+  - [layouts.css](https://github.com/chochita0311/chochita0311.github.io/blob/71a2e7078d321c748c816e03b6245727e6ae4b9a/assets/css/layouts.css)
+  - [archive-content.js](https://github.com/chochita0311/chochita0311.github.io/blob/71a2e7078d321c748c816e03b6245727e6ae4b9a/assets/js/archive-content.js)
 
 ## Product Intent
 - Keep archive notes readable in the current list-first browse surface while adding a secondary grid view for denser scanning.

@@ -68,6 +68,8 @@
 
 ## Attempts
 
+Attempt 1 records the early Design-route dropdown result. The May 3 owner clarification changed it. Hovering Notes on Design leaves the taxonomy closed. On return to the Notes shell, the menu can open after the animation when hover or focus still owns the trigger and taxonomy data is ready. [Dated changes](#continuity-notes) · [May handoff contract](../spec/spec-0010-design-tab-canvas-shell-handoff.md)
+
 - Attempt 1:
   - status: `passed`
   - outcome:

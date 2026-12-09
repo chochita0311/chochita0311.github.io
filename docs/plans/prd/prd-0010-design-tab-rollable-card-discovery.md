@@ -8,6 +8,8 @@
 - Created: `2026-05-02`
 - Updated: `2026-05-02`
 
+This PRD records the May Design prototype and its original decisions, including the open questions that preceded its closure. The October constellation study and the current Form Archive library are later implementations. [May closure](#continuity-notes) · [October study](../design/design-collection-session-summary.md) · [Current Design runtime](../../policies/project/architecture.md#design-collection-runtime)
+
 ## Request Summary
 
 - Enrich the site by turning the current `Design` topbar placeholder into a more visual, playful design-browsing surface.

@@ -33,18 +33,18 @@
 - Golden sources:
   - None supplied beyond the human request.
 - Supporting docs:
-  - [roadmap.md](docs/plans/project/roadmap.md)
-  - [policy.md](docs/policies/project/policy.md)
-  - [architecture.md](docs/policies/project/architecture.md)
-- Current implementation references:
-  - [index.html](index.html)
-  - [archive/content.js](assets/js/archive/content.js)
-  - [sidebar.js](assets/js/sidebar.js)
-  - [topbar.js](assets/js/topbar.js)
-  - [index-note-detail.js](assets/js/index-note-detail.js)
-  - [archive/note/index.html](archive/note/index.html)
-  - [components.css](assets/css/components.css)
-  - [layouts.css](assets/css/layouts.css)
+  - [roadmap.md](../project/roadmap.md)
+  - [policy.md](../../policies/project/policy.md)
+  - [architecture.md](../../policies/project/architecture.md)
+- Implementation references recorded for this PRD at `522717e7`:
+  - [index.html](https://github.com/chochita0311/chochita0311.github.io/blob/522717e75b50c0d1cb5064c34072ef4feb0391e5/index.html)
+  - [archive-content.js](https://github.com/chochita0311/chochita0311.github.io/blob/522717e75b50c0d1cb5064c34072ef4feb0391e5/assets/js/archive-content.js)
+  - [sidebar-categories.js](https://github.com/chochita0311/chochita0311.github.io/blob/522717e75b50c0d1cb5064c34072ef4feb0391e5/assets/js/sidebar-categories.js)
+  - [topbar-taxonomy.js](https://github.com/chochita0311/chochita0311.github.io/blob/522717e75b50c0d1cb5064c34072ef4feb0391e5/assets/js/topbar-taxonomy.js)
+  - [index-note-detail.js](https://github.com/chochita0311/chochita0311.github.io/blob/522717e75b50c0d1cb5064c34072ef4feb0391e5/assets/js/index-note-detail.js)
+  - [archive/note/index.html](../../../archive/note/index.html)
+  - [components.css](https://github.com/chochita0311/chochita0311.github.io/blob/522717e75b50c0d1cb5064c34072ef4feb0391e5/assets/css/components.css)
+  - [layouts.css](https://github.com/chochita0311/chochita0311.github.io/blob/522717e75b50c0d1cb5064c34072ef4feb0391e5/assets/css/layouts.css)
 
 ## Product Intent
 

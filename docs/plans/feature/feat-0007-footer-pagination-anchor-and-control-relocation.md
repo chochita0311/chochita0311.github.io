@@ -5,7 +5,7 @@
 - ID: `feat-0007`
 - Status: `draft`
 - Type: `product`
-- Parent PRD: [prd-0004-archive-navigation-and-label-polish.md](docs/plans/prd/prd-0004-archive-navigation-and-label-polish.md)
+- Parent PRD: [prd-0004-archive-navigation-and-label-polish.md](../prd/prd-0004-archive-navigation-and-label-polish.md)
 - Created: `2026-04-18`
 - Updated: `2026-04-18`
 
@@ -69,21 +69,21 @@
 
 ## Dependencies
 
-- Parent PRD [prd-0004-archive-navigation-and-label-polish.md](docs/plans/prd/prd-0004-archive-navigation-and-label-polish.md)
-- Current archive shell in [index.html](index.html)
-- Current footer and control styles in [layouts.css](assets/css/layouts.css) and [components.css](assets/css/components.css)
-- Current archive runtime in [archive-content.js](assets/js/archive/content.js) and [index-note-detail.js](assets/js/index-note-detail.js)
+- Parent PRD [prd-0004-archive-navigation-and-label-polish.md](../prd/prd-0004-archive-navigation-and-label-polish.md)
+- Recorded archive shell in [index.html](https://github.com/chochita0311/chochita0311.github.io/blob/522717e75b50c0d1cb5064c34072ef4feb0391e5/index.html)
+- Recorded footer and control styles in [layouts.css](https://github.com/chochita0311/chochita0311.github.io/blob/522717e75b50c0d1cb5064c34072ef4feb0391e5/assets/css/layouts.css) and [components.css](https://github.com/chochita0311/chochita0311.github.io/blob/522717e75b50c0d1cb5064c34072ef4feb0391e5/assets/css/components.css)
+- Recorded archive runtime in [archive-content.js](https://github.com/chochita0311/chochita0311.github.io/blob/522717e75b50c0d1cb5064c34072ef4feb0391e5/assets/js/archive-content.js) and [index-note-detail.js](https://github.com/chochita0311/chochita0311.github.io/blob/522717e75b50c0d1cb5064c34072ef4feb0391e5/assets/js/index-note-detail.js)
 - Placement reference only in `tmp/sample.html`
 
 ## Likely Affected Surfaces
 
-- [index.html](index.html)
-- [assets/js/archive/content.js](assets/js/archive/content.js)
-- [assets/js/index-note-detail.js](assets/js/index-note-detail.js)
-- [assets/css/layouts.css](assets/css/layouts.css)
-- [assets/css/components.css](assets/css/components.css)
-- [docs/policies/project/architecture.md](docs/policies/project/architecture.md)
-- [docs/policies/project/developer-guide.md](docs/policies/project/developer-guide.md)
+- [index.html](https://github.com/chochita0311/chochita0311.github.io/blob/522717e75b50c0d1cb5064c34072ef4feb0391e5/index.html)
+- [archive-content.js](https://github.com/chochita0311/chochita0311.github.io/blob/522717e75b50c0d1cb5064c34072ef4feb0391e5/assets/js/archive-content.js)
+- [assets/js/index-note-detail.js](https://github.com/chochita0311/chochita0311.github.io/blob/522717e75b50c0d1cb5064c34072ef4feb0391e5/assets/js/index-note-detail.js)
+- [assets/css/layouts.css](https://github.com/chochita0311/chochita0311.github.io/blob/522717e75b50c0d1cb5064c34072ef4feb0391e5/assets/css/layouts.css)
+- [assets/css/components.css](https://github.com/chochita0311/chochita0311.github.io/blob/522717e75b50c0d1cb5064c34072ef4feb0391e5/assets/css/components.css)
+- [docs/policies/project/architecture.md](../../policies/project/architecture.md)
+- [docs/policies/project/developer-guide.md](../../policies/project/developer-guide.md)
 
 ## Pass Or Fail Checks
 

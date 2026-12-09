@@ -4,9 +4,9 @@
 
 - ID: `run-20260418-02`
 - Status: `passed`
-- Feature: [feat-0011-wide-screen-sidebar-content-spacing.md](docs/plans/feature/feat-0011-wide-screen-sidebar-content-spacing.md)
-- Parent PRD: [prd-0005-landing-entry-and-wide-screen-content-spacing.md](docs/plans/prd/prd-0005-landing-entry-and-wide-screen-content-spacing.md)
-- Active Spec: [spec-0007-wide-screen-sidebar-content-spacing.md](docs/plans/spec/spec-0007-wide-screen-sidebar-content-spacing.md)
+- Feature: [feat-0011-wide-screen-sidebar-content-spacing.md](../feature/feat-0011-wide-screen-sidebar-content-spacing.md)
+- Parent PRD: [prd-0005-landing-entry-and-wide-screen-content-spacing.md](../prd/prd-0005-landing-entry-and-wide-screen-content-spacing.md)
+- Active Spec: [spec-0007-wide-screen-sidebar-content-spacing.md](../spec/spec-0007-wide-screen-sidebar-content-spacing.md)
 - Created: `2026-04-18`
 - Updated: `2026-04-19`
 
@@ -25,17 +25,17 @@
 ## Invocation Context
 
 - Golden sources:
-  - current archive shell in [index.html](index.html)
+  - [April 18 published archive shell (index.html)](https://github.com/chochita0311/chochita0311.github.io/blob/a02f3af97fe21ede22caa2b170c5d88faf9171d3/index.html)
 - Relevant policies:
-  - [architecture.md](docs/policies/project/architecture.md)
+  - [architecture.md](../../policies/project/architecture.md)
 - Optional skills or tools expected:
   - none
 
 ## Current Artifacts
 
-- Spec: [spec-0007-wide-screen-sidebar-content-spacing.md](docs/plans/spec/spec-0007-wide-screen-sidebar-content-spacing.md)
-- Design evaluation: [eval-0011-design-wide-screen-sidebar-content-spacing.md](docs/plans/evaluation/eval-0011-design-wide-screen-sidebar-content-spacing.md)
-- Functional evaluation: [eval-0011-functional-wide-screen-sidebar-content-spacing.md](docs/plans/evaluation/eval-0011-functional-wide-screen-sidebar-content-spacing.md)
+- Spec: [spec-0007-wide-screen-sidebar-content-spacing.md](../spec/spec-0007-wide-screen-sidebar-content-spacing.md)
+- Design evaluation: [eval-0011-design-wide-screen-sidebar-content-spacing.md](../evaluation/eval-0011-design-wide-screen-sidebar-content-spacing.md)
+- Functional evaluation: [eval-0011-functional-wide-screen-sidebar-content-spacing.md](../evaluation/eval-0011-functional-wide-screen-sidebar-content-spacing.md)
 - UX heuristic evaluation:
 - Fix log:
 - Heuristic backlog:

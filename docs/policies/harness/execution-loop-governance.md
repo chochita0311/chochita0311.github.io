@@ -199,6 +199,8 @@ Route based on the first broken layer:
 - boundary correct but spec weak after run review: return to spec
 - boundary and spec correct but implementation wrong: continue in loop
 
+Builders, evaluators and fixers report spec and planning gaps to the Orchestrator with a post-run recommendation. The human owner decides the return after the run report. Re-evaluation against the same contract requires both the approved feature and the active spec to remain valid.
+
 ## Optional Capability Rule
 - A role may have optional local skills or optional MCP tools that improve execution quality.
 - Document those capabilities in the role contract when omission would reduce consistency.

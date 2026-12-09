@@ -1,5 +1,7 @@
 # Unused JavaScript Symbol Cleanup Refactor Plan
 
+**Completed May 3, 2026.** The warning list and smoke commands below are the baseline and checks for that cleanup. The combined batch records the five removals, preserved active helpers and smoke after root asset paths were normalized. [Verification record](logs/2026-05-03_runtime-boundary-unused-cleanup-batch.md)
+
 ## Purpose
 
 Track a small behavior-preserving cleanup for the current JavaScript `no-unused-vars` lint warnings. The goal is to remove confirmed dead private symbols so lint output stays useful and future cleanup work does not have to rediscover the same warning set.

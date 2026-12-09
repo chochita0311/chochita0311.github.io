@@ -21,13 +21,13 @@ Lightweight static Markdown archive site for browsing and reading personal study
 ### Run Locally
 On macOS, double-click [preview-archive.command](scripts/preview-archive.command) in Finder to open the note library in your browser. The launcher normally uses port 4173 and reuses a running preview of this checkout. Keep the serving Terminal window open. Reload the page after editing HTML, CSS or JavaScript. A hard reload fetches fresh assets if a tab still shows the previous version.
 
-To serve the checkout manually, start an HTTP server from its root. The generated articles, note indexes and Design catalog ship with the site.
+To serve the checkout manually, start an HTTP server bound to the loopback address from the repository root. The generated articles, note indexes and Design catalog ship with the site.
 
 ```bash
-python3 -m http.server 8000
+python3 -m http.server --bind 127.0.0.1 8000
 ```
 
-Open the [home page](http://localhost:8000/), [note library](http://localhost:8000/archive/) or [Design collection](http://localhost:8000/archive/design/) in a browser.
+Open a local page in your browser. [Home](http://127.0.0.1:8000/) · [Note library](http://127.0.0.1:8000/archive/) · [Design collection](http://127.0.0.1:8000/archive/design/)
 
 ### Refresh the design library
 

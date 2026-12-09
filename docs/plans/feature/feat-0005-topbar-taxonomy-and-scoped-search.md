@@ -5,7 +5,7 @@
 - ID: `feat-0005`
 - Status: `passed`
 - Type: `product`
-- Parent PRD: [prd-0002-archive-discovery-and-navigation-refinement.md](docs/plans/prd/prd-0002-archive-discovery-and-navigation-refinement.md)
+- Parent PRD: [prd-0002-archive-discovery-and-navigation-refinement.md](../prd/prd-0002-archive-discovery-and-navigation-refinement.md)
 - Created: `2026-04-12`
 - Updated: `2026-04-12`
 
@@ -73,20 +73,20 @@
 
 ## Dependencies
 
-- Parent PRD [prd-0002-archive-discovery-and-navigation-refinement.md](docs/plans/prd/prd-0002-archive-discovery-and-navigation-refinement.md)
+- Parent PRD [prd-0002-archive-discovery-and-navigation-refinement.md](../prd/prd-0002-archive-discovery-and-navigation-refinement.md)
 - Required foundation features:
   - `feat-0002-numeric-source-note-ids-and-search-contract`
   - `feat-0004-static-search-index-foundation`
-- Existing archive shell in [index.html](index.html)
-- Existing archive and navigation behavior in [archive-content.js](assets/js/archive/content.js) and [sidebar.js](assets/js/sidebar.js)
+- Existing archive shell in [index.html](https://github.com/chochita0311/chochita0311.github.io/blob/4e5104006b73b911dc0caac7292f9f06da27f9f0/index.html)
+- Existing archive and navigation behavior in [archive-content.js](https://github.com/chochita0311/chochita0311.github.io/blob/4e5104006b73b911dc0caac7292f9f06da27f9f0/assets/js/archive-content.js) and [sidebar-categories.js](https://github.com/chochita0311/chochita0311.github.io/blob/4e5104006b73b911dc0caac7292f9f06da27f9f0/assets/js/sidebar-categories.js)
 
 ## Likely Affected Surfaces
 
-- [index.html](index.html)
-- [archive-content.js](assets/js/archive/content.js)
-- [sidebar.js](assets/js/sidebar.js)
-- [layouts.css](assets/css/layouts.css)
-- [components.css](assets/css/components.css)
+- [index.html](https://github.com/chochita0311/chochita0311.github.io/blob/4e5104006b73b911dc0caac7292f9f06da27f9f0/index.html)
+- [archive-content.js](https://github.com/chochita0311/chochita0311.github.io/blob/4e5104006b73b911dc0caac7292f9f06da27f9f0/assets/js/archive-content.js)
+- [sidebar-categories.js](https://github.com/chochita0311/chochita0311.github.io/blob/4e5104006b73b911dc0caac7292f9f06da27f9f0/assets/js/sidebar-categories.js)
+- [layouts.css](https://github.com/chochita0311/chochita0311.github.io/blob/4e5104006b73b911dc0caac7292f9f06da27f9f0/assets/css/layouts.css)
+- [components.css](https://github.com/chochita0311/chochita0311.github.io/blob/4e5104006b73b911dc0caac7292f9f06da27f9f0/assets/css/components.css)
 - generated static search-index asset under `assets/generated/`
 
 ## Pass Or Fail Checks
@@ -114,8 +114,8 @@
 
 ## Harness Trace
 
-- Active spec doc: [spec-0005-topbar-taxonomy-and-scoped-search.md](docs/plans/spec/spec-0005-topbar-taxonomy-and-scoped-search.md)
-- Latest evaluator report: [eval-0005-functional-topbar-taxonomy-and-scoped-search.md](docs/plans/evaluation/eval-0005-functional-topbar-taxonomy-and-scoped-search.md)
+- Active spec doc: [spec-0005-topbar-taxonomy-and-scoped-search.md](../spec/spec-0005-topbar-taxonomy-and-scoped-search.md)
+- Latest evaluator report: [eval-0005-functional-topbar-taxonomy-and-scoped-search.md](../evaluation/eval-0005-functional-topbar-taxonomy-and-scoped-search.md)
 - Latest fix note:
 
 ## Continuity Notes

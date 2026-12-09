@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Record the verified baseline icon inventory for the icon-control refactor track so migration work can prove coverage instead of assuming it.
+Record the April 2026 baseline icon inventory for the refactor track, including the archive entry paths updated during the April route migration. The current site uses the self-hosted subset and the shared registry documented in Icon Control. [Current source and scope](../../policies/system/icon.md#approved-source)
 
 ## Approved Runtime Source
 

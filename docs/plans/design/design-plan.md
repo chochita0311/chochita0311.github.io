@@ -1,5 +1,9 @@
 # Design Plan
 
+## Current work
+
+The December rollout and reader refinements below record delivered work. The Design entry and specimen-loading improvement shipped on December 3 and awaits owner acceptance against the measured results. The roadmap owns deferred project work. [Current design rules](../../policies/design/design-constitution.md) · [Design runtime](../../policies/project/architecture.md#design-collection-runtime) · [Loading feature](../feature/feat-0032-design-entry-and-specimen-loading.md) · [Roadmap](../project/roadmap.md)
+
 ## Library Pair adoption
 
 On December 2–3, 2026 the owner selected Cobalt light and Satellite dark for Home, Notes and Design. Both editions are implemented. The earlier aurora, notebook, archive-edition and Library Pair comparisons remain available in the local study index at `.artifacts/brand-direction/index.html`. The [creative brief](../../../DESIGN.md) explains the choice, and the [constitution](../../policies/design/design-constitution.md) governs both editions.
@@ -80,7 +84,7 @@ A follow-up across all fence labels found two shell examples and one SQL example
 
 ## Historical first-shell plan from April 2026
 
-The following sections preserve the original planning snapshot. Its data paths, open questions and next actions describe the first shell at that time.
+The following sections preserve the April planning snapshot. Its scope, open decisions, build sequence and next actions belonged to the first shell. Use the current-work section above for the December state.
 
 ### 1. Summary
 - Project: `chochita0311.github.io`

@@ -6,8 +6,8 @@
 - Status: `approved`
 - Run ID: `run-20260418-01`
 - Attempt: `1`
-- Parent Feature: [feat-0010-landing-page-entry-flow.md](docs/plans/feature/feat-0010-landing-page-entry-flow.md)
-- Parent PRD: [prd-0005-landing-entry-and-wide-screen-content-spacing.md](docs/plans/prd/prd-0005-landing-entry-and-wide-screen-content-spacing.md)
+- Parent Feature: [feat-0010-landing-page-entry-flow.md](../feature/feat-0010-landing-page-entry-flow.md)
+- Parent PRD: [prd-0005-landing-entry-and-wide-screen-content-spacing.md](../prd/prd-0005-landing-entry-and-wide-screen-content-spacing.md)
 - Created: `2026-04-18`
 - Updated: `2026-04-18`
 
@@ -26,15 +26,15 @@
   - scrolling through the landing should hand off into the current archive list
   - clicking `조치타의 잡동사니` should bypass landing and open the current archive list directly
 - Parent feature:
-  - [feat-0010-landing-page-entry-flow.md](docs/plans/feature/feat-0010-landing-page-entry-flow.md)
+  - [feat-0010-landing-page-entry-flow.md](../feature/feat-0010-landing-page-entry-flow.md)
 - Parent PRD:
-  - [prd-0005-landing-entry-and-wide-screen-content-spacing.md](docs/plans/prd/prd-0005-landing-entry-and-wide-screen-content-spacing.md)
+  - [prd-0005-landing-entry-and-wide-screen-content-spacing.md](../prd/prd-0005-landing-entry-and-wide-screen-content-spacing.md)
 - Golden sources:
   - `tmp/sample.html`
   - `tmp/Video_Generation_With_Specific_Effects.mp4`
 - Relevant policies or contracts:
-  - [architecture.md](docs/policies/project/architecture.md)
-  - [design-constitution.md](docs/policies/design/design-constitution.md)
+  - [architecture.md](../../policies/project/architecture.md)
+  - [design-constitution.md](../../policies/design/design-constitution.md)
 
 ## Implementation Goal
 
@@ -68,12 +68,12 @@
 
 ## Affected Surfaces
 
-- [index.html](index.html)
-- [assets/js/archive/content.js](assets/js/archive/content.js)
-- [assets/js/index-note-detail.js](assets/js/index-note-detail.js)
-- [assets/css/layouts.css](assets/css/layouts.css)
-- [assets/css/components.css](assets/css/components.css)
-- [assets/css/app.css](assets/css/app.css)
+- [index.html](https://github.com/chochita0311/chochita0311.github.io/blob/a02f3af97fe21ede22caa2b170c5d88faf9171d3/index.html)
+- [assets/js/archive-content.js](https://github.com/chochita0311/chochita0311.github.io/blob/a02f3af97fe21ede22caa2b170c5d88faf9171d3/assets/js/archive-content.js)
+- [assets/js/index-note-detail.js](https://github.com/chochita0311/chochita0311.github.io/blob/a02f3af97fe21ede22caa2b170c5d88faf9171d3/assets/js/index-note-detail.js)
+- [assets/css/layouts.css](https://github.com/chochita0311/chochita0311.github.io/blob/a02f3af97fe21ede22caa2b170c5d88faf9171d3/assets/css/layouts.css)
+- [assets/css/components.css](https://github.com/chochita0311/chochita0311.github.io/blob/a02f3af97fe21ede22caa2b170c5d88faf9171d3/assets/css/components.css)
+- [assets/css/app.css](https://github.com/chochita0311/chochita0311.github.io/blob/a02f3af97fe21ede22caa2b170c5d88faf9171d3/assets/css/app.css)
 
 ## State And Interaction Contract
 
@@ -101,7 +101,7 @@
   - the landing section ends directly before the current archive list section
   - scrolling beyond the landing section exposes the archive list without requiring a second CTA-only interaction
 - Fallback state:
-  - if scroll-scrubbed media cannot run, render a static poster-like background layer and keep the same landing copy and archive-list handoff
+  - if the visibility-triggered video cannot play, render a static poster-like background layer and keep the same landing copy and archive-list handoff
 
 ## Data And Contract Assumptions
 

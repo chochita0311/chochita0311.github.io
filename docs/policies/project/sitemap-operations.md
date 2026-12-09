@@ -1,14 +1,16 @@
 # GitHub Pages 사이트맵 운영 정책
 
-이 문서는 `chochita0311.github.io`의 사이트맵 배포·제출·오류 진단 기준과 확인된 운영 사실의 정본이다. 새로 확인한 결과는 확인일, 대상 URL, 배포본과 함께 아래 검증 기록에 추가한다.
+이 문서는 `chochita0311.github.io`의 사이트맵 배포·제출·오류 진단 기준을 정한다. 배포와 Search Console에서 확인한 결과는 확인일, 대상 URL, 배포본과 함께 날짜가 붙은 검증 절에 기록한다.
 
 ## 배포와 제출
 
-Google의 사이트맵 한도는 파일당 URL 50,000개, 비압축 50MB다. 12월 9일의 111개 URL은 루트의 `sitemap.xml` 하나로 관리할 수 있다. 수록할 URL과 수정일(`lastmod`)의 기준은 노트 유지보수 절차에 있다. [Google 사이트맵 제작 지침](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap?hl=ko) · [프로젝트의 수록 기준](../archive/note/note-maintenance-workflow.md#generated-outputs)
+루트의 `sitemap.xml` 한 파일로 운영한다. Google의 사이트맵 한도는 파일당 URL 50,000개, 비압축 50MB다. 수록할 URL과 수정일(`lastmod`)의 기준은 노트 유지보수 절차에 있다. [Google 사이트맵 제작 지침](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap?hl=ko) · [프로젝트의 수록 기준](../archive/note/note-maintenance-workflow.md#generated-outputs)
 
 1. 노트나 공개 주소가 바뀌면 정적 페이지, 탐색·검색 인덱스, 사이트맵을 함께 재생성한다. 사이트맵 생성기만 바꾸면 `npm run generate:sitemap`으로 XML을 다시 만든다. 생성기나 `robots.txt`만 수정한 경우에도 배포 전에 `sitemap.xml`이 유효한 XML인지, 주소가 모두 사이트의 절대 URL인지, `robots.txt`의 `Sitemap` 줄이 공개 사이트맵을 가리키는지 확인한다. `node scripts/check-note-urls.mjs`로 수록 주소와 페이지를 대조한다. [노트 재생성 절차](../archive/note/note-maintenance-workflow.md#core-workflow)
 2. 배포 후 공개 `/sitemap.xml`이 올바른 XML로 읽히고 최종 절대 URL을 담고 있는지 확인한다. 대표 글은 수록된 주소에서 바로 HTTP 200으로 열려야 하며, HTML에 선언한 대표 주소도 일치해야 한다. 공개 `/robots.txt`가 크롤링을 허용하고 같은 사이트맵을 가리키는지 확인한다. 탐색 구조를 바꿨다면 자바스크립트를 끄고 홈에서 Notes와 카테고리를 거쳐 글 본문까지 연다. [공개 사이트맵](https://chochita0311.github.io/sitemap.xml) · [공개 robots.txt](https://chochita0311.github.io/robots.txt)
 3. 소유권을 확인한 URL 접두어 속성 `https://chochita0311.github.io/`에서 **Sitemaps → 새 사이트맵 추가**를 연다. 사이트 주소가 이미 표시되므로 입력란에는 `sitemap.xml`을 넣는다. 최초 공개, 대규모 URL 변경, 가져오기 오류 수정 뒤에 제출한다. 일반적인 글 추가 시에는 같은 주소의 파일을 갱신한다. Google은 성공적으로 읽은 사이트맵을 주기적으로 다시 가져온다. [Google 사이트맵 보고서 안내](https://support.google.com/webmasters/answer/7451001?hl=ko)
+
+   Google 로그인에 ‘브라우저 또는 앱이 안전하지 않을 수 있습니다’가 표시되면, 평소 사용하는 지원 브라우저에서 소유자 계정으로 Search Console을 연다. [Google 계정의 지원 브라우저 안내](https://support.google.com/accounts/answer/7675428?hl=ko)
 
 ## 처리 결과와 오류 진단
 
@@ -36,7 +38,7 @@ Google의 사이트맵 한도는 파일당 URL 50,000개, 비압축 50MB다. 12�
 
 ### Search Console에서 확인한 결과
 
-자동화 브라우저의 Google 로그인 화면에는 ‘브라우저 또는 앱이 안전하지 않을 수 있습니다’가 표시됐다. 같은 메시지가 나타나면 평소 사용하는 지원 브라우저에서 소유자 계정으로 Search Console을 연다. [Google 계정의 지원 브라우저 안내](https://support.google.com/accounts/answer/7675428?hl=ko)
+자동화 브라우저의 Google 로그인 화면에는 ‘브라우저 또는 앱이 안전하지 않을 수 있습니다’가 표시됐다.
 
 | 확인 위치 | 당시 관찰한 결과 |
 | --- | --- |
@@ -56,4 +58,4 @@ Google의 사이트맵 한도는 파일당 URL 50,000개, 비압축 50MB다. 12�
 
 자바스크립트를 끈 모바일·데스크톱 Chrome에서 홈 본문의 **Notes → Technology → Elasticsearch 글**을 직접 눌러 본문을 읽었다. [GitHub Pages 배포 결과](https://github.com/chochita0311/chochita0311.github.io/actions/runs/48229756015) · [공개 Notes 입구](https://chochita0311.github.io/archive/note/)
 
-이 결과는 사이트 내부 링크로 글을 발견할 수 있음을 확인한 것이다. Google이 다시 방문했는지, 사이트맵을 처리했는지, 개별 글을 색인했는지는 다음 Search Console 점검에서 확인한다.
+이 결과는 사이트 내부 링크로 글을 발견할 수 있음을 확인한 것이다. Google이 다시 방문했는지, 사이트맵을 처리했는지, 개별 글을 색인했는지는 다음 Search Console 점검에서 확인한다. [로드맵의 재확인 항목](../../plans/project/roadmap.md#near-term-priorities)

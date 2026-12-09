@@ -1,5 +1,7 @@
 # SPEC-0010: Design Tab Canvas Shell Handoff
 
+This spec describes the May 3 canvas handoff on `/archive/design/`. The project architecture describes the later Form Archive workspace at that address. [Current Design runtime](../../policies/project/architecture.md#design-collection-runtime)
+
 ## Metadata
 
 - ID: `spec-0010`
@@ -63,15 +65,15 @@
 
 ## Affected Surfaces
 
-- [index.html](../../../index.html)
-- [archive/index.html](../../../archive/index.html)
-- [archive/note/index.html](../../../archive/note/index.html)
-- [archive/design/index.html](../../../archive/design/index.html)
-- [assets/css/layouts.css](../../../assets/css/layouts.css)
-- [assets/css/components.css](../../../assets/css/components.css)
-- [assets/js/shell-bootstrap.js](../../../assets/js/shell-bootstrap.js)
-- [assets/js/topbar.js](../../../assets/js/topbar.js)
-- [assets/js/shell-handoff.js](../../../assets/js/shell-handoff.js)
+- [index.html](https://github.com/chochita0311/chochita0311.github.io/blob/841e9dc3ec89dd1ae68a19a2369eae8d8f4cda0d/index.html)
+- [archive/index.html](https://github.com/chochita0311/chochita0311.github.io/blob/841e9dc3ec89dd1ae68a19a2369eae8d8f4cda0d/archive/index.html)
+- [archive/note/index.html](https://github.com/chochita0311/chochita0311.github.io/blob/841e9dc3ec89dd1ae68a19a2369eae8d8f4cda0d/archive/note/index.html)
+- [archive/design/index.html](https://github.com/chochita0311/chochita0311.github.io/blob/841e9dc3ec89dd1ae68a19a2369eae8d8f4cda0d/archive/design/index.html)
+- [assets/css/layouts.css](https://github.com/chochita0311/chochita0311.github.io/blob/841e9dc3ec89dd1ae68a19a2369eae8d8f4cda0d/assets/css/layouts.css)
+- [assets/css/components.css](https://github.com/chochita0311/chochita0311.github.io/blob/841e9dc3ec89dd1ae68a19a2369eae8d8f4cda0d/assets/css/components.css)
+- [assets/js/shell-bootstrap.js](https://github.com/chochita0311/chochita0311.github.io/blob/841e9dc3ec89dd1ae68a19a2369eae8d8f4cda0d/assets/js/shell-bootstrap.js)
+- [assets/js/topbar.js](https://github.com/chochita0311/chochita0311.github.io/blob/841e9dc3ec89dd1ae68a19a2369eae8d8f4cda0d/assets/js/topbar.js)
+- [assets/js/shell-handoff.js](https://github.com/chochita0311/chochita0311.github.io/blob/841e9dc3ec89dd1ae68a19a2369eae8d8f4cda0d/assets/js/shell-handoff.js)
 
 ## State And Interaction Contract
 

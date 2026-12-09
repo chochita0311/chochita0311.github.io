@@ -25,14 +25,14 @@
 - Golden sources:
   - `tmp/s1.png`
 - Supporting docs:
-  - [roadmap.md](docs/plans/project/roadmap.md)
-  - [architecture.md](docs/policies/project/architecture.md)
-- Current implementation references:
-  - [index.html](index.html)
-  - [layouts.css](assets/css/layouts.css)
-  - [components.css](assets/css/components.css)
-  - [archive/content.js](assets/js/archive/content.js)
-  - [generate-archives-index.mjs](scripts/generate-archives-index.mjs)
+  - [roadmap.md](../project/roadmap.md)
+  - [architecture.md](../../policies/project/architecture.md)
+- Implementation references recorded for this PRD at `5ff7b389`:
+  - [index.html](https://github.com/chochita0311/chochita0311.github.io/blob/5ff7b3896ebca31de61a5f57d736636e0fa97095/index.html)
+  - [layouts.css](https://github.com/chochita0311/chochita0311.github.io/blob/5ff7b3896ebca31de61a5f57d736636e0fa97095/assets/css/layouts.css)
+  - [components.css](https://github.com/chochita0311/chochita0311.github.io/blob/5ff7b3896ebca31de61a5f57d736636e0fa97095/assets/css/components.css)
+  - [archive-content.js](https://github.com/chochita0311/chochita0311.github.io/blob/5ff7b3896ebca31de61a5f57d736636e0fa97095/assets/js/archive-content.js)
+  - [generate-archives-index.mjs](https://github.com/chochita0311/chochita0311.github.io/blob/5ff7b3896ebca31de61a5f57d736636e0fa97095/scripts/generate-archives-index.mjs)
 
 ## Product Intent
 
@@ -77,6 +77,8 @@
 - `assets/generated/archives-index.json` and `scripts/generate-archives-index.mjs` remain active and continue supporting the current browse flow.
 - `assets/config/archive-descriptions.json` no longer lives in its former active path.
 - A `stale/stale.md` file exists and briefly explains why the parked hero-copy config was moved there and that it may be useful for future revert or recovery work.
+
+The last two criteria describe April's decision to move and retain the hero-copy config. On May 3 the owner approved removing the parked copy and its note. The removal record identifies the earlier restore context. [May removal record](../refactoring/logs/2026-05-03_stale-parked-asset-removal-batch.md)
 
 ## Candidate Features
 

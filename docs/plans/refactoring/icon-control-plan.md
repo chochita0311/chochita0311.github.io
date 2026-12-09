@@ -2,6 +2,8 @@
 
 Create one controlled icon system for the repo so icon choice, naming, accessibility, and future migration from font icons to SVG stay manageable without changing the app's current behavior.
 
+**Completed April 10, 2026.** The plan preserves that refactor’s gates, validation and optional follow-ups. For current icon rules and regeneration, use the icon policy. [Icon change workflow](../../policies/system/icon.md#change-workflow)
+
 ## Refactor Type
 
 - Primary type: Structural
@@ -201,7 +203,7 @@ Create one controlled icon system for the repo so icon choice, naming, accessibi
 - Some current icon names such as `ios_share` may be platform-flavored and may deserve later normalization.
 - Static HTML will likely retain some direct icon markup even after JS centralization unless more abstraction is intentionally added.
 - If the product later needs stronger brand distinction or custom motion, selected icons may need to migrate from font glyphs to SVG.
-- The current design constitution does not yet define icon-specific rules, so doc ownership must be made explicit during implementation.
+- At the start of the refactor, the design constitution lacked icon-specific rules. Phase 6 updated the design constitution and developer guidance. [Current icon rules](../../policies/system/icon.md)
 
 ## Exit Goal
 

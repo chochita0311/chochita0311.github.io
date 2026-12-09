@@ -4,9 +4,9 @@
 
 - ID: `run-20260412-03`
 - Status: `passed`
-- Feature: [feat-0005-topbar-taxonomy-and-scoped-search.md](docs/plans/feature/feat-0005-topbar-taxonomy-and-scoped-search.md)
-- Parent PRD: [prd-0002-archive-discovery-and-navigation-refinement.md](docs/plans/prd/prd-0002-archive-discovery-and-navigation-refinement.md)
-- Active Spec: [spec-0005-topbar-taxonomy-and-scoped-search.md](docs/plans/spec/spec-0005-topbar-taxonomy-and-scoped-search.md)
+- Feature: [feat-0005-topbar-taxonomy-and-scoped-search.md](../feature/feat-0005-topbar-taxonomy-and-scoped-search.md)
+- Parent PRD: [prd-0002-archive-discovery-and-navigation-refinement.md](../prd/prd-0002-archive-discovery-and-navigation-refinement.md)
+- Active Spec: [spec-0005-topbar-taxonomy-and-scoped-search.md](../spec/spec-0005-topbar-taxonomy-and-scoped-search.md)
 - Created: `2026-04-12`
 - Updated: `2026-04-12`
 
@@ -25,19 +25,19 @@
 ## Invocation Context
 
 - Golden sources:
-  - [index.html](index.html)
+  - [April 12 published archive shell (index.html)](https://github.com/chochita0311/chochita0311.github.io/blob/4e5104006b73b911dc0caac7292f9f06da27f9f0/index.html)
 - Relevant policies:
-  - [note-data-contract.md](docs/policies/archive/note/note-data-contract.md)
-  - [archive-search-contract.md](docs/policies/archive/note/archive-search-contract.md)
-  - [architecture.md](docs/policies/project/architecture.md)
+  - [note-data-contract.md](../../policies/archive/note/note-data-contract.md)
+  - [archive-search-contract.md](../../policies/archive/note/archive-search-contract.md)
+  - [architecture.md](../../policies/project/architecture.md)
 - Optional skills or tools expected:
   - none
 
 ## Current Artifacts
 
-- Spec: [spec-0005-topbar-taxonomy-and-scoped-search.md](docs/plans/spec/spec-0005-topbar-taxonomy-and-scoped-search.md)
-- Design evaluation: [eval-0005-design-topbar-taxonomy-and-scoped-search.md](docs/plans/evaluation/eval-0005-design-topbar-taxonomy-and-scoped-search.md)
-- Functional evaluation: [eval-0005-functional-topbar-taxonomy-and-scoped-search.md](docs/plans/evaluation/eval-0005-functional-topbar-taxonomy-and-scoped-search.md)
+- Spec: [spec-0005-topbar-taxonomy-and-scoped-search.md](../spec/spec-0005-topbar-taxonomy-and-scoped-search.md)
+- Design evaluation: [eval-0005-design-topbar-taxonomy-and-scoped-search.md](../evaluation/eval-0005-design-topbar-taxonomy-and-scoped-search.md)
+- Functional evaluation: [eval-0005-functional-topbar-taxonomy-and-scoped-search.md](../evaluation/eval-0005-functional-topbar-taxonomy-and-scoped-search.md)
 - UX heuristic evaluation:
 - Fix log:
 - Heuristic backlog:

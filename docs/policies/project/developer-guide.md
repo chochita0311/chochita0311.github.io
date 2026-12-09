@@ -14,12 +14,7 @@ Follow the local run instructions in `README.md`.
 - Use `docs/policies/experience/interaction-evaluation.md` for reusable interaction-quality evaluation rules.
 
 ## Icon Changes
-- Use `assets/js/shared/icons.js` as the canonical runtime owner for approved icon names.
-- Add new icons to the shared registry before using them in JavaScript-rendered markup.
-- Follow [Icon Control](../system/icon.md#approved-source) for the shared shell and the scope of the imported Design library.
-- Static HTML should follow the shared `icon icon--material material-symbols-outlined` class pattern.
-- Decorative icons should be hidden from assistive technology by default, and icon-only buttons must carry an `aria-label`.
-- Use `docs/policies/system/icon.md` for the detailed policy and approved inventory.
+Follow the shared icon workflow from registry update and font subset regeneration through markup, accessibility and verification. The policy defines its scope for site-owned controls and imported Design specimens. [Icon change workflow](../system/icon.md#change-workflow) · [Approved source and scope](../system/icon.md#approved-source)
 
 ## Note Content Updates
 - Add durable note content under `NOTES/` using the current pattern `NOTES/<category>/<collection>/<note>.md`.
@@ -32,7 +27,7 @@ Follow the local run instructions in `README.md`.
 
 ## Sitemap and Search Console
 
-Use the project’s sitemap policy for submission, fetch diagnostics, article indexing checks and dated verification results. [Sitemap operations](sitemap-operations.md)
+Use the project’s sitemap procedure to deploy and submit the file, diagnose fetch failures, and check article indexing. [Sitemap operations](sitemap-operations.md#배포와-제출)
 
 ## Verification
 - Run the simplest verification that matches the change.

@@ -12,7 +12,7 @@
 ## Goal
 
 - Product feature:
-  - make the root archive route feel like a deliberate first entry by showing a landing-first shell state inside the current content canvas, then handing off into the existing archive list through a slow scroll-driven video-backed transition
+  - give the root archive route a deliberate first entry with a video-backed landing inside the content canvas and a scroll handoff into the existing archive list
 
 ## Acceptance Contract
 
@@ -55,7 +55,7 @@
 - Entry point:
   - user visits `chochita0311.github.io/`
 - Exit or transition behavior:
-  - scrolling through the landing section progresses the background motion and hands off into the existing archive list
+  - the background video plays while the landing is visible, and scrolling beyond the landing section reveals the existing archive list
   - clicking the top-left brand title bypasses landing and resets directly into the current list view
   - using sidebar or topbar archive navigation while landing is visible bypasses landing immediately and opens the requested archive state
 
@@ -72,7 +72,7 @@
 - Error:
   - if the video-backed motion treatment fails, the landing falls back to a readable static hero and users can still reach the archive list
 - Success:
-  - landing content remains readable over the semi-transparent motion background, scroll progression feels slow and controlled, and the list handoff feels deliberate
+  - landing content remains readable over the semi-transparent motion background, the scroll into the list feels controlled, and the handoff feels deliberate
 
 ## Dependencies
 

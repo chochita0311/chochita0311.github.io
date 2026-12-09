@@ -1,5 +1,7 @@
 # Runtime Boundary And Package Docs Refactor Plan
 
+**Recorded May 3, 2026 status.** The shell-boundary step was partially executed, and the package-doc structuring and shaping steps recorded completion. The runtime-ownership closure step has no recorded completion in this plan. The batch logs preserve the checks and their scope. [Shell boundary](#step-2---active-shell-boundary-decision) · [Package-doc checks](#step-5---package-docs-structuring-pass) · [Closure gate](#step-7---runtime-ownership-docs-and-closure) · [Batch log](logs/2026-05-03_css-and-package-docs-structure-batch.md)
+
 ## Purpose
 
 Create a bounded refactor track for reducing ambiguity as the static archive grows. This plan covers inactive placeholder/source-copy cleanup, runtime JavaScript and CSS ownership, and package/subsystem documentation structure. It does not authorize feature implementation; each step still needs normal owner approval before code or document reshaping starts.
@@ -393,7 +395,7 @@ Exit gate:
 - Plain browser scripts have no import graph, so script order and global names are the main runtime coupling risk when moving files.
 - CSS cascade movement can change visuals even when selectors and declarations are unchanged.
 - The current JavaScript folder taxonomy is `archive`, `shell`, `landing`, `note`, `design`, and `shared`; future additions should either fit those domains or add a new package with explicit ownership.
-- The package docs pass needs a first audit to decide whether each target doc needs shaping or should stay stable.
+- The package docs pass initially needed an audit to decide which target docs warranted shaping. The recorded structuring and shaping decisions are in [Steps 5 and 6](#step-5---package-docs-structuring-pass).
 - Initial audit on 2026-05-03 found `AGENTS.md` and `docs/policies/harness/**` organized enough for this track; leave them unchanged unless a later package-doc audit finds concrete routing, duplication, or ownership drift.
 
 ## Exit Goal

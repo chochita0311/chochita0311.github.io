@@ -8,9 +8,11 @@
 - Result: `PASS`
 - Run ID: `run-20260412-01`
 - Attempt: `1`
-- Feature: [feat-0004-static-search-index-foundation.md](docs/plans/feature/feat-0004-static-search-index-foundation.md)
-- Spec: [spec-0004-static-search-index-foundation.md](docs/plans/spec/spec-0004-static-search-index-foundation.md)
+- Feature: [feat-0004-static-search-index-foundation.md](../feature/feat-0004-static-search-index-foundation.md)
+- Spec: [spec-0004-static-search-index-foundation.md](../spec/spec-0004-static-search-index-foundation.md)
 - Created: `2026-04-12`
+
+This report records the initial foundation pass for `run-20260412-01`. The linked spec file now records the corrective pass. Use the run ID alongside the shared evaluation ID when citing either report. [Corrective evaluation](eval-0004-functional-static-search-index-filter-alignment.md)
 
 ## Scope
 

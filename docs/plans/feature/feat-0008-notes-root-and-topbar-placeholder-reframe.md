@@ -5,7 +5,7 @@
 - ID: `feat-0008`
 - Status: `draft`
 - Type: `foundation`
-- Parent PRD: [prd-0004-archive-navigation-and-label-polish.md](docs/plans/prd/prd-0004-archive-navigation-and-label-polish.md)
+- Parent PRD: [prd-0004-archive-navigation-and-label-polish.md](../prd/prd-0004-archive-navigation-and-label-polish.md)
 - Created: `2026-04-18`
 - Updated: `2026-04-18`
 
@@ -68,28 +68,28 @@
 
 ## Dependencies
 
-- Parent PRD [prd-0004-archive-navigation-and-label-polish.md](docs/plans/prd/prd-0004-archive-navigation-and-label-polish.md)
-- Current archive runtime in [archive/content.js](assets/js/archive/content.js), [index-note-detail.js](assets/js/index-note-detail.js), and [sidebar.js](assets/js/sidebar.js)
-- Current taxonomy and topbar behavior in [topbar.js](assets/js/topbar.js)
-- Current generators in [generate-archives-index.mjs](scripts/generate-archives-index.mjs) and [generate-sitemap.mjs](scripts/generate-sitemap.mjs)
-- Current content and contract docs in [README.md](README.md), [architecture.md](docs/policies/project/architecture.md), and [note-data-contract.md](docs/policies/archive/note/note-data-contract.md)
+- Parent PRD [prd-0004-archive-navigation-and-label-polish.md](../prd/prd-0004-archive-navigation-and-label-polish.md)
+- Recorded archive runtime in [archive-content.js](https://github.com/chochita0311/chochita0311.github.io/blob/522717e75b50c0d1cb5064c34072ef4feb0391e5/assets/js/archive-content.js), [index-note-detail.js](https://github.com/chochita0311/chochita0311.github.io/blob/8fe472375586700f8ff47739150ea0f43d3df765/assets/js/index-note-detail.js), and [sidebar-categories.js](https://github.com/chochita0311/chochita0311.github.io/blob/522717e75b50c0d1cb5064c34072ef4feb0391e5/assets/js/sidebar-categories.js)
+- Recorded taxonomy and topbar behavior in [topbar-taxonomy.js](https://github.com/chochita0311/chochita0311.github.io/blob/522717e75b50c0d1cb5064c34072ef4feb0391e5/assets/js/topbar-taxonomy.js)
+- Recorded generators in [generate-archives-index.mjs](https://github.com/chochita0311/chochita0311.github.io/blob/522717e75b50c0d1cb5064c34072ef4feb0391e5/scripts/generate-archives-index.mjs) and [generate-sitemap.mjs](https://github.com/chochita0311/chochita0311.github.io/blob/522717e75b50c0d1cb5064c34072ef4feb0391e5/scripts/generate-sitemap.mjs)
+- Current content and contract docs in [README.md](../../../README.md), [architecture.md](../../policies/project/architecture.md), and [note-data-contract.md](../../policies/archive/note/note-data-contract.md)
 
 ## Likely Affected Surfaces
 
 - `NOTES/` and former `CATEGORIES/`
-- [assets/js/archive/content.js](assets/js/archive/content.js)
-- [assets/js/index-note-detail.js](assets/js/index-note-detail.js)
-- [assets/js/sidebar.js](assets/js/sidebar.js)
-- [assets/js/topbar.js](assets/js/topbar.js)
-- [scripts/generate-archives-index.mjs](scripts/generate-archives-index.mjs)
-- [scripts/generate-sitemap.mjs](scripts/generate-sitemap.mjs)
-- [assets/generated/archives-index.json](assets/generated/archives-index.json)
-- [assets/generated/archives-search-index.json](assets/generated/archives-search-index.json)
-- [sitemap.xml](sitemap.xml)
-- [README.md](README.md)
-- [docs/policies/project/architecture.md](docs/policies/project/architecture.md)
-- [docs/policies/project/developer-guide.md](docs/policies/project/developer-guide.md)
-- [docs/policies/archive/note/note-data-contract.md](docs/policies/archive/note/note-data-contract.md)
+- [archive-content.js](https://github.com/chochita0311/chochita0311.github.io/blob/522717e75b50c0d1cb5064c34072ef4feb0391e5/assets/js/archive-content.js)
+- [assets/js/index-note-detail.js](https://github.com/chochita0311/chochita0311.github.io/blob/8fe472375586700f8ff47739150ea0f43d3df765/assets/js/index-note-detail.js)
+- [sidebar-categories.js](https://github.com/chochita0311/chochita0311.github.io/blob/522717e75b50c0d1cb5064c34072ef4feb0391e5/assets/js/sidebar-categories.js)
+- [topbar-taxonomy.js](https://github.com/chochita0311/chochita0311.github.io/blob/522717e75b50c0d1cb5064c34072ef4feb0391e5/assets/js/topbar-taxonomy.js)
+- [scripts/generate-archives-index.mjs](https://github.com/chochita0311/chochita0311.github.io/blob/522717e75b50c0d1cb5064c34072ef4feb0391e5/scripts/generate-archives-index.mjs)
+- [scripts/generate-sitemap.mjs](https://github.com/chochita0311/chochita0311.github.io/blob/522717e75b50c0d1cb5064c34072ef4feb0391e5/scripts/generate-sitemap.mjs)
+- [assets/generated/archives-index.json](https://github.com/chochita0311/chochita0311.github.io/blob/522717e75b50c0d1cb5064c34072ef4feb0391e5/assets/generated/archives-index.json)
+- [assets/generated/archives-search-index.json](https://github.com/chochita0311/chochita0311.github.io/blob/522717e75b50c0d1cb5064c34072ef4feb0391e5/assets/generated/archives-search-index.json)
+- [sitemap.xml](../../../sitemap.xml)
+- [README.md](../../../README.md)
+- [docs/policies/project/architecture.md](../../policies/project/architecture.md)
+- [docs/policies/project/developer-guide.md](../../policies/project/developer-guide.md)
+- [docs/policies/archive/note/note-data-contract.md](../../policies/archive/note/note-data-contract.md)
 
 ## Pass Or Fail Checks
 

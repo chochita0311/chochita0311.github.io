@@ -4,9 +4,9 @@
 
 - ID: `run-20260411-03`
 - Status: `passed`
-- Feature: [feat-0003-archive-controls-and-popular-tag-filtering.md](docs/plans/feature/feat-0003-archive-controls-and-popular-tag-filtering.md)
-- Parent PRD: [prd-0002-archive-discovery-and-navigation-refinement.md](docs/plans/prd/prd-0002-archive-discovery-and-navigation-refinement.md)
-- Active Spec: [spec-0003-archive-controls-and-popular-tag-filtering.md](docs/plans/spec/spec-0003-archive-controls-and-popular-tag-filtering.md)
+- Feature: [feat-0003-archive-controls-and-popular-tag-filtering.md](../feature/feat-0003-archive-controls-and-popular-tag-filtering.md)
+- Parent PRD: [prd-0002-archive-discovery-and-navigation-refinement.md](../prd/prd-0002-archive-discovery-and-navigation-refinement.md)
+- Active Spec: [spec-0003-archive-controls-and-popular-tag-filtering.md](../spec/spec-0003-archive-controls-and-popular-tag-filtering.md)
 - Created: `2026-04-11`
 - Updated: `2026-04-11`
 
@@ -25,18 +25,18 @@
 ## Invocation Context
 
 - Golden sources:
-  - [index.html](index.html)
+  - [April 12 published archive shell (index.html)](https://github.com/chochita0311/chochita0311.github.io/blob/4e5104006b73b911dc0caac7292f9f06da27f9f0/index.html)
 - Relevant policies:
-  - [architecture.md](docs/policies/project/architecture.md)
-  - [note-data-contract.md](docs/policies/archive/note/note-data-contract.md)
+  - [architecture.md](../../policies/project/architecture.md)
+  - [note-data-contract.md](../../policies/archive/note/note-data-contract.md)
 - Optional skills or tools expected:
   - none
 
 ## Current Artifacts
 
-- Spec: [spec-0003-archive-controls-and-popular-tag-filtering.md](docs/plans/spec/spec-0003-archive-controls-and-popular-tag-filtering.md)
-- Design evaluation: [eval-0003-design-archive-controls-and-popular-tag-filtering.md](docs/plans/evaluation/eval-0003-design-archive-controls-and-popular-tag-filtering.md)
-- Functional evaluation: [eval-0003-functional-archive-controls-and-popular-tag-filtering.md](docs/plans/evaluation/eval-0003-functional-archive-controls-and-popular-tag-filtering.md)
+- Spec: [spec-0003-archive-controls-and-popular-tag-filtering.md](../spec/spec-0003-archive-controls-and-popular-tag-filtering.md)
+- Design evaluation: [eval-0003-design-archive-controls-and-popular-tag-filtering.md](../evaluation/eval-0003-design-archive-controls-and-popular-tag-filtering.md)
+- Functional evaluation: [eval-0003-functional-archive-controls-and-popular-tag-filtering.md](../evaluation/eval-0003-functional-archive-controls-and-popular-tag-filtering.md)
 - UX heuristic evaluation:
 - Fix log:
 - Heuristic backlog:

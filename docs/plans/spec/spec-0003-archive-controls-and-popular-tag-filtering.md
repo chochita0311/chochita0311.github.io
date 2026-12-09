@@ -6,8 +6,8 @@
 - Status: `approved`
 - Run ID: `run-20260411-03`
 - Attempt: `1`
-- Parent Feature: [feat-0003-archive-controls-and-popular-tag-filtering.md](docs/plans/feature/feat-0003-archive-controls-and-popular-tag-filtering.md)
-- Parent PRD: [prd-0002-archive-discovery-and-navigation-refinement.md](docs/plans/prd/prd-0002-archive-discovery-and-navigation-refinement.md)
+- Parent Feature: [feat-0003-archive-controls-and-popular-tag-filtering.md](../feature/feat-0003-archive-controls-and-popular-tag-filtering.md)
+- Parent PRD: [prd-0002-archive-discovery-and-navigation-refinement.md](../prd/prd-0002-archive-discovery-and-navigation-refinement.md)
 - Created: `2026-04-11`
 - Updated: `2026-04-11`
 
@@ -23,14 +23,14 @@
   - when popular tag filtering is active, sidebar category focus should clear
   - brand title should return to the default home state
 - Parent feature:
-  - [feat-0003-archive-controls-and-popular-tag-filtering.md](docs/plans/feature/feat-0003-archive-controls-and-popular-tag-filtering.md)
+  - [feat-0003-archive-controls-and-popular-tag-filtering.md](../feature/feat-0003-archive-controls-and-popular-tag-filtering.md)
 - Parent PRD:
-  - [prd-0002-archive-discovery-and-navigation-refinement.md](docs/plans/prd/prd-0002-archive-discovery-and-navigation-refinement.md)
+  - [prd-0002-archive-discovery-and-navigation-refinement.md](../prd/prd-0002-archive-discovery-and-navigation-refinement.md)
 - Golden sources:
-  - current archive shell in [index.html](index.html)
+  - April archive shell in [index.html](https://github.com/chochita0311/chochita0311.github.io/blob/4e5104006b73b911dc0caac7292f9f06da27f9f0/index.html)
 - Relevant policies or contracts:
-  - [architecture.md](docs/policies/project/architecture.md)
-  - [note-data-contract.md](docs/policies/archive/note/note-data-contract.md)
+  - [architecture.md](../../policies/project/architecture.md)
+  - [note-data-contract.md](../../policies/archive/note/note-data-contract.md)
 
 ## Implementation Goal
 
@@ -68,12 +68,12 @@
 
 ## Affected Surfaces
 
-- [index.html](index.html)
-- [archive/note/index.html](archive/note/index.html)
-- [archive-content.js](assets/js/archive/content.js)
-- [sidebar.js](assets/js/sidebar.js)
-- [components.css](assets/css/components.css)
-- [layouts.css](assets/css/layouts.css)
+- [index.html](https://github.com/chochita0311/chochita0311.github.io/blob/4e5104006b73b911dc0caac7292f9f06da27f9f0/index.html)
+- [archive/note/index.html](../../../archive/note/index.html)
+- [archive-content.js](https://github.com/chochita0311/chochita0311.github.io/blob/4e5104006b73b911dc0caac7292f9f06da27f9f0/assets/js/archive-content.js)
+- [sidebar-categories.js](https://github.com/chochita0311/chochita0311.github.io/blob/4e5104006b73b911dc0caac7292f9f06da27f9f0/assets/js/sidebar-categories.js)
+- [components.css](https://github.com/chochita0311/chochita0311.github.io/blob/4e5104006b73b911dc0caac7292f9f06da27f9f0/assets/css/components.css)
+- [layouts.css](https://github.com/chochita0311/chochita0311.github.io/blob/4e5104006b73b911dc0caac7292f9f06da27f9f0/assets/css/layouts.css)
 
 ## State And Interaction Contract
 

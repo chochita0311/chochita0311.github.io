@@ -21,8 +21,8 @@
 - The [Orchestrator](roles/orchestrator.md) selects and coordinates work under [Workflow Governance](../policies/harness/workflow-governance.md). For an approved feature, it applies the [delivery control contract](../policies/harness/execution-loop-governance.md#delivery-control-contract).
 
 ### Planning Roles
-- `docs/agents/roles/prd-normalizer.md`: normalize chaotic product inputs into a bounded PRD package
-- `docs/agents/roles/feature-planner.md`: decompose a normalized PRD into loop-sized product and foundation features
+- The [PRD Normalizer](roles/prd-normalizer.md) turns product inputs into a draft PRD for human review.
+- After parent PRD approval, the [Feature Planner](roles/feature-planner.md) proposes loop-sized product and foundation features for a separate boundary review. [Delivery approval sequence](flows/delivery.md#step-by-step-flow)
 
 ### Execution Roles
 - `docs/agents/roles/spec-agent.md`: translate one approved feature into an implementation-facing spec
@@ -33,19 +33,21 @@
 - `docs/agents/roles/ux-heuristic-evaluator.md`: evaluate interaction clarity and friction without inventing new scope
 - `docs/agents/roles/fix-agent.md`: apply targeted corrections from approved evaluator findings
 
+Use the execution policy to classify implementation, spec and planning gaps and choose the corresponding in-loop or post-run route. [Execution return model](../policies/harness/execution-loop-governance.md#execution-return-model)
+
 ## Flows Package
 - The [Delivery Flow](flows/delivery.md) orders planning, human approval, execution handoffs and stop points.
 
 ## Operations Package
 - The [Delivery Runner](operations/delivery-runner.md) provides the prompts to start or continue one approved feature run.
 
-- [Harness Improvement](operations/harness-improvement.md): configured stage entry/closing, bounded investigation and authorized common export
+- [Harness Improvement](operations/harness-improvement.md): configured stage entry and closing, bounded investigation and authorized common export. [Inputs for observation and comparison](operations/harness-improvement.md#investigation-inputs)
 
 ## Profiles Package
 - `docs/agents/profiles/README.md`: explain reusable execution profiles
 - `docs/agents/profiles/frontend-product.md`: user-facing screen, route, component, and interaction work
 - `docs/agents/profiles/backend-product.md`: service, API, job, command, persistence, and message behavior work
-- `docs/agents/profiles/fullstack-product.md`: coordinated multi-surface product work
+- The [fullstack profile](profiles/fullstack-product.md) coordinates coupled surfaces. Use the [required lane fields](../policies/harness/execution-profiles.md#surface-lane-rules) for each declared lane.
 - `docs/agents/profiles/foundation-contract.md`: contract, invariant, ownership, identity, and generated-output foundation work
 - `docs/agents/profiles/infra-devtool.md`: infrastructure, tooling, scripts, CI, and local workflow work
 - `docs/agents/profiles/docs-content.md`: documentation, content, policy, guide, and information-architecture work

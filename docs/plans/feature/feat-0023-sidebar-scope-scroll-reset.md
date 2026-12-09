@@ -68,9 +68,9 @@
 
 ## Likely Affected Surfaces
 
-- [assets/js/archive/content.js](../../../assets/js/archive/content.js)
-- [assets/js/sidebar.js](../../../assets/js/sidebar.js)
-- [assets/css/layouts.css](../../../assets/css/layouts.css)
+- [assets/js/archive/content.js](https://github.com/chochita0311/chochita0311.github.io/blob/8f5e45e0ee02bc967ec3b0edc3f9b52b873dc5bb/assets/js/archive/content.js)
+- [assets/js/sidebar.js](https://github.com/chochita0311/chochita0311.github.io/blob/8f5e45e0ee02bc967ec3b0edc3f9b52b873dc5bb/assets/js/sidebar.js)
+- [assets/css/layouts.css](https://github.com/chochita0311/chochita0311.github.io/blob/8f5e45e0ee02bc967ec3b0edc3f9b52b873dc5bb/assets/css/layouts.css)
 - archive list runtime state
 
 ## Pass Or Fail Checks

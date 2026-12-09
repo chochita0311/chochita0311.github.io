@@ -12,6 +12,8 @@
 - Created: `2026-05-02`
 - Updated: `2026-05-02`
 
+This feature records the May canvas handoff. In the final May behavior, Design kept the Notes taxonomy closed. On return, the Notes shell could open the menu after animation if hover or focus still owned the trigger and taxonomy was ready. [May contract](../spec/spec-0010-design-tab-canvas-shell-handoff.md) · [Dated handoff changes](../run/run-20260503-01-design-tab-canvas-shell-handoff.md#continuity-notes) · [Current Design runtime](../../policies/project/architecture.md#design-collection-runtime)
+
 ## Goal
 
 - Product feature:
@@ -111,13 +113,13 @@
 
 ## Likely Affected Surfaces
 
-- [index.html](../../../index.html)
-- [assets/css/layouts.css](../../../assets/css/layouts.css)
-- [assets/css/components.css](../../../assets/css/components.css)
-- [assets/js/shell-bootstrap.js](../../../assets/js/shell-bootstrap.js)
-- [assets/js/topbar.js](../../../assets/js/topbar.js)
-- [assets/js/sidebar.js](../../../assets/js/sidebar.js)
-- [assets/js/archive/route.js](../../../assets/js/archive/route.js)
+- [index.html](https://github.com/chochita0311/chochita0311.github.io/blob/841e9dc3ec89dd1ae68a19a2369eae8d8f4cda0d/index.html)
+- [assets/css/layouts.css](https://github.com/chochita0311/chochita0311.github.io/blob/841e9dc3ec89dd1ae68a19a2369eae8d8f4cda0d/assets/css/layouts.css)
+- [assets/css/components.css](https://github.com/chochita0311/chochita0311.github.io/blob/841e9dc3ec89dd1ae68a19a2369eae8d8f4cda0d/assets/css/components.css)
+- [assets/js/shell-bootstrap.js](https://github.com/chochita0311/chochita0311.github.io/blob/841e9dc3ec89dd1ae68a19a2369eae8d8f4cda0d/assets/js/shell-bootstrap.js)
+- [assets/js/topbar.js](https://github.com/chochita0311/chochita0311.github.io/blob/841e9dc3ec89dd1ae68a19a2369eae8d8f4cda0d/assets/js/topbar.js)
+- [assets/js/sidebar.js](https://github.com/chochita0311/chochita0311.github.io/blob/841e9dc3ec89dd1ae68a19a2369eae8d8f4cda0d/assets/js/sidebar.js)
+- [assets/js/archive/route.js](https://github.com/chochita0311/chochita0311.github.io/blob/841e9dc3ec89dd1ae68a19a2369eae8d8f4cda0d/assets/js/archive/route.js)
 - Future design-surface JavaScript or entry file
 
 ## Pass Or Fail Checks

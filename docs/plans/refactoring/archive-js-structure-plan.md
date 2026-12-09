@@ -1,5 +1,7 @@
 # Archive JS Structure Refactor Plan
 
+**May 3, 2026 status.** The landing and search modules moved to their domain folders, and the archive controller delegated list rendering, view controls and tag handling. The plan records this as partial structural alignment and leaves deeper detail-route extraction as a possible later slice. [Controller split record](logs/2026-05-03_note-archive-controller-split-batch.md) · [Current runtime ownership](../../policies/project/architecture.md#javascript-ownership)
+
 ## Purpose
 
 Prepare the note archive runtime for continued growth by splitting the note browse/read controller into clearer ownership boundaries before the current orchestrator becomes too risky to extend.
@@ -140,6 +142,6 @@ Prepare the note archive runtime for continued growth by splitting the note brow
 
 The archive page runtime has clear growth-oriented JavaScript boundaries, starting with landing lifecycle extraction, while current behavior remains stable and GitHub Pages compatibility stays intact.
 
-## Handoff To Next Track
+## Original Handoff After Phase 1
 
 - After Phase 1, continue with search and route/render splits only if the new boundaries remain meaningfully separate and do not reintroduce opaque cross-file coupling.

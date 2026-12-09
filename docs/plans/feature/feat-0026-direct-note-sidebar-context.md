@@ -74,10 +74,10 @@
 
 ## Likely Affected Surfaces
 
-- [assets/js/index-note-detail.js](../../../assets/js/index-note-detail.js)
-- [assets/js/sidebar.js](../../../assets/js/sidebar.js)
-- [assets/js/archive/content.js](../../../assets/js/archive/content.js)
-- [assets/generated/archives-index.json](../../../assets/generated/archives-index.json)
+- [assets/js/index-note-detail.js](https://github.com/chochita0311/chochita0311.github.io/blob/8f5e45e0ee02bc967ec3b0edc3f9b52b873dc5bb/assets/js/index-note-detail.js)
+- [assets/js/sidebar.js](https://github.com/chochita0311/chochita0311.github.io/blob/8f5e45e0ee02bc967ec3b0edc3f9b52b873dc5bb/assets/js/sidebar.js)
+- [assets/js/archive/content.js](https://github.com/chochita0311/chochita0311.github.io/blob/8f5e45e0ee02bc967ec3b0edc3f9b52b873dc5bb/assets/js/archive/content.js)
+- [assets/generated/archives-index.json](https://github.com/chochita0311/chochita0311.github.io/blob/8f5e45e0ee02bc967ec3b0edc3f9b52b873dc5bb/assets/generated/archives-index.json)
 
 ## Pass Or Fail Checks
 

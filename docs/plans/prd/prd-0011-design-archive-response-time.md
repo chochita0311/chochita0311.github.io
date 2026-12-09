@@ -4,11 +4,13 @@
 | --- | --- | --- | --- |
 | `prd-0011` | `approved` | 사이트 소유자 (`human`) | 2026-12-03 |
 
+**승인 범위와 진행 상태.** 소유자는 기존 사용성을 보존하면서 Design 첫 진입부터 선택한 요소를 조작할 때까지의 개선을 승인했다. 12월 3일 구현·검증한 `eed82747`을 GitHub Pages에 배포했다. 페이지별 후속 후보와 수치 목표는 제안 상태이며, 이 기능의 최종 수용은 소유자 검토를 기다린다. [승인된 Feature](../feature/feat-0032-design-entry-and-specimen-loading.md) · [실행 기록](../run/run-20261203-01-design-entry-loading.md) · [실측과 검증 범위](../evaluation/eval-0032-functional-design-entry-loading.md)
+
 ## 요청과 제품 목표
 
 GitHub Pages에 배포한 뒤 Design 화면과 개별 요소가 로컬보다 늦게 열린다는 사용자 제보에서 시작했다. 방문자는 첫 화면에서 바로 탐색을 시작하고, 컴포넌트를 선택하면 무엇을 열었는지 확인한 뒤 실제 예제를 조작할 수 있어야 한다. 공유 링크로 처음 들어온 방문자와 이미 목록을 둘러본 방문자 모두 대상이다. [배포된 Design 아카이브](https://chochita0311.github.io/archive/design/)
 
-**첫 개선 후보는 Design 첫 진입과 개별 요소의 직접 링크다.** Switch 공유 링크를 새로 열면 예제가 준비되기까지 배포 데스크톱에서 5.25초, 모바일 모의 환경에서 16.67초가 걸렸다. 같은 탭에서 본 Switch를 다시 열 때는 각각 0.10초와 0.18초였다. 전체 사이트에서는 Home, Notes 목록·검색·본문까지 공통 자원의 영향과 각 페이지의 첫 사용 시점을 확인한다.
+**초기 비교에서는 Design 첫 진입과 개별 요소의 직접 링크에 지연이 컸다.** Switch 공유 링크를 새로 열면 예제가 준비되기까지 배포 데스크톱에서 5.25초, 모바일 모의 환경에서 16.67초가 걸렸다. 같은 탭에서 본 Switch를 다시 열 때는 각각 0.10초와 0.18초였다. 전체 사이트에서는 Home, Notes 목록·검색·본문까지 공통 자원의 영향과 각 페이지의 첫 사용 시점을 확인한다.
 
 ## 배포본 기준선
 
@@ -81,7 +83,7 @@ GitHub Pages에 배포한 뒤 Design 화면과 개별 요소가 로컬보다 늦
 
 배포 대상은 GitHub Pages의 정적 HTML·CSS·JS다. 카탈로그 전체의 접근성, 실행 예제의 격리, 원본 코드·라이선스, 로컬 저장 북마크와 테마를 유지한다. Form Archive가 생성하는 색인·예제 변경은 생성 원본 또는 이 저장소의 가져오기 과정에 반영해 다음 가져오기에서도 재현되어야 한다. 사이트는 진입 HTML과 공통 셸을 소유한다. 호스팅 이전, 서버 신설, 시각 개편, 콘텐츠 삭제는 이번 범위 밖이다. [카탈로그 소유권과 경로](../../policies/project/architecture.md#design-collection-runtime) · [가져오기 스크립트](../../../scripts/import-design-catalog.mjs) · [사이트 디자인 기준](../../policies/design/design-constitution.md)
 
-소유자가 기존 사용성을 보존하면서 개선을 진행하도록 요청했다. 첫 실행 범위는 Design 첫 진입에서 선택한 요소를 열어 조작하기까지다. 제안 시간은 측정 기준으로 사용한다. 공개 배포에서는 모바일 첫 방문을 모의해 Design 홈·Switch·Accordion 세 경로를 변경 전후로 측정했다. 나머지 경로의 배포 전후 시간과 실물 기기에서의 지연은 후속 확인 대상으로 남는다. [첫 화면과 예제 열기 기능 범위](../feature/feat-0032-design-entry-and-specimen-loading.md)
+제안 시간은 측정 기준으로 사용한다. 공개 배포에서는 모바일 첫 방문을 모의해 Design 홈·Switch·Accordion 세 경로를 변경 전후로 측정했다. 나머지 경로의 배포 전후 시간과 실물 기기에서의 지연은 후속 확인 대상으로 남는다. [측정 범위와 결과](../evaluation/eval-0032-functional-design-entry-loading.md#검증-범위)
 
 ## 근거와 변경 기록
 
