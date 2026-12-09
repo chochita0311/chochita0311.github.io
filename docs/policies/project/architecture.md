@@ -11,7 +11,7 @@
 - The site is a static web app built with HTML, CSS, and JavaScript.
 - `index.html` is the responsive site home linking to Notes, Design and recent writing.
 - `archive/index.html` is the canonical archive browse shell.
-- `archive/note/index.html` serves the Notes root and supplies the template for the static category, collection and article pages. Each category, collection and article has its own HTML, canonical URL and Open Graph URL. A valid category or collection query at the root redirects to the corresponding directory, preserving search, tag, view and fragment. Both Notes shells share the same reader controls. Rebuild the generated pages after changing their template or shared markup.
+- [Notes template](../../../scripts/templates/notes.html) supplies the shell for the generated Notes entrance, category, collection and article pages. The entrance at `archive/note/index.html` links to each category in its initial HTML. Each category, collection and article has its own HTML, canonical URL and Open Graph URL. The Notes and Archive entrances share the same reader controls. The [note data contract](../archive/note/note-data-contract.md#runtime-use) describes how the reader handles incoming URLs.
 - `archive/design/index.html` owns the `Design` collection archive surface at `/archive/design/`.
 - The four entry pages share a 25-pixel cheetah mark. The served SVG keeps the original 256-pixel photograph, circular crop and geometry, with a quality-88 JPEG inside. The original SVG contains the PNG master. [Served mark](../../../assets/cheetah-mark.svg) · [Image master](../../../assets/favicon.svg)
 - `.nojekyll` keeps GitHub Pages from transforming note Markdown into `.html`, which preserves runtime fetches to `NOTES/**/*.md`.
@@ -140,7 +140,7 @@
 - Keep the visible archive model aligned to `NOTES/<category>/<collection>/<note>.md`.
 - Treat Markdown files as the only durable note content source.
 - Treat `assets/generated/archives-index.json` and `assets/generated/archives-search-index.json` as generated runtime output, not hand-edited source content.
-- Treat `archive/index.html`, `archive/note/index.html`, and `archive/design/index.html` as owned runtime entry files aligned to the canonical archive route contract.
+- Edit the Archive and Design entrances in `archive/index.html` and `archive/design/index.html`. For the Notes entrance and its generated pages, edit the shared template and rebuild using the [note maintenance workflow](../archive/note/note-maintenance-workflow.md#core-workflow).
 - Treat `sitemap.xml` as generated output aligned to the published URL shape, not hand-edited source content.
 - Keep `robots.txt` minimal and stable unless crawl restrictions or sitemap location change.
 - Keep the same Notes and Design destinations reachable through the desktop rail and the compact Library drawer. The [design constitution](../design/design-constitution.md) defines their responsive layout.

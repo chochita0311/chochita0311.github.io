@@ -101,16 +101,31 @@ function renderArticle(template, renderer, note, previous, next) {
   return serialize(document, renderer);
 }
 
-function renderScope(template, runtime, url, { category, collection, notes }) {
+function renderListing(template, runtime, url, { category, collection, notes }) {
   const { document } = parseHTML(template);
   const get = (id) => document.getElementById(id);
-  const label = runtime.ArchiveTaxonomy.displayName(collection || category);
   const list = get("archive-list-view");
   list.hidden = false;
   list.dataset.prerendered = url;
   get("archive-load-status").hidden = true;
-  get("archive-scope-title").textContent = label;
   get("archive-scope-count").textContent = notes.length + (notes.length === 1 ? " note" : " notes");
+  if (!category) {
+    const nav = document.createElement("nav");
+    nav.className = "note-category-links";
+    nav.setAttribute("aria-label", "Note categories");
+    for (const { name } of runtime.ArchiveTaxonomy.buildCategoryArchive(notes)) {
+      const link = document.createElement("a");
+      link.className = "browse-notes";
+      link.setAttribute("href", routes.buildCategoryPath(name));
+      link.textContent = name;
+      nav.append(link);
+    }
+    get("archive-note-list").append(nav);
+    return serialize(document, runtime.NoteDetailRenderer);
+  }
+
+  const label = runtime.ArchiveTaxonomy.displayName(collection || category);
+  get("archive-scope-title").textContent = label;
   if (collection) {
     const parent = get("archive-scope-parent");
     parent.textContent = runtime.ArchiveTaxonomy.displayName(category);
@@ -168,10 +183,10 @@ function renderRedirect(note, renderer) {
 
 export async function writeNotePages(notes, root) {
   const directory = path.join(root, "archive", "note");
-  const template = await readFile(path.join(directory, "index.html"), "utf8");
+  const template = await readFile(new URL("./templates/notes.html", import.meta.url), "utf8");
   const runtime = await loadRenderers();
   const pages = new Map();
-  const scopes = new Map();
+  const scopes = new Map([[routes.buildNoteListPath(), { notes }]]);
   function addToScope(url, category, collection, note) {
     if (!scopes.has(url)) scopes.set(url, { category, collection, notes: [] });
     const scope = scopes.get(url);
@@ -195,7 +210,7 @@ export async function writeNotePages(notes, root) {
       renderArticle(template, runtime.NoteDetailRenderer, note, previous, next),
     );
   }
-  for (const [url, scope] of scopes) pages.set(url, renderScope(template, runtime, url, scope));
+  for (const [url, scope] of scopes) pages.set(url, renderListing(template, runtime, url, scope));
   for (const note of notes) {
     for (const alias of note.aliases) {
       const oldPath = previousArticlePath(alias, note.path);
@@ -211,6 +226,7 @@ async function syncPages(directory, pages) {
   const stale = [];
   const directories = new Set();
   for (const url of pages.keys()) {
+    if (url === base) continue;
     let folder = base;
     for (const part of url.slice(base.length, -1).split("/")) {
       folder += part + "/";
@@ -220,7 +236,7 @@ async function syncPages(directory, pages) {
   async function inspect(folder, url) {
     for (const entry of await readdir(folder, { withFileTypes: true })) {
       const file = path.join(folder, entry.name);
-      if (entry.name.toLowerCase() === "index.html" && folder !== directory) {
+      if (entry.name.toLowerCase() === "index.html") {
         if (entry.name !== "index.html" || !entry.isFile()) {
           if (pages.has(url)) throw new Error("Expected a regular file at " + file);
           continue;
@@ -242,6 +258,7 @@ async function syncPages(directory, pages) {
       if (entry.isDirectory()) await inspect(file, child);
     }
   }
+  await mkdir(directory, { recursive: true });
   await inspect(directory, base);
   // Replace complete files. An interrupted regeneration leaves the last published
   // version readable, and unrelated files alongside a retired note are preserved.

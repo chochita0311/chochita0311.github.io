@@ -7,6 +7,14 @@ const root = new URL("../", import.meta.url);
 const read = (path) => readFile(new URL(path, root), "utf8");
 const notes = JSON.parse(await read("assets/generated/archives-index.json"));
 const sitemap = new DOMParser().parseFromString(await read("sitemap.xml"), "application/xml");
+const robots = await read("robots.txt");
+const sitemapLocations = [...robots.matchAll(/^\s*Sitemap:[ \t]*(\S+)/gim)].map(
+  (match) => match[1],
+);
+assert.ok(
+  sitemapLocations.includes(routes.canonicalUrl("/sitemap.xml")),
+  "robots.txt must point to the published sitemap",
+);
 const urls = [...sitemap.querySelectorAll("loc")].map((loc) => loc.textContent);
 const noteUrls = new Set(
   notes.map((note) => routes.canonicalUrl(routes.buildNoteDetailPath(note))),
@@ -126,6 +134,18 @@ for (const [path, articles] of scopes) {
 }
 
 const shared = parseHTML(await read("archive/note/index.html")).document;
+const directory = shared.querySelector('main nav[aria-label="Note categories"]');
+assert.ok(directory && !directory.closest("[hidden], [inert]"), "Visible static category links");
+const categories = [...new Set(notes.map((note) => note.category))].sort((a, b) =>
+  a.localeCompare(b),
+);
+assert.deepEqual(
+  [...directory.querySelectorAll("a[href]")].map((link) => [
+    link.textContent,
+    link.getAttribute("href"),
+  ]),
+  categories.map((category) => [category, routes.buildCategoryPath(category)]),
+);
 assert.ok(
   !shared.querySelector('link[rel="canonical"]'),
   "Category and collection queries share the list HTML",

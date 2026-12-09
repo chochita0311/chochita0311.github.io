@@ -229,8 +229,19 @@
   padding-top: var(--space-2);
 }
 .archive-content-view:has(.note-card--empty) :is(.archive-page-size, .archive-view-toggle),
-.archive-content-view:has(.note-card--empty) .archive-tag-filter:has(button:disabled) {
+.archive-content-view:has(.note-card--empty) .archive-tag-filter:has(button:disabled),
+.archive-content-view:has(.note-category-links) .archive-hero__controls {
   display: none;
+}
+.note-category-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+}
+.note-category-links a {
+  min-height: var(--control-md);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 .note-list {
   min-width: 0;

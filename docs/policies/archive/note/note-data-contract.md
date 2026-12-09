@@ -107,6 +107,7 @@ updated: 2026-12-07
 ## Generated Data Contract
 
 - Generate these runtime artifacts for the static UI:
+  - the Notes entrance at `archive/note/index.html` with a link to each category that contains notes
   - static category, collection and article pages under `archive/note/<category>/<collection>/<slug>/`. Each level has its own `index.html`
   - browse metadata index: `assets/generated/archives-index.json`
   - reverse search index: `assets/generated/archives-search-index.json`
@@ -148,6 +149,7 @@ updated: 2026-12-07
 - Reading:
   - the reader looks up an incoming article URL by its category, collection and slug
   - direct links serve an HTML article with its title, description, canonical URL, body and Contents. The interactive reader uses the original Markdown for navigation and copy.
+- At `/archive/note/`, the browser redirects a query with an existing `category` and optionally one of its `collection` values to the corresponding directory. It carries over the search text, tag, view and fragment. Narrow screens use the list view. A collection alone does not trigger this redirect. If the requested category or category–collection pair is missing from the loaded index, the reader shows **Notes unavailable**. A direct request for a nonexistent directory such as `/archive/not/technology` receives HTTP 404 from the static host.
 - The current Notes shortcut remembers one Last opened ID. The bookmark contract below applies if saving multiple notes is introduced.
 
 ## Bookmark Contract
@@ -186,7 +188,7 @@ updated: 2026-12-07
 - During the initial migration, notes received IDs in the order they appeared in the menu at the time.
 - Assign each new note the next integer after the current maximum `id`.
 - Adding a parallel identifier such as `legacy_id` requires an explicitly approved plan.
-- Record any previous published article path under `aliases` when changing its category, collection or slug. Legacy category and collection queries lead to their directory URLs with the search, tag and view preserved.
+- Record any previous published article path under `aliases` when changing its category, collection or slug.
 
 ## Working Guidance
 

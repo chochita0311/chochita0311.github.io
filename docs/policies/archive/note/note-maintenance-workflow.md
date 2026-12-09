@@ -91,6 +91,8 @@
 
 ## Generated Outputs
 
+- `archive/note/index.html`
+  - category links derived from the note folders. Readers can follow them before the interactive list loads or with JavaScript disabled.
 - `archive/note/<category>/index.html` and `archive/note/<category>/<collection>/index.html`
   - static lists of the notes in each source folder
 - `archive/note/<category>/<collection>/<slug>/index.html`
@@ -100,7 +102,7 @@
 - `assets/generated/archives-search-index.json`
   - reverse search index derived from title, tags, and body text
 - `sitemap.xml`
-  - includes the home and archive entrances, each Notes category and collection, and every note’s canonical article URL. Design contributes `/archive/design/` because its individual specimens open through fragments within that page.
+  - include the canonical URL for each page readers can enter directly from search. These are the home and archive entrances, every Notes category and collection, and each article. Design contributes `/archive/design/` because specimens, filters and previews use fragments within that page. A future design case study can qualify when it has its own URL and standalone HTML.
   - an article uses its own `updated` date, or its creation date when `updated` is absent. If the selected date is unusable, the entry omits `lastmod`. The home, browse pages and Design entrance also omit it because their own revision dates are not tracked.
 
 ## Verify Changes
@@ -109,6 +111,7 @@
 - If the note contains an eligible search term, look it up in `assets/generated/archives-search-index.json` and check for the note ID. A move alone can leave these term-to-ID entries unchanged. [Archive Search Contract](./archive-search-contract.md)
 - In `sitemap.xml`, check the slug-based note URL, its expected last-modified date when available, and the affected category and collection URLs. A note with no usable date has no `lastmod` element. When the last note leaves a collection, its old collection URL drops out of the sitemap. Check direct Markdown links to the moved file as well.
 - Open the note from its listing in the [local preview](../../../../README.md#run-locally). Check the title and summary in both places, follow the Contents entries to their headings, and open the cited passages from References.
+- When changing Notes entrance routing, open a valid category query with a fragment and verify the destination retains it. Try an unknown category with the index available, then open plain Notes with the index request blocked. The first case should explain the missing selection. The second should leave the category links usable.
 - `robots.txt` still points at the published sitemap location when sitemap ownership changes.
 
 ## Common Failure Modes

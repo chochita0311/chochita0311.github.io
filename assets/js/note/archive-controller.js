@@ -467,7 +467,7 @@
 
     const currentStep = history.state?.archiveStep ?? 0;
     const step = replace ? currentStep : currentStep + 1;
-    const path = nextUrl + (replace && note ? location.hash : "");
+    const path = nextUrl + (replace ? location.hash : "");
     const state = { ...entryState, archiveStep: step };
     syncPageMetadata(nextUrl, note);
     if (replace) history.replaceState(state, "", path);
@@ -950,11 +950,11 @@
         (note) => note.category === category && (!collection || note.collection === collection),
       );
       if (!exists) {
-        if (!keepStaticPage())
-          renderArchiveEmptyState({
-            error: "Notes unavailable",
-            message: "This category or collection could not be found in the archive.",
-          });
+        if (route.categorySlug && keepStaticPage()) return;
+        renderArchiveEmptyState({
+          error: "Notes unavailable",
+          message: "This category or collection could not be found in the archive.",
+        });
         return;
       }
       if (!route.categorySlug) {
