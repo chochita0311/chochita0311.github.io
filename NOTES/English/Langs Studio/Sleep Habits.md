@@ -1,5 +1,6 @@
 ---
 id: 10
+slug: sleep-habits
 title: Sleep Habits
 summary: Speaking prompts, vocabulary, and example paragraphs about sleep quality, routines, and rest.
 created: 2025-08-28

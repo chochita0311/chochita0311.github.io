@@ -1,5 +1,7 @@
 import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 import path from "node:path";
+import routes from "../assets/js/archive/route.js";
+import { writeNotePages } from "./generate-note-pages.mjs";
 
 const ROOT_DIR = process.cwd();
 const NOTES_DIR = path.join(ROOT_DIR, "NOTES");
@@ -90,11 +92,11 @@ function titleFromPath(notePath) {
 function parseNumericId(value, filePath) {
   const normalized = String(value || "").trim();
 
-  if (!/^\d+$/.test(normalized)) {
-    throw new Error(`Note id must be a numeric integer in ${filePath}`);
+  const id = Number(normalized);
+  if (!/^\d+$/.test(normalized) || !Number.isSafeInteger(id) || id < 1) {
+    throw new Error(`Note id must be a positive integer in ${filePath}`);
   }
-
-  return Number.parseInt(normalized, 10);
+  return id;
 }
 
 function isNoiseLine(line, title) {
@@ -295,6 +297,8 @@ function sortNotes(notes) {
 async function buildNotesIndex() {
   const markdownFiles = await collectMarkdownFiles(NOTES_DIR);
   const notes = [];
+  const ids = new Set();
+  const articlePaths = new Set();
 
   for (const filePath of markdownFiles) {
     const relativePath = toPosixPath(path.relative(ROOT_DIR, filePath));
@@ -308,9 +312,30 @@ async function buildNotesIndex() {
     const markdown = await readFile(filePath, "utf8");
     const fallbackTitle = titleFromPath(filePath);
     const { attributes, body } = parseFrontmatter(markdown);
+    const id = parseNumericId(attributes.id, relativePath);
+    const slug = attributes.slug;
+    if (!routes.isUrlSlug(slug)) {
+      throw new Error(
+        `Invalid or missing slug in ${relativePath}. Use lowercase words separated by hyphens.`,
+      );
+    }
+    if (![category, collection].every((name) => routes.isUrlSlug(routes.folderSlug(name)))) {
+      throw new Error("Invalid category or collection URL segment in " + relativePath);
+    }
+    const articlePath = routes.buildNoteDetailPath({ category, collection, slug });
+    if (ids.has(id) || articlePaths.has(articlePath)) {
+      throw new Error(`Duplicate note id ${id} or article URL ${articlePath} in ${relativePath}`);
+    }
+    ids.add(id);
+    articlePaths.add(articlePath);
+    if (attributes.aliases !== undefined && !Array.isArray(attributes.aliases)) {
+      throw new Error("Expected aliases to be a list of previous article paths in " + relativePath);
+    }
 
     notes.push({
-      id: parseNumericId(attributes.id, relativePath),
+      id,
+      slug,
+      aliases: attributes.aliases || [],
       title: attributes.title || fallbackTitle,
       summary: attributes.summary || extractSummary(body, fallbackTitle),
       tags: Array.isArray(attributes.tags) ? attributes.tags : [],
@@ -329,8 +354,9 @@ async function buildNotesIndex() {
 async function main() {
   const notesIndex = await buildNotesIndex();
   const searchIndex = buildSearchIndex(notesIndex);
-  const runtimeNotesIndex = notesIndex.map(({ body: _body, ...note }) => note);
+  const runtimeNotesIndex = notesIndex.map(({ body: _body, aliases: _aliases, ...note }) => note);
 
+  await writeNotePages(notesIndex, ROOT_DIR);
   await mkdir(path.dirname(OUTPUT_PATH), { recursive: true });
   await writeFile(OUTPUT_PATH, `${JSON.stringify(runtimeNotesIndex, null, 2)}\n`, "utf8");
   await writeFile(SEARCH_INDEX_OUTPUT_PATH, `${JSON.stringify(searchIndex, null, 2)}\n`, "utf8");

@@ -1,5 +1,6 @@
 ---
 id: 40
+slug: file-io-and-resource-cleanup
 title: "File I/O and Resource Cleanup"
 summary: "필요한 상위 폴더는 `Files.createDirectories`로 만들고, 스트림은 `try-with-resources`로 닫음"
 tags:

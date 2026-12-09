@@ -1,5 +1,6 @@
 ---
 id: 85
+slug: openapi-and-swagger-ui-with-springdoc
 title: "OpenAPI and Swagger UI with springdoc"
 summary: "MVC·WebFlux에 맞는 UI 스타터로 OpenAPI 문서와 Swagger UI를 제공하고 접근 범위를 제한함"
 tags:

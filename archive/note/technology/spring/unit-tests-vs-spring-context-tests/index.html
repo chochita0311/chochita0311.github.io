@@ -1,0 +1,219 @@
+<!doctype html>
+<!-- Generated from the Notes shell and Markdown. Edit the source, then run scripts/generate-archives-index.mjs. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Unit Tests vs. Spring Context Tests | Chocheetah</title>
+    <meta content="서비스 로직은 테스트 대역으로 검증하고, 빈 연결·설정 바인딩·트랜잭션 프록시를 확인할 때는 Spring 컨텍스트를 사용함" name="description">
+    <meta content="Iihv-_r8hEfOZ_YFBbO7BxDTrLmGeOe9yaZqTDRqEAU" name="google-site-verification">
+    <meta content="Unit Tests vs. Spring Context Tests | Chocheetah" property="og:title">
+    <meta content="서비스 로직은 테스트 대역으로 검증하고, 빈 연결·설정 바인딩·트랜잭션 프록시를 확인할 때는 Spring 컨텍스트를 사용함" property="og:description">
+    <meta content="article" property="og:type">
+    <meta content="https://chochita0311.github.io/archive/note/technology/spring/unit-tests-vs-spring-context-tests/" property="og:url">
+    <meta content="https://chochita0311.github.io/assets/og-cheetah.jpg" property="og:image">
+    <meta content="1920" property="og:image:width">
+    <meta content="1280" property="og:image:height">
+    <meta content="summary_large_image" name="twitter:card">
+    <meta content="Unit Tests vs. Spring Context Tests | Chocheetah" name="twitter:title">
+    <meta content="서비스 로직은 테스트 대역으로 검증하고, 빈 연결·설정 바인딩·트랜잭션 프록시를 확인할 때는 Spring 컨텍스트를 사용함" name="twitter:description">
+    <meta content="https://chochita0311.github.io/assets/og-cheetah.jpg" name="twitter:image">
+    <link href="/assets/cheetah-mark.svg" rel="icon" type="image/svg+xml">
+    <meta name="color-scheme" content="light dark">
+    <script src="/assets/js/shell/bootstrap.js?v=reading-3"></script>
+    <link href="/assets/css/app.css?v=reading-6" rel="stylesheet">
+    <link href="/assets/css/note/detail.css?v=permalinks-1" rel="stylesheet">
+    <link href="/assets/css/code-one-dark.css" rel="stylesheet">
+  <link href="https://chochita0311.github.io/archive/note/technology/spring/unit-tests-vs-spring-context-tests/" rel="canonical"></head>
+  <body>
+    <a href="#main" class="skip-link">Skip to content</a>
+    <nav class="topbar" aria-label="Primary">
+      <a class="brand-title" href="/" aria-label="Chocheetah home"><img src="/assets/cheetah-mark.svg" alt="" width="25" height="25"><span>Chocheetah<span class="brand-dot">.</span></span></a>
+      <div class="topbar__nav">
+        <div class="nav-dropdown" id="topbar-categories">
+          <a class="nav-link" id="topbar-categories-trigger" aria-current="location" data-notes-route="/archive/note/" href="/archive/note/">Notes</a>
+          <button class="nav-dropdown__trigger" id="topbar-collections-toggle" aria-controls="topbar-categories-panel" aria-expanded="false" aria-label="Browse note collections" type="button">
+            <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌄</span>
+          </button>
+          <div id="topbar-categories-panel" class="nav-dropdown__panel" hidden></div>
+        </div>
+        <a class="nav-link" data-design-route="" href="/archive/design/">Design</a>
+      </div>
+      <div class="topbar__end">
+        <button class="icon-button library-trigger" type="button" aria-haspopup="dialog" aria-controls="library-dialog" aria-label="Open library">
+          <span aria-hidden="true" class="icon icon--material material-symbols-outlined">◧</span>
+        </button>
+        <button class="icon-button mobile-search" type="button" aria-controls="shell-search" aria-expanded="false" aria-label="Search notes">
+          <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌕</span>
+        </button>
+        <label class="search-field search-field--topbar" id="shell-search"><span aria-hidden="true" class="icon icon--material material-symbols-outlined search-field__icon">⌕</span><input id="archive-search-input" class="search-field__input" type="search" placeholder="Search notes" aria-label="Search notes"></label>
+        <div class="appearance" role="group" aria-label="Appearance">
+          <button data-appearance="light" type="button" aria-pressed="false" aria-label="Light mode" title="Light mode">
+            <span aria-hidden="true" class="icon icon--material material-symbols-outlined">☀</span>
+          </button>
+          <button data-appearance="dark" type="button" aria-pressed="false" aria-label="Dark mode" title="Dark mode">
+            <span aria-hidden="true" class="icon icon--material material-symbols-outlined">☾</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+    <dialog class="library-drawer" id="library-dialog" aria-labelledby="library-title">
+      <header class="drawer-head">
+        <h2 id="library-title">Library</h2>
+        <button class="icon-button" type="button" data-close-library="" aria-label="Close library">
+          <span aria-hidden="true" class="icon icon--material material-symbols-outlined">×</span>
+        </button>
+      </header>
+      <nav class="drawer-routes" aria-label="Sections">
+        <a href="/archive/note/" aria-current="location">Notes</a><a href="/archive/design/">Design</a>
+      </nav>
+    </dialog>
+    <aside class="sidebar note-library" data-library-panel="" aria-label="Note library">
+      <a href="/archive/" class="sidebar-link all-notes"><span aria-hidden="true" class="icon icon--material material-symbols-outlined">▤</span>
+        All notes <span class="library-count" id="all-notes-count"></span></a>
+      <nav class="sidebar__section" aria-labelledby="collections-label">
+        <h2 class="section-label" id="collections-label">Collections</h2>
+        <ul class="sidebar__category-list" id="sidebar-categories"></ul>
+      </nav>
+      <section class="sidebar__section sidebar__tags" aria-labelledby="popular-tags-label">
+        <h2 id="popular-tags-label" class="section-label">Popular tags</h2>
+        <div class="tag-cloud" id="popular-tags"></div>
+      </section>
+      <a id="last-opened-note" class="last-opened-note" hidden>
+        <span class="section-label">Last opened</span>
+        <strong></strong>
+      </a>
+    </aside>
+    <!-- Main Content Canvas -->
+    <main id="main" tabindex="-1" class="archive-main">
+      <p hidden class="archive-load-status" id="archive-load-status" role="status">Loading notes…</p>
+      <div class="archive-content-view" id="archive-list-view" hidden>
+        <header class="archive-hero">
+          <div class="archive-scope">
+            <a id="archive-scope-parent" hidden></a>
+            <div>
+              <h1 id="archive-scope-title" tabindex="-1">All notes</h1>
+              <span id="archive-scope-count" aria-live="polite" aria-atomic="true"></span>
+            </div>
+            <p id="archive-query" hidden></p>
+          </div>
+          <div class="archive-hero__controls">
+            <div class="archive-tag-filter">
+              <button id="archive-tag-filter" type="button" aria-label="Filter by tag" aria-expanded="false" aria-controls="archive-tag-panel" disabled>
+                <span id="archive-tag-label">Tags</span>
+                <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌄</span>
+              </button>
+              <div id="archive-tag-panel" class="tag-panel" role="group" aria-label="Tag filters" hidden>
+                <label class="tag-panel__search">
+                  <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌕</span>
+                  <input id="archive-tag-query" type="search" autocomplete="off" placeholder="Find a tag" aria-label="Find a tag">
+                </label>
+                <button type="button" class="tag-panel__action" data-clear-tag="" hidden>
+                  Clear tag
+                </button>
+                <p class="tag-panel__caption" id="archive-tag-caption" role="status"></p>
+                <div class="tag-panel__options" aria-labelledby="archive-tag-caption"></div>
+                <button type="button" class="tag-panel__action" data-show-tags="" hidden></button>
+              </div>
+            </div>
+            <div class="archive-page-size" id="archive-page-size-root">
+              <button id="archive-page-size-trigger" class="archive-page-size__trigger" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="archive-page-size-menu" aria-label="Notes per page">
+                <span><span id="archive-page-size-current">10</span> per page</span>
+                <span class="icon icon--material material-symbols-outlined archive-page-size__icon" aria-hidden="true">⌄</span>
+              </button>
+              <div id="archive-page-size-menu" class="archive-page-size__menu" role="menu" aria-label="Notes per page" hidden></div>
+            </div>
+            <div aria-label="Archive view mode" class="archive-view-toggle" role="group">
+              <button aria-label="List view" aria-pressed="true" class="archive-view-toggle__button archive-view-toggle__button--active" data-archive-view="list" title="List view" type="button">
+                <span aria-hidden="true" class="icon icon--material material-symbols-outlined">≡</span>
+              </button>
+              <button aria-label="Grid view" aria-pressed="false" class="archive-view-toggle__button" data-archive-view="grid" title="Grid view" type="button">
+                <span aria-hidden="true" class="icon icon--material material-symbols-outlined">▦</span>
+              </button>
+            </div>
+          </div>
+        </header>
+        <!-- Archive Note List -->
+        <section class="note-list" id="archive-note-list" aria-labelledby="archive-scope-title"></section>
+      </div>
+      <section data-prerendered="/archive/note/technology/spring/unit-tests-vs-spring-context-tests/" class="archive-content-view note-detail note-detail--inline" id="archive-detail-view">
+        <header class="note-detail__utility">
+          <a class="reader-back" href="/archive/" id="reader-back"><span class="icon icon--material material-symbols-outlined" aria-hidden="true">←</span><span>All notes</span></a>
+          <div class="note-detail__actions" aria-label="Note actions">
+            <button aria-label="Copy note" class="note-detail__action" data-note-action="copy" type="button">
+              <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⧉</span>
+            </button>
+          </div>
+        </header>
+        <article class="note-detail">
+          <header class="note-detail__header">
+            <nav aria-label="Breadcrumb" class="note-detail__breadcrumbs"><a href="/archive/note/technology/">Technology</a> › <a href="/archive/note/technology/spring/">Spring</a></nav>
+            <div class="note-detail__headline">
+              <h1 lang="en" class="note-detail__title" id="note-title" tabindex="-1">Unit Tests vs. Spring Context Tests</h1>
+              <p lang="ko" class="note-detail__summary" id="note-summary">서비스 로직은 테스트 대역으로 검증하고, 빈 연결·설정 바인딩·트랜잭션 프록시를 확인할 때는 Spring 컨텍스트를 사용함</p>
+            </div>
+          </header>
+          <div class="note-detail__layout">
+            <aside class="note-detail__rail" aria-label="Table of contents">
+              <details class="outline-disclosure" open>
+                <summary>
+                  Contents <span id="outline-count">5</span><span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌄</span>
+                </summary>
+                <div id="note-outline"><a data-note-outline-level="2" href="#%EC%84%9C%EB%B9%84%EC%8A%A4-%EB%A1%9C%EC%A7%81%EC%9D%84-%EC%BB%A8%ED%85%8D%EC%8A%A4%ED%8A%B8-%EC%97%86%EC%9D%B4-%EA%B2%80%EC%A6%9D%ED%95%98%EA%B8%B0">서비스 로직을 컨텍스트 없이 검증하기</a><a data-note-outline-level="3" href="#%EC%BB%A8%ED%85%8D%EC%8A%A4%ED%8A%B8-%EC%97%86%EC%9D%B4-%EC%93%B0%EB%8A%94-reflectiontestutils">컨텍스트 없이 쓰는 ReflectionTestUtils</a><a data-note-outline-level="2" href="#%EB%B9%88-%EC%97%B0%EA%B2%B0%ED%94%84%EB%A1%9C%ED%8D%BC%ED%8B%B0%ED%94%84%EB%A1%9D%EC%8B%9C%EC%97%90-%EC%BB%A8%ED%85%8D%EC%8A%A4%ED%8A%B8%EA%B0%80-%ED%95%84%EC%9A%94%ED%95%9C-%EC%9D%B4%EC%9C%A0">빈 연결·프로퍼티·프록시에 컨텍스트가 필요한 이유</a><a data-note-outline-level="3" href="#%EA%B0%99%EC%9D%80-%EC%84%9C%EB%B9%84%EC%8A%A4%EC%9D%98-%ED%8A%B8%EB%9E%9C%EC%9E%AD%EC%85%98-%EB%A1%A4%EB%B0%B1-%EA%B2%80%EC%A6%9D">같은 서비스의 트랜잭션 롤백 검증</a><a data-note-outline-level="2" href="#references">References</a></div>
+              </details>
+            </aside>
+            <div class="note-detail__column">
+              <dl class="note-detail__facts">
+                <div>
+                  <dt>Published</dt>
+                  <dd id="note-published">2026-04-20</dd>
+                </div>
+                <div>
+                  <dt>Tags</dt>
+                  <dd class="note-detail__tag-list" id="note-tags"><a class="note-tag" href="/archive/note/?tag=technology">technology</a><a class="note-tag" href="/archive/note/?tag=spring">spring</a><a class="note-tag" href="/archive/note/?tag=java">java</a><a class="note-tag" href="/archive/note/?tag=test">test</a><a class="note-tag" href="/archive/note/?tag=unit-test">unit-test</a></dd>
+                </div>
+                <div>
+                  <dt>References</dt>
+                  <dd class="note-detail__references" id="note-references"><details><summary>2 sources</summary><a class="note-detail__reference-link" href="https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/annotations.html">docs.spring.io/spring-framework/reference</a> <a class="note-detail__reference-link" href="https://docs.spring.io/spring-framework/reference/testing/unit.html#unit-testing-support-classes">docs.spring.io/spring-framework/reference</a> </details></dd>
+                </div>
+              </dl>
+              <div lang="ko" class="note-detail__content" id="note-content"><section class="note-detail__section"><p>주문 시각을 잘못 기록하는 문제는 서비스를 직접 호출해 재현할 수 있다. 반면 트랜잭션 프록시가 빠졌거나 다른 빈이 주입되는 문제는 Spring이 실제로 객체를 조립한 환경에서 드러난다.</p></section><section class="note-detail__section"><h2 id="서비스-로직을-컨텍스트-없이-검증하기">서비스 로직을 컨텍스트 없이 검증하기</h2><p>주문을 저장하는 테스트라도 확인하려는 실패가 다르면 준비할 환경도 달라진다. “지정한 시각의 주문이 저장되는가?”라면 저장소와 시계를 테스트 대역으로 넘긴 뒤 반환값과 저장된 주문을 비교하면 된다.</p><p>예를 들어 주문 결과와 저장소에 남긴 주문이 각각 <code class="note-detail__inline-code">createdAt()</code>을 제공하고, 테스트 저장소의 <code class="note-detail__inline-code">saved()</code>가 마지막으로 저장한 주문을 돌려준다고 하자.</p>
+    <figure class="note-detail__code-block">
+      <figcaption class="note-detail__code-header">
+        <span class="note-detail__code-label">JAVA</span>
+        <button type="button" class="code-copy" aria-label="Copy code" title="Copy code"><span class="icon icon--material material-symbols-outlined" aria-hidden="true">⧉</span></button>
+      </figcaption>
+      <pre class="note-detail__code"><code data-code-language="java">Instant expected = Instant.parse("2026-01-01T00:00:00Z");
+Clock fakeClock = Clock.fixed(expected, ZoneOffset.UTC);
+OrderService service = new OrderService(fakeRepository, fakeClock);
+OrderResult result = service.create(command);
+
+assertEquals(expected, result.createdAt());
+assertEquals(expected, fakeRepository.saved().createdAt());</code></pre>
+    </figure><p><code class="note-detail__inline-code">fakeClock</code>의 시각만 바꿨을 때 주문 시각도 바뀌는지, 반환한 <code class="note-detail__inline-code">result</code>와 <code class="note-detail__inline-code">fakeRepository</code>에 저장한 주문이 일치하는지 검사한다. 이 테스트는 서비스의 계산과 분기를 직접 실행한다. 컨테이너 시작과 DB를 기다릴 필요가 없어 빠르게 실행할 수 있고, 실패 범위도 서비스 로직과 테스트 대역으로 좁혀진다.</p></section><section class="note-detail__section"><h3 id="컨텍스트-없이-쓰는-reflectiontestutils">컨텍스트 없이 쓰는 ReflectionTestUtils</h3><p>기존 코드가 private 필드로 의존성을 받거나 공개되지 않은 설정·생명주기 메서드를 호출해야 할 때는 Spring Test의 <code class="note-detail__inline-code">ReflectionTestUtils</code>를 일반 객체에 사용할 수 있다. 생성자로 의존성을 넘길 수 있으면 테스트에서도 그 경로를 우선한다. 리플렉션으로 필드 이름을 지정하면 내부 필드명을 바꿨을 때 공개 동작이 그대로여도 테스트가 깨질 수 있다.</p></section><section class="note-detail__section"><h2 id="빈-연결프로퍼티프록시에-컨텍스트가-필요한-이유">빈 연결·프로퍼티·프록시에 컨텍스트가 필요한 이유</h2><p>어떤 빈이 주입됐는지, 프로퍼티가 바인딩됐는지, 어노테이션을 읽은 빈 후처리기가 프록시를 만들었는지는 컨테이너가 실행해야 관찰할 수 있다. 필요한 빈과 설정만 넣은 컨텍스트에서 확인하면 시작 비용을 줄이고 빈 연결 문제와 계산 오류를 구분하기 쉽다.</p></section><section class="note-detail__section"><h3 id="같은-서비스의-트랜잭션-롤백-검증">같은 서비스의 트랜잭션 롤백 검증</h3><p>“첫 INSERT 뒤 예외가 나면 둘 다 저장되지 않는가?”라는 질문은 실제 DB 상태와 트랜잭션 프록시를 거친 호출을 요구한다. 아래 조건을 맞춰야 서비스의 <code class="note-detail__inline-code">@Transactional</code>이 효과가 있었는지 구분할 수 있다.</p><ol class="note-detail__list note-detail__list--ordered"><li>서비스 빈, 해당 데이터 소스와 트랜잭션 매니저, 어노테이션 기반 트랜잭션 관리를 갖춘 테스트 컨텍스트를 준비한다. 테스트 메서드 자체에는 트랜잭션을 시작하지 않는다.</li><li>컨텍스트에서 가져온 빈의 공개 메서드를 호출해 첫 쓰기 뒤 <code class="note-detail__inline-code">RuntimeException</code>을 서비스 밖으로 내보낸다. 기본 롤백 규칙이라면 프록시가 트랜잭션을 롤백한다.</li><li>예외를 확인한 뒤 별도 조회로 첫 행이 남지 않았는지 본다. 객체를 <code class="note-detail__inline-code">new</code>로 직접 만들어 부르면 프록시 경로를 건너뛴다. 테스트 전체를 별도 트랜잭션으로 감싸면 서비스 경계의 누락을 가릴 수 있다.</li></ol><p>예를 들어 빈 테이블에 ID 1을 INSERT한 직후 항상 같은 예외를 던지는 서비스를 준비한다. 프록시를 통해 호출하면 첫 INSERT도 롤백돼 행 수는 0이다. 같은 데이터 소스와 JDBC 코드를 쓰되 바깥 트랜잭션이 없고 연결이 auto-commit인 상태에서 직접 생성한 서비스를 호출하면, 예외는 똑같이 나도 ID 1이 남는다. 매번 빈 테이블에서 시작하고 호출이 끝난 뒤 조회해야 두 호출이 어디까지 저장했는지 비교할 수 있다. 예외 타입만 단언하는 테스트는 두 경우 모두 통과한다.</p></section><section class="note-detail__section"><h2 id="references">References</h2><ul class="note-detail__list"><li><a href="https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/annotations.html" target="_blank" rel="noreferrer">Spring Framework · 트랜잭션 프록시를 통한 호출</a></li><li><a href="https://docs.spring.io/spring-framework/reference/testing/unit.html#unit-testing-support-classes" target="_blank" rel="noreferrer">https://docs.spring.io/spring-framework/reference/testing/unit.html#unit-testing-support-classes</a></li></ul></section></div>
+            </div>
+          </div>
+          <div class="note-detail__footer-layer">
+            <footer class="note-detail__footer" id="note-detail-nav"><a class="note-detail__nav note-detail__nav--previous" href="/archive/note/technology/spring/spring-transaction-synchronization-manager/" data-note-nav="87"><span class="note-detail__nav-label">Previous</span><span class="note-detail__nav-title">TransactionSynchronizationManager</span></a><a class="note-detail__nav note-detail__nav--next" href="/archive/note/technology/spring/spring-data-jpa-auditing/" data-note-nav="23"><span class="note-detail__nav-label">Next</span><span class="note-detail__nav-title">@EnableJpaAuditing</span></a></footer>
+          </div>
+        </article>
+      </section>
+      <footer class="archive-footer" hidden>
+        <div class="archive-footer__controls" id="archive-footer-panel"></div>
+      </footer>
+    </main>
+    <script defer src="/assets/js/shared/icons.js?v=reading-6"></script>
+    <script defer src="/assets/js/archive/route.js?v=note-folders-2"></script>
+    <script defer src="/assets/js/shell/sidebar.js?v=note-folders-1"></script>
+    <script defer src="/assets/js/shell/topbar.js?v=reading-5"></script>
+    <script defer src="/assets/js/shell/library.js?v=notes-navigation-1"></script>
+    <script defer src="/assets/js/shell/handoff.js?v=note-folders-2"></script>
+    <script defer src="/assets/js/note/detail-renderer.js?v=note-folders-1"></script>
+    <script defer src="/assets/js/note/detail-controller.js?v=permalinks-1"></script>
+    <script defer src="/assets/js/note/search.js?v=reading-8"></script>
+    <script defer src="/assets/js/note/view-controls.js?v=browse-8"></script>
+    <script defer src="/assets/js/note/list-renderer.js?v=note-folders-1"></script>
+    <script defer src="/assets/js/note/popular-tags.js?v=browse-7"></script>
+    <script defer src="/assets/js/note/archive-controller.js?v=note-folders-2"></script>
+  </body>
+</html>

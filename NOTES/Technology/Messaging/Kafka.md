@@ -1,5 +1,6 @@
 ---
 id: 35
+slug: kafka-partitions-and-consumer-groups
 title: "Kafka Partitions and Consumer Groups"
 summary: "컨슈머 그룹마다 파티션 로그를 독립적으로 읽고, 이벤트가 보관돼 있으면 오프셋을 되돌려 재처리할 수 있음"
 tags:

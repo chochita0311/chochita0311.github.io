@@ -1,0 +1,83 @@
+/* JetBrains One Dark 6.2.5 (regular editor scheme). See assets/vendor/one-dark-LICENSE. */
+.note-detail__code-block {
+  color-scheme: dark;
+  --code-surface: #282c34;
+  --code-ink: #abb2bf;
+  --code-muted: #a0a7b4;
+  --code-rule: #3e4451;
+  --code-keyword: #c678dd;
+  --code-string: #98c379;
+  --code-function: #61afef;
+  --code-type: #e5c07b;
+  --code-number: #d19a66;
+  --code-field: #e06c75;
+  --code-special: #56b6c2;
+  --code-comment: #5c6370;
+  --focus-color: var(--code-function);
+  background: var(--code-surface);
+  color: var(--code-ink);
+
+  .hljs-keyword,
+  .hljs-doctag,
+  .hljs-selector-pseudo {
+    color: var(--code-keyword);
+  }
+  .hljs-string,
+  .hljs-addition,
+  .hljs-meta .hljs-string {
+    color: var(--code-string);
+  }
+  .hljs-title,
+  .hljs-built_in,
+  .hljs-section,
+  .hljs-link {
+    color: var(--code-function);
+  }
+  .hljs-type,
+  .hljs-title.class_,
+  .hljs-class .hljs-title,
+  .hljs-selector-class,
+  .hljs-meta {
+    color: var(--code-type);
+  }
+  .hljs-number,
+  .hljs-literal,
+  .hljs-variable.constant_,
+  .hljs-bullet {
+    color: var(--code-number);
+  }
+  .hljs-name,
+  .hljs-attr,
+  .hljs-property,
+  .hljs-template-variable,
+  .hljs-selector-tag,
+  .hljs-deletion {
+    color: var(--code-field);
+  }
+  .hljs-regexp,
+  .hljs-symbol,
+  .hljs-attribute,
+  .hljs-selector-id {
+    color: var(--code-special);
+  }
+  .hljs-comment,
+  .hljs-quote {
+    color: var(--code-comment);
+  }
+  .hljs-subst {
+    color: var(--code-ink);
+  }
+  .hljs-emphasis {
+    font-style: italic;
+  }
+  .hljs-strong {
+    font-weight: bold;
+  }
+
+  @media (prefers-contrast: more) {
+    .hljs-comment,
+    .hljs-quote {
+      color: var(--code-muted);
+    }
+  }
+}

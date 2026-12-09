@@ -25,7 +25,6 @@
     ],
     shortTagException: true,
   };
-  const DEFAULT_DOCUMENT_TITLE = document.title;
   const noteSearchApi = window.NoteSearch || window.ArchiveSearch;
   const LAST_OPENED_KEY = "chocheetah:last-opened-note";
   const { sortNotes } = window.ArchiveTaxonomy;
@@ -148,7 +147,6 @@
     beginRenderRequest: beginArchiveRenderRequest,
     bindSearchControl,
     controls: noteControls,
-    defaultDocumentTitle: DEFAULT_DOCUMENT_TITLE,
     detailRenderer: window.NoteDetailRenderer,
     elements: archiveElements,
     routes: window.ArchiveRoutes,
@@ -173,18 +171,13 @@
     return archiveRenderRequestId;
   }
 
-  function canonicalLinkElement() {
-    return document.querySelector("link[rel='canonical']");
-  }
-
-  function syncCanonicalLink(path) {
-    const canonicalLink = canonicalLinkElement();
-
-    if (!canonicalLink) {
-      return;
-    }
-
-    canonicalLink.href = window.ArchiveRoutes.canonicalUrl(path);
+  function syncPageMetadata(path, note) {
+    window.NoteDetailRenderer.setPageMetadata(
+      document,
+      window.ArchiveRoutes.canonicalUrl(note ? path : path.split("?")[0]),
+      note,
+      window.ArchiveTaxonomy.displayName(archiveState.collection || archiveState.category),
+    );
   }
 
   function syncLastOpened() {
@@ -198,7 +191,7 @@
       link.querySelector("strong").textContent = "";
       return;
     }
-    link.href = window.ArchiveRoutes.buildNoteDetailPath(note.id);
+    link.href = window.ArchiveRoutes.buildNoteDetailPath(note);
     link.querySelector("strong").textContent = note.title;
   }
 
@@ -455,22 +448,17 @@
     archiveHome = null,
     entryState = {},
   } = {}) {
-    let resolvedNoteId = noteId;
-
-    if (resolvedNoteId === null && notePath) {
-      resolvedNoteId = findNoteByPath(notePath)?.id ?? null;
-    }
-
+    const note = notePath ? findNoteByPath(notePath) : findNoteById(noteId);
     const nextUrl = window.ArchiveRoutes.buildPathForState({
-      category: resolvedNoteId ? null : archiveState.category,
-      collection: resolvedNoteId ? null : archiveState.collection,
-      noteId: resolvedNoteId,
+      category: archiveState.category,
+      collection: archiveState.collection,
+      note,
       viewMode: archiveState.viewMode,
-      query: resolvedNoteId ? null : archiveState.searchQuery,
-      tag: resolvedNoteId ? null : archiveState.activeTag,
+      query: archiveState.searchQuery,
+      tag: archiveState.activeTag,
       archiveHome:
         archiveHome ??
-        (resolvedNoteId === null &&
+        (!note &&
           !archiveState.category &&
           !archiveState.collection &&
           !archiveState.activeTag &&
@@ -479,17 +467,15 @@
 
     const currentStep = history.state?.archiveStep ?? 0;
     const step = replace ? currentStep : currentStep + 1;
-    const path = nextUrl + (replace && resolvedNoteId ? location.hash : "");
+    const path = nextUrl + (replace && note ? location.hash : "");
     const state = { ...entryState, archiveStep: step };
-    syncCanonicalLink(nextUrl);
+    syncPageMetadata(nextUrl, note);
     if (replace) history.replaceState(state, "", path);
     else history.pushState(state, "", path);
     mountedEntry = {
       step,
       path,
-      label: resolvedNoteId
-        ? findNoteById(resolvedNoteId).title
-        : document.getElementById("archive-scope-title").textContent,
+      label: note?.title ?? document.getElementById("archive-scope-title").textContent,
     };
   }
 
@@ -516,6 +502,30 @@
     }
 
     return findNoteByPath(noteInput);
+  }
+
+  function noteForRoute(route) {
+    if (route.type !== "note-detail") return null;
+    return archiveState.allNotes.find(
+      (note) =>
+        note.slug === route.noteSlug &&
+        note.category === route.category &&
+        note.collection === route.collection,
+    );
+  }
+
+  function keepStaticPage() {
+    const page = document.querySelector("[data-prerendered]");
+    if (
+      !page ||
+      page.hidden ||
+      page.dataset.prerendered !== window.ArchiveRoutes.parseCurrentLocation().normalizedPath
+    )
+      return false;
+    const status = document.getElementById("archive-load-status");
+    status.textContent = "The content is available below. Reload to retry loading the library.";
+    status.hidden = false;
+    return true;
   }
 
   function scrollNoteDetailToTop() {
@@ -606,10 +616,18 @@
     notice.id = "note-load-error";
     notice.className = "note-load-error";
     notice.setAttribute("aria-labelledby", "note-load-error-title");
-    const heading = document.createElement(sourceLink || mountedEntry ? "h2" : "h1");
+    const staticArticle =
+      Boolean(note.slug) &&
+      document.getElementById("archive-detail-view").dataset.prerendered ===
+        window.ArchiveRoutes.buildNoteDetailPath(note);
+    const heading = document.createElement(
+      sourceLink || mountedEntry || staticArticle ? "h2" : "h1",
+    );
     heading.id = "note-load-error-title";
     heading.tabIndex = -1;
-    heading.textContent = `Couldn’t open “${note.title}”`;
+    heading.textContent = staticArticle
+      ? "The note is available below. Interactive controls could not be loaded."
+      : `Couldn’t open “${note.title}”`;
     const retry = document.createElement("button");
     retry.type = "button";
     retry.className = "browse-notes";
@@ -642,10 +660,10 @@
       actions.append(back);
     } else {
       if (!mountedEntry) {
-        window.IndexNoteDetail.setArchiveMode("unavailable");
+        if (!staticArticle) window.IndexNoteDetail.setArchiveMode("unavailable");
         setSidebarSelection({ category: note.category, collection: note.collection });
       }
-      document.title = heading.textContent + " | Chocheetah";
+      if (!staticArticle) document.title = heading.textContent + " | Chocheetah";
       const back = document.createElement("a");
       back.className = "browse-notes";
       back.href =
@@ -738,7 +756,7 @@
       collection: noteRecord.collection,
       revealCategory: enteringNote,
     });
-    document.title = `${noteData.title} | Chocheetah`;
+    document.getElementById("archive-detail-view").removeAttribute("data-prerendered");
     window.IndexNoteDetail.setArchiveMode("detail");
     const title = window.IndexNoteDetail.elements.detailTitle();
     const summary = window.IndexNoteDetail.elements.detailSummary();
@@ -886,7 +904,7 @@
     const request = beginArchiveRenderRequest();
     const entryUrl = window.location.href;
     const entryState = { ...history.state };
-    const route = window.ArchiveRoutes.parseCurrentLocation();
+    let route = window.ArchiveRoutes.parseCurrentLocation();
     if (
       returningList &&
       returningList.step === entryState.archiveStep &&
@@ -898,16 +916,14 @@
     returningList = null;
     await ensureArchiveRuntimeReady();
     if (request !== archiveRenderRequestId || window.location.href !== entryUrl) return;
+    route = window.ArchiveRoutes.resolveScope(route, archiveState.allNotes);
 
     if (focusEntry && atMountedEntry()) {
       document.getElementById("archive-load-status").hidden = true;
       if (!archiveState.activeNotePath && route.viewMode !== archiveState.viewMode) {
         updateArchiveLocation({ replace: true, entryState });
       }
-      syncCanonicalLink(mountedEntry.path);
-      document.title = archiveState.activeNotePath
-        ? mountedEntry.label + " | Chocheetah"
-        : DEFAULT_DOCUMENT_TITLE;
+      syncPageMetadata(mountedEntry.path.split("#")[0], noteForRoute(route));
       if (archiveState.activeNotePath) {
         document.getElementById("note-title").focus({ preventScroll: true });
       } else if (entryState.libraryList) restoreListPosition(entryState.libraryList);
@@ -919,8 +935,9 @@
     const tag = route.tag || entryState.libraryList?.tag || null;
 
     if (route.type === "note-detail") {
-      syncCanonicalLink(window.ArchiveRoutes.buildNoteDetailPath(route.noteId));
-      await renderNoteDetail(route.noteId, {
+      const note = noteForRoute(route);
+      if (!note && keepStaticPage()) return;
+      await renderNoteDetail(note?.id, {
         skipHistory: true,
         focusEntry,
         returnList: entryState.returnList,
@@ -928,6 +945,30 @@
       return;
     }
 
+    if (route.type === "note-category" || route.type === "note-collection") {
+      const exists = archiveState.allNotes.some(
+        (note) => note.category === category && (!collection || note.collection === collection),
+      );
+      if (!exists) {
+        if (!keepStaticPage())
+          renderArchiveEmptyState({
+            error: "Notes unavailable",
+            message: "This category or collection could not be found in the archive.",
+          });
+        return;
+      }
+      if (!route.categorySlug) {
+        const path = window.ArchiveRoutes.buildPathForState({
+          category,
+          collection,
+          query,
+          tag,
+          viewMode: route.viewMode,
+        });
+        location.replace(path + location.hash);
+        return;
+      }
+    }
     archiveState.viewMode = normalizeArchiveViewMode(route.viewMode);
     archiveState.pageSize = defaultPageSizeForView(archiveState.viewMode);
     syncViewToggleButtons();
@@ -952,7 +993,15 @@
   archiveNoteList()?.addEventListener("click", (event) => {
     const link = event.target.closest("[data-note-link='true']");
 
-    if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    if (
+      !link ||
+      archiveListView().hasAttribute("data-prerendered") ||
+      event.ctrlKey ||
+      event.metaKey ||
+      event.shiftKey ||
+      event.altKey
+    )
+      return;
     event.preventDefault();
     const noteId = Number(link.closest(".note-card").dataset.noteId);
     void renderNoteDetail(noteId, {
@@ -972,7 +1021,7 @@
     )
       return;
     const link = event.currentTarget;
-    const noteId = Number(new URL(link.href).searchParams.get("id"));
+    const noteId = Number(archiveState.lastOpenedId);
     event.preventDefault();
     void renderNoteDetail(noteId, {
       sourceLink: link,
@@ -982,11 +1031,15 @@
   });
 
   window.addEventListener("archive:navigate", async (event) => {
-    const { category, collection, tag = null, query = "" } = event.detail;
-
     const request = beginArchiveRenderRequest();
     await ensureArchiveRuntimeReady();
     if (request !== archiveRenderRequestId) return;
+    const {
+      category,
+      collection,
+      tag = null,
+      query = "",
+    } = window.ArchiveRoutes.resolveScope(event.detail, archiveState.allNotes);
     const sameList =
       atMountedEntry() &&
       !archiveListView().hidden &&
@@ -1015,7 +1068,12 @@
 
   window.addEventListener("pageshow", (event) => {
     if (!event.persisted || !archiveState.activeNotePath) return;
-    const note = findNoteById(window.ArchiveRoutes.parseCurrentLocation().noteId);
+    const note = noteForRoute(
+      window.ArchiveRoutes.resolveScope(
+        window.ArchiveRoutes.parseCurrentLocation(),
+        archiveState.allNotes,
+      ),
+    );
     if (
       note &&
       window.NoteDetailRenderer.normalizeNotePath(note.path) === archiveState.activeNotePath
@@ -1036,6 +1094,7 @@
 
   createArchiveSearchController();
   void initializeArchiveFromLocation().catch(() => {
+    if (keepStaticPage()) return;
     renderArchiveEmptyState({
       error: "Archive unavailable",
       message: "The note library could not be loaded. Open the archive to try again.",

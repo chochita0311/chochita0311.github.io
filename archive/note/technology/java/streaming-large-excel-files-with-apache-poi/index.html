@@ -1,0 +1,278 @@
+<!doctype html>
+<!-- Generated from the Notes shell and Markdown. Edit the source, then run scripts/generate-archives-index.mjs. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Streaming Large Excel Files with Apache POI | Chocheetah</title>
+    <meta content="새 행을 순차 추가하고 행 창 안에서 고칠 때는 SXSSF, 메모리에 들어가는 파일의 기존 셀 편집은 XSSF, 대용량 순차 읽기는 SAX를 사용함" name="description">
+    <meta content="Iihv-_r8hEfOZ_YFBbO7BxDTrLmGeOe9yaZqTDRqEAU" name="google-site-verification">
+    <meta content="Streaming Large Excel Files with Apache POI | Chocheetah" property="og:title">
+    <meta content="새 행을 순차 추가하고 행 창 안에서 고칠 때는 SXSSF, 메모리에 들어가는 파일의 기존 셀 편집은 XSSF, 대용량 순차 읽기는 SAX를 사용함" property="og:description">
+    <meta content="article" property="og:type">
+    <meta content="https://chochita0311.github.io/archive/note/technology/java/streaming-large-excel-files-with-apache-poi/" property="og:url">
+    <meta content="https://chochita0311.github.io/assets/og-cheetah.jpg" property="og:image">
+    <meta content="1920" property="og:image:width">
+    <meta content="1280" property="og:image:height">
+    <meta content="summary_large_image" name="twitter:card">
+    <meta content="Streaming Large Excel Files with Apache POI | Chocheetah" name="twitter:title">
+    <meta content="새 행을 순차 추가하고 행 창 안에서 고칠 때는 SXSSF, 메모리에 들어가는 파일의 기존 셀 편집은 XSSF, 대용량 순차 읽기는 SAX를 사용함" name="twitter:description">
+    <meta content="https://chochita0311.github.io/assets/og-cheetah.jpg" name="twitter:image">
+    <link href="/assets/cheetah-mark.svg" rel="icon" type="image/svg+xml">
+    <meta name="color-scheme" content="light dark">
+    <script src="/assets/js/shell/bootstrap.js?v=reading-3"></script>
+    <link href="/assets/css/app.css?v=reading-6" rel="stylesheet">
+    <link href="/assets/css/note/detail.css?v=permalinks-1" rel="stylesheet">
+    <link href="/assets/css/code-one-dark.css" rel="stylesheet">
+  <link href="https://chochita0311.github.io/archive/note/technology/java/streaming-large-excel-files-with-apache-poi/" rel="canonical"></head>
+  <body>
+    <a href="#main" class="skip-link">Skip to content</a>
+    <nav class="topbar" aria-label="Primary">
+      <a class="brand-title" href="/" aria-label="Chocheetah home"><img src="/assets/cheetah-mark.svg" alt="" width="25" height="25"><span>Chocheetah<span class="brand-dot">.</span></span></a>
+      <div class="topbar__nav">
+        <div class="nav-dropdown" id="topbar-categories">
+          <a class="nav-link" id="topbar-categories-trigger" aria-current="location" data-notes-route="/archive/note/" href="/archive/note/">Notes</a>
+          <button class="nav-dropdown__trigger" id="topbar-collections-toggle" aria-controls="topbar-categories-panel" aria-expanded="false" aria-label="Browse note collections" type="button">
+            <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌄</span>
+          </button>
+          <div id="topbar-categories-panel" class="nav-dropdown__panel" hidden></div>
+        </div>
+        <a class="nav-link" data-design-route="" href="/archive/design/">Design</a>
+      </div>
+      <div class="topbar__end">
+        <button class="icon-button library-trigger" type="button" aria-haspopup="dialog" aria-controls="library-dialog" aria-label="Open library">
+          <span aria-hidden="true" class="icon icon--material material-symbols-outlined">◧</span>
+        </button>
+        <button class="icon-button mobile-search" type="button" aria-controls="shell-search" aria-expanded="false" aria-label="Search notes">
+          <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌕</span>
+        </button>
+        <label class="search-field search-field--topbar" id="shell-search"><span aria-hidden="true" class="icon icon--material material-symbols-outlined search-field__icon">⌕</span><input id="archive-search-input" class="search-field__input" type="search" placeholder="Search notes" aria-label="Search notes"></label>
+        <div class="appearance" role="group" aria-label="Appearance">
+          <button data-appearance="light" type="button" aria-pressed="false" aria-label="Light mode" title="Light mode">
+            <span aria-hidden="true" class="icon icon--material material-symbols-outlined">☀</span>
+          </button>
+          <button data-appearance="dark" type="button" aria-pressed="false" aria-label="Dark mode" title="Dark mode">
+            <span aria-hidden="true" class="icon icon--material material-symbols-outlined">☾</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+    <dialog class="library-drawer" id="library-dialog" aria-labelledby="library-title">
+      <header class="drawer-head">
+        <h2 id="library-title">Library</h2>
+        <button class="icon-button" type="button" data-close-library="" aria-label="Close library">
+          <span aria-hidden="true" class="icon icon--material material-symbols-outlined">×</span>
+        </button>
+      </header>
+      <nav class="drawer-routes" aria-label="Sections">
+        <a href="/archive/note/" aria-current="location">Notes</a><a href="/archive/design/">Design</a>
+      </nav>
+    </dialog>
+    <aside class="sidebar note-library" data-library-panel="" aria-label="Note library">
+      <a href="/archive/" class="sidebar-link all-notes"><span aria-hidden="true" class="icon icon--material material-symbols-outlined">▤</span>
+        All notes <span class="library-count" id="all-notes-count"></span></a>
+      <nav class="sidebar__section" aria-labelledby="collections-label">
+        <h2 class="section-label" id="collections-label">Collections</h2>
+        <ul class="sidebar__category-list" id="sidebar-categories"></ul>
+      </nav>
+      <section class="sidebar__section sidebar__tags" aria-labelledby="popular-tags-label">
+        <h2 id="popular-tags-label" class="section-label">Popular tags</h2>
+        <div class="tag-cloud" id="popular-tags"></div>
+      </section>
+      <a id="last-opened-note" class="last-opened-note" hidden>
+        <span class="section-label">Last opened</span>
+        <strong></strong>
+      </a>
+    </aside>
+    <!-- Main Content Canvas -->
+    <main id="main" tabindex="-1" class="archive-main">
+      <p hidden class="archive-load-status" id="archive-load-status" role="status">Loading notes…</p>
+      <div class="archive-content-view" id="archive-list-view" hidden>
+        <header class="archive-hero">
+          <div class="archive-scope">
+            <a id="archive-scope-parent" hidden></a>
+            <div>
+              <h1 id="archive-scope-title" tabindex="-1">All notes</h1>
+              <span id="archive-scope-count" aria-live="polite" aria-atomic="true"></span>
+            </div>
+            <p id="archive-query" hidden></p>
+          </div>
+          <div class="archive-hero__controls">
+            <div class="archive-tag-filter">
+              <button id="archive-tag-filter" type="button" aria-label="Filter by tag" aria-expanded="false" aria-controls="archive-tag-panel" disabled>
+                <span id="archive-tag-label">Tags</span>
+                <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌄</span>
+              </button>
+              <div id="archive-tag-panel" class="tag-panel" role="group" aria-label="Tag filters" hidden>
+                <label class="tag-panel__search">
+                  <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌕</span>
+                  <input id="archive-tag-query" type="search" autocomplete="off" placeholder="Find a tag" aria-label="Find a tag">
+                </label>
+                <button type="button" class="tag-panel__action" data-clear-tag="" hidden>
+                  Clear tag
+                </button>
+                <p class="tag-panel__caption" id="archive-tag-caption" role="status"></p>
+                <div class="tag-panel__options" aria-labelledby="archive-tag-caption"></div>
+                <button type="button" class="tag-panel__action" data-show-tags="" hidden></button>
+              </div>
+            </div>
+            <div class="archive-page-size" id="archive-page-size-root">
+              <button id="archive-page-size-trigger" class="archive-page-size__trigger" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="archive-page-size-menu" aria-label="Notes per page">
+                <span><span id="archive-page-size-current">10</span> per page</span>
+                <span class="icon icon--material material-symbols-outlined archive-page-size__icon" aria-hidden="true">⌄</span>
+              </button>
+              <div id="archive-page-size-menu" class="archive-page-size__menu" role="menu" aria-label="Notes per page" hidden></div>
+            </div>
+            <div aria-label="Archive view mode" class="archive-view-toggle" role="group">
+              <button aria-label="List view" aria-pressed="true" class="archive-view-toggle__button archive-view-toggle__button--active" data-archive-view="list" title="List view" type="button">
+                <span aria-hidden="true" class="icon icon--material material-symbols-outlined">≡</span>
+              </button>
+              <button aria-label="Grid view" aria-pressed="false" class="archive-view-toggle__button" data-archive-view="grid" title="Grid view" type="button">
+                <span aria-hidden="true" class="icon icon--material material-symbols-outlined">▦</span>
+              </button>
+            </div>
+          </div>
+        </header>
+        <!-- Archive Note List -->
+        <section class="note-list" id="archive-note-list" aria-labelledby="archive-scope-title"></section>
+      </div>
+      <section data-prerendered="/archive/note/technology/java/streaming-large-excel-files-with-apache-poi/" class="archive-content-view note-detail note-detail--inline" id="archive-detail-view">
+        <header class="note-detail__utility">
+          <a class="reader-back" href="/archive/" id="reader-back"><span class="icon icon--material material-symbols-outlined" aria-hidden="true">←</span><span>All notes</span></a>
+          <div class="note-detail__actions" aria-label="Note actions">
+            <button aria-label="Copy note" class="note-detail__action" data-note-action="copy" type="button">
+              <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⧉</span>
+            </button>
+          </div>
+        </header>
+        <article class="note-detail">
+          <header class="note-detail__header">
+            <nav aria-label="Breadcrumb" class="note-detail__breadcrumbs"><a href="/archive/note/technology/">Technology</a> › <a href="/archive/note/technology/java/">JAVA</a></nav>
+            <div class="note-detail__headline">
+              <h1 lang="en" class="note-detail__title" id="note-title" tabindex="-1">Streaming Large Excel Files with Apache POI</h1>
+              <p lang="ko" class="note-detail__summary" id="note-summary">새 행을 순차 추가하고 행 창 안에서 고칠 때는 SXSSF, 메모리에 들어가는 파일의 기존 셀 편집은 XSSF, 대용량 순차 읽기는 SAX를 사용함</p>
+            </div>
+          </header>
+          <div class="note-detail__layout">
+            <aside class="note-detail__rail" aria-label="Table of contents">
+              <details class="outline-disclosure" open>
+                <summary>
+                  Contents <span id="outline-count">10</span><span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌄</span>
+                </summary>
+                <div id="note-outline"><a data-note-outline-level="2" href="#1-%EC%96%B8%EC%A0%9C-xssf-sxssf-sax%EB%A5%BC-%EA%B3%A0%EB%A5%BC%EA%B9%8C">1. 언제 XSSF, SXSSF, SAX를 고를까</a><a data-note-outline-level="2" href="#2-%EC%93%B0%EA%B8%B0%EC%97%90%EC%84%9C-%EA%B0%80%EC%9E%A5-%EB%A8%BC%EC%A0%80-%EB%B4%90%EC%95%BC-%ED%95%A0-%EA%B2%83">2. 쓰기에서 가장 먼저 봐야 할 것</a><a data-note-outline-level="3" href="#101%EB%B2%88%EC%A7%B8-%ED%96%89%EC%9D%84-%EB%A7%8C%EB%93%A4%EB%A9%B4-%EC%B2%AB-%EB%B2%88%EC%A7%B8-%ED%96%89%EC%9D%80-%EC%96%B4%EB%94%94%EC%97%90-%EC%9E%88%EC%9D%84%EA%B9%8C">101번째 행을 만들면 첫 번째 행은 어디에 있을까?</a><a data-note-outline-level="3" href="#%EC%84%9C%EC%8B%9D-%ED%8C%8C%EC%9D%BC%EC%97%90-%EC%9E%88%EB%8D%98-%ED%96%89%EA%B3%BC-%EC%83%88%EB%A1%9C-%EB%A7%8C%EB%93%A0-%ED%96%89">서식 파일에 있던 행과 새로 만든 행</a><a data-note-outline-level="3" href="#%ED%96%89-%EC%B0%BD-%EB%B0%96%EC%9D%98-%EB%A9%94%EB%AA%A8%EB%A6%AC%EC%99%80-%EC%9E%84%EC%8B%9C-%EB%94%94%EC%8A%A4%ED%81%AC">행 창 밖의 메모리와 임시 디스크</a><a data-note-outline-level="3" href="#poi-%EB%B2%84%EC%A0%84%EC%97%90-%EB%94%B0%EB%9D%BC-%EB%8B%AC%EB%9D%BC%EC%A7%80%EB%8A%94-%EC%9E%84%EC%8B%9C-%ED%8C%8C%EC%9D%BC-%EC%A0%95%EB%A6%AC">POI 버전에 따라 달라지는 임시 파일 정리</a><a data-note-outline-level="2" href="#3-%EC%9D%BD%EA%B8%B0%EC%97%90%EC%84%9C%EB%8A%94-%EC%99%9C-sax%EB%A5%BC-%EA%B2%80%ED%86%A0%ED%95%98%EB%8A%94%EA%B0%80">3. 읽기에서는 왜 SAX를 검토하는가</a><a data-note-outline-level="3" href="#sax%EB%A1%9C-%EC%9D%BD%EC%9D%84-%EB%95%8C-%EB%B9%88-b%EC%97%B4%EC%9D%98-%EC%9E%90%EB%A6%AC-%EB%B3%B4%EC%A1%B4%ED%95%98%EA%B8%B0">SAX로 읽을 때 빈 B열의 자리 보존하기</a><a data-note-outline-level="2" href="#4-csv%EB%A5%BC-%EC%A7%84%EC%A7%80%ED%95%98%EA%B2%8C-%EB%8C%80%EC%95%88%EC%9C%BC%EB%A1%9C-%EB%B4%90%EC%95%BC-%ED%95%98%EB%8A%94-%EC%9D%B4%EC%9C%A0">4. CSV를 진지하게 대안으로 봐야 하는 이유</a><a data-note-outline-level="2" href="#references">References</a></div>
+              </details>
+            </aside>
+            <div class="note-detail__column">
+              <dl class="note-detail__facts">
+                <div>
+                  <dt>Published</dt>
+                  <dd id="note-published">2026-04-05</dd>
+                </div>
+                <div>
+                  <dt>Tags</dt>
+                  <dd class="note-detail__tag-list" id="note-tags"><a class="note-tag" href="/archive/note/?tag=java">java</a><a class="note-tag" href="/archive/note/?tag=apache-poi">apache-poi</a><a class="note-tag" href="/archive/note/?tag=excel">excel</a><a class="note-tag" href="/archive/note/?tag=xlsx">xlsx</a><a class="note-tag" href="/archive/note/?tag=csv">csv</a></dd>
+                </div>
+                <div>
+                  <dt>References</dt>
+                  <dd class="note-detail__references" id="note-references"><details><summary>19 sources</summary><a class="note-detail__reference-link" href="https://poi.apache.org/components/spreadsheet/how-to.html#sxssf">poi.apache.org/components/spreadsheet</a> <a class="note-detail__reference-link" href="https://github.com/apache/poi/blob/REL_5_3_0/poi-ooxml/src/main/java/org/apache/poi/xssf/streaming/SXSSFWorkbook.java">github.com/apache/poi</a> <a class="note-detail__reference-link" href="https://poi.apache.org/changes.html">poi.apache.org/changes.html</a> <a class="note-detail__reference-link" href="https://andriymz.github.io/misc/apache-poi-slow-excel-generation/#">andriymz.github.io/misc/apache-poi-slow-excel-generation</a> <a class="note-detail__reference-link" href="https://www.baeldung.com/java-microsoft-excel">baeldung.com/java-microsoft-excel</a> <a class="note-detail__reference-link" href="https://www.jetbrains.com/help/idea/cpu-and-memory-live-charts.html">jetbrains.com/help/idea</a> <a class="note-detail__reference-link" href="https://poi.apache.org/apidocs/dev/org/apache/poi/xssf/streaming/SXSSFWorkbook.html">poi.apache.org/apidocs/dev</a> <a class="note-detail__reference-link" href="https://github.com/apache/poi/blob/REL_5_5_1/poi-ooxml/src/main/java/org/apache/poi/xssf/streaming/SXSSFSheet.java#L169-L174">github.com/apache/poi</a> <a class="note-detail__reference-link" href="https://okky.kr/questions/348270">okky.kr/questions/348270</a> <a class="note-detail__reference-link" href="https://m.blog.naver.com/windboy83/220657730365">m.blog.naver.com/windboy83/220657730365</a> <a class="note-detail__reference-link" href="https://poi.apache.org/components/spreadsheet/how-to.html#xssf_sax_api">poi.apache.org/components/spreadsheet</a> <a class="note-detail__reference-link" href="https://velog.io/@jonghne/1ouzapm0">velog.io/@jonghne/1ouzapm0</a> <a class="note-detail__reference-link" href="https://blog.naver.com/hyoun1202/220245067954">blog.naver.com/hyoun1202/220245067954</a> <a class="note-detail__reference-link" href="https://blog.naver.com/kim-stone/222281824906">blog.naver.com/kim-stone/222281824906</a> <a class="note-detail__reference-link" href="https://github.com/monitorjbl/excel-streaming-reader">github.com/monitorjbl/excel-streaming-reader</a> <a class="note-detail__reference-link" href="https://datatracker.ietf.org/doc/html/rfc4180">datatracker.ietf.org/doc/html</a> <a class="note-detail__reference-link" href="https://zetcode.com/java/fastexcel/">zetcode.com/java/fastexcel</a> <a class="note-detail__reference-link" href="https://poi.apache.org/apidocs/5.0/org/apache/poi/xssf/streaming/SXSSFWorkbook.html">poi.apache.org/apidocs/5.0</a> <a class="note-detail__reference-link" href="https://poi.apache.org/apidocs/6.0/org/apache/poi/xssf/streaming/SXSSFWorkbook.html">poi.apache.org/apidocs/6.0</a> </details></dd>
+                </div>
+              </dl>
+              <div lang="ko" class="note-detail__content" id="note-content"><section class="note-detail__section"><p>1만 행을 위에서 아래로 채워 내보내는 작업과, 작성이 끝난 뒤 앞쪽 행의 셀을 다시 편집하는 작업은 같은 XLSX라도 메모리에 남겨야 할 정보가 다르다. 최근 행만 메모리에 두고 쓰는 작업에는 SXSSF가 맞고, 그 창 안의 행은 수정할 수 있다. 이미 내보냈을 행까지 다시 편집해야 하고 파일이 메모리에 들어간다면 XSSF를 쓴다. 큰 파일에서 값을 차례로 읽기만 한다면 SAX 방식으로 행을 처리할 수 있다.</p></section><section class="note-detail__section"><h2 id="1-언제-xssf-sxssf-sax를-고를까">1. 언제 XSSF, SXSSF, SAX를 고를까</h2><div class="note-detail__table-wrap"><table class="note-detail__table"><thead><tr><th scope="col"><span class="note-detail__cell">작업 조건</span></th><th scope="col"><span class="note-detail__cell note-detail__cell--compact">선택</span></th><th scope="col"><span class="note-detail__cell">치르는 비용</span></th></tr></thead><tbody><tr><th scope="row"><span class="note-detail__cell note-detail__cell--prose">파일이 메모리에 들어가며 앞뒤 행을 오가거나 셀과 서식을 수정해야 함</span></th><td><span class="note-detail__cell"><code class="note-detail__inline-code">XSSFWorkbook</code></span></td><td><span class="note-detail__cell note-detail__cell--prose">접근할 워크북을 메모리에 유지함</span></td></tr><tr><th scope="row"><span class="note-detail__cell note-detail__cell--prose">큰 XLSX를 위에서 아래로 생성함</span></th><td><span class="note-detail__cell"><code class="note-detail__inline-code">SXSSFWorkbook</code></span></td><td><span class="note-detail__cell note-detail__cell--prose">오래된 행은 임시 파일로 나가 다시 편집할 수 없음</span></td></tr><tr><th scope="row"><span class="note-detail__cell note-detail__cell--prose">큰 XLSX를 가져와 행마다 검증·적재하거나 배치로 변환함</span></th><td><span class="note-detail__cell note-detail__cell--prose"><code class="note-detail__inline-code">XSSFReader</code>와 SAX 이벤트 처리</span></td><td><span class="note-detail__cell note-detail__cell--prose">지나간 행이 다시 필요하면 따로 보관해야 함</span></td></tr><tr><th scope="row"><span class="note-detail__cell note-detail__cell--prose">SAX 이벤트 대신 행 반복자로 순차 처리하고 싶음</span></th><td><span class="note-detail__cell"><code class="note-detail__inline-code">excel-streaming-reader</code> 같은 래퍼</span></td><td><span class="note-detail__cell note-detail__cell--prose">사용할 POI 버전과 필요한 기능의 호환성을 확인해야 함</span></td></tr><tr><th scope="row"><span class="note-detail__cell note-detail__cell--prose">서식·수식·여러 시트 없이 표 값만 전달함</span></th><td><span class="note-detail__cell note-detail__cell--compact">CSV</span></td><td><span class="note-detail__cell note-detail__cell--prose">필드 구분·따옴표·줄바꿈을 받는 쪽과 맞춰야 함</span></td></tr></tbody></table></div></section><section class="note-detail__section"><h2 id="2-쓰기에서-가장-먼저-봐야-할-것">2. 쓰기에서 가장 먼저 봐야 할 것</h2><p><code class="note-detail__inline-code">SXSSFWorkbook</code>은 시트마다 최근 행 일부만 힙에 남기는 슬라이딩 윈도(sliding window)를 사용한다. 다음은 <code class="note-detail__inline-code">close()</code>가 임시 파일도 정리하는 버전에서 위에서 아래로 두 열을 쓰는 예다.</p>
+    <figure class="note-detail__code-block">
+      <figcaption class="note-detail__code-header">
+        <span class="note-detail__code-label">JAVA</span>
+        <button type="button" class="code-copy" aria-label="Copy code" title="Copy code"><span class="icon icon--material material-symbols-outlined" aria-hidden="true">⧉</span></button>
+      </figcaption>
+      <pre class="note-detail__code"><code data-code-language="java">try (SXSSFWorkbook workbook = new SXSSFWorkbook(100);
+     OutputStream out = Files.newOutputStream(Path.of("report.xlsx"))) {
+    Sheet sheet = workbook.createSheet("report");
+    for (int i = 0; i &lt; 10_000; i++) {
+        Row row = sheet.createRow(i);
+        row.createCell(0).setCellValue("row-" + i);
+        row.createCell(1).setCellValue(i);
+    }
+    workbook.write(out);
+}</code></pre>
+    </figure></section><section class="note-detail__section"><h3 id="101번째-행을-만들면-첫-번째-행은-어디에-있을까">101번째 행을 만들면 첫 번째 행은 어디에 있을까?</h3><p>창 크기 100은 <strong>시트마다 메모리에 남길 행 수</strong>다. 이 순서로 인덱스 100을 만들면 0번 행은 시트의 임시 파일로 나간다. 이후 <code class="note-detail__inline-code">sheet.getRow(0)</code>은 <code class="note-detail__inline-code">null</code>이지만 최종 XLSX를 다시 열면 첫 행에는 <code class="note-detail__inline-code">row-0</code>과 숫자 <code class="note-detail__inline-code">0</code>이 들어 있다. 앞 행의 셀에 합계를 넣어야 하면 합계를 먼저 계산해 그 행이 창 안에 있을 때 쓴다. 워크북을 메모리에 유지할 수 있고 창 밖의 행까지 반복해 수정해야 하면 XSSF가 맞다.</p></section><section class="note-detail__section"><h3 id="서식-파일에-있던-행과-새로-만든-행">서식 파일에 있던 행과 새로 만든 행</h3><p>템플릿의 0번 행에 제목이 있다고 하자. <code class="note-detail__inline-code">XSSFWorkbook</code>으로 제목을 먼저 고친 뒤 <code class="note-detail__inline-code">SXSSFWorkbook</code>으로 감싸면 기존 서식을 재사용하면서 데이터를 아래에 추가할 수 있다. <strong>원래 템플릿에 있던 행</strong>은 SXSSF의 행 창에 들어오지 않는다. POI 5.5.1에서 <code class="note-detail__inline-code">getRow(0)</code>은 <code class="note-detail__inline-code">null</code>을 반환하고, 같은 자리에 <code class="note-detail__inline-code">createRow(0)</code>을 호출하면 <code class="note-detail__inline-code">IllegalArgumentException</code>이 발생한다.</p><p>마지막 템플릿 행이 0번이면 1번부터 추가한다. 새 행은 창 안에서 다시 고칠 수 있다. 파일을 저장해 XSSF로 열면 미리 바꾼 제목과 마지막으로 수정한 새 행이 함께 보인다. POI의 템플릿 API 문서도 기존 행을 덮어쓰는 방식은 지원하지 않으며, 허용되는 구현에서도 손상된 파일이 생길 수 있다고 경고한다.</p></section><section class="note-detail__section"><h3 id="행-창-밖의-메모리와-임시-디스크">행 창 밖의 메모리와 임시 디스크</h3><p>창을 줄이면 행은 더 일찍 디스크로 나간다. 임시 XML은 최종 압축 XLSX보다 클 수 있고, 셀 스타일과 병합 영역은 행 창 밖에서도 힙을 차지한다. 공유 문자열 표를 켜면 서로 다른 문자열도 메모리에 남는다. 같은 출력에서 행 창을 줄였는데 힙이 계속 커지면 생성한 스타일 수와 고유 문자열 수를, 힙은 안정적인데 쓰기가 실패하면 임시 디스크의 여유 공간도 확인한다.</p></section><section class="note-detail__section"><h3 id="poi-버전에-따라-달라지는-임시-파일-정리">POI 버전에 따라 달라지는 임시 파일 정리</h3><p>POI 5.3.0부터 <code class="note-detail__inline-code">SXSSFWorkbook.close()</code>가 임시 파일 정리까지 시도한다. POI 6.0에서도 첫 예제처럼 <code class="note-detail__inline-code">try-with-resources</code>를 쓸 수 있다. POI 5.0처럼 <code class="note-detail__inline-code">close()</code>와 <code class="note-detail__inline-code">dispose()</code>가 분리된 버전에서는 둘 다 호출한다. Java 9 이상의 다음 예는 출력 스트림을 열지 못했거나 쓰기가 실패해도 워크북 닫기와 임시 파일 삭제를 시도한다.</p>
+    <figure class="note-detail__code-block">
+      <figcaption class="note-detail__code-header">
+        <span class="note-detail__code-label">JAVA</span>
+        <button type="button" class="code-copy" aria-label="Copy code" title="Copy code"><span class="icon icon--material material-symbols-outlined" aria-hidden="true">⧉</span></button>
+      </figcaption>
+      <pre class="note-detail__code"><code data-code-language="java">SXSSFWorkbook workbook = new SXSSFWorkbook(100);
+try (workbook; OutputStream out = Files.newOutputStream(Paths.get("report.xlsx"))) {
+    workbook.createSheet("report").createRow(0).createCell(0).setCellValue("ok");
+    workbook.write(out);
+} finally {
+    workbook.dispose();
+}</code></pre>
+    </figure></section><section class="note-detail__section"><h2 id="3-읽기에서는-왜-sax를-검토하는가">3. 읽기에서는 왜 SAX를 검토하는가</h2><p><code class="note-detail__inline-code">XSSFReader</code>로 시트 XML의 입력 스트림을 열면 SAX 처리기가 차례로 셀·행 이벤트를 받는다. 필요한 열을 행 버퍼에 모으고, 행의 끝에서 검증한 값을 저장 작업에 넘긴 뒤 버퍼를 비운다. 업로드 전체를 하나의 객체 그래프로 구성할 필요가 없다. 반대로 소비자가 받은 행을 모두 리스트에 쌓아 처리하면 파서의 메모리를 줄여도 전체 입력은 여전히 힙에 남는다.</p><p><code class="note-detail__inline-code">excel-streaming-reader</code> 같은 래퍼의 행 반복자는 SAX 콜백을 직접 연결하는 비용을 줄여 준다. 이전 행을 다시 읽거나 워크북 전체의 기능을 사용할 일이 있으면, 반복자가 보여 주는 API와 실제로 지원하는 접근 범위를 먼저 확인한다.</p></section><section class="note-detail__section"><h3 id="sax로-읽을-때-빈-b열의-자리-보존하기">SAX로 읽을 때 빈 B열의 자리 보존하기</h3><p>예를 들어 첫 시트의 A2에는 <code class="note-detail__inline-code">item-7</code>, C2에는 일반(General) 서식의 숫자 <code class="note-detail__inline-code">12</code>가 있고 B2는 파일에 기록되지 않았다고 하자. 셀 이벤트 두 개를 받은 순서대로 넣으면 12가 B열로 밀린다. 다음 <code class="note-detail__inline-code">org.apache.poi:poi-ooxml:5.5.1</code> 예제는 좌표가 기록된 XLSX에서 처음 세 열을 읽는다.</p><p>실습 파일을 만들 때는 B2에 빈 문자열조차 쓰지 않는다. 다음 코드를 실행한 뒤 아래의 <code class="note-detail__inline-code">printFirstSheet(file)</code>을 호출하면 된다.</p>
+    <figure class="note-detail__code-block">
+      <figcaption class="note-detail__code-header">
+        <span class="note-detail__code-label">JAVA</span>
+        <button type="button" class="code-copy" aria-label="Copy code" title="Copy code"><span class="icon icon--material material-symbols-outlined" aria-hidden="true">⧉</span></button>
+      </figcaption>
+      <pre class="note-detail__code"><code data-code-language="java">Path file = Path.of("note-sparse.xlsx");
+try (var workbook = new XSSFWorkbook();
+     var out = Files.newOutputStream(file)) {
+    var row = workbook.createSheet("items").createRow(1);
+    row.createCell(0).setCellValue("item-7");
+    row.createCell(2).setCellValue(12);
+    workbook.write(out);
+}</code></pre>
+    </figure>
+    <figure class="note-detail__code-block">
+      <figcaption class="note-detail__code-header">
+        <span class="note-detail__code-label">JAVA</span>
+        <button type="button" class="code-copy" aria-label="Copy code" title="Copy code"><span class="icon icon--material material-symbols-outlined" aria-hidden="true">⧉</span></button>
+      </figcaption>
+      <pre class="note-detail__code"><code data-code-language="java">static void printFirstSheet(Path file) throws Exception {
+    try (OPCPackage pkg = OPCPackage.open(file.toFile(), PackageAccess.READ)) {
+        var reader = new XSSFReader(pkg);
+        var rows = new XSSFSheetXMLHandler.SheetContentsHandler() {
+            private final String[] values = new String[3];
+
+            @Override public void startRow(int row) { Arrays.fill(values, null); }
+            @Override public void cell(String ref, String text, XSSFComment comment) {
+                int column = new CellReference(ref).getCol();
+                if (column &lt; values.length) values[column] = text;
+            }
+            @Override public void endRow(int row) {
+                System.out.println(Arrays.toString(values));
+            }
+        };
+        var parser = XMLHelper.newXMLReader();
+        parser.setContentHandler(new XSSFSheetXMLHandler(reader.getStylesTable(),
+            null, reader.getSharedStringsTable(), rows, new DataFormatter(java.util.Locale.US), false));
+        try (InputStream sheet = reader.getSheetsData().next()) {
+            parser.parse(new InputSource(sheet));
+        }
+    }
+}</code></pre>
+    </figure><p>이 행의 출력은 <code class="note-detail__inline-code">[item-7, null, 12]</code>다. 콜백이 받는 값은 서식을 적용한 문자열이다. 예제는 미국 로캘로 표시하므로 같은 숫자 셀의 서식만 <code class="note-detail__inline-code">0.00</code>으로 바꾸면 마지막 값은 <code class="note-detail__inline-code">12.00</code>이 된다. 행 버퍼는 다음 행에서 재사용하지만 서식 표와 공유 문자열 표는 행 밖에서도 참조한다. 고유 문자열이나 서식이 많으면 SAX를 써도 파일 전체의 메모리 사용량이 세 칸으로 제한되지는 않는다. 마지막 인자 <code class="note-detail__inline-code">false</code>는 수식 셀에서 저장된 계산 결과를 읽도록 한다.</p></section><section class="note-detail__section"><h2 id="4-csv를-진지하게-대안으로-봐야-하는-이유">4. CSV를 진지하게 대안으로 봐야 하는 이유</h2><p>다운로드가 느릴 때는 받는 사람이 엑셀로 표를 열기만 하면 되는지, 수식·셀 서식·여러 시트가 있는 통합 문서가 필요한지부터 구분한다. 전자라면 CSV는 행을 만들 때마다 바로 쓸 수 있고 워크북·스타일·시트 XML을 구성하는 비용이 사라진다. 후자라면 XLSX가 전달해야 할 정보까지 CSV로는 보존할 수 없다.</p><p>CSV도 값에 쉼표나 줄바꿈이 들어가면 단순 문자열 연결로 만들 수 없다. RFC 4180 형식을 따를 때 필드 값 <code class="note-detail__inline-code">a,b</code>는 <code class="note-detail__inline-code">"a,b"</code>로, 값 <code class="note-detail__inline-code">say "hi"</code>는 <code class="note-detail__inline-code">"say ""hi"""</code>로 쓴다. 내려받은 뒤 같은 값이 두 열로 갈라지거나 다음 행으로 넘어가지 않는지 확인할 수 있다.</p></section><section class="note-detail__section"><h2 id="references">References</h2><ul class="note-detail__list"><li><a href="https://poi.apache.org/components/spreadsheet/how-to.html#sxssf" target="_blank" rel="noreferrer">Apache POI · SXSSF의 행 창과 임시 파일</a></li><li><a href="https://github.com/apache/poi/blob/REL_5_3_0/poi-ooxml/src/main/java/org/apache/poi/xssf/streaming/SXSSFWorkbook.java" target="_blank" rel="noreferrer">Apache POI 5.3.0 · SXSSFWorkbook의 close 구현</a></li><li><a href="https://poi.apache.org/changes.html" target="_blank" rel="noreferrer">Apache POI · SXSSF 임시 파일 정리 변경 이력</a></li><li><a href="https://andriymz.github.io/misc/apache-poi-slow-excel-generation/#" target="_blank" rel="noreferrer">Solving Slow Excel Generation using Apache POI</a></li><li><a href="https://www.baeldung.com/java-microsoft-excel" target="_blank" rel="noreferrer">Baeldung: Working with Microsoft Excel in Java</a></li><li><a href="https://www.jetbrains.com/help/idea/cpu-and-memory-live-charts.html" target="_blank" rel="noreferrer">IntelliJ CPU and memory live charts</a></li><li><a href="https://poi.apache.org/apidocs/dev/org/apache/poi/xssf/streaming/SXSSFWorkbook.html" target="_blank" rel="noreferrer">POI API: SXSSFWorkbook</a></li><li><a href="https://github.com/apache/poi/blob/REL_5_5_1/poi-ooxml/src/main/java/org/apache/poi/xssf/streaming/SXSSFSheet.java#L169-L174" target="_blank" rel="noreferrer">Apache POI 5.5.1 · 템플릿의 행 번호를 검사하는 createRow</a></li><li><a href="https://okky.kr/questions/348270" target="_blank" rel="noreferrer">OKKY: 대용량 ROW 엑셀파일 처리문제</a></li><li><a href="https://m.blog.naver.com/windboy83/220657730365" target="_blank" rel="noreferrer">POI로 메모리를 적게 쓰면서 대용량 엑셀 읽기</a></li><li><a href="https://poi.apache.org/components/spreadsheet/how-to.html#xssf_sax_api" target="_blank" rel="noreferrer">POI How-To: XSSF and SAX</a></li><li><a href="https://velog.io/@jonghne/1ouzapm0" target="_blank" rel="noreferrer">[JAVA] 대용량 엑셀 업로드 기능 구현</a></li><li><a href="https://blog.naver.com/hyoun1202/220245067954" target="_blank" rel="noreferrer">Apache POI로 일반·대용량 Excel 파일 읽기</a></li><li><a href="https://blog.naver.com/kim-stone/222281824906" target="_blank" rel="noreferrer">Java·JSP에서 엑셀을 업로드할 때의 고려 사항</a></li><li><a href="https://github.com/monitorjbl/excel-streaming-reader" target="_blank" rel="noreferrer">excel-streaming-reader</a></li><li><a href="https://datatracker.ietf.org/doc/html/rfc4180" target="_blank" rel="noreferrer">RFC 4180 · CSV의 레코드와 필드 형식</a></li><li><a href="https://zetcode.com/java/fastexcel/" target="_blank" rel="noreferrer">FastExcel</a></li><li><a href="https://poi.apache.org/apidocs/5.0/org/apache/poi/xssf/streaming/SXSSFWorkbook.html" target="_blank" rel="noreferrer">POI 5.0</a></li><li><a href="https://poi.apache.org/apidocs/6.0/org/apache/poi/xssf/streaming/SXSSFWorkbook.html" target="_blank" rel="noreferrer">POI 6.0</a></li></ul></section></div>
+            </div>
+          </div>
+          <div class="note-detail__footer-layer">
+            <footer class="note-detail__footer" id="note-detail-nav"><a class="note-detail__nav note-detail__nav--previous" href="/archive/note/technology/java/lombok-utility-class-static-members/" data-note-nav="29"><span class="note-detail__nav-label">Previous</span><span class="note-detail__nav-title">Static Members with @UtilityClass</span></a><div class="note-detail__nav note-detail__nav--next note-detail__nav--disabled"><span class="note-detail__nav-label">Next</span><span class="note-detail__nav-title">None</span></div></footer>
+          </div>
+        </article>
+      </section>
+      <footer class="archive-footer" hidden>
+        <div class="archive-footer__controls" id="archive-footer-panel"></div>
+      </footer>
+    </main>
+    <script defer src="/assets/js/shared/icons.js?v=reading-6"></script>
+    <script defer src="/assets/js/archive/route.js?v=note-folders-2"></script>
+    <script defer src="/assets/js/shell/sidebar.js?v=note-folders-1"></script>
+    <script defer src="/assets/js/shell/topbar.js?v=reading-5"></script>
+    <script defer src="/assets/js/shell/library.js?v=notes-navigation-1"></script>
+    <script defer src="/assets/js/shell/handoff.js?v=note-folders-2"></script>
+    <script defer src="/assets/js/note/detail-renderer.js?v=note-folders-1"></script>
+    <script defer src="/assets/js/note/detail-controller.js?v=permalinks-1"></script>
+    <script defer src="/assets/js/note/search.js?v=reading-8"></script>
+    <script defer src="/assets/js/note/view-controls.js?v=browse-8"></script>
+    <script defer src="/assets/js/note/list-renderer.js?v=note-folders-1"></script>
+    <script defer src="/assets/js/note/popular-tags.js?v=browse-7"></script>
+    <script defer src="/assets/js/note/archive-controller.js?v=note-folders-2"></script>
+  </body>
+</html>

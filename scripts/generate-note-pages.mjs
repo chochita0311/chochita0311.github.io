@@ -1,0 +1,278 @@
+import { randomUUID } from "node:crypto";
+import { mkdir, readFile, readdir, rename, rmdir, unlink, writeFile } from "node:fs/promises";
+import path from "node:path";
+import vm from "node:vm";
+import { parseHTML } from "linkedom";
+import routes from "../assets/js/archive/route.js";
+
+const generatedHeader =
+  "<!doctype html>\n<!-- Generated from the Notes shell and Markdown. Edit the source, then run scripts/generate-archives-index.mjs. -->\n";
+
+async function loadRenderers() {
+  // The browser modules register their renderers without mounting a UI in an empty document.
+  const context = vm.createContext({
+    window: { ArchiveRoutes: routes },
+    document: parseHTML("<html></html>").document,
+    URL,
+  });
+  for (const file of [
+    "../assets/js/shared/icons.js",
+    "../assets/js/shell/sidebar.js",
+    "../assets/js/note/detail-renderer.js",
+    "../assets/js/note/list-renderer.js",
+  ]) {
+    vm.runInContext(await readFile(new URL(file, import.meta.url), "utf8"), context, {
+      filename: file,
+    });
+  }
+  return context.window;
+}
+
+function renderArticle(template, renderer, note, previous, next) {
+  const { document } = parseHTML(template);
+  const get = (id) => document.getElementById(id);
+  const anchor = (label, href) => {
+    const link = document.createElement("a");
+    link.textContent = label;
+    link.setAttribute("href", href);
+    return link;
+  };
+  const article = get("archive-detail-view");
+  article.hidden = false;
+  const articlePath = routes.buildNoteDetailPath(note);
+  article.dataset.prerendered = articlePath;
+  get("archive-load-status").hidden = true;
+  renderer.setPageMetadata(document, routes.canonicalUrl(articlePath), note);
+
+  const rendered = renderer.renderMarkdown(note.body, { primaryTitle: note.title });
+  const title = get("note-title");
+  title.innerHTML = renderer.titleMarkup(note.title);
+  const summary = get("note-summary");
+  summary.innerHTML = renderer.summaryMarkup(note.summary);
+  const content = get("note-content");
+  content.innerHTML = rendered.html;
+  for (const [element, text] of [
+    [title, note.title],
+    [summary, note.summary],
+    [content, note.body],
+  ]) {
+    element.lang = /[가-힣]/.test(text) ? "ko" : "en";
+  }
+  const crumbs = article.querySelector(".note-detail__breadcrumbs");
+  crumbs.append(
+    anchor(note.category, routes.buildCategoryPath(note.category)),
+    " › ",
+    anchor(note.collection, routes.buildCollectionPath(note.category, note.collection)),
+  );
+
+  get("note-published").textContent = note.created || "Not set";
+  for (const tag of note.tags) {
+    const link = anchor(tag, routes.buildPathForState({ tag }));
+    link.className = "note-tag";
+    get("note-tags").append(link);
+  }
+  if (!note.tags.length) get("note-tags").textContent = "No tags";
+
+  const urls = renderer.extractReferences(note.body);
+  const refs = get("note-references");
+  if (urls.length) {
+    const details = document.createElement("details");
+    const label = document.createElement("summary");
+    label.textContent = urls.length + " sources";
+    if (urls.length > 1) {
+      details.append(label);
+      refs.append(details);
+    }
+    for (const url of urls) {
+      const link = anchor(renderer.shortenReference(url), url);
+      link.className = "note-detail__reference-link";
+      (urls.length > 1 ? details : refs).append(link, " ");
+    }
+  } else refs.textContent = "No references";
+
+  get("outline-count").textContent = String(rendered.outline.length);
+  article.querySelector(".outline-disclosure").hidden = !rendered.outline.length;
+  for (const item of rendered.outline) {
+    const link = anchor(item.text, "#" + encodeURIComponent(item.id));
+    link.dataset.noteOutlineLevel = item.level;
+    get("note-outline").append(link);
+  }
+  get("note-detail-nav").innerHTML = renderer.noteNavigationMarkup(previous, next);
+  return serialize(document, renderer);
+}
+
+function renderScope(template, runtime, url, { category, collection, notes }) {
+  const { document } = parseHTML(template);
+  const get = (id) => document.getElementById(id);
+  const label = runtime.ArchiveTaxonomy.displayName(collection || category);
+  const list = get("archive-list-view");
+  list.hidden = false;
+  list.dataset.prerendered = url;
+  get("archive-load-status").hidden = true;
+  get("archive-scope-title").textContent = label;
+  get("archive-scope-count").textContent = notes.length + (notes.length === 1 ? " note" : " notes");
+  if (collection) {
+    const parent = get("archive-scope-parent");
+    parent.textContent = runtime.ArchiveTaxonomy.displayName(category);
+    parent.setAttribute("href", routes.buildCategoryPath(category));
+    parent.hidden = false;
+  }
+  const state = { category, collection, viewMode: "list" };
+  get("archive-note-list").innerHTML = runtime.ArchiveTaxonomy.sortNotes(notes)
+    .map((note) => runtime.NoteArchiveListRenderer.noteCardMarkup(note, state))
+    .join("");
+  runtime.NoteDetailRenderer.setPageMetadata(document, routes.canonicalUrl(url), null, label);
+  return serialize(document, runtime.NoteDetailRenderer);
+}
+
+function serialize(document, renderer) {
+  // LinkeDOM serializes title text literally and escapes only quotes in attribute
+  // values. Preserve the same text and URLs when a browser parses the result.
+  document.title = renderer.escapeHtml(document.title);
+  for (const element of document.querySelectorAll("*")) {
+    for (const attr of element.attributes) {
+      if (attr.value.includes("&")) attr.value = attr.value.replaceAll("&", "&amp;");
+    }
+  }
+  return generatedHeader + document.documentElement.outerHTML + "\n";
+}
+
+function previousArticlePath(alias, notePath) {
+  const base = routes.buildNoteListPath();
+  if (alias.startsWith(base) && alias.endsWith("/")) {
+    const segments = alias.slice(base.length, -1).split("/").map(decodeURIComponent);
+    if (segments.length === 3 && segments.every(routes.isUrlSlug)) {
+      const [category, collection, slug] = segments;
+      return routes.buildNoteDetailPath({ category, collection, slug });
+    }
+  }
+  throw new Error("Invalid previous article path in " + notePath + ": " + alias);
+}
+
+function renderRedirect(note, renderer) {
+  const target = routes.buildNoteDetailPath(note);
+  return (
+    generatedHeader +
+    `<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Moved | Chocheetah</title>
+  <link rel="canonical" href="${routes.canonicalUrl(target)}">
+  <script>location.replace("${target}" + location.search + location.hash)</script>
+  <noscript><meta http-equiv="refresh" content="0;url=${target}"></noscript>
+</head>
+<body><a href="${target}">${renderer.escapeHtml(note.title)}</a></body>
+</html>\n`
+  );
+}
+
+export async function writeNotePages(notes, root) {
+  const directory = path.join(root, "archive", "note");
+  const template = await readFile(path.join(directory, "index.html"), "utf8");
+  const runtime = await loadRenderers();
+  const pages = new Map();
+  const scopes = new Map();
+  function addToScope(url, category, collection, note) {
+    if (!scopes.has(url)) scopes.set(url, { category, collection, notes: [] });
+    const scope = scopes.get(url);
+    if (scope.category !== category || scope.collection !== collection)
+      throw new Error("Two source folders map to " + url);
+    scope.notes.push(note);
+  }
+  const sameCollection = (a, b) => a && a.category === b.category && a.collection === b.collection;
+  for (const [i, note] of notes.entries()) {
+    addToScope(routes.buildCategoryPath(note.category), note.category, null, note);
+    addToScope(
+      routes.buildCollectionPath(note.category, note.collection),
+      note.category,
+      note.collection,
+      note,
+    );
+    const previous = sameCollection(notes[i - 1], note) ? notes[i - 1] : null;
+    const next = sameCollection(notes[i + 1], note) ? notes[i + 1] : null;
+    pages.set(
+      routes.buildNoteDetailPath(note),
+      renderArticle(template, runtime.NoteDetailRenderer, note, previous, next),
+    );
+  }
+  for (const [url, scope] of scopes) pages.set(url, renderScope(template, runtime, url, scope));
+  for (const note of notes) {
+    for (const alias of note.aliases) {
+      const oldPath = previousArticlePath(alias, note.path);
+      if (pages.has(oldPath)) throw new Error("Previous article path already in use: " + oldPath);
+      pages.set(oldPath, renderRedirect(note, runtime.NoteDetailRenderer));
+    }
+  }
+  await syncPages(directory, pages);
+}
+
+async function syncPages(directory, pages) {
+  const base = routes.buildNoteListPath();
+  const stale = [];
+  const directories = new Set();
+  for (const url of pages.keys()) {
+    let folder = base;
+    for (const part of url.slice(base.length, -1).split("/")) {
+      folder += part + "/";
+      directories.add(folder);
+    }
+  }
+  async function inspect(folder, url) {
+    for (const entry of await readdir(folder, { withFileTypes: true })) {
+      const file = path.join(folder, entry.name);
+      if (entry.name.toLowerCase() === "index.html" && folder !== directory) {
+        if (entry.name !== "index.html" || !entry.isFile()) {
+          if (pages.has(url)) throw new Error("Expected a regular file at " + file);
+          continue;
+        }
+        const existing = await readFile(file, "utf8");
+        if (pages.get(url) === existing) pages.delete(url);
+        else if (!existing.startsWith(generatedHeader)) {
+          if (pages.has(url)) throw new Error("Unmanaged note page at " + file);
+        } else if (!pages.has(url)) stale.push(file);
+        continue;
+      }
+      const name = entry.name.normalize("NFC");
+      const child = url + encodeURIComponent(name) + "/";
+      if (
+        directories.has(url + encodeURIComponent(name.toLowerCase()) + "/") &&
+        (!entry.isDirectory() || name !== name.toLowerCase())
+      )
+        throw new Error("Note URL collides with " + file);
+      if (entry.isDirectory()) await inspect(file, child);
+    }
+  }
+  await inspect(directory, base);
+  // Replace complete files. An interrupted regeneration leaves the last published
+  // version readable, and unrelated files alongside a retired note are preserved.
+  for (const [url, html] of pages) {
+    const folder = path.join(directory, decodeURIComponent(url.slice(base.length)));
+    await mkdir(folder, { recursive: true });
+    const temp = path.join(folder, ".index-" + randomUUID() + ".tmp");
+    try {
+      await writeFile(temp, html, { flag: "wx" });
+      await rename(temp, path.join(folder, "index.html"));
+    } finally {
+      await unlink(temp).catch((error) => {
+        if (error.code !== "ENOENT") throw error;
+      });
+    }
+  }
+  for (const file of stale) {
+    try {
+      await unlink(file);
+    } catch (error) {
+      if (error.code !== "ENOENT") throw error;
+    }
+    let folder = path.dirname(file);
+    while (folder !== directory) {
+      try {
+        await rmdir(folder);
+      } catch (error) {
+        if (error.code === "ENOTEMPTY" || error.code === "EEXIST") break;
+        if (error.code !== "ENOENT") throw error;
+      }
+      folder = path.dirname(folder);
+    }
+  }
+}

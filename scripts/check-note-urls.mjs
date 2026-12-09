@@ -1,0 +1,135 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { DOMParser, parseHTML } from "linkedom";
+import routes from "../assets/js/archive/route.js";
+
+const root = new URL("../", import.meta.url);
+const read = (path) => readFile(new URL(path, root), "utf8");
+const notes = JSON.parse(await read("assets/generated/archives-index.json"));
+const sitemap = new DOMParser().parseFromString(await read("sitemap.xml"), "application/xml");
+const urls = [...sitemap.querySelectorAll("loc")].map((loc) => loc.textContent);
+const noteUrls = new Set(
+  notes.map((note) => routes.canonicalUrl(routes.buildNoteDetailPath(note))),
+);
+for (const entry of sitemap.querySelectorAll("url")) {
+  const loc = entry.querySelector("loc").textContent;
+  if (!noteUrls.has(loc)) {
+    assert.equal(entry.querySelector("lastmod"), null, `Non-article sitemap date at ${loc}`);
+  }
+}
+assert.equal(noteUrls.size, notes.length, "Note permalinks must be unique");
+assert.equal(new Set(urls).size, urls.length, "Duplicate sitemap URL");
+assert.deepEqual(
+  new Set(urls.filter((url) => routes.parsePathname(new URL(url).pathname).type === "note-detail")),
+  noteUrls,
+);
+assert.ok(
+  !urls.some((url) => new URL(url).pathname.startsWith("/archive/note") && new URL(url).search),
+  "Query URL in the Notes sitemap",
+);
+const scopes = new Map();
+
+for (const base of ["/archive/note", "/archive/note/"]) {
+  const list = new URL(base, routes.canonicalUrl("/"));
+  const oldUrl = new URL("?id=95", list);
+  const route = routes.parseCurrentLocation(oldUrl);
+  assert.deepEqual(route, routes.parseCurrentLocation(list), "An ID query opens the Notes list");
+  assert.equal(routes.buildPathForState(route), "/archive/note/");
+}
+assert.throws(() => routes.buildNoteDetailPath(95), /category, collection and slug/);
+
+for (const note of notes) {
+  const segments = note.path.split("/");
+  assert.deepEqual(segments.slice(1, 3), [note.category, note.collection]);
+  const categoryPath = "/archive/note/" + encodeURIComponent(routes.folderSlug(segments[1])) + "/";
+  const collectionPath = categoryPath + encodeURIComponent(routes.folderSlug(segments[2])) + "/";
+  const path = collectionPath + encodeURIComponent(note.slug) + "/";
+  for (const scope of [categoryPath, collectionPath]) {
+    if (!scopes.has(scope)) scopes.set(scope, new Set());
+    scopes.get(scope).add(path);
+  }
+  const canonical = "https://chochita0311.github.io" + path;
+  assert.equal(routes.buildNoteDetailPath(note), path);
+  const current = routes.resolveScope(
+    routes.parseCurrentLocation(new URL(canonical + "?id=999999&category=wrong")),
+    notes,
+  );
+  assert.equal(current.noteSlug, note.slug);
+  assert.equal(current.category, note.category);
+  assert.equal(current.collection, note.collection);
+  assert.equal(current.type, "note-detail");
+  const { document } = parseHTML(await read(path.slice(1) + "index.html"));
+  assert.equal(document.querySelectorAll('link[rel="canonical"]').length, 1, path);
+  assert.equal(
+    document.querySelector('link[rel="canonical"]').getAttribute("href"),
+    canonical,
+    path,
+  );
+  assert.equal(document.querySelector('meta[property="og:url"]').content, canonical, path);
+  assert.equal(document.querySelector('meta[name="description"]').content, note.summary, path);
+  assert.equal(document.title, note.title + " | Chocheetah");
+  assert.equal(document.getElementById("note-title").textContent, note.title);
+  assert.equal(document.getElementById("archive-detail-view").hidden, false);
+  assert.ok(document.getElementById("note-content").textContent.trim(), path);
+  assert.deepEqual(
+    [...document.querySelectorAll(".note-detail__breadcrumbs a")].map((a) =>
+      a.getAttribute("href"),
+    ),
+    [categoryPath, collectionPath],
+  );
+  for (const link of document.querySelectorAll("#note-outline a")) {
+    assert.ok(
+      document.getElementById(decodeURIComponent(link.getAttribute("href").slice(1))),
+      path,
+    );
+  }
+  for (const link of document.querySelectorAll("[data-note-nav]")) {
+    assert.ok(noteUrls.has(new URL(link.getAttribute("href"), canonical).href), path);
+  }
+}
+
+const scopeUrls = urls.filter((url) =>
+  ["note-category", "note-collection"].includes(routes.parsePathname(new URL(url).pathname).type),
+);
+assert.deepEqual(new Set(scopeUrls), new Set([...scopes.keys()].map(routes.canonicalUrl)));
+const entrances = ["/", "/archive/", "/archive/note/", "/archive/design/"].map(routes.canonicalUrl);
+assert.deepEqual(new Set(urls), new Set([...entrances, ...scopeUrls, ...noteUrls]));
+for (const [path, articles] of scopes) {
+  const canonical = routes.canonicalUrl(path);
+  const { document } = parseHTML(await read(path.slice(1) + "index.html"));
+  assert.equal(document.querySelector('link[rel="canonical"]').getAttribute("href"), canonical);
+  assert.equal(document.querySelector('meta[property="og:url"]').content, canonical);
+  assert.equal(document.getElementById("archive-list-view").hidden, false);
+  const scope = routes.resolveScope(routes.parseCurrentLocation(new URL(canonical)), notes);
+  const query = new URLSearchParams({
+    id: "95",
+    category: scope.category,
+    q: "example",
+    tag: "test",
+    view: "grid",
+  });
+  if (scope.collection) query.set("collection", scope.collection);
+  const legacy = routes.parseCurrentLocation(new URL("/archive/note/?" + query, canonical));
+  assert.equal(routes.buildPathForState(legacy), path + "?view=grid&q=example&tag=test");
+  assert.deepEqual(
+    new Set(
+      [...document.querySelectorAll("#archive-note-list [data-note-link]")].map((a) =>
+        a.getAttribute("href"),
+      ),
+    ),
+    articles,
+  );
+  assert.equal(
+    document.title,
+    document.getElementById("archive-scope-title").textContent + " notes | Chocheetah",
+  );
+}
+
+const shared = parseHTML(await read("archive/note/index.html")).document;
+assert.ok(
+  !shared.querySelector('link[rel="canonical"]'),
+  "Category and collection queries share the list HTML",
+);
+console.log(
+  `Verified ${notes.length} articles and ${scopes.size} category/collection pages, their links, metadata, query handling and sitemap entries.`,
+);

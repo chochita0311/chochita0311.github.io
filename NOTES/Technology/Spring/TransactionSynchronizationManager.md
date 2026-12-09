@@ -1,5 +1,6 @@
 ---
 id: 87
+slug: spring-transaction-synchronization-manager
 title: "TransactionSynchronizationManager"
 summary: "명령형 트랜잭션 자원과 콜백은 현재 스레드에 묶여 `@Async`가 별도 스레드에서 실행되면 호출자의 트랜잭션이 자동 전파되지 않음"
 tags:

@@ -1,5 +1,6 @@
 ---
 id: 86
+slug: unit-tests-vs-spring-context-tests
 title: "Unit Tests vs. Spring Context Tests"
 summary: "서비스 로직은 테스트 대역으로 검증하고, 빈 연결·설정 바인딩·트랜잭션 프록시를 확인할 때는 Spring 컨텍스트를 사용함"
 tags:

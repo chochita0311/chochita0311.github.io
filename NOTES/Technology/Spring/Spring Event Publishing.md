@@ -1,5 +1,6 @@
 ---
 id: 65
+slug: spring-transactional-event-listener-phases
 title: "Transaction Phases with @TransactionalEventListener"
 summary: "커밋 후 알림은 기본값인 `AFTER_COMMIT`에, 롤백 후처리는 `AFTER_ROLLBACK`에 연결함"
 tags:

@@ -1,5 +1,6 @@
 ---
 id: 57
+slug: varargs-and-overloading
 title: "Varargs and Overloading"
 summary: "가변 인자는 마지막 매개변수에서 배열로 받으며, 오버로드의 모호성과 잦은 호출의 배열 생성 비용을 확인함"
 tags:

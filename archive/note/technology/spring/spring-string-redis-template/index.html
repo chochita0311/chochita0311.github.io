@@ -1,0 +1,235 @@
+<!doctype html>
+<!-- Generated from the Notes shell and Markdown. Edit the source, then run scripts/generate-archives-index.mjs. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>StringRedisTemplate | Chocheetah</title>
+    <meta content="캐시·토큰을 문자열 키와 값으로 저장하고, 복잡한 객체는 직렬화 형식을 먼저 정함" name="description">
+    <meta content="Iihv-_r8hEfOZ_YFBbO7BxDTrLmGeOe9yaZqTDRqEAU" name="google-site-verification">
+    <meta content="StringRedisTemplate | Chocheetah" property="og:title">
+    <meta content="캐시·토큰을 문자열 키와 값으로 저장하고, 복잡한 객체는 직렬화 형식을 먼저 정함" property="og:description">
+    <meta content="article" property="og:type">
+    <meta content="https://chochita0311.github.io/archive/note/technology/spring/spring-string-redis-template/" property="og:url">
+    <meta content="https://chochita0311.github.io/assets/og-cheetah.jpg" property="og:image">
+    <meta content="1920" property="og:image:width">
+    <meta content="1280" property="og:image:height">
+    <meta content="summary_large_image" name="twitter:card">
+    <meta content="StringRedisTemplate | Chocheetah" name="twitter:title">
+    <meta content="캐시·토큰을 문자열 키와 값으로 저장하고, 복잡한 객체는 직렬화 형식을 먼저 정함" name="twitter:description">
+    <meta content="https://chochita0311.github.io/assets/og-cheetah.jpg" name="twitter:image">
+    <link href="/assets/cheetah-mark.svg" rel="icon" type="image/svg+xml">
+    <meta name="color-scheme" content="light dark">
+    <script src="/assets/js/shell/bootstrap.js?v=reading-3"></script>
+    <link href="/assets/css/app.css?v=reading-6" rel="stylesheet">
+    <link href="/assets/css/note/detail.css?v=permalinks-1" rel="stylesheet">
+    <link href="/assets/css/code-one-dark.css" rel="stylesheet">
+  <link href="https://chochita0311.github.io/archive/note/technology/spring/spring-string-redis-template/" rel="canonical"></head>
+  <body>
+    <a href="#main" class="skip-link">Skip to content</a>
+    <nav class="topbar" aria-label="Primary">
+      <a class="brand-title" href="/" aria-label="Chocheetah home"><img src="/assets/cheetah-mark.svg" alt="" width="25" height="25"><span>Chocheetah<span class="brand-dot">.</span></span></a>
+      <div class="topbar__nav">
+        <div class="nav-dropdown" id="topbar-categories">
+          <a class="nav-link" id="topbar-categories-trigger" aria-current="location" data-notes-route="/archive/note/" href="/archive/note/">Notes</a>
+          <button class="nav-dropdown__trigger" id="topbar-collections-toggle" aria-controls="topbar-categories-panel" aria-expanded="false" aria-label="Browse note collections" type="button">
+            <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌄</span>
+          </button>
+          <div id="topbar-categories-panel" class="nav-dropdown__panel" hidden></div>
+        </div>
+        <a class="nav-link" data-design-route="" href="/archive/design/">Design</a>
+      </div>
+      <div class="topbar__end">
+        <button class="icon-button library-trigger" type="button" aria-haspopup="dialog" aria-controls="library-dialog" aria-label="Open library">
+          <span aria-hidden="true" class="icon icon--material material-symbols-outlined">◧</span>
+        </button>
+        <button class="icon-button mobile-search" type="button" aria-controls="shell-search" aria-expanded="false" aria-label="Search notes">
+          <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌕</span>
+        </button>
+        <label class="search-field search-field--topbar" id="shell-search"><span aria-hidden="true" class="icon icon--material material-symbols-outlined search-field__icon">⌕</span><input id="archive-search-input" class="search-field__input" type="search" placeholder="Search notes" aria-label="Search notes"></label>
+        <div class="appearance" role="group" aria-label="Appearance">
+          <button data-appearance="light" type="button" aria-pressed="false" aria-label="Light mode" title="Light mode">
+            <span aria-hidden="true" class="icon icon--material material-symbols-outlined">☀</span>
+          </button>
+          <button data-appearance="dark" type="button" aria-pressed="false" aria-label="Dark mode" title="Dark mode">
+            <span aria-hidden="true" class="icon icon--material material-symbols-outlined">☾</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+    <dialog class="library-drawer" id="library-dialog" aria-labelledby="library-title">
+      <header class="drawer-head">
+        <h2 id="library-title">Library</h2>
+        <button class="icon-button" type="button" data-close-library="" aria-label="Close library">
+          <span aria-hidden="true" class="icon icon--material material-symbols-outlined">×</span>
+        </button>
+      </header>
+      <nav class="drawer-routes" aria-label="Sections">
+        <a href="/archive/note/" aria-current="location">Notes</a><a href="/archive/design/">Design</a>
+      </nav>
+    </dialog>
+    <aside class="sidebar note-library" data-library-panel="" aria-label="Note library">
+      <a href="/archive/" class="sidebar-link all-notes"><span aria-hidden="true" class="icon icon--material material-symbols-outlined">▤</span>
+        All notes <span class="library-count" id="all-notes-count"></span></a>
+      <nav class="sidebar__section" aria-labelledby="collections-label">
+        <h2 class="section-label" id="collections-label">Collections</h2>
+        <ul class="sidebar__category-list" id="sidebar-categories"></ul>
+      </nav>
+      <section class="sidebar__section sidebar__tags" aria-labelledby="popular-tags-label">
+        <h2 id="popular-tags-label" class="section-label">Popular tags</h2>
+        <div class="tag-cloud" id="popular-tags"></div>
+      </section>
+      <a id="last-opened-note" class="last-opened-note" hidden>
+        <span class="section-label">Last opened</span>
+        <strong></strong>
+      </a>
+    </aside>
+    <!-- Main Content Canvas -->
+    <main id="main" tabindex="-1" class="archive-main">
+      <p hidden class="archive-load-status" id="archive-load-status" role="status">Loading notes…</p>
+      <div class="archive-content-view" id="archive-list-view" hidden>
+        <header class="archive-hero">
+          <div class="archive-scope">
+            <a id="archive-scope-parent" hidden></a>
+            <div>
+              <h1 id="archive-scope-title" tabindex="-1">All notes</h1>
+              <span id="archive-scope-count" aria-live="polite" aria-atomic="true"></span>
+            </div>
+            <p id="archive-query" hidden></p>
+          </div>
+          <div class="archive-hero__controls">
+            <div class="archive-tag-filter">
+              <button id="archive-tag-filter" type="button" aria-label="Filter by tag" aria-expanded="false" aria-controls="archive-tag-panel" disabled>
+                <span id="archive-tag-label">Tags</span>
+                <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌄</span>
+              </button>
+              <div id="archive-tag-panel" class="tag-panel" role="group" aria-label="Tag filters" hidden>
+                <label class="tag-panel__search">
+                  <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌕</span>
+                  <input id="archive-tag-query" type="search" autocomplete="off" placeholder="Find a tag" aria-label="Find a tag">
+                </label>
+                <button type="button" class="tag-panel__action" data-clear-tag="" hidden>
+                  Clear tag
+                </button>
+                <p class="tag-panel__caption" id="archive-tag-caption" role="status"></p>
+                <div class="tag-panel__options" aria-labelledby="archive-tag-caption"></div>
+                <button type="button" class="tag-panel__action" data-show-tags="" hidden></button>
+              </div>
+            </div>
+            <div class="archive-page-size" id="archive-page-size-root">
+              <button id="archive-page-size-trigger" class="archive-page-size__trigger" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="archive-page-size-menu" aria-label="Notes per page">
+                <span><span id="archive-page-size-current">10</span> per page</span>
+                <span class="icon icon--material material-symbols-outlined archive-page-size__icon" aria-hidden="true">⌄</span>
+              </button>
+              <div id="archive-page-size-menu" class="archive-page-size__menu" role="menu" aria-label="Notes per page" hidden></div>
+            </div>
+            <div aria-label="Archive view mode" class="archive-view-toggle" role="group">
+              <button aria-label="List view" aria-pressed="true" class="archive-view-toggle__button archive-view-toggle__button--active" data-archive-view="list" title="List view" type="button">
+                <span aria-hidden="true" class="icon icon--material material-symbols-outlined">≡</span>
+              </button>
+              <button aria-label="Grid view" aria-pressed="false" class="archive-view-toggle__button" data-archive-view="grid" title="Grid view" type="button">
+                <span aria-hidden="true" class="icon icon--material material-symbols-outlined">▦</span>
+              </button>
+            </div>
+          </div>
+        </header>
+        <!-- Archive Note List -->
+        <section class="note-list" id="archive-note-list" aria-labelledby="archive-scope-title"></section>
+      </div>
+      <section data-prerendered="/archive/note/technology/spring/spring-string-redis-template/" class="archive-content-view note-detail note-detail--inline" id="archive-detail-view">
+        <header class="note-detail__utility">
+          <a class="reader-back" href="/archive/" id="reader-back"><span class="icon icon--material material-symbols-outlined" aria-hidden="true">←</span><span>All notes</span></a>
+          <div class="note-detail__actions" aria-label="Note actions">
+            <button aria-label="Copy note" class="note-detail__action" data-note-action="copy" type="button">
+              <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⧉</span>
+            </button>
+          </div>
+        </header>
+        <article class="note-detail">
+          <header class="note-detail__header">
+            <nav aria-label="Breadcrumb" class="note-detail__breadcrumbs"><a href="/archive/note/technology/">Technology</a> › <a href="/archive/note/technology/spring/">Spring</a></nav>
+            <div class="note-detail__headline">
+              <h1 lang="en" class="note-detail__title" id="note-title" tabindex="-1">String<wbr>Redis<wbr>Template</h1>
+              <p lang="ko" class="note-detail__summary" id="note-summary">캐시·토큰을 문자열 키와 값으로 저장하고, 복잡한 객체는 직렬화 형식을 먼저 정함</p>
+            </div>
+          </header>
+          <div class="note-detail__layout">
+            <aside class="note-detail__rail" aria-label="Table of contents">
+              <details class="outline-disclosure" open>
+                <summary>
+                  Contents <span id="outline-count">6</span><span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌄</span>
+                </summary>
+                <div id="note-outline"><a data-note-outline-level="2" href="#%EB%AC%B8%EC%9E%90%EC%97%B4-%ED%82%A4%EC%99%80-%EA%B0%92%EC%9C%BC%EB%A1%9C-%ED%86%A0%ED%81%B0%EC%BA%90%EC%8B%9C%EB%A5%BC-%EC%A0%80%EC%9E%A5%ED%95%A0-%EB%95%8C">문자열 키와 값으로 토큰·캐시를 저장할 때</a><a data-note-outline-level="3" href="#%EA%B0%92%EC%9D%B4-%EC%82%AC%EB%9D%BC%EC%A1%8C%EC%9D%84-%EB%95%8C-ttl-%ED%99%95%EC%9D%B8%ED%95%98%EA%B8%B0">값이 사라졌을 때 TTL 확인하기</a><a data-note-outline-level="2" href="#%EC%97%B0%EA%B2%B0-%ED%8C%A9%ED%86%A0%EB%A6%AC%EC%99%80-%EB%AC%B8%EC%9E%90%EC%97%B4-serializer%EC%9D%98-%EC%97%AD%ED%95%A0">연결 팩토리와 문자열 serializer의 역할</a><a data-note-outline-level="3" href="#%EB%A7%88%EC%A7%80%EB%A7%89-%EB%AC%B8%EC%9E%90%EC%97%B4-%EA%B0%92%EA%B3%BC-%EC%A4%91%EB%B3%B5-%EC%97%86%EB%8A%94-set-%EC%A4%91-%EA%B3%A0%EB%A5%B4%EA%B8%B0">마지막 문자열 값과 중복 없는 Set 중 고르기</a><a data-note-outline-level="2" href="#%EB%AC%B8%EC%9E%90%EC%97%B4%EA%B3%BC-%EA%B0%9D%EC%B2%B4-%EC%A4%91-%EB%AC%B4%EC%97%87%EC%9D%84-%EC%A0%80%EC%9E%A5%ED%95%A0%EA%B9%8C">문자열과 객체 중 무엇을 저장할까?</a><a data-note-outline-level="2" href="#references">References</a></div>
+              </details>
+            </aside>
+            <div class="note-detail__column">
+              <dl class="note-detail__facts">
+                <div>
+                  <dt>Published</dt>
+                  <dd id="note-published">2026-04-20</dd>
+                </div>
+                <div>
+                  <dt>Tags</dt>
+                  <dd class="note-detail__tag-list" id="note-tags"><a class="note-tag" href="/archive/note/?tag=technology">technology</a><a class="note-tag" href="/archive/note/?tag=spring">spring</a><a class="note-tag" href="/archive/note/?tag=java">java</a><a class="note-tag" href="/archive/note/?tag=redis">redis</a><a class="note-tag" href="/archive/note/?tag=template">template</a><a class="note-tag" href="/archive/note/?tag=opsforvalue">opsforvalue</a></dd>
+                </div>
+                <div>
+                  <dt>References</dt>
+                  <dd class="note-detail__references" id="note-references"><details><summary>4 sources</summary><a class="note-detail__reference-link" href="https://docs.spring.io/spring-data/redis/reference/redis/template.html">docs.spring.io/spring-data/redis</a> <a class="note-detail__reference-link" href="https://redis.io/docs/latest/commands/ttl/">redis.io/docs/latest</a> <a class="note-detail__reference-link" href="https://jronin.tistory.com/126">jronin.tistory.com/126</a> <a class="note-detail__reference-link" href="https://redis.io/docs/latest/commands/sadd/">redis.io/docs/latest</a> </details></dd>
+                </div>
+              </dl>
+              <div lang="ko" class="note-detail__content" id="note-content"><section class="note-detail__section"><p>서로 다른 인스턴스가 Redis에서 같은 인증 코드를 읽으려면 키 이름과 값의 바이트 표현이 맞아야 한다. <code class="note-detail__inline-code">StringRedisTemplate</code>은 문자열 규칙을 맞춰 주고, 코드가 언제 만료되는지는 쓸 때 지정한 TTL이 정한다.</p></section><section class="note-detail__section"><h2 id="문자열-키와-값으로-토큰캐시를-저장할-때">문자열 키와 값으로 토큰·캐시를 저장할 때</h2><p>한 인스턴스가 저장한 짧은 인증용 코드를 다른 인스턴스가 30분 안에 읽어야 한다고 하자. 두 인스턴스가 같은 Redis DB와 키를 쓰고 값을 문자열로 주고받는다면 <code class="note-detail__inline-code">StringRedisTemplate</code>으로 저장 형식을 맞출 수 있다. 아래는 토큰 대신 예시 문자열을 쓴 코드다.</p>
+    <figure class="note-detail__code-block">
+      <figcaption class="note-detail__code-header">
+        <span class="note-detail__code-label">JAVA</span>
+        <button type="button" class="code-copy" aria-label="Copy code" title="Copy code"><span class="icon icon--material material-symbols-outlined" aria-hidden="true">⧉</span></button>
+      </figcaption>
+      <pre class="note-detail__code"><code data-code-language="java">String key = "sample:token:user:1";
+var values = stringRedisTemplate.opsForValue();
+values.set(key, "demo-value", Duration.ofMinutes(30));
+String cached = values.get(key);</code></pre>
+    </figure><p><code class="note-detail__inline-code">set</code>은 값과 만료 시간을 한 번에 지정한다. 다른 쓰기나 삭제 없이 곧바로 읽으면 <code class="note-detail__inline-code">cached</code>는 <code class="note-detail__inline-code">"demo-value"</code>다. 값을 받는 쪽은 일반 동기 호출에서 <code class="note-detail__inline-code">get</code>으로 문자열을 읽을 수 있다.</p></section><section class="note-detail__section"><h3 id="값이-사라졌을-때-ttl-확인하기">값이 사라졌을 때 TTL 확인하기</h3><p>유효 시간이 지난 뒤 같은 키를 읽으면 <code class="note-detail__inline-code">null</code>이다. 단순한 <code class="note-detail__inline-code">get</code>은 만료 시간을 연장하지 않는다. Redis에 남은 수명을 물으면 쓰기 시점의 만료 설정과 지금의 상태를 나눠 확인할 수 있다.</p>
+    <figure class="note-detail__code-block">
+      <figcaption class="note-detail__code-header">
+        <span class="note-detail__code-label">TEXT</span>
+        <button type="button" class="code-copy" aria-label="Copy code" title="Copy code"><span class="icon icon--material material-symbols-outlined" aria-hidden="true">⧉</span></button>
+      </figcaption>
+      <pre class="note-detail__code"><code data-code-language="text">TTL sample:token:user:1</code></pre>
+    </figure><p><code class="note-detail__inline-code">TTL</code>은 남은 시간을 초 단위 정수로 돌려준다. 만료 직전에는 <code class="note-detail__inline-code">0</code>도 나올 수 있다. <code class="note-detail__inline-code">-1</code>은 만료 시간이 없는 키, <code class="note-detail__inline-code">-2</code>는 현재 존재하지 않는 키다. <code class="note-detail__inline-code">-2</code>만으로는 만료와 명시적인 삭제를 구분할 수 없다. 쓰기 직후의 TTL과 이후 값을 함께 본다. 애플리케이션의 Redis 연결 실패도 <code class="note-detail__inline-code">null</code>과 구분해 처리해야 한다.</p></section><section class="note-detail__section"><h2 id="연결-팩토리와-문자열-serializer의-역할">연결 팩토리와 문자열 serializer의 역할</h2><p><code class="note-detail__inline-code">RedisConnectionFactory</code>는 Lettuce 또는 Jedis를 통해 어느 서버와 논리 DB에 연결하는지 정한다. <code class="note-detail__inline-code">StringRedisTemplate</code>의 기본 문자열 serializer는 Java의 키와 값을 Redis에 보낼 바이트로 바꾼다. 예를 들어 같은 DB에서도 <code class="note-detail__inline-code">"flag:1"</code>을 Java 객체 직렬화로 저장한 키와 문자열 직렬화로 저장한 키는 바이트가 달라 서로 다른 키로 취급된다. writer와 reader가 같은 위치와 형식을 사용하는지 따로 확인한다.</p></section><section class="note-detail__section"><h3 id="마지막-문자열-값과-중복-없는-set-중-고르기">마지막 문자열 값과 중복 없는 Set 중 고르기</h3><p>마지막 값만 필요하면 <code class="note-detail__inline-code">opsForValue()</code>가 맞고, 지금까지 확인한 값의 중복 없는 집합이 필요하면 <code class="note-detail__inline-code">opsForSet()</code>이 맞다. 서로 다른 두 키가 비어 있는 상태에서 같은 문자열을 저장해 보자.</p>
+    <figure class="note-detail__code-block">
+      <figcaption class="note-detail__code-header">
+        <span class="note-detail__code-label">JAVA</span>
+        <button type="button" class="code-copy" aria-label="Copy code" title="Copy code"><span class="icon icon--material material-symbols-outlined" aria-hidden="true">⧉</span></button>
+      </figcaption>
+      <pre class="note-detail__code"><code data-code-language="java">var latest = stringRedisTemplate.opsForValue();
+latest.set("sample:last-region", "east");
+latest.set("sample:last-region", "west");
+
+var regions = stringRedisTemplate.opsForSet();
+regions.add("sample:regions", "east", "east", "west");</code></pre>
+    </figure><p><code class="note-detail__inline-code">latest.get("sample:last-region")</code>의 결과는 <code class="note-detail__inline-code">"west"</code>다. 같은 키의 값을 덮어썼기 때문이다. <code class="note-detail__inline-code">regions.members("sample:regions")</code>에는 <code class="note-detail__inline-code">"east"</code>와 <code class="note-detail__inline-code">"west"</code> 두 원소가 있다. 이미 있는 <code class="note-detail__inline-code">"east"</code>를 한 번 더 추가해도 집합의 크기는 2다. 두 자료구조 모두 문자열 serializer를 사용한다.</p></section><section class="note-detail__section"><h2 id="문자열과-객체-중-무엇을-저장할까">문자열과 객체 중 무엇을 저장할까?</h2><p>JSON을 문자열로 저장할 수도 있다. 이때 필드 이름이나 버전을 바꿨을 때 남아 있는 옛 값을 어떻게 읽을지는 애플리케이션의 책임이다. 객체를 자주 주고받는다면 <code class="note-detail__inline-code">RedisTemplate</code>에 키·값 serializer를 명시하는 편이 나을 수 있다. 템플릿을 바꾸기 전에는 이전 버전이 쓴 키 하나를 새 인스턴스에서 읽어, 키 자체를 못 찾는지 값 역직렬화가 실패하는지 구분한다.</p></section><section class="note-detail__section"><h2 id="references">References</h2><ul class="note-detail__list"><li><a href="https://docs.spring.io/spring-data/redis/reference/redis/template.html" target="_blank" rel="noreferrer">Spring Data Redis · 문자열 템플릿과 serializer</a></li><li><a href="https://redis.io/docs/latest/commands/ttl/" target="_blank" rel="noreferrer">Redis · TTL 반환값</a></li></ul><ul class="note-detail__list"><li><a href="https://jronin.tistory.com/126" target="_blank" rel="noreferrer">https://jronin.tistory.com/126</a></li><li><a href="https://redis.io/docs/latest/commands/sadd/" target="_blank" rel="noreferrer">Redis · SADD의 중복 원소 처리</a></li></ul></section></div>
+            </div>
+          </div>
+          <div class="note-detail__footer-layer">
+            <footer class="note-detail__footer" id="note-detail-nav"><a class="note-detail__nav note-detail__nav--previous" href="/archive/note/technology/spring/storing-json-with-jpa-and-hibernate/" data-note-nav="75"><span class="note-detail__nav-label">Previous</span><span class="note-detail__nav-title">Storing JSON with JPA and Hibernate</span></a><a class="note-detail__nav note-detail__nav--next" href="/archive/note/technology/spring/spring-transactional-event-listener-phases/" data-note-nav="65"><span class="note-detail__nav-label">Next</span><span class="note-detail__nav-title">Transaction Phases with @TransactionalEventListener</span></a></footer>
+          </div>
+        </article>
+      </section>
+      <footer class="archive-footer" hidden>
+        <div class="archive-footer__controls" id="archive-footer-panel"></div>
+      </footer>
+    </main>
+    <script defer src="/assets/js/shared/icons.js?v=reading-6"></script>
+    <script defer src="/assets/js/archive/route.js?v=note-folders-2"></script>
+    <script defer src="/assets/js/shell/sidebar.js?v=note-folders-1"></script>
+    <script defer src="/assets/js/shell/topbar.js?v=reading-5"></script>
+    <script defer src="/assets/js/shell/library.js?v=notes-navigation-1"></script>
+    <script defer src="/assets/js/shell/handoff.js?v=note-folders-2"></script>
+    <script defer src="/assets/js/note/detail-renderer.js?v=note-folders-1"></script>
+    <script defer src="/assets/js/note/detail-controller.js?v=permalinks-1"></script>
+    <script defer src="/assets/js/note/search.js?v=reading-8"></script>
+    <script defer src="/assets/js/note/view-controls.js?v=browse-8"></script>
+    <script defer src="/assets/js/note/list-renderer.js?v=note-folders-1"></script>
+    <script defer src="/assets/js/note/popular-tags.js?v=browse-7"></script>
+    <script defer src="/assets/js/note/archive-controller.js?v=note-folders-2"></script>
+  </body>
+</html>

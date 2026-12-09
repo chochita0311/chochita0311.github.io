@@ -1,0 +1,256 @@
+<!doctype html>
+<!-- Generated from the Notes shell and Markdown. Edit the source, then run scripts/generate-archives-index.mjs. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Airflow DAG Runs and Task Retries | Chocheetah</title>
+    <meta content="하루 구간을 주는 timetable로 집계하고 시작 날짜를 키로 삼아, 재시도나 backfill에서도 같은 날짜의 행을 갱신함" name="description">
+    <meta content="Iihv-_r8hEfOZ_YFBbO7BxDTrLmGeOe9yaZqTDRqEAU" name="google-site-verification">
+    <meta content="Airflow DAG Runs and Task Retries | Chocheetah" property="og:title">
+    <meta content="하루 구간을 주는 timetable로 집계하고 시작 날짜를 키로 삼아, 재시도나 backfill에서도 같은 날짜의 행을 갱신함" property="og:description">
+    <meta content="article" property="og:type">
+    <meta content="https://chochita0311.github.io/archive/note/technology/data-engineering/airflow-dag-runs-and-task-retries/" property="og:url">
+    <meta content="https://chochita0311.github.io/assets/og-cheetah.jpg" property="og:image">
+    <meta content="1920" property="og:image:width">
+    <meta content="1280" property="og:image:height">
+    <meta content="summary_large_image" name="twitter:card">
+    <meta content="Airflow DAG Runs and Task Retries | Chocheetah" name="twitter:title">
+    <meta content="하루 구간을 주는 timetable로 집계하고 시작 날짜를 키로 삼아, 재시도나 backfill에서도 같은 날짜의 행을 갱신함" name="twitter:description">
+    <meta content="https://chochita0311.github.io/assets/og-cheetah.jpg" name="twitter:image">
+    <link href="/assets/cheetah-mark.svg" rel="icon" type="image/svg+xml">
+    <meta name="color-scheme" content="light dark">
+    <script src="/assets/js/shell/bootstrap.js?v=reading-3"></script>
+    <link href="/assets/css/app.css?v=reading-6" rel="stylesheet">
+    <link href="/assets/css/note/detail.css?v=permalinks-1" rel="stylesheet">
+    <link href="/assets/css/code-one-dark.css" rel="stylesheet">
+  <link href="https://chochita0311.github.io/archive/note/technology/data-engineering/airflow-dag-runs-and-task-retries/" rel="canonical"></head>
+  <body>
+    <a href="#main" class="skip-link">Skip to content</a>
+    <nav class="topbar" aria-label="Primary">
+      <a class="brand-title" href="/" aria-label="Chocheetah home"><img src="/assets/cheetah-mark.svg" alt="" width="25" height="25"><span>Chocheetah<span class="brand-dot">.</span></span></a>
+      <div class="topbar__nav">
+        <div class="nav-dropdown" id="topbar-categories">
+          <a class="nav-link" id="topbar-categories-trigger" aria-current="location" data-notes-route="/archive/note/" href="/archive/note/">Notes</a>
+          <button class="nav-dropdown__trigger" id="topbar-collections-toggle" aria-controls="topbar-categories-panel" aria-expanded="false" aria-label="Browse note collections" type="button">
+            <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌄</span>
+          </button>
+          <div id="topbar-categories-panel" class="nav-dropdown__panel" hidden></div>
+        </div>
+        <a class="nav-link" data-design-route="" href="/archive/design/">Design</a>
+      </div>
+      <div class="topbar__end">
+        <button class="icon-button library-trigger" type="button" aria-haspopup="dialog" aria-controls="library-dialog" aria-label="Open library">
+          <span aria-hidden="true" class="icon icon--material material-symbols-outlined">◧</span>
+        </button>
+        <button class="icon-button mobile-search" type="button" aria-controls="shell-search" aria-expanded="false" aria-label="Search notes">
+          <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌕</span>
+        </button>
+        <label class="search-field search-field--topbar" id="shell-search"><span aria-hidden="true" class="icon icon--material material-symbols-outlined search-field__icon">⌕</span><input id="archive-search-input" class="search-field__input" type="search" placeholder="Search notes" aria-label="Search notes"></label>
+        <div class="appearance" role="group" aria-label="Appearance">
+          <button data-appearance="light" type="button" aria-pressed="false" aria-label="Light mode" title="Light mode">
+            <span aria-hidden="true" class="icon icon--material material-symbols-outlined">☀</span>
+          </button>
+          <button data-appearance="dark" type="button" aria-pressed="false" aria-label="Dark mode" title="Dark mode">
+            <span aria-hidden="true" class="icon icon--material material-symbols-outlined">☾</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+    <dialog class="library-drawer" id="library-dialog" aria-labelledby="library-title">
+      <header class="drawer-head">
+        <h2 id="library-title">Library</h2>
+        <button class="icon-button" type="button" data-close-library="" aria-label="Close library">
+          <span aria-hidden="true" class="icon icon--material material-symbols-outlined">×</span>
+        </button>
+      </header>
+      <nav class="drawer-routes" aria-label="Sections">
+        <a href="/archive/note/" aria-current="location">Notes</a><a href="/archive/design/">Design</a>
+      </nav>
+    </dialog>
+    <aside class="sidebar note-library" data-library-panel="" aria-label="Note library">
+      <a href="/archive/" class="sidebar-link all-notes"><span aria-hidden="true" class="icon icon--material material-symbols-outlined">▤</span>
+        All notes <span class="library-count" id="all-notes-count"></span></a>
+      <nav class="sidebar__section" aria-labelledby="collections-label">
+        <h2 class="section-label" id="collections-label">Collections</h2>
+        <ul class="sidebar__category-list" id="sidebar-categories"></ul>
+      </nav>
+      <section class="sidebar__section sidebar__tags" aria-labelledby="popular-tags-label">
+        <h2 id="popular-tags-label" class="section-label">Popular tags</h2>
+        <div class="tag-cloud" id="popular-tags"></div>
+      </section>
+      <a id="last-opened-note" class="last-opened-note" hidden>
+        <span class="section-label">Last opened</span>
+        <strong></strong>
+      </a>
+    </aside>
+    <!-- Main Content Canvas -->
+    <main id="main" tabindex="-1" class="archive-main">
+      <p hidden class="archive-load-status" id="archive-load-status" role="status">Loading notes…</p>
+      <div class="archive-content-view" id="archive-list-view" hidden>
+        <header class="archive-hero">
+          <div class="archive-scope">
+            <a id="archive-scope-parent" hidden></a>
+            <div>
+              <h1 id="archive-scope-title" tabindex="-1">All notes</h1>
+              <span id="archive-scope-count" aria-live="polite" aria-atomic="true"></span>
+            </div>
+            <p id="archive-query" hidden></p>
+          </div>
+          <div class="archive-hero__controls">
+            <div class="archive-tag-filter">
+              <button id="archive-tag-filter" type="button" aria-label="Filter by tag" aria-expanded="false" aria-controls="archive-tag-panel" disabled>
+                <span id="archive-tag-label">Tags</span>
+                <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌄</span>
+              </button>
+              <div id="archive-tag-panel" class="tag-panel" role="group" aria-label="Tag filters" hidden>
+                <label class="tag-panel__search">
+                  <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌕</span>
+                  <input id="archive-tag-query" type="search" autocomplete="off" placeholder="Find a tag" aria-label="Find a tag">
+                </label>
+                <button type="button" class="tag-panel__action" data-clear-tag="" hidden>
+                  Clear tag
+                </button>
+                <p class="tag-panel__caption" id="archive-tag-caption" role="status"></p>
+                <div class="tag-panel__options" aria-labelledby="archive-tag-caption"></div>
+                <button type="button" class="tag-panel__action" data-show-tags="" hidden></button>
+              </div>
+            </div>
+            <div class="archive-page-size" id="archive-page-size-root">
+              <button id="archive-page-size-trigger" class="archive-page-size__trigger" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="archive-page-size-menu" aria-label="Notes per page">
+                <span><span id="archive-page-size-current">10</span> per page</span>
+                <span class="icon icon--material material-symbols-outlined archive-page-size__icon" aria-hidden="true">⌄</span>
+              </button>
+              <div id="archive-page-size-menu" class="archive-page-size__menu" role="menu" aria-label="Notes per page" hidden></div>
+            </div>
+            <div aria-label="Archive view mode" class="archive-view-toggle" role="group">
+              <button aria-label="List view" aria-pressed="true" class="archive-view-toggle__button archive-view-toggle__button--active" data-archive-view="list" title="List view" type="button">
+                <span aria-hidden="true" class="icon icon--material material-symbols-outlined">≡</span>
+              </button>
+              <button aria-label="Grid view" aria-pressed="false" class="archive-view-toggle__button" data-archive-view="grid" title="Grid view" type="button">
+                <span aria-hidden="true" class="icon icon--material material-symbols-outlined">▦</span>
+              </button>
+            </div>
+          </div>
+        </header>
+        <!-- Archive Note List -->
+        <section class="note-list" id="archive-note-list" aria-labelledby="archive-scope-title"></section>
+      </div>
+      <section data-prerendered="/archive/note/technology/data-engineering/airflow-dag-runs-and-task-retries/" class="archive-content-view note-detail note-detail--inline" id="archive-detail-view">
+        <header class="note-detail__utility">
+          <a class="reader-back" href="/archive/" id="reader-back"><span class="icon icon--material material-symbols-outlined" aria-hidden="true">←</span><span>All notes</span></a>
+          <div class="note-detail__actions" aria-label="Note actions">
+            <button aria-label="Copy note" class="note-detail__action" data-note-action="copy" type="button">
+              <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⧉</span>
+            </button>
+          </div>
+        </header>
+        <article class="note-detail">
+          <header class="note-detail__header">
+            <nav aria-label="Breadcrumb" class="note-detail__breadcrumbs"><a href="/archive/note/technology/">Technology</a> › <a href="/archive/note/technology/data-engineering/">Data Engineering</a></nav>
+            <div class="note-detail__headline">
+              <h1 lang="en" class="note-detail__title" id="note-title" tabindex="-1">Airflow DAG Runs and Task Retries</h1>
+              <p lang="ko" class="note-detail__summary" id="note-summary">하루 구간을 주는 timetable로 집계하고 시작 날짜를 키로 삼아, 재시도나 backfill에서도 같은 날짜의 행을 갱신함</p>
+            </div>
+          </header>
+          <div class="note-detail__layout">
+            <aside class="note-detail__rail" aria-label="Table of contents">
+              <details class="outline-disclosure" open>
+                <summary>
+                  Contents <span id="outline-count">8</span><span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌄</span>
+                </summary>
+                <div id="note-outline"><a data-note-outline-level="2" href="#1-airflow-3%EC%97%90%EC%84%9C-%EC%8B%A4%ED%96%89%EB%90%98%EB%8A%94-%EA%B2%BD%EB%A1%9C">1. Airflow 3에서 실행되는 경로</a><a data-note-outline-level="3" href="#operator-hook-xcom%EC%9D%98-%EC%97%AD%ED%95%A0">Operator, Hook, XCom의 역할</a><a data-note-outline-level="2" href="#2-%EC%96%B4%EB%8A%90-%EB%82%A0%EC%A7%9C%EC%9D%98-%EC%A7%91%EA%B3%84%EB%A5%BC-%EB%8B%A4%EC%8B%9C-%EC%93%B8%EA%B9%8C">2. 어느 날짜의 집계를 다시 쓸까?</a><a data-note-outline-level="3" href="#utc-%EA%B5%AC%EA%B0%84%EA%B3%BC-%EC%A0%80%EC%9E%A5-%ED%82%A4%EB%A5%BC-%EB%A7%9E%EC%B6%B0-%EA%B2%B0%EA%B3%BC-%ED%99%95%EC%9D%B8%ED%95%98%EA%B8%B0">UTC 구간과 저장 키를 맞춰 결과 확인하기</a><a data-note-outline-level="3" href="#%EC%9E%AC%EC%8B%9C%EB%8F%84-%ED%9A%9F%EC%88%98%EC%99%80-%EC%8B%9C%EB%8F%84%EB%B3%84-%EC%8B%9C%EA%B0%84-%ED%95%9C%EB%8F%84">재시도 횟수와 시도별 시간 한도</a><a data-note-outline-level="2" href="#3-%EC%9E%AC%EC%8B%9C%EB%8F%84-catchup-backfill">3. 재시도, catchup, backfill</a><a data-note-outline-level="3" href="#%EC%A7%80%EC%97%B0%EC%9D%84-%EC%B0%BE%EB%8A%94-%EB%A1%9C%EA%B7%B8%EC%99%80-deadline-alerts">지연을 찾는 로그와 Deadline Alerts</a><a data-note-outline-level="2" href="#references">References</a></div>
+              </details>
+            </aside>
+            <div class="note-detail__column">
+              <dl class="note-detail__facts">
+                <div>
+                  <dt>Published</dt>
+                  <dd id="note-published">2026-12-07</dd>
+                </div>
+                <div>
+                  <dt>Tags</dt>
+                  <dd class="note-detail__tag-list" id="note-tags"><a class="note-tag" href="/archive/note/?tag=airflow">airflow</a><a class="note-tag" href="/archive/note/?tag=dag">dag</a><a class="note-tag" href="/archive/note/?tag=orchestration">orchestration</a><a class="note-tag" href="/archive/note/?tag=retries">retries</a><a class="note-tag" href="/archive/note/?tag=backfill">backfill</a></dd>
+                </div>
+                <div>
+                  <dt>References</dt>
+                  <dd class="note-detail__references" id="note-references"><details><summary>14 sources</summary><a class="note-detail__reference-link" href="https://airflow.apache.org/docs/apache-airflow/3.4.0/cli-and-env-variables-ref.html#backfill">airflow.apache.org/docs/apache-airflow</a> <a class="note-detail__reference-link" href="https://airflow.apache.org/docs/apache-airflow/3.4.0/authoring-and-scheduling/timetable.html">airflow.apache.org/docs/apache-airflow</a> <a class="note-detail__reference-link" href="https://github.com/apache/airflow/blob/3.4.0/airflow-core/src/airflow/models/backfill.py#L386-L465">github.com/apache/airflow</a> <a class="note-detail__reference-link" href="https://github.com/apache/airflow/blob/3.4.0/airflow-core/src/airflow/models/backfill.py#L576-L619">github.com/apache/airflow</a> <a class="note-detail__reference-link" href="https://airflow.apache.org/docs/apache-airflow/3.4.0/core-concepts/backfill.html">airflow.apache.org/docs/apache-airflow</a> <a class="note-detail__reference-link" href="https://airflow.apache.org/docs/apache-airflow-providers-postgres/stable/_api/airflow/providers/postgres/hooks/postgres/index.html">airflow.apache.org/docs/apache-airflow-providers-postgres</a> <a class="note-detail__reference-link" href="https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/overview.html">airflow.apache.org/docs/apache-airflow</a> <a class="note-detail__reference-link" href="https://airflow.apache.org/docs/apache-airflow/stable/installation/upgrading_to_airflow3.html">airflow.apache.org/docs/apache-airflow</a> <a class="note-detail__reference-link" href="https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/dag-run.html">airflow.apache.org/docs/apache-airflow</a> <a class="note-detail__reference-link" href="https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/xcoms.html">airflow.apache.org/docs/apache-airflow</a> <a class="note-detail__reference-link" href="https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/tasks.html">airflow.apache.org/docs/apache-airflow</a> <a class="note-detail__reference-link" href="https://airflow.apache.org/docs/apache-airflow-providers-cncf-kubernetes/stable/operators.html">airflow.apache.org/docs/apache-airflow-providers-cncf-kubernetes</a> <a class="note-detail__reference-link" href="https://airflow.apache.org/docs/apache-airflow/3.4.0/howto/deadline-alerts.html">airflow.apache.org/docs/apache-airflow</a> <a class="note-detail__reference-link" href="https://airflow.apache.org/docs/apache-airflow/stable/howto/sla-to-deadlines.html">airflow.apache.org/docs/apache-airflow</a> </details></dd>
+                </div>
+              </dl>
+              <div lang="ko" class="note-detail__content" id="note-content"><section class="note-detail__section"><p>UTC 기준 하루치 이벤트 수를 집계한 뒤, DB 커밋은 성공했지만 워커가 성공 상태를 보고하기 전에 종료됐다고 하자. 다음 날 재시도해도 같은 날짜의 결과 한 행만 남아야 한다. 이를 위해 DAG run이 읽을 구간과 집계 행의 고유 키를 같은 업무 날짜에 맞춘다.</p></section><section class="note-detail__section"><h2 id="1-airflow-3에서-실행되는-경로">1. Airflow 3에서 실행되는 경로</h2><ol class="note-detail__list note-detail__list--ordered"><li>DAG processor가 Python 정의를 읽어 태스크와 의존 관계를 직렬화한다. DAG 파일의 최상위 코드에서 외부 API를 호출하면 파싱 때마다 비용이 생긴다.</li><li>scheduler는 스케줄과 의존 조건을 보고 DAG run의 task instance를 실행 가능 상태로 만든다. 메타데이터 DB에는 실행 상태와 이력이 남는다.</li><li>executor가 실행 위치를 정한다. LocalExecutor는 로컬 프로세스를, CeleryExecutor는 분산 워커를, KubernetesExecutor는 태스크별 Pod를 사용할 수 있다. 특정 태스크에서 Pod를 띄우는 KubernetesPodOperator는 별도로 선택하는 연산자다. 그 Pod에 쓸 이미지, CPU·메모리 요청량과 한도, 실행 가능한 노드를 지정할 수 있다.</li><li>Airflow 3의 API server는 UI·API와 태스크 실행 API를 제공한다. 워커의 태스크 코드는 Task SDK를 통해 실행 정보에 접근한다. 여러 스케줄러 구성도 가능하며 DB와 DAG 파싱 처리량을 함께 살핀다.</li></ol></section><section class="note-detail__section"><h3 id="operator-hook-xcom의-역할">Operator, Hook, XCom의 역할</h3><p>Operator는 태스크가 수행할 일을 정의하고 Hook은 외부 시스템에 연결하는 코드를 제공한다. 예를 들어 아래 태스크는 PostgresHook으로 집계를 저장한다. 다음 태스크가 그 결과 파일을 써야 한다면 큰 파일은 객체 저장소에 두고, XCom으로는 경로나 작은 값만 건넨다.</p></section><section class="note-detail__section"><h2 id="2-어느-날짜의-집계를-다시-쓸까">2. 어느 날짜의 집계를 다시 쓸까?</h2><p>Airflow 3의 기본 <code class="note-detail__inline-code">create_cron_data_intervals=False</code> 설정에서 단순히 <code class="note-detail__inline-code">schedule="@daily"</code>를 쓰면 트리거 시점의 구간 시작과 끝이 같다. <code class="note-detail__inline-code">[시작, 끝)</code>으로 전날 데이터를 읽으려면 실행할 날짜의 의미를 먼저 정해야 한다. 아래 Airflow 3.4 예제는 UTC 자정 사이의 구간을 만드는 타임테이블을 DAG에 직접 지정한다.</p>
+    <figure class="note-detail__code-block">
+      <figcaption class="note-detail__code-header">
+        <span class="note-detail__code-label">PYTHON</span>
+        <button type="button" class="code-copy" aria-label="Copy code" title="Copy code"><span class="icon icon--material material-symbols-outlined" aria-hidden="true">⧉</span></button>
+      </figcaption>
+      <pre class="note-detail__code"><code data-code-language="python">from datetime import datetime, timezone
+
+from airflow.sdk import CronDataIntervalTimetable, dag, get_current_context, task
+from airflow.providers.postgres.hooks.postgres import PostgresHook
+
+@dag(schedule=CronDataIntervalTimetable("0 0 * * *", timezone="UTC"),
+     start_date=datetime(2026, 1, 1, tzinfo=timezone.utc), catchup=False)
+def daily_counts():
+    @task(retries=2)
+    def save_count():
+        context = get_current_context()
+        start, end = context["data_interval_start"], context["data_interval_end"]
+        PostgresHook(postgres_conn_id="reporting_db").run(
+            """
+            INSERT INTO daily_count (business_date, total)
+            SELECT %(day)s, COUNT(*) FROM events
+            WHERE occurred_at &gt;= %(start)s AND occurred_at &lt; %(end)s
+            ON CONFLICT (business_date) DO UPDATE SET total = EXCLUDED.total
+            """,
+            parameters={"day": start.date(), "start": start, "end": end},
+        )
+
+    save_count()
+
+daily_counts()</code></pre>
+    </figure></section><section class="note-detail__section"><h3 id="utc-구간과-저장-키를-맞춰-결과-확인하기">UTC 구간과 저장 키를 맞춰 결과 확인하기</h3><p>Postgres provider와 업무 DB 연결 <code class="note-detail__inline-code">reporting_db</code>를 준비하고 <code class="note-detail__inline-code">events.occurred_at</code>은 시간대를 포함한 타임스탬프, <code class="note-detail__inline-code">daily_count.business_date</code>는 기본 키로 둔다. 1월 1일 구간은 1월 2일 00:00 UTC에 닫힌다. <code class="note-detail__inline-code">catchup=False</code>인 이 DAG를 1월 2일 오후에 처음 활성화하면 그때의 최근 완료 구간은 1월 1일이다. 이미 더 최근 구간이 닫힌 뒤에 처음 활성화했다면 1월 1일을 지정해 backfill해야 그 날짜를 재현할 수 있다.</p><p>태스크가 실제로 시작한 시각과 관계없이 1월 1일 00:00 이상, 1월 2일 00:00 미만의 이벤트를 센다. 그 구간에 2건이 있으면 <code class="note-detail__inline-code">(2026-01-01, 2)</code> 한 행이 남고, 정확히 1월 2일 자정의 이벤트는 다음 구간에 속한다.</p><p>예제를 재현하려면 <code class="note-detail__inline-code">reporting_db</code>가 가리키는 빈 실습 DB에 다음 데이터를 한 번 넣는다. 업무 날짜를 기본 키로 두어 같은 구간의 재실행이 기존 행을 찾게 한다.</p>
+    <figure class="note-detail__code-block">
+      <figcaption class="note-detail__code-header">
+        <span class="note-detail__code-label">SQL</span>
+        <button type="button" class="code-copy" aria-label="Copy code" title="Copy code"><span class="icon icon--material material-symbols-outlined" aria-hidden="true">⧉</span></button>
+      </figcaption>
+      <pre class="note-detail__code"><code data-code-language="sql">CREATE TABLE events (occurred_at timestamptz NOT NULL);
+CREATE TABLE daily_count (business_date date PRIMARY KEY, total bigint NOT NULL);
+INSERT INTO events VALUES
+    ('2026-01-01 00:00:00+00'), ('2026-01-01 23:59:59+00'),
+    ('2026-01-02 00:00:00+00');</code></pre>
+    </figure><div class="note-detail__table-wrap"><table class="note-detail__table"><thead><tr><th scope="col"><span class="note-detail__cell note-detail__cell--prose">같은 구간을 쓰는 시점</span></th><th scope="col"><span class="note-detail__cell"><code class="note-detail__inline-code">daily_<wbr>count</code>에 남는 값</span></th></tr></thead><tbody><tr><th scope="row"><span class="note-detail__cell note-detail__cell--prose">1월 1일 구간을 처음 집계</span></th><td><span class="note-detail__cell"><code class="note-detail__inline-code">(2026-01-01, 2)</code></span></td></tr><tr><th scope="row"><span class="note-detail__cell note-detail__cell--prose">커밋 뒤 워커가 중단돼 다음 날 재시도</span></th><td><span class="note-detail__cell note-detail__cell--prose">같은 DAG run의 구간으로 덮어써 같은 한 행, 2건</span></td></tr><tr><th scope="row"><span class="note-detail__cell note-detail__cell--prose">1월 1일 이벤트 한 건이 뒤늦게 도착해 backfill</span></th><td><span class="note-detail__cell note-detail__cell--prose">같은 한 행, 3건</span></td></tr></tbody></table></div><p>이 예제의 <code class="note-detail__inline-code">data_interval_end</code>는 <strong>다음 날</strong> 자정이다. 그 날짜나 실행하는 날의 <code class="note-detail__inline-code">now()</code>로 저장 키를 만들면 전날 집계가 다른 날짜에 들어간다. 재시도 때 합계를 계속 더하면 같은 주문도 두 번 센다.</p></section><section class="note-detail__section"><h3 id="재시도-횟수와-시도별-시간-한도">재시도 횟수와 시도별 시간 한도</h3><p><code class="note-detail__inline-code">retries=2</code>는 최초 시도 뒤 최대 두 번 더 시도한다는 뜻이다. <code class="note-detail__inline-code">retry_delay</code>는 다음 시도까지의 간격, <code class="note-detail__inline-code">retry_exponential_backoff</code>는 간격을 늘리는 옵션, <code class="note-detail__inline-code">execution_timeout</code>은 시도 한 번의 실행 시간 한도다. 예를 들어 첫 시도가 제한 시간을 넘겨 실패했더라도 재시도 횟수가 남아 있으면 같은 구간으로 다시 시도할 수 있다.</p></section><section class="note-detail__section"><h2 id="3-재시도-catchup-backfill">3. 재시도, catchup, backfill</h2><p>재시도는 같은 task instance에서 실패한 작업을 다시 시도한다. <code class="note-detail__inline-code">catchup</code>은 타임테이블에 따라 놓친 과거 스케줄의 DAG run을 만들지 결정한다. backfill은 원하는 과거 구간을 명시적으로 다시 처리할 때 쓴다. Airflow 3.4에서 성공한 날짜도 다시 계산하려면 재처리 옵션을 <code class="note-detail__inline-code">completed</code>로 선택한다. 위 예제처럼 파티션 키가 없는 타임테이블에서 3.4.0은 해당 논리 날짜의 run이 없으면 새로 만들고, 재처리할 기존 run이 있으면 그 태스크를 초기화하고 같은 run을 다시 대기열에 넣는다. 일시 장애를 복구할 때와 몇 달 치 데이터를 다시 계산할 때의 동시 실행 한도는 따로 정할 수 있다.</p><p>1월 1일 run이 성공한 뒤 <code class="note-detail__inline-code">events</code>에 <code class="note-detail__inline-code">2026-01-01 12:00:00+00</code> 이벤트를 한 건 더 넣는다. 위 DAG를 등록한 Airflow 3.4에서 다음 명령은 시작과 끝을 모두 포함해 <strong>1월 1일 한 구간</strong>을 다시 처리한다.</p>
+    <figure class="note-detail__code-block note-detail__code-block--terminal">
+      <figcaption class="note-detail__code-header">
+        <span class="note-detail__code-label">Terminal</span>
+        <button type="button" class="code-copy" aria-label="Copy code" title="Copy code"><span class="icon icon--material material-symbols-outlined" aria-hidden="true">⧉</span></button>
+      </figcaption>
+      <pre class="note-detail__code"><code data-code-language="bash">airflow backfill create --dag-id daily_counts \
+  --from-date 2026-01-01 --to-date 2026-01-01 --reprocess-behavior completed</code></pre>
+    </figure><p>원래 run의 구간이 1월 1일 하루였다면 완료 뒤 <code class="note-detail__inline-code">SELECT total FROM daily_count WHERE business_date = DATE '2026-01-01'</code>의 예상값은 3이다. 같은 논리 날짜의 최신 run이 아직 대기 또는 실행 중이면 이번 backfill에서는 그 날짜를 건너뛴다.</p><p>기존 DAG의 트리거 타임테이블을 데이터 구간 타임테이블로 바꿀 때는 같은 논리 날짜가 겹쳐 한 회차가 건너뛰어질 수 있다. 먼저 그 날짜의 run과 저장된 <code class="note-detail__inline-code">data_interval_start</code>·<code class="note-detail__inline-code">data_interval_end</code>를 확인한다. run 자체가 없으면 새 타임테이블로 backfill할 수 있다. 시작과 끝이 같은 옛 run이 존재하면 3.4.0에서 이를 재처리해도 저장된 구간은 그대로다. 이 경우 같은 날짜에 쓰는 다른 작업을 먼저 마친다. 의도한 두 UTC 경계를 명시한 보정 작업으로 그 날짜를 다시 집계하고 저장된 값을 확인한다.</p></section><section class="note-detail__section"><h3 id="지연을-찾는-로그와-deadline-alerts">지연을 찾는 로그와 Deadline Alerts</h3><p>지연을 조사할 때는 DAG run과 task instance의 상태·시도별 로그를 함께 본다. 기존 SLA 기능은 Airflow 3.0에서 제거됐다. 3.1에서 도입된 Deadline Alerts는 3.4에서도 실험 기능이다. 기준 시각에 설정한 간격을 더해 마감 시각을 계산한다. 스케줄러가 마감 경과를 감지하면 콜백이 실행되며, 진행 중인 태스크는 계속 실행된다.</p></section><section class="note-detail__section"><h2 id="references">References</h2><ul class="note-detail__list"><li><a href="https://airflow.apache.org/docs/apache-airflow/3.4.0/cli-and-env-variables-ref.html#backfill" target="_blank" rel="noreferrer">Airflow 3.4 CLI · backfill create의 날짜와 재처리 옵션</a></li><li><a href="https://airflow.apache.org/docs/apache-airflow/3.4.0/authoring-and-scheduling/timetable.html" target="_blank" rel="noreferrer">Airflow 3.4 · 트리거 시점과 데이터 구간 타임테이블</a></li><li><a href="https://github.com/apache/airflow/blob/3.4.0/airflow-core/src/airflow/models/backfill.py#L386-L465" target="_blank" rel="noreferrer">Airflow 3.4.0 소스 · 파티션 키가 없는 run을 재처리하는 분기</a></li><li><a href="https://github.com/apache/airflow/blob/3.4.0/airflow-core/src/airflow/models/backfill.py#L576-L619" target="_blank" rel="noreferrer">Airflow 3.4.0 소스 · 기존 run을 다시 대기열에 넣을 때 갱신하는 필드</a></li><li><a href="https://airflow.apache.org/docs/apache-airflow/3.4.0/core-concepts/backfill.html" target="_blank" rel="noreferrer">Airflow 3.4 · backfill 재처리 옵션</a></li><li><a href="https://airflow.apache.org/docs/apache-airflow-providers-postgres/stable/_api/airflow/providers/postgres/hooks/postgres/index.html" target="_blank" rel="noreferrer">PostgresHook · 업무 DB 연결</a></li><li><a href="https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/overview.html" target="_blank" rel="noreferrer">Airflow · 구성요소와 실행 구조</a></li><li><a href="https://airflow.apache.org/docs/apache-airflow/stable/installation/upgrading_to_airflow3.html" target="_blank" rel="noreferrer">Airflow 3 · Task SDK와 API server 변경</a></li><li><a href="https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/dag-run.html" target="_blank" rel="noreferrer">Airflow · DAG run과 데이터 구간</a></li><li><a href="https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/xcoms.html" target="_blank" rel="noreferrer">Airflow · XCom</a></li><li><a href="https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/tasks.html" target="_blank" rel="noreferrer">Airflow · 태스크 실행 시간 한도</a></li><li><a href="https://airflow.apache.org/docs/apache-airflow-providers-cncf-kubernetes/stable/operators.html" target="_blank" rel="noreferrer">Airflow · KubernetesPodOperator의 Pod 구성</a></li><li><a href="https://airflow.apache.org/docs/apache-airflow/3.4.0/howto/deadline-alerts.html" target="_blank" rel="noreferrer">Airflow 3.4 · Deadline Alerts의 상태와 동작</a></li><li><a href="https://airflow.apache.org/docs/apache-airflow/stable/howto/sla-to-deadlines.html" target="_blank" rel="noreferrer">Airflow · SLA에서 Deadline Alerts로 옮기기</a></li></ul></section></div>
+            </div>
+          </div>
+          <div class="note-detail__footer-layer">
+            <footer class="note-detail__footer" id="note-detail-nav"><div class="note-detail__nav note-detail__nav--previous note-detail__nav--disabled"><span class="note-detail__nav-label">Previous</span><span class="note-detail__nav-title">None</span></div><a class="note-detail__nav note-detail__nav--next" href="/archive/note/technology/data-engineering/elasticsearch-text-and-keyword-search/" data-note-nav="93"><span class="note-detail__nav-label">Next</span><span class="note-detail__nav-title">Elasticsearch Text and Keyword Search</span></a></footer>
+          </div>
+        </article>
+      </section>
+      <footer class="archive-footer" hidden>
+        <div class="archive-footer__controls" id="archive-footer-panel"></div>
+      </footer>
+    </main>
+    <script defer src="/assets/js/shared/icons.js?v=reading-6"></script>
+    <script defer src="/assets/js/archive/route.js?v=note-folders-2"></script>
+    <script defer src="/assets/js/shell/sidebar.js?v=note-folders-1"></script>
+    <script defer src="/assets/js/shell/topbar.js?v=reading-5"></script>
+    <script defer src="/assets/js/shell/library.js?v=notes-navigation-1"></script>
+    <script defer src="/assets/js/shell/handoff.js?v=note-folders-2"></script>
+    <script defer src="/assets/js/note/detail-renderer.js?v=note-folders-1"></script>
+    <script defer src="/assets/js/note/detail-controller.js?v=permalinks-1"></script>
+    <script defer src="/assets/js/note/search.js?v=reading-8"></script>
+    <script defer src="/assets/js/note/view-controls.js?v=browse-8"></script>
+    <script defer src="/assets/js/note/list-renderer.js?v=note-folders-1"></script>
+    <script defer src="/assets/js/note/popular-tags.js?v=browse-7"></script>
+    <script defer src="/assets/js/note/archive-controller.js?v=note-folders-2"></script>
+  </body>
+</html>

@@ -1,5 +1,6 @@
 ---
 id: 97
+slug: refactoring-and-the-strangler-fig-pattern
 title: "Refactoring and the Strangler Fig Pattern"
 summary: "기존 동작을 테스트로 고정하고, 시스템을 교체할 때는 요청과 데이터 소유권을 기능별로 옮김"
 tags:

@@ -1,5 +1,6 @@
 ---
 id: 39
+slug: email-address-validation
 title: "Email Address Validation"
 summary: "Bean Validation에서는 `@Email`을 우선하고, 엄격한 형식은 추가 패턴으로, 메일함 접근은 인증 메일로 확인함"
 tags:

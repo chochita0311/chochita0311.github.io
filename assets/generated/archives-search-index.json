@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-08T04:20:12.752Z",
+  "generatedAt": "2026-12-09T02:27:48.809Z",
   "tokenizer": {
     "normalization": "NFKC lowercase",
     "pattern": "[a-z0-9]+|[가-힣]+",

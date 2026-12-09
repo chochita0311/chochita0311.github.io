@@ -1,5 +1,6 @@
 ---
 id: 67
+slug: hibernate-in-clause-parameter-padding
 title: "Hibernate IN Clause Parameter Padding"
 summary: "길이가 자주 달라지는 `IN` 절을 몇 가지 크기로 맞춰, DB가 캐시한 실행 계획을 재사용할 가능성을 높임"
 tags:

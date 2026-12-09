@@ -1,5 +1,6 @@
 ---
 id: 16
+slug: water-activities
 title: Water Activities
 summary: Speaking prompts and vocabulary for swimming, water parks, beaches, and pool safety.
 created: 2025-07-31

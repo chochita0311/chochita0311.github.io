@@ -1,5 +1,6 @@
 ---
 id: 62
+slug: jpa-composite-keys-idclass-and-embeddedid
 title: "Composite Keys with @IdClass and @EmbeddedId"
 summary: "키 필드를 엔티티에 직접 두려면 `@IdClass`를, 값 객체 하나로 묶으려면 `@EmbeddedId`를 씀"
 tags:

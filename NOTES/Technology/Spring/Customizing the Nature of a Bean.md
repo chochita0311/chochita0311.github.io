@@ -1,5 +1,6 @@
 ---
 id: 64
+slug: spring-bean-lifecycle-and-shutdown-order
 title: "Bean Lifecycle and Shutdown Order"
 summary: "워커의 phase를 커넥션 팩토리보다 높게 두고, 종료 제한 시간 안에 마지막 Redis 쓰기를 마친 뒤 완료 콜백을 보냄"
 tags:

@@ -1,5 +1,6 @@
 ---
 id: 72
+slug: mapstruct-mapper-customization
 title: "MapStruct Mapper Customization"
 summary: "단위 변환은 `@Named` 메서드를 `qualifiedByName`으로 연결하고, 비즈니스 규칙은 도메인이나 서비스에 둠"
 tags:

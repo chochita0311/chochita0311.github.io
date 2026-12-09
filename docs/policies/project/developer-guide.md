@@ -27,7 +27,7 @@ Follow the local run instructions in `README.md`.
 - Use the [note data contract](../archive/note/note-data-contract.md) when adding or normalizing frontmatter.
 - Use the [Markdown rendering rules](../archive/note/markdown-rendering.md) for supported body syntax. For editorial changes under `NOTES/Technology/`, follow the [technical note writing standard](../archive/note/technical-note-writing-standard.md).
 - Keep folders and filenames searchable and understandable.
-- After a note URL pattern changes, regenerate the sitemap from the current browse index.
+- After a note URL, article template or Markdown rendering change, run `npm run generate:notes` and `node scripts/check-note-urls.mjs` to check the generated category and collection lists, articles, canonical URLs and sitemap.
 - Keep `robots.txt` pointing at the published sitemap URL.
 - Update the visible archive shell and owner docs when the category structure changes.
 
@@ -38,7 +38,7 @@ Follow the local run instructions in `README.md`.
 - For navigation changes, test entry from a list or direct link, browser history and superseded requests. Delay a Back or Forward request to a note in another collection. Choose Next on the article still on screen, then use its return link. It should restore the list and focused row from which you opened that article, even if the new navigation replaced the list’s entry in browser history. [Interaction checks](../experience/interaction-evaluation.md#transition-stability-and-continuity)
 - After icon, HTML shell, or icon-related JS changes, run `node scripts/check-icon-control.mjs` if the script matches the current runtime structure; otherwise use a targeted manual icon audit and record the fallback clearly.
 - When sitemap-related files change, verify that `sitemap.xml` is valid XML-shaped output with absolute site URLs and that `robots.txt` still points to the correct sitemap location.
-- After deployment, submit or recheck `https://chochita0311.github.io/sitemap.xml` in Google Search Console.
+- After a URL rollout, open the public sitemap and a new article to verify the deployed paths. Submit or recheck `https://chochita0311.github.io/sitemap.xml` in Google Search Console and check its status and last read date. The discovered page count belongs to that sitemap. Use URL Inspection to check whether an individual article is indexed.
 - If required validation cannot run in the current environment, state that clearly.
 - Do not claim full validation when key commands could not be executed.
 

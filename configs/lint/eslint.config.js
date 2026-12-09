@@ -39,4 +39,8 @@ module.exports = [
       "no-unused-vars": ["warn", { argsIgnorePattern: "^_" }],
     },
   },
+  {
+    files: ["assets/js/**/*.mjs"],
+    languageOptions: { globals: globals.browser },
+  },
 ];

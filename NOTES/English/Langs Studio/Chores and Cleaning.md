@@ -1,5 +1,6 @@
 ---
 id: 20
+slug: chores-and-cleaning
 title: Chores and Cleaning
 summary: Vocabulary and speaking notes about chores, commuting, pets, and everyday cleaning routines.
 created: 2025-07-08

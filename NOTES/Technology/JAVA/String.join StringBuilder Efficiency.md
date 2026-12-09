@@ -1,5 +1,6 @@
 ---
 id: 55
+slug: string-concatenation-builder-join-and-plus
 title: "StringBuilder, String.join(), and +"
 summary: "반복 누적은 `StringBuilder`, 구분자가 있는 목록은 `String.join()`, 짧은 문자열 연결은 `+`를 씀"
 tags:

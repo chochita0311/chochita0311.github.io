@@ -40,7 +40,7 @@
   - `###### Heading`
 - The reader uses the note title as its H1. Body lines beginning with `# ` are skipped. An underlined level-one heading is rendered unless its text matches the supplied primary title.
 - Contents includes levels two through four, including underlined level-two headings. Levels five and six appear in the article only.
-- A number written in an outline heading appears in both the article and Contents. For a level-two heading such as `## 1. Prepare inputs`, the reader also preserves the former fragment `#prepare-inputs` if it is available. The alias requires digits followed by a period and whitespace.
+- A number written in an outline heading appears in both the article and Contents. For a level-two heading such as `## 1. Prepare inputs`, the interactive reader also adds the former fragment `#prepare-inputs` if that ID is available. The alias requires digits followed by a period and whitespace.
 - An HTTP(S) link in a heading is clickable in the article. Contents shows its label and moves focus to the heading when selected.
 - For compatibility, always put a space after the `#` markers.
 - Alternate heading syntax using underline markers such as `===` or `---` is supported for level 1 and level 2 headings.
@@ -82,9 +82,10 @@ System.out.println("hello");
 - The header shows the language, or `Code` for an unlabeled fence. The button uses “Copy code” as its action tooltip and accessible name before copying. It copies the displayed source with its indentation, quotation marks, zero-width spaces and other literal characters. Internal line breaks use LF. Wide code scrolls inside a keyboard-focusable region.
 - The separate “Copy note” button copies the body Markdown, omitting frontmatter and leading whitespace.
 - The shell aliases `bash`, `sh`, `zsh`, `shell`, `console`, and `terminal` use a terminal-style card labeled `Terminal`. The `md` label displays as `Markdown`.
-- The renderer applies lightweight syntax highlighting for `bash`-style fences, `java`, `json`, `yml` / `yaml`, `sql`, and `diff`.
+- The opening label selects a highlight.js language or alias. For example, `rust`, `js`, `tsx`, `go`, `java`, and `sql` all use the same One Dark palette in both appearances. The site loads the selected grammar and its embedded languages locally. MDX uses Markdown highlighting.
 - Java highlighting recognizes keywords, annotations, conventional capitalized type names, method calls and method references. Quoted strings, text blocks and comments retain their literal contents.
-- Other labels render as generic code cards with the label shown in the header.
+- The reader selects one syntax per `http` or `https` fence. A first request line such as `GET /products/_search` selects Kibana Console syntax when it stands alone, precedes another Console request, or introduces a JSON object or array. The reader highlights the method, path and JSON, including each line of a `_bulk` body. Put examples with HTTP headers or versioned requests and responses in a separate fence to use the standard HTTP grammar.
+- An unknown or missing label displays plain source on the same background. Source is available to read and copy while a grammar loads or if it fails.
 
 ### Inline Formatting
 - Supported:
@@ -97,7 +98,7 @@ System.out.println("hello");
   - `` `inline code` ``
   - `[label](https://example.com)`
   - raw `https://example.com` links
-- Use an absolute HTTP(S) URL for a clickable link in a note body. To link to a section, append `#` and the rendered heading ID to the note’s full ID-based URL. For example, `## 1. Prepare inputs` adds `#1-prepare-inputs`. Choosing the section in Contents moves focus there and leaves the address bar as it was. Relative Markdown paths and fragment-only links display as text.
+- Use an absolute HTTP(S) URL for a clickable link in a note body. To link to a section, append `#` and the rendered heading ID to the note’s full slug-based URL. For example, `## 1. Prepare inputs` adds `#1-prepare-inputs`. In the static article, Contents links use these fragments. Once the interactive reader loads, selecting a section moves focus to the heading and keeps the address bar as it was. Relative Markdown paths and fragment-only links in the note body display as text.
 - The References control collects each distinct HTTP(S) destination from the raw body, including recognized URLs in code examples. For article links, a label can contain balanced brackets, as in `[[Spring] guide](https://example.com/guide)`. Underscores and balanced parentheses in a URL, including method anchors such as `#afterCompletion(int)`, stay intact. A raw URL ends before surrounding sentence punctuation or an unmatched closing parenthesis.
 - Backticks preserve literal underscores and asterisks in inline code, including identifiers such as `retry_exponential_backoff`.
 - Prefer asterisk-based emphasis when compatibility matters.
@@ -151,7 +152,7 @@ tags:
   - footnotes
   - definition lists
   - reliable nested or multi-paragraph blockquote behavior
-  - broad language-aware code highlighting beyond the current lightweight `bash` / `java` / `json` / `yml` / `yaml` / `sql` / `diff` support
+  - automatic language detection for unlabeled examples
   - multi-line table cells
 
 ## Authoring Guidance
@@ -167,7 +168,7 @@ tags:
 
 | After changing | Run from the repository root | Check |
 | --- | --- | --- |
-| Fenced code or syntax colors | `node scripts/check-note-code.mjs` | Token classes in language fixtures and a comparison of every indexed note’s fenced examples with its Markdown, including quotes and HTML-sensitive characters |
+| Fenced code or syntax colors | `node scripts/check-note-code.mjs` | The Notes-only palette link, token classes in language fixtures and a comparison of every indexed note’s fenced examples with its Markdown, including quotes and HTML-sensitive characters |
 | Inline links or References | `node scripts/check-note-links.mjs` | Fixtures for body and References destinations, including punctuation, nested brackets and fragment identifiers |
 | Heading or table parsing | `node scripts/check-note-tables.mjs` | Fixtures for heading wording and targets, column alignment attributes and explicit row and column header associations |
 

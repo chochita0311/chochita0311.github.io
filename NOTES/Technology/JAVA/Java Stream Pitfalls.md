@@ -1,5 +1,6 @@
 ---
 id: 54
+slug: stream-pitfalls-peek-and-tomap
 title: "Stream Pitfalls with peek() and toMap()"
 summary: "`peek()`는 호출이 생략될 수 있어 관찰에만 쓰고, `Collectors.toMap()`에서는 중복 키를 거절하거나 병합 함수로 처리함"
 tags:

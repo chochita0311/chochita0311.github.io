@@ -1,0 +1,272 @@
+<!doctype html>
+<!-- Generated from the Notes shell and Markdown. Edit the source, then run scripts/generate-archives-index.mjs. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Reflection Tradeoffs | Chocheetah</title>
+    <meta content="프레임워크 API를 우선 쓰고, 리플렉션이 필요하면 호출을 한곳에 모아 필드 이름과 모듈 접근 조건을 테스트함" name="description">
+    <meta content="Iihv-_r8hEfOZ_YFBbO7BxDTrLmGeOe9yaZqTDRqEAU" name="google-site-verification">
+    <meta content="Reflection Tradeoffs | Chocheetah" property="og:title">
+    <meta content="프레임워크 API를 우선 쓰고, 리플렉션이 필요하면 호출을 한곳에 모아 필드 이름과 모듈 접근 조건을 테스트함" property="og:description">
+    <meta content="article" property="og:type">
+    <meta content="https://chochita0311.github.io/archive/note/technology/java/reflection-tradeoffs/" property="og:url">
+    <meta content="https://chochita0311.github.io/assets/og-cheetah.jpg" property="og:image">
+    <meta content="1920" property="og:image:width">
+    <meta content="1280" property="og:image:height">
+    <meta content="summary_large_image" name="twitter:card">
+    <meta content="Reflection Tradeoffs | Chocheetah" name="twitter:title">
+    <meta content="프레임워크 API를 우선 쓰고, 리플렉션이 필요하면 호출을 한곳에 모아 필드 이름과 모듈 접근 조건을 테스트함" name="twitter:description">
+    <meta content="https://chochita0311.github.io/assets/og-cheetah.jpg" name="twitter:image">
+    <link href="/assets/cheetah-mark.svg" rel="icon" type="image/svg+xml">
+    <meta name="color-scheme" content="light dark">
+    <script src="/assets/js/shell/bootstrap.js?v=reading-3"></script>
+    <link href="/assets/css/app.css?v=reading-6" rel="stylesheet">
+    <link href="/assets/css/note/detail.css?v=permalinks-1" rel="stylesheet">
+    <link href="/assets/css/code-one-dark.css" rel="stylesheet">
+  <link href="https://chochita0311.github.io/archive/note/technology/java/reflection-tradeoffs/" rel="canonical"></head>
+  <body>
+    <a href="#main" class="skip-link">Skip to content</a>
+    <nav class="topbar" aria-label="Primary">
+      <a class="brand-title" href="/" aria-label="Chocheetah home"><img src="/assets/cheetah-mark.svg" alt="" width="25" height="25"><span>Chocheetah<span class="brand-dot">.</span></span></a>
+      <div class="topbar__nav">
+        <div class="nav-dropdown" id="topbar-categories">
+          <a class="nav-link" id="topbar-categories-trigger" aria-current="location" data-notes-route="/archive/note/" href="/archive/note/">Notes</a>
+          <button class="nav-dropdown__trigger" id="topbar-collections-toggle" aria-controls="topbar-categories-panel" aria-expanded="false" aria-label="Browse note collections" type="button">
+            <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌄</span>
+          </button>
+          <div id="topbar-categories-panel" class="nav-dropdown__panel" hidden></div>
+        </div>
+        <a class="nav-link" data-design-route="" href="/archive/design/">Design</a>
+      </div>
+      <div class="topbar__end">
+        <button class="icon-button library-trigger" type="button" aria-haspopup="dialog" aria-controls="library-dialog" aria-label="Open library">
+          <span aria-hidden="true" class="icon icon--material material-symbols-outlined">◧</span>
+        </button>
+        <button class="icon-button mobile-search" type="button" aria-controls="shell-search" aria-expanded="false" aria-label="Search notes">
+          <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌕</span>
+        </button>
+        <label class="search-field search-field--topbar" id="shell-search"><span aria-hidden="true" class="icon icon--material material-symbols-outlined search-field__icon">⌕</span><input id="archive-search-input" class="search-field__input" type="search" placeholder="Search notes" aria-label="Search notes"></label>
+        <div class="appearance" role="group" aria-label="Appearance">
+          <button data-appearance="light" type="button" aria-pressed="false" aria-label="Light mode" title="Light mode">
+            <span aria-hidden="true" class="icon icon--material material-symbols-outlined">☀</span>
+          </button>
+          <button data-appearance="dark" type="button" aria-pressed="false" aria-label="Dark mode" title="Dark mode">
+            <span aria-hidden="true" class="icon icon--material material-symbols-outlined">☾</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+    <dialog class="library-drawer" id="library-dialog" aria-labelledby="library-title">
+      <header class="drawer-head">
+        <h2 id="library-title">Library</h2>
+        <button class="icon-button" type="button" data-close-library="" aria-label="Close library">
+          <span aria-hidden="true" class="icon icon--material material-symbols-outlined">×</span>
+        </button>
+      </header>
+      <nav class="drawer-routes" aria-label="Sections">
+        <a href="/archive/note/" aria-current="location">Notes</a><a href="/archive/design/">Design</a>
+      </nav>
+    </dialog>
+    <aside class="sidebar note-library" data-library-panel="" aria-label="Note library">
+      <a href="/archive/" class="sidebar-link all-notes"><span aria-hidden="true" class="icon icon--material material-symbols-outlined">▤</span>
+        All notes <span class="library-count" id="all-notes-count"></span></a>
+      <nav class="sidebar__section" aria-labelledby="collections-label">
+        <h2 class="section-label" id="collections-label">Collections</h2>
+        <ul class="sidebar__category-list" id="sidebar-categories"></ul>
+      </nav>
+      <section class="sidebar__section sidebar__tags" aria-labelledby="popular-tags-label">
+        <h2 id="popular-tags-label" class="section-label">Popular tags</h2>
+        <div class="tag-cloud" id="popular-tags"></div>
+      </section>
+      <a id="last-opened-note" class="last-opened-note" hidden>
+        <span class="section-label">Last opened</span>
+        <strong></strong>
+      </a>
+    </aside>
+    <!-- Main Content Canvas -->
+    <main id="main" tabindex="-1" class="archive-main">
+      <p hidden class="archive-load-status" id="archive-load-status" role="status">Loading notes…</p>
+      <div class="archive-content-view" id="archive-list-view" hidden>
+        <header class="archive-hero">
+          <div class="archive-scope">
+            <a id="archive-scope-parent" hidden></a>
+            <div>
+              <h1 id="archive-scope-title" tabindex="-1">All notes</h1>
+              <span id="archive-scope-count" aria-live="polite" aria-atomic="true"></span>
+            </div>
+            <p id="archive-query" hidden></p>
+          </div>
+          <div class="archive-hero__controls">
+            <div class="archive-tag-filter">
+              <button id="archive-tag-filter" type="button" aria-label="Filter by tag" aria-expanded="false" aria-controls="archive-tag-panel" disabled>
+                <span id="archive-tag-label">Tags</span>
+                <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌄</span>
+              </button>
+              <div id="archive-tag-panel" class="tag-panel" role="group" aria-label="Tag filters" hidden>
+                <label class="tag-panel__search">
+                  <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌕</span>
+                  <input id="archive-tag-query" type="search" autocomplete="off" placeholder="Find a tag" aria-label="Find a tag">
+                </label>
+                <button type="button" class="tag-panel__action" data-clear-tag="" hidden>
+                  Clear tag
+                </button>
+                <p class="tag-panel__caption" id="archive-tag-caption" role="status"></p>
+                <div class="tag-panel__options" aria-labelledby="archive-tag-caption"></div>
+                <button type="button" class="tag-panel__action" data-show-tags="" hidden></button>
+              </div>
+            </div>
+            <div class="archive-page-size" id="archive-page-size-root">
+              <button id="archive-page-size-trigger" class="archive-page-size__trigger" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="archive-page-size-menu" aria-label="Notes per page">
+                <span><span id="archive-page-size-current">10</span> per page</span>
+                <span class="icon icon--material material-symbols-outlined archive-page-size__icon" aria-hidden="true">⌄</span>
+              </button>
+              <div id="archive-page-size-menu" class="archive-page-size__menu" role="menu" aria-label="Notes per page" hidden></div>
+            </div>
+            <div aria-label="Archive view mode" class="archive-view-toggle" role="group">
+              <button aria-label="List view" aria-pressed="true" class="archive-view-toggle__button archive-view-toggle__button--active" data-archive-view="list" title="List view" type="button">
+                <span aria-hidden="true" class="icon icon--material material-symbols-outlined">≡</span>
+              </button>
+              <button aria-label="Grid view" aria-pressed="false" class="archive-view-toggle__button" data-archive-view="grid" title="Grid view" type="button">
+                <span aria-hidden="true" class="icon icon--material material-symbols-outlined">▦</span>
+              </button>
+            </div>
+          </div>
+        </header>
+        <!-- Archive Note List -->
+        <section class="note-list" id="archive-note-list" aria-labelledby="archive-scope-title"></section>
+      </div>
+      <section data-prerendered="/archive/note/technology/java/reflection-tradeoffs/" class="archive-content-view note-detail note-detail--inline" id="archive-detail-view">
+        <header class="note-detail__utility">
+          <a class="reader-back" href="/archive/" id="reader-back"><span class="icon icon--material material-symbols-outlined" aria-hidden="true">←</span><span>All notes</span></a>
+          <div class="note-detail__actions" aria-label="Note actions">
+            <button aria-label="Copy note" class="note-detail__action" data-note-action="copy" type="button">
+              <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⧉</span>
+            </button>
+          </div>
+        </header>
+        <article class="note-detail">
+          <header class="note-detail__header">
+            <nav aria-label="Breadcrumb" class="note-detail__breadcrumbs"><a href="/archive/note/technology/">Technology</a> › <a href="/archive/note/technology/java/">JAVA</a></nav>
+            <div class="note-detail__headline">
+              <h1 lang="en" class="note-detail__title" id="note-title" tabindex="-1">Reflection Tradeoffs</h1>
+              <p lang="ko" class="note-detail__summary" id="note-summary">프레임워크 API를 우선 쓰고, 리플렉션이 필요하면 호출을 한곳에 모아 필드 이름과 모듈 접근 조건을 테스트함</p>
+            </div>
+          </header>
+          <div class="note-detail__layout">
+            <aside class="note-detail__rail" aria-label="Table of contents">
+              <details class="outline-disclosure" open>
+                <summary>
+                  Contents <span id="outline-count">11</span><span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌄</span>
+                </summary>
+                <div id="note-outline"><a data-note-outline-level="2" href="#reflection%EC%9D%B4-%EC%8B%A4%EC%A0%9C%EB%A1%9C-%ED%95%98%EB%8A%94-%EC%9D%BC">Reflection이 실제로 하는 일</a><a data-note-outline-level="2" href="#%EC%9E%A5%EC%A0%90">장점</a><a data-note-outline-level="2" href="#%EB%B9%84%EC%9A%A9">비용</a><a data-note-outline-level="2" href="#%ED%94%84%EB%A0%88%EC%9E%84%EC%9B%8C%ED%81%AC%EA%B0%80-%EC%93%B0%EB%8A%94-%EA%B2%83%EA%B3%BC-%EC%95%A0%ED%94%8C%EB%A6%AC%EC%BC%80%EC%9D%B4%EC%85%98%EC%9D%B4-%EC%A7%81%EC%A0%91-%EC%93%B0%EB%8A%94-%EA%B2%83%EC%9D%80-%EB%8B%A4%EB%A5%B4%EB%8B%A4">프레임워크가 쓰는 것과 애플리케이션이 직접 쓰는 것은 다르다</a><a data-note-outline-level="2" href="#%EC%96%B8%EC%A0%9C-%EC%A7%81%EC%A0%91-%EC%8D%A8%EB%8F%84-%EA%B4%9C%EC%B0%AE%EC%9D%80%EA%B0%80">언제 직접 써도 괜찮은가</a><a data-note-outline-level="2" href="#%EC%8B%A4%EB%AC%B4-%EA%B8%B0%EC%A4%80">실무 기준</a><a data-note-outline-level="3" href="#exports%EC%99%80-opens%EA%B0%80-%ED%97%88%EC%9A%A9%ED%95%98%EB%8A%94-%EC%A0%91%EA%B7%BC">`exports`와 `opens`가 허용하는 접근</a><a data-note-outline-level="3" href="#%EB%91%90-%EB%AA%A8%EB%93%88%EB%A1%9C-%EC%A0%91%EA%B7%BC-%EC%8B%A4%ED%8C%A8%EC%99%80-%EC%9D%B4%EB%A6%84-%EC%98%A4%EB%A5%98-%EA%B5%AC%EB%B3%84%ED%95%98%EA%B8%B0">두 모듈로 접근 실패와 이름 오류 구별하기</a><a data-note-outline-level="2" href="#%EB%8C%80%EC%95%88%EB%8F%84-%EB%A8%BC%EC%A0%80-%EA%B2%80%ED%86%A0%ED%95%A0-%EA%B0%80%EC%B9%98%EA%B0%80-%EC%9E%88%EB%8B%A4">대안도 먼저 검토할 가치가 있다</a><a data-note-outline-level="2" href="#%EB%AC%B8%EC%9E%90%EC%97%B4%EB%A1%9C-%EC%B0%BE%EC%9D%84-%EC%B1%85%EC%9E%84%EC%9D%80-%EC%96%B4%EB%94%94%EC%97%90-%EB%91%98%EA%B9%8C">문자열로 찾을 책임은 어디에 둘까?</a><a data-note-outline-level="2" href="#references">References</a></div>
+              </details>
+            </aside>
+            <div class="note-detail__column">
+              <dl class="note-detail__facts">
+                <div>
+                  <dt>Published</dt>
+                  <dd id="note-published">2026-04-20</dd>
+                </div>
+                <div>
+                  <dt>Tags</dt>
+                  <dd class="note-detail__tag-list" id="note-tags"><a class="note-tag" href="/archive/note/?tag=technology">technology</a><a class="note-tag" href="/archive/note/?tag=java">java</a></dd>
+                </div>
+                <div>
+                  <dt>References</dt>
+                  <dd class="note-detail__references" id="note-references"><details><summary>4 sources</summary><a class="note-detail__reference-link" href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/reflect/Field.html#set%28java.lang.Object,java.lang.Object%29">docs.oracle.com/en/java</a> <a class="note-detail__reference-link" href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Class.html#getDeclaredField%28java.lang.String%29">docs.oracle.com/en/java</a> <a class="note-detail__reference-link" href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/reflect/AccessibleObject.html">docs.oracle.com/en/java</a> <a class="note-detail__reference-link" href="https://www.baeldung.com/java-reflection-benefits-drawbacks">baeldung.com/java-reflection-benefits-drawbacks</a> </details></dd>
+                </div>
+              </dl>
+              <div lang="ko" class="note-detail__content" id="note-content"><section class="note-detail__section"><p>직렬화 도구는 그 도구를 만들 때 없었던 모델도 읽을 수 있다. 리플렉션(Reflection)을 쓰면 실행 중에 클래스가 선언한 필드·메서드와 그 타입을 알아낼 수 있기 때문이다. 같은 기능을 애플리케이션에서 직접 쓰면 이름 변경과 접근 실패를 처리할 책임도 호출자에게 생긴다.</p></section><section class="note-detail__section"><h2 id="reflection이-실제로-하는-일">Reflection이 실제로 하는 일</h2><p><code class="note-detail__inline-code">user</code>가 <code class="note-detail__inline-code">User</code>의 인스턴스이고 그 클래스에 쓰기 가능한 <code class="note-detail__inline-code">private String name</code>이 선언돼 있다고 하자. 다음 세 줄은 필드를 찾고, 접근 검사를 해제한 뒤, 이 인스턴스의 값을 바꾼다. <code class="note-detail__inline-code">private</code>이라는 사실은 필드를 찾는 단계와 쓰는 단계에 다르게 작용한다.</p>
+    <figure class="note-detail__code-block">
+      <figcaption class="note-detail__code-header">
+        <span class="note-detail__code-label">JAVA</span>
+        <button type="button" class="code-copy" aria-label="Copy code" title="Copy code"><span class="icon icon--material material-symbols-outlined" aria-hidden="true">⧉</span></button>
+      </figcaption>
+      <pre class="note-detail__code"><code data-code-language="java">Field field = User.class.getDeclaredField("name");
+field.setAccessible(true);
+field.set(user, "changed");</code></pre>
+    </figure><div class="note-detail__table-wrap"><table class="note-detail__table"><thead><tr><th scope="col"><span class="note-detail__cell">바꾼 조건</span></th><th scope="col"><span class="note-detail__cell">어느 줄까지 실행될까?</span></th></tr></thead><tbody><tr><th scope="row"><span class="note-detail__cell note-detail__cell--prose"><code class="note-detail__inline-code">User</code>와 호출자가 같은 모듈이고 <code class="note-detail__inline-code">name</code>이 쓰기 가능한 인스턴스 필드</span></th><td><span class="note-detail__cell note-detail__cell--prose">세 줄이 모두 실행되어 <code class="note-detail__inline-code">user</code>의 이름이 <code class="note-detail__inline-code">"changed"</code>가 된다.</span></td></tr><tr><th scope="row"><span class="note-detail__cell note-detail__cell--prose"><code class="note-detail__inline-code">User</code>가 다른 이름 있는 모듈에 있고 패키지를 호출자에게 <code class="note-detail__inline-code">exports</code>만 함</span></th><td><span class="note-detail__cell note-detail__cell--prose"><code class="note-detail__inline-code">get<wbr>Declared<wbr>Field</code>는 필드를 찾는다. <code class="note-detail__inline-code">set<wbr>Accessible(true)</code>에서 <code class="note-detail__inline-code">Inaccessible<wbr>Object<wbr>Exception</code>이 발생하여 쓰기까지 도달하지 않는다. 해당 패키지를 호출자에게 <code class="note-detail__inline-code">opens</code>하면 이 접근 검사를 해제할 수 있다.</span></td></tr><tr><th scope="row"><span class="note-detail__cell note-detail__cell--prose">필드 이름을 <code class="note-detail__inline-code">display<wbr>Name</code>으로 바꾸고 문자열 <code class="note-detail__inline-code">"name"</code>을 그대로 둠</span></th><td><span class="note-detail__cell note-detail__cell--prose">첫 줄에서 <code class="note-detail__inline-code">No<wbr>Such<wbr>Field<wbr>Exception</code>이 발생한다. 모듈을 열어도 이 이름으로는 필드를 찾을 수 없다.</span></td></tr></tbody></table></div><p><code class="note-detail__inline-code">getDeclaredField</code>는 해당 클래스가 <strong>선언한</strong> 필드를 찾는다. <code class="note-detail__inline-code">setAccessible(true)</code>는 Java의 접근 검사를 해제할 수 있는지 확인하며, 모듈 경계가 허용하지 않으면 그 자리에서 실패한다. 마지막 <code class="note-detail__inline-code">set</code>도 대상 객체와 값의 타입이 맞아야 한다.</p></section><section class="note-detail__section"><h2 id="장점">장점</h2><ul class="note-detail__list"><li><strong>런타임 메타데이터</strong>를 읽어 필드의 이름·타입·애너테이션을 확인할 수 있다. 모델별 필드 목록을 도구 안에 미리 복제할 필요가 줄어든다.</li><li><strong>동적 객체 처리</strong>가 가능하다. 직렬화 도구는 실행 중에 받은 모델의 메타데이터로 읽을 값을 정할 수 있다.</li><li>이 기능을 <strong>프레임워크나 테스트 도구 한곳</strong>에 구현하면 여러 모델이 같은 DI·직렬화·ORM 기능을 이용할 수 있다. 업무 코드마다 필드 검색을 다시 작성할 필요가 없다.</li></ul></section><section class="note-detail__section"><h2 id="비용">비용</h2><p>문자열 <code class="note-detail__inline-code">"name"</code>에는 컴파일러가 검사할 필드 참조가 없다. 모델의 필드를 <code class="note-detail__inline-code">displayName</code>으로 바꿔도 매퍼는 컴파일되고 해당 경로를 실행해야 이름 불일치가 드러난다. 공개 메서드를 거치지 않고 필드에 직접 쓰면 메서드가 담당하던 검증이나 다른 상태 갱신까지 건너뛸 수 있다.</p><p>메타데이터 검색과 간접 호출에는 일반 호출과 다른 비용이 든다. 시작할 때 모델 한 번을 검사하는 도구와 요청마다 모든 원소의 필드를 다시 찾는 코드는 호출 횟수부터 다르다. 성능이 민감한 경로라면 실제 JDK·타입·호출 빈도로 측정한다.</p></section><section class="note-detail__section"><h2 id="프레임워크가-쓰는-것과-애플리케이션이-직접-쓰는-것은-다르다">프레임워크가 쓰는 것과 애플리케이션이 직접 쓰는 것은 다르다</h2><p>Spring의 DI, Jackson의 직렬화, Hibernate의 객체 매핑을 이용하는 애플리케이션은 보통 공개된 등록·매핑 API를 쓴다. 프레임워크가 여러 모델을 다루는 방법을 내부에 모아 두면 응용 코드는 프레임워크가 제공하는 계약에 의존할 수 있다. 서비스마다 <code class="note-detail__inline-code">getDeclaredField("name")</code>를 직접 쓰면 필드나 모듈 경계가 바뀔 때 각 서비스가 그 변경을 따라가야 한다.</p></section><section class="note-detail__section"><h2 id="언제-직접-써도-괜찮은가">언제 직접 써도 괜찮은가</h2><p>실행 시점에 처음 만나는 타입을 처리하는 라이브러리, 애너테이션을 읽어 검사 대상을 찾는 제한된 메타프로그래밍, 여러 테스트 모델의 특성을 조회하는 유틸리티에는 공통 구현이 필요할 수 있다. 이미 모델의 동작을 아는 도메인·일반 서비스 코드에서는 타입이 있는 메서드 호출로 표현할 수 있는지 먼저 살핀다. 빈번한 반복 경로에서 직접 검색을 도입할 때는 그 필요성과 비용을 따로 확인한다.</p></section><section class="note-detail__section"><h2 id="실무-기준">실무 기준</h2><p>직접 호출이 필요한 매퍼에서는 필드 검색과 접근을 한곳에 모으고, 쓰기 가능한 모델과 지원하는 모듈 경계를 명시한다.</p></section><section class="note-detail__section"><h3 id="exports와-opens가-허용하는-접근"><span class="note-detail__heading-term"><code class="note-detail__inline-code">exports</code>와</span> <span class="note-detail__heading-term"><code class="note-detail__inline-code">opens</code>가</span> 허용하는 접근</h3><p>예를 들어 <code class="note-detail__inline-code">User</code>가 <code class="note-detail__inline-code">example.model</code> 패키지의 공개 클래스이고 매퍼가 다른 이름 있는 모듈에 있다면 두 모듈의 선언은 다음과 같이 구성할 수 있다.</p>
+    <figure class="note-detail__code-block">
+      <figcaption class="note-detail__code-header">
+        <span class="note-detail__code-label">JAVA</span>
+        <button type="button" class="code-copy" aria-label="Copy code" title="Copy code"><span class="icon icon--material material-symbols-outlined" aria-hidden="true">⧉</span></button>
+      </figcaption>
+      <pre class="note-detail__code"><code data-code-language="java">// example.model/module-info.java
+module example.model {
+    exports example.model;
+    opens example.model to example.mapper;
+}
+
+// example.mapper/module-info.java
+module example.mapper {
+    requires example.model;
+}</code></pre>
+    </figure><p><code class="note-detail__inline-code">exports</code>는 호출자가 공개 타입을 사용할 수 있게 하고, 한정된 <code class="note-detail__inline-code">opens</code>는 해당 매퍼가 이 패키지의 비공개 멤버에도 리플렉션으로 접근할 수 있게 한다. 테스트에서 <code class="note-detail__inline-code">opens</code>만 제거한 경우와 필드 이름만 바꾼 경우를 각각 실행한다. 이름 불일치는 매핑을 고쳐야 하고, 접근 실패는 이 도구에 해당 패키지를 열기로 한 계약이 있는지부터 확인해야 한다.</p></section><section class="note-detail__section"><h3 id="두-모듈로-접근-실패와-이름-오류-구별하기">두 모듈로 접근 실패와 이름 오류 구별하기</h3><p>위의 두 <code class="note-detail__inline-code">module-info.java</code>를 각각 <code class="note-detail__inline-code">src/example.model</code>과 <code class="note-detail__inline-code">src/example.mapper</code>에 둔다. 같은 디렉터리에서 모듈 이름 아래에 패키지 경로를 만들어 다음 두 파일을 추가한다.</p>
+    <figure class="note-detail__code-block">
+      <figcaption class="note-detail__code-header">
+        <span class="note-detail__code-label">JAVA</span>
+        <button type="button" class="code-copy" aria-label="Copy code" title="Copy code"><span class="icon icon--material material-symbols-outlined" aria-hidden="true">⧉</span></button>
+      </figcaption>
+      <pre class="note-detail__code"><code data-code-language="java">// src/example.model/example/model/User.java
+package example.model;
+
+public class User {
+    private String name = "old";
+    public String name() { return name; }
+}</code></pre>
+    </figure>
+    <figure class="note-detail__code-block">
+      <figcaption class="note-detail__code-header">
+        <span class="note-detail__code-label">JAVA</span>
+        <button type="button" class="code-copy" aria-label="Copy code" title="Copy code"><span class="icon icon--material material-symbols-outlined" aria-hidden="true">⧉</span></button>
+      </figcaption>
+      <pre class="note-detail__code"><code data-code-language="java">// src/example.mapper/example/mapper/Main.java
+package example.mapper;
+
+import example.model.User;
+
+public class Main {
+    public static void main(String[] args) throws ReflectiveOperationException {
+        var user = new User();
+        var field = User.class.getDeclaredField("name");
+        field.setAccessible(true);
+        field.set(user, "changed");
+        System.out.println(user.name());
+    }
+}</code></pre>
+    </figure><p>JDK 17에서 <code class="note-detail__inline-code">src</code>의 상위 디렉터리에서 컴파일하고 실행한다. 각 변경 뒤에 두 명령을 다시 실행한다.</p>
+    <figure class="note-detail__code-block note-detail__code-block--terminal">
+      <figcaption class="note-detail__code-header">
+        <span class="note-detail__code-label">Terminal</span>
+        <button type="button" class="code-copy" aria-label="Copy code" title="Copy code"><span class="icon icon--material material-symbols-outlined" aria-hidden="true">⧉</span></button>
+      </figcaption>
+      <pre class="note-detail__code"><code data-code-language="bash">javac --module-source-path src -d out -m example.model,example.mapper
+java --module-path out -m example.mapper/example.mapper.Main</code></pre>
+    </figure><p>원래 선언에서는 <code class="note-detail__inline-code">changed</code>가 출력된다. 모델의 <code class="note-detail__inline-code">opens</code> 한 줄만 빼면 컴파일은 성공하고 실행 중 <code class="note-detail__inline-code">InaccessibleObjectException</code>이 난다. 그 줄을 복구하고 모델의 필드와 getter 내부 참조만 <code class="note-detail__inline-code">displayName</code>으로 바꾸면 이번에는 <code class="note-detail__inline-code">NoSuchFieldException</code>이 난다. 공개 메서드 <code class="note-detail__inline-code">name()</code>은 두 경우 모두 컴파일된다. 실패한 줄을 보면 접근을 허용할지, 매퍼가 찾는 이름을 고칠지 정할 수 있다.</p></section><section class="note-detail__section"><h2 id="대안도-먼저-검토할-가치가-있다">대안도 먼저 검토할 가치가 있다</h2><p>회원 이름 변경은 <code class="note-detail__inline-code">user.rename("changed")</code>로 표현하면 모델이 검증을 소유하고 컴파일러가 이름과 인자를 검사한다. 선택할 플러그인들이 이미 정해져 있다면 공통 인터페이스에 구현한 전략들을 키로 등록해 둘 수 있다. 예를 들어 <code class="note-detail__inline-code">Map&lt;String, Renderer&gt;</code>에서 <code class="note-detail__inline-code">"html"</code> 키로 렌더러를 고르고 <code class="note-detail__inline-code">render</code>를 호출하면 구현 클래스·메서드 이름을 문자열로 찾아 호출할 필요가 없다.</p></section><section class="note-detail__section"><h2 id="문자열로-찾을-책임은-어디에-둘까">문자열로 찾을 책임은 어디에 둘까?</h2><p>새 모델을 추가하는 변경을 생각해 보자. 기존 직렬화 도구에 모델을 등록하는 것으로 끝나면 그 API가 매핑의 경계다. 모델마다 도메인 규칙이 달라지면 해당 모델의 메서드나 전략에 규칙을 둔다. 타입을 미리 열거할 수 없고 실행 중의 구조 자체가 입력일 때는 매퍼 내부에 리플렉션을 두고, 모델이 바뀌었을 때 어떤 테스트가 그 변경을 발견할지까지 정한다.</p></section><section class="note-detail__section"><h2 id="references">References</h2><ul class="note-detail__list"><li><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/reflect/Field.html#set%28java.lang.Object,java.lang.Object%29" target="_blank" rel="noreferrer">JDK · Field.set의 대상 객체와 값 조건</a></li><li><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Class.html#getDeclaredField%28java.lang.String%29" target="_blank" rel="noreferrer">JDK · Class.getDeclaredField</a></li><li><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/reflect/AccessibleObject.html" target="_blank" rel="noreferrer">JDK · AccessibleObject의 모듈 접근 조건</a></li><li><a href="https://www.baeldung.com/java-reflection-benefits-drawbacks" target="_blank" rel="noreferrer">Baeldung: Reflection Benefits and Drawbacks</a></li></ul></section></div>
+            </div>
+          </div>
+          <div class="note-detail__footer-layer">
+            <footer class="note-detail__footer" id="note-detail-nav"><a class="note-detail__nav note-detail__nav--previous" href="/archive/note/technology/java/records-as-data-carriers/" data-note-nav="51"><span class="note-detail__nav-label">Previous</span><span class="note-detail__nav-title">Records as Data Carriers</span></a><a class="note-detail__nav note-detail__nav--next" href="/archive/note/technology/java/stream-pitfalls-peek-and-tomap/" data-note-nav="54"><span class="note-detail__nav-label">Next</span><span class="note-detail__nav-title">Stream Pitfalls with peek() and toMap()</span></a></footer>
+          </div>
+        </article>
+      </section>
+      <footer class="archive-footer" hidden>
+        <div class="archive-footer__controls" id="archive-footer-panel"></div>
+      </footer>
+    </main>
+    <script defer src="/assets/js/shared/icons.js?v=reading-6"></script>
+    <script defer src="/assets/js/archive/route.js?v=note-folders-2"></script>
+    <script defer src="/assets/js/shell/sidebar.js?v=note-folders-1"></script>
+    <script defer src="/assets/js/shell/topbar.js?v=reading-5"></script>
+    <script defer src="/assets/js/shell/library.js?v=notes-navigation-1"></script>
+    <script defer src="/assets/js/shell/handoff.js?v=note-folders-2"></script>
+    <script defer src="/assets/js/note/detail-renderer.js?v=note-folders-1"></script>
+    <script defer src="/assets/js/note/detail-controller.js?v=permalinks-1"></script>
+    <script defer src="/assets/js/note/search.js?v=reading-8"></script>
+    <script defer src="/assets/js/note/view-controls.js?v=browse-8"></script>
+    <script defer src="/assets/js/note/list-renderer.js?v=note-folders-1"></script>
+    <script defer src="/assets/js/note/popular-tags.js?v=browse-7"></script>
+    <script defer src="/assets/js/note/archive-controller.js?v=note-folders-2"></script>
+  </body>
+</html>

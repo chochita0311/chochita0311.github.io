@@ -1,0 +1,518 @@
+<!doctype html>
+<!-- Generated from the Notes shell and Markdown. Edit the source, then run scripts/generate-archives-index.mjs. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Technology notes | Chocheetah</title>
+    <meta content="Browse Technology notes in the Chocheetah archive." name="description">
+    <meta content="Iihv-_r8hEfOZ_YFBbO7BxDTrLmGeOe9yaZqTDRqEAU" name="google-site-verification">
+    <meta content="Technology notes | Chocheetah" property="og:title">
+    <meta content="Browse Technology notes in the Chocheetah archive." property="og:description">
+    <meta content="website" property="og:type">
+    <meta content="https://chochita0311.github.io/archive/note/technology/" property="og:url">
+    <meta content="https://chochita0311.github.io/assets/og-cheetah.jpg" property="og:image">
+    <meta content="1920" property="og:image:width">
+    <meta content="1280" property="og:image:height">
+    <meta content="summary_large_image" name="twitter:card">
+    <meta content="Technology notes | Chocheetah" name="twitter:title">
+    <meta content="Browse Technology notes in the Chocheetah archive." name="twitter:description">
+    <meta content="https://chochita0311.github.io/assets/og-cheetah.jpg" name="twitter:image">
+    <link href="/assets/cheetah-mark.svg" rel="icon" type="image/svg+xml">
+    <meta name="color-scheme" content="light dark">
+    <script src="/assets/js/shell/bootstrap.js?v=reading-3"></script>
+    <link href="/assets/css/app.css?v=reading-6" rel="stylesheet">
+    <link href="/assets/css/note/detail.css?v=permalinks-1" rel="stylesheet">
+    <link href="/assets/css/code-one-dark.css" rel="stylesheet">
+  <link href="https://chochita0311.github.io/archive/note/technology/" rel="canonical"></head>
+  <body>
+    <a href="#main" class="skip-link">Skip to content</a>
+    <nav class="topbar" aria-label="Primary">
+      <a class="brand-title" href="/" aria-label="Chocheetah home"><img src="/assets/cheetah-mark.svg" alt="" width="25" height="25"><span>Chocheetah<span class="brand-dot">.</span></span></a>
+      <div class="topbar__nav">
+        <div class="nav-dropdown" id="topbar-categories">
+          <a class="nav-link" id="topbar-categories-trigger" aria-current="location" data-notes-route="/archive/note/" href="/archive/note/">Notes</a>
+          <button class="nav-dropdown__trigger" id="topbar-collections-toggle" aria-controls="topbar-categories-panel" aria-expanded="false" aria-label="Browse note collections" type="button">
+            <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌄</span>
+          </button>
+          <div id="topbar-categories-panel" class="nav-dropdown__panel" hidden></div>
+        </div>
+        <a class="nav-link" data-design-route="" href="/archive/design/">Design</a>
+      </div>
+      <div class="topbar__end">
+        <button class="icon-button library-trigger" type="button" aria-haspopup="dialog" aria-controls="library-dialog" aria-label="Open library">
+          <span aria-hidden="true" class="icon icon--material material-symbols-outlined">◧</span>
+        </button>
+        <button class="icon-button mobile-search" type="button" aria-controls="shell-search" aria-expanded="false" aria-label="Search notes">
+          <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌕</span>
+        </button>
+        <label class="search-field search-field--topbar" id="shell-search"><span aria-hidden="true" class="icon icon--material material-symbols-outlined search-field__icon">⌕</span><input id="archive-search-input" class="search-field__input" type="search" placeholder="Search notes" aria-label="Search notes"></label>
+        <div class="appearance" role="group" aria-label="Appearance">
+          <button data-appearance="light" type="button" aria-pressed="false" aria-label="Light mode" title="Light mode">
+            <span aria-hidden="true" class="icon icon--material material-symbols-outlined">☀</span>
+          </button>
+          <button data-appearance="dark" type="button" aria-pressed="false" aria-label="Dark mode" title="Dark mode">
+            <span aria-hidden="true" class="icon icon--material material-symbols-outlined">☾</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+    <dialog class="library-drawer" id="library-dialog" aria-labelledby="library-title">
+      <header class="drawer-head">
+        <h2 id="library-title">Library</h2>
+        <button class="icon-button" type="button" data-close-library="" aria-label="Close library">
+          <span aria-hidden="true" class="icon icon--material material-symbols-outlined">×</span>
+        </button>
+      </header>
+      <nav class="drawer-routes" aria-label="Sections">
+        <a href="/archive/note/" aria-current="location">Notes</a><a href="/archive/design/">Design</a>
+      </nav>
+    </dialog>
+    <aside class="sidebar note-library" data-library-panel="" aria-label="Note library">
+      <a href="/archive/" class="sidebar-link all-notes"><span aria-hidden="true" class="icon icon--material material-symbols-outlined">▤</span>
+        All notes <span class="library-count" id="all-notes-count"></span></a>
+      <nav class="sidebar__section" aria-labelledby="collections-label">
+        <h2 class="section-label" id="collections-label">Collections</h2>
+        <ul class="sidebar__category-list" id="sidebar-categories"></ul>
+      </nav>
+      <section class="sidebar__section sidebar__tags" aria-labelledby="popular-tags-label">
+        <h2 id="popular-tags-label" class="section-label">Popular tags</h2>
+        <div class="tag-cloud" id="popular-tags"></div>
+      </section>
+      <a id="last-opened-note" class="last-opened-note" hidden>
+        <span class="section-label">Last opened</span>
+        <strong></strong>
+      </a>
+    </aside>
+    <!-- Main Content Canvas -->
+    <main id="main" tabindex="-1" class="archive-main">
+      <p hidden class="archive-load-status" id="archive-load-status" role="status">Loading notes…</p>
+      <div data-prerendered="/archive/note/technology/" class="archive-content-view" id="archive-list-view">
+        <header class="archive-hero">
+          <div class="archive-scope">
+            <a id="archive-scope-parent" hidden></a>
+            <div>
+              <h1 id="archive-scope-title" tabindex="-1">Technology</h1>
+              <span id="archive-scope-count" aria-live="polite" aria-atomic="true">78 notes</span>
+            </div>
+            <p id="archive-query" hidden></p>
+          </div>
+          <div class="archive-hero__controls">
+            <div class="archive-tag-filter">
+              <button id="archive-tag-filter" type="button" aria-label="Filter by tag" aria-expanded="false" aria-controls="archive-tag-panel" disabled>
+                <span id="archive-tag-label">Tags</span>
+                <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌄</span>
+              </button>
+              <div id="archive-tag-panel" class="tag-panel" role="group" aria-label="Tag filters" hidden>
+                <label class="tag-panel__search">
+                  <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌕</span>
+                  <input id="archive-tag-query" type="search" autocomplete="off" placeholder="Find a tag" aria-label="Find a tag">
+                </label>
+                <button type="button" class="tag-panel__action" data-clear-tag="" hidden>
+                  Clear tag
+                </button>
+                <p class="tag-panel__caption" id="archive-tag-caption" role="status"></p>
+                <div class="tag-panel__options" aria-labelledby="archive-tag-caption"></div>
+                <button type="button" class="tag-panel__action" data-show-tags="" hidden></button>
+              </div>
+            </div>
+            <div class="archive-page-size" id="archive-page-size-root">
+              <button id="archive-page-size-trigger" class="archive-page-size__trigger" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="archive-page-size-menu" aria-label="Notes per page">
+                <span><span id="archive-page-size-current">10</span> per page</span>
+                <span class="icon icon--material material-symbols-outlined archive-page-size__icon" aria-hidden="true">⌄</span>
+              </button>
+              <div id="archive-page-size-menu" class="archive-page-size__menu" role="menu" aria-label="Notes per page" hidden></div>
+            </div>
+            <div aria-label="Archive view mode" class="archive-view-toggle" role="group">
+              <button aria-label="List view" aria-pressed="true" class="archive-view-toggle__button archive-view-toggle__button--active" data-archive-view="list" title="List view" type="button">
+                <span aria-hidden="true" class="icon icon--material material-symbols-outlined">≡</span>
+              </button>
+              <button aria-label="Grid view" aria-pressed="false" class="archive-view-toggle__button" data-archive-view="grid" title="Grid view" type="button">
+                <span aria-hidden="true" class="icon icon--material material-symbols-outlined">▦</span>
+              </button>
+            </div>
+          </div>
+        </header>
+        <!-- Archive Note List -->
+        <section class="note-list" id="archive-note-list" aria-labelledby="archive-scope-title"><article class="note-card note-card--list" data-note-id="98">
+      <a class="note-card__link" href="/archive/note/technology/spring/http-calls-with-spring-webclient/" data-note-link="true" aria-labelledby="note-row-98" aria-describedby="note-context-98">
+        <h2 id="note-row-98" class="note-card__title" lang="en">HTTP Calls with Web<wbr>Client</h2>
+        <p class="note-card__summary" lang="ko">상품 조회 예시에서 404와 계약이 허용한 204만 빈 결과로 받고, 본문 없는 200은 계약 오류로 처리하며 동시 호출 수·대기 시간·재시도를 제한함</p>
+      </a><a class="note-card__context" id="note-context-98" data-notes-route="" href="/archive/note/technology/spring/"><span class="sr-only">Collection: </span>Spring</a></article><article class="note-card note-card--list" data-note-id="71">
+      <a class="note-card__link" href="/archive/note/technology/spring/spring-jdbc-template-batch-writes/" data-note-link="true" aria-labelledby="note-row-71" aria-describedby="note-context-71">
+        <h2 id="note-row-71" class="note-card__title" lang="en">Batch Writes with Jdbc<wbr>Template</h2>
+        <p class="note-card__summary" lang="ko">배치 크기는 묶을 매개변수 세트 수를, 커밋 경계는 실패 뒤 남는 변경을, 풀 크기는 동시에 빌릴 연결 수를 정함</p>
+      </a><a class="note-card__context" id="note-context-71" data-notes-route="" href="/archive/note/technology/spring/"><span class="sr-only">Collection: </span>Spring</a></article><article class="note-card note-card--list" data-note-id="31">
+      <a class="note-card__link" href="/archive/note/technology/spring/spring-dependency-injection-in-abstract-classes/" data-note-link="true" aria-labelledby="note-row-31" aria-describedby="note-context-31">
+        <h2 id="note-row-31" class="note-card__title" lang="en">Dependency Injection in Abstract Classes</h2>
+        <p class="note-card__summary" lang="ko">의존성은 구체 빈의 생성자에서 부모 생성자로 넘기는 방식을 우선하고, 필요하면 상속한 setter로 주입함</p>
+      </a><a class="note-card__context" id="note-context-31" data-notes-route="" href="/archive/note/technology/spring/"><span class="sr-only">Collection: </span>Spring</a></article><article class="note-card note-card--list" data-note-id="95">
+      <a class="note-card__link" href="/archive/note/technology/data-engineering/airflow-dag-runs-and-task-retries/" data-note-link="true" aria-labelledby="note-row-95" aria-describedby="note-context-95">
+        <h2 id="note-row-95" class="note-card__title" lang="en">Airflow DAG Runs and Task Retries</h2>
+        <p class="note-card__summary" lang="ko">하루 구간을 주는 timetable로 집계하고 시작 날짜를 키로 삼아, 재시도나 backfill에서도 같은 날짜의 행을 갱신함</p>
+      </a><a class="note-card__context" id="note-context-95" data-notes-route="" href="/archive/note/technology/data-engineering/"><span class="sr-only">Collection: </span>Data Engineering</a></article><article class="note-card note-card--list" data-note-id="93">
+      <a class="note-card__link" href="/archive/note/technology/data-engineering/elasticsearch-text-and-keyword-search/" data-note-link="true" aria-labelledby="note-row-93" aria-describedby="note-context-93">
+        <h2 id="note-row-93" class="note-card__title" lang="en">Elasticsearch Text and Keyword Search</h2>
+        <p class="note-card__summary" lang="ko">본문은 분석한 토큰으로 검색하고, 상태·식별자는 keyword 필터로 정확히 일치시킴</p>
+      </a><a class="note-card__context" id="note-context-93" data-notes-route="" href="/archive/note/technology/data-engineering/"><span class="sr-only">Collection: </span>Data Engineering</a></article><article class="note-card note-card--list" data-note-id="90">
+      <a class="note-card__link" href="/archive/note/technology/database/ctes-and-window-functions-in-mysql/" data-note-link="true" aria-labelledby="note-row-90" aria-describedby="note-context-90">
+        <h2 id="note-row-90" class="note-card__title" lang="en">CTEs and Window Functions in MySQL</h2>
+        <p class="note-card__summary" lang="ko">중간 결과는 CTE로 재사용하고, 행을 유지한 채 그룹별 순위·누계를 구할 때 윈도우 함수를 씀</p>
+      </a><a class="note-card__context" id="note-context-90" data-notes-route="" href="/archive/note/technology/database/"><span class="sr-only">Collection: </span>Database</a></article><article class="note-card note-card--list" data-note-id="91">
+      <a class="note-card__link" href="/archive/note/technology/database/nosql-data-models-and-consistency/" data-note-link="true" aria-labelledby="note-row-91" aria-describedby="note-context-91">
+        <h2 id="note-row-91" class="note-card__title" lang="en">NoSQL Data Models and Consistency</h2>
+        <p class="note-card__summary" lang="ko">조회 경로에 맞춰 저장 모델과 파티션 키를 고르고, 원자적 쓰기와 읽기 일관성의 범위를 확인함</p>
+      </a><a class="note-card__context" id="note-context-91" data-notes-route="" href="/archive/note/technology/database/"><span class="sr-only">Collection: </span>Database</a></article><article class="note-card note-card--list" data-note-id="92">
+      <a class="note-card__link" href="/archive/note/technology/database/redis-data-types-and-persistence/" data-note-link="true" aria-labelledby="note-row-92" aria-describedby="note-context-92">
+        <h2 id="note-row-92" class="note-card__title" lang="en">Redis Data Types and Persistence</h2>
+        <p class="note-card__summary" lang="ko">키에 수행할 연산으로 자료구조를 고르고, 허용할 데이터 손실 범위로 RDB와 AOF 정책을 정함</p>
+      </a><a class="note-card__context" id="note-context-92" data-notes-route="" href="/archive/note/technology/database/"><span class="sr-only">Collection: </span>Database</a></article><article class="note-card note-card--list" data-note-id="89">
+      <a class="note-card__link" href="/archive/note/technology/java/choosing-a-jvm-garbage-collector/" data-note-link="true" aria-labelledby="note-row-89" aria-describedby="note-context-89">
+        <h2 id="note-row-89" class="note-card__title" lang="en">Choosing a JVM Garbage Collector</h2>
+        <p class="note-card__summary" lang="ko">할당률·회수 후 점유량·정지 시간 분포를 측정해 처리량과 지연 목표에 맞는 GC를 고름</p>
+      </a><a class="note-card__context" id="note-context-89" data-notes-route="" href="/archive/note/technology/java/"><span class="sr-only">Collection: </span>Java</a></article><article class="note-card note-card--list" data-note-id="88">
+      <a class="note-card__link" href="/archive/note/technology/java/jvm-class-loading-and-runtime-memory/" data-note-link="true" aria-labelledby="note-row-88" aria-describedby="note-context-88">
+        <h2 id="note-row-88" class="note-card__title" lang="en">JVM Class Loading and Runtime Memory</h2>
+        <p class="note-card__summary" lang="ko">클래스는 로딩·링킹·초기화를 거치며, 호출 프레임은 스레드별 스택에, 객체는 공유 힙에 놓임</p>
+      </a><a class="note-card__context" id="note-context-88" data-notes-route="" href="/archive/note/technology/java/"><span class="sr-only">Collection: </span>Java</a></article><article class="note-card note-card--list" data-note-id="94">
+      <a class="note-card__link" href="/archive/note/technology/messaging/message-acknowledgments-and-redelivery/" data-note-link="true" aria-labelledby="note-row-94" aria-describedby="note-context-94">
+        <h2 id="note-row-94" class="note-card__title" lang="en">Message Acknowledgments and Redelivery</h2>
+        <p class="note-card__summary" lang="ko">처리 ID와 재고 변경을 함께 커밋한 뒤 RabbitMQ ack·Kafka 오프셋 커밋·SQS 삭제로 완료를 알림</p>
+      </a><a class="note-card__context" id="note-context-94" data-notes-route="" href="/archive/note/technology/messaging/"><span class="sr-only">Collection: </span>Messaging</a></article><article class="note-card note-card--list" data-note-id="97">
+      <a class="note-card__link" href="/archive/note/technology/software-engineering/refactoring-and-the-strangler-fig-pattern/" data-note-link="true" aria-labelledby="note-row-97" aria-describedby="note-context-97">
+        <h2 id="note-row-97" class="note-card__title" lang="en">Refactoring and the Strangler Fig Pattern</h2>
+        <p class="note-card__summary" lang="ko">기존 동작을 테스트로 고정하고, 시스템을 교체할 때는 요청과 데이터 소유권을 기능별로 옮김</p>
+      </a><a class="note-card__context" id="note-context-97" data-notes-route="" href="/archive/note/technology/software-engineering/"><span class="sr-only">Collection: </span>Software Engineering</a></article><article class="note-card note-card--list" data-note-id="96">
+      <a class="note-card__link" href="/archive/note/technology/software-engineering/sorting-algorithms-and-stability/" data-note-link="true" aria-labelledby="note-row-96" aria-describedby="note-context-96">
+        <h2 id="note-row-96" class="note-card__title" lang="en">Sorting Algorithms and Stability</h2>
+        <p class="note-card__summary" lang="ko">안정 정렬은 동점자의 입력 순서를 보존하며, 입력이 바뀌어도 순서를 고정하려면 동점자를 끝까지 구분하는 키를 추가함</p>
+      </a><a class="note-card__context" id="note-context-96" data-notes-route="" href="/archive/note/technology/software-engineering/"><span class="sr-only">Collection: </span>Software Engineering</a></article><article class="note-card note-card--list" data-note-id="36">
+      <a class="note-card__link" href="/archive/note/technology/database/mysql-index-and-query-planning/" data-note-link="true" aria-labelledby="note-row-36" aria-describedby="note-context-36">
+        <h2 id="note-row-36" class="note-card__title" lang="en">MySQL Index and Query Planning</h2>
+        <p class="note-card__summary" lang="ko">비교값의 타입을 컬럼에 맞추고, <code>EXPLAIN</code>으로 인덱스 접근 경로와 추가 정렬 여부를 확인함</p>
+      </a><a class="note-card__context" id="note-context-36" data-notes-route="" href="/archive/note/technology/database/"><span class="sr-only">Collection: </span>Database</a></article><article class="note-card note-card--list" data-note-id="39">
+      <a class="note-card__link" href="/archive/note/technology/java/email-address-validation/" data-note-link="true" aria-labelledby="note-row-39" aria-describedby="note-context-39">
+        <h2 id="note-row-39" class="note-card__title" lang="en">Email Address Validation</h2>
+        <p class="note-card__summary" lang="ko">Bean Validation에서는 <code>@Email</code>을 우선하고, 엄격한 형식은 추가 패턴으로, 메일함 접근은 인증 메일로 확인함</p>
+      </a><a class="note-card__context" id="note-context-39" data-notes-route="" href="/archive/note/technology/java/"><span class="sr-only">Collection: </span>Java</a></article><article class="note-card note-card--list" data-note-id="40">
+      <a class="note-card__link" href="/archive/note/technology/java/file-io-and-resource-cleanup/" data-note-link="true" aria-labelledby="note-row-40" aria-describedby="note-context-40">
+        <h2 id="note-row-40" class="note-card__title" lang="en">File I/O and Resource Cleanup</h2>
+        <p class="note-card__summary" lang="ko">필요한 상위 폴더는 <code>Files.createDirectories</code>로 만들고, 스트림은 <code>try-with-resources</code>로 닫음</p>
+      </a><a class="note-card__context" id="note-context-40" data-notes-route="" href="/archive/note/technology/java/"><span class="sr-only">Collection: </span>Java</a></article><article class="note-card note-card--list" data-note-id="42">
+      <a class="note-card__link" href="/archive/note/technology/java/file-size-in-bytes/" data-note-link="true" aria-labelledby="note-row-42" aria-describedby="note-context-42">
+        <h2 id="note-row-42" class="note-card__title" lang="en">File Size in Bytes</h2>
+        <p class="note-card__summary" lang="ko">새 코드에서는 <code>Files.size(path)</code>로 바이트 수를 구하고, 빈 파일과 없는 경로를 구분할 필요가 없으면 기존 <code>File</code>의 <code>length()</code>도 쓸 수 있음</p>
+      </a><a class="note-card__context" id="note-context-42" data-notes-route="" href="/archive/note/technology/java/"><span class="sr-only">Collection: </span>Java</a></article><article class="note-card note-card--list" data-note-id="41">
+      <a class="note-card__link" href="/archive/note/technology/java/generics-and-type-safety/" data-note-link="true" aria-labelledby="note-row-41" aria-describedby="note-context-41">
+        <h2 id="note-row-41" class="note-card__title" lang="en">Generics and Type Safety</h2>
+        <p class="note-card__summary" lang="ko">컴파일러가 <code>List&lt;T&gt;</code>의 원소 타입을 검사하며, 타입 소거로 실행 중에는 타입 인자 확인이 제한됨</p>
+      </a><a class="note-card__context" id="note-context-41" data-notes-route="" href="/archive/note/technology/java/"><span class="sr-only">Collection: </span>Java</a></article><article class="note-card note-card--list" data-note-id="44">
+      <a class="note-card__link" href="/archive/note/technology/java/hashmap-vs-map-of/" data-note-link="true" aria-labelledby="note-row-44" aria-describedby="note-context-44">
+        <h2 id="note-row-44" class="note-card__title" lang="en">Hash<wbr>Map vs. Map.of</h2>
+        <p class="note-card__summary" lang="ko">수정할 맵은 <code>HashMap</code>을 쓰고, Java 9 이상에서 null 없는 고정 맵은 10쌍까지 <code>Map.of</code>, 그 이상은 <code>Map.ofEntries</code>로 생성함</p>
+      </a><a class="note-card__context" id="note-context-44" data-notes-route="" href="/archive/note/technology/java/"><span class="sr-only">Collection: </span>Java</a></article><article class="note-card note-card--list" data-note-id="43">
+      <a class="note-card__link" href="/archive/note/technology/java/hashtable-vs-concurrenthashmap/" data-note-link="true" aria-labelledby="note-row-43" aria-describedby="note-context-43">
+        <h2 id="note-row-43" class="note-card__title" lang="en">Hashtable vs. Concurrent<wbr>Hash<wbr>Map</h2>
+        <p class="note-card__summary" lang="ko">여러 스레드가 읽고 갱신할 새 맵에는 <code>ConcurrentHashMap</code>을 우선하고, 한 키의 조회와 초기화는 <code>computeIfAbsent</code>로 묶음</p>
+      </a><a class="note-card__context" id="note-context-43" data-notes-route="" href="/archive/note/technology/java/"><span class="sr-only">Collection: </span>Java</a></article><article class="note-card note-card--list" data-note-id="37">
+      <a class="note-card__link" href="/archive/note/technology/java/how-java-passes-arguments/" data-note-link="true" aria-labelledby="note-row-37" aria-describedby="note-context-37">
+        <h2 id="note-row-37" class="note-card__title" lang="en">How Java Passes Arguments</h2>
+        <p class="note-card__summary" lang="ko">기본형은 값을, 객체는 참조값을 복사해 전달하므로 객체 상태 변경은 호출자에게 보이고 매개변수 재할당은 메서드 안에서만 반영됨</p>
+      </a><a class="note-card__context" id="note-context-37" data-notes-route="" href="/archive/note/technology/java/"><span class="sr-only">Collection: </span>Java</a></article><article class="note-card note-card--list" data-note-id="38">
+      <a class="note-card__link" href="/archive/note/technology/java/jvm-dns-cache-ttl/" data-note-link="true" aria-labelledby="note-row-38" aria-describedby="note-context-38">
+        <h2 id="note-row-38" class="note-card__title" lang="en">JVM DNS Cache TTL</h2>
+        <p class="note-card__summary" lang="ko">DNS 전환이 늦을 때 새 이름 조회 결과와 기존 연결의 상대 IP를 비교하고, 장애 조치 목표와 조회 비용에 맞춰 JVM 캐시 TTL을 정함</p>
+      </a><a class="note-card__context" id="note-context-38" data-notes-route="" href="/archive/note/technology/java/"><span class="sr-only">Collection: </span>Java</a></article><article class="note-card note-card--list" data-note-id="48">
+      <a class="note-card__link" href="/archive/note/technology/java/multiline-strings-with-text-blocks/" data-note-link="true" aria-labelledby="note-row-48" aria-describedby="note-context-48">
+        <h2 id="note-row-48" class="note-card__title" lang="en">Multiline Strings with Text Blocks</h2>
+        <p class="note-card__summary" lang="ko">여러 줄 SQL·JSON은 Java 15부터 텍스트 블록으로 쓰고, 들여쓰기와 마지막 줄바꿈을 확인함</p>
+      </a><a class="note-card__context" id="note-context-48" data-notes-route="" href="/archive/note/technology/java/"><span class="sr-only">Collection: </span>Java</a></article><article class="note-card note-card--list" data-note-id="45">
+      <a class="note-card__link" href="/archive/note/technology/java/nested-interfaces/" data-note-link="true" aria-labelledby="note-row-45" aria-describedby="note-context-45">
+        <h2 id="note-row-45" class="note-card__title" lang="en">Nested Interfaces</h2>
+        <p class="note-card__summary" lang="ko">한 타입에 귀속된 콜백은 공개 호출자가 여러 패키지에 있어도 그 타입 안에 두고, 독립된 계약을 여러 타입이 공유하면 최상위 인터페이스로 분리함</p>
+      </a><a class="note-card__context" id="note-context-45" data-notes-route="" href="/archive/note/technology/java/"><span class="sr-only">Collection: </span>Java</a></article><article class="note-card note-card--list" data-note-id="49">
+      <a class="note-card__link" href="/archive/note/technology/java/no-arg-constructors-in-jpa-entities/" data-note-link="true" aria-labelledby="note-row-49" aria-describedby="note-context-49">
+        <h2 id="note-row-49" class="note-card__title" lang="en">No-Arg Constructors in JPA Entities</h2>
+        <p class="note-card__summary" lang="ko">JPA용 기본 생성자는 보통 <code>protected</code>로 두고, 도메인 규칙은 공개 생성자나 정적 팩토리에서 검사함</p>
+      </a><a class="note-card__context" id="note-context-49" data-notes-route="" href="/archive/note/technology/java/"><span class="sr-only">Collection: </span>Java</a></article><article class="note-card note-card--list" data-note-id="50">
+      <a class="note-card__link" href="/archive/note/technology/java/optional-orelse-vs-orelseget/" data-note-link="true" aria-labelledby="note-row-50" aria-describedby="note-context-50">
+        <h2 id="note-row-50" class="note-card__title" lang="en">Optional.or<wbr>Else() vs. or<wbr>Else<wbr>Get()</h2>
+        <p class="note-card__summary" lang="ko">기본값이 이미 있으면 <code>orElse()</code>를, 계산 비용이나 부작용이 있으면 값이 비었을 때만 계산하는 <code>orElseGet()</code>을 씀</p>
+      </a><a class="note-card__context" id="note-context-50" data-notes-route="" href="/archive/note/technology/java/"><span class="sr-only">Collection: </span>Java</a></article><article class="note-card note-card--list" data-note-id="46">
+      <a class="note-card__link" href="/archive/note/technology/java/reading-jvm-options/" data-note-link="true" aria-labelledby="note-row-46" aria-describedby="note-context-46">
+        <h2 id="note-row-46" class="note-card__title" lang="en">Reading JVM Options</h2>
+        <p class="note-card__summary" lang="ko"><code>jcmd</code>로 시작 인자와 실행 중인 힙·GC·진단 플래그를 대조하고, <code>-D</code> 시스템 속성은 별도로 확인함</p>
+      </a><a class="note-card__context" id="note-context-46" data-notes-route="" href="/archive/note/technology/java/"><span class="sr-only">Collection: </span>Java</a></article><article class="note-card note-card--list" data-note-id="51">
+      <a class="note-card__link" href="/archive/note/technology/java/records-as-data-carriers/" data-note-link="true" aria-labelledby="note-row-51" aria-describedby="note-context-51">
+        <h2 id="note-row-51" class="note-card__title" lang="en">Records as Data Carriers</h2>
+        <p class="note-card__summary" lang="ko">응답 DTO·조회 모델에는 <code>record</code>를 우선 검토하고, 같은 객체 안에서 상태를 계속 바꿔야 하면 일반 클래스를 씀</p>
+      </a><a class="note-card__context" id="note-context-51" data-notes-route="" href="/archive/note/technology/java/"><span class="sr-only">Collection: </span>Java</a></article><article class="note-card note-card--list" data-note-id="52">
+      <a class="note-card__link" href="/archive/note/technology/java/reflection-tradeoffs/" data-note-link="true" aria-labelledby="note-row-52" aria-describedby="note-context-52">
+        <h2 id="note-row-52" class="note-card__title" lang="en">Reflection Tradeoffs</h2>
+        <p class="note-card__summary" lang="ko">프레임워크 API를 우선 쓰고, 리플렉션이 필요하면 호출을 한곳에 모아 필드 이름과 모듈 접근 조건을 테스트함</p>
+      </a><a class="note-card__context" id="note-context-52" data-notes-route="" href="/archive/note/technology/java/"><span class="sr-only">Collection: </span>Java</a></article><article class="note-card note-card--list" data-note-id="54">
+      <a class="note-card__link" href="/archive/note/technology/java/stream-pitfalls-peek-and-tomap/" data-note-link="true" aria-labelledby="note-row-54" aria-describedby="note-context-54">
+        <h2 id="note-row-54" class="note-card__title" lang="en">Stream Pitfalls with peek() and to<wbr>Map()</h2>
+        <p class="note-card__summary" lang="ko"><code>peek()</code>는 호출이 생략될 수 있어 관찰에만 쓰고, <code>Collectors.toMap()</code>에서는 중복 키를 거절하거나 병합 함수로 처리함</p>
+      </a><a class="note-card__context" id="note-context-54" data-notes-route="" href="/archive/note/technology/java/"><span class="sr-only">Collection: </span>Java</a></article><article class="note-card note-card--list" data-note-id="53">
+      <a class="note-card__link" href="/archive/note/technology/java/streams-vs-for-loops/" data-note-link="true" aria-labelledby="note-row-53" aria-describedby="note-context-53">
+        <h2 id="note-row-53" class="note-card__title" lang="en">Streams vs. for Loops</h2>
+        <p class="note-card__summary" lang="ko">필터·변환이나 첫 일치는 스트림으로 표현하고, 인덱스·복잡한 분기·예외 흐름을 직접 제어하려면 <code>for</code> 루프를 씀</p>
+      </a><a class="note-card__context" id="note-context-53" data-notes-route="" href="/archive/note/technology/java/"><span class="sr-only">Collection: </span>Java</a></article><article class="note-card note-card--list" data-note-id="55">
+      <a class="note-card__link" href="/archive/note/technology/java/string-concatenation-builder-join-and-plus/" data-note-link="true" aria-labelledby="note-row-55" aria-describedby="note-context-55">
+        <h2 id="note-row-55" class="note-card__title" lang="en">String<wbr>Builder, String.join(), and +</h2>
+        <p class="note-card__summary" lang="ko">반복 누적은 <code>StringBuilder</code>, 구분자가 있는 목록은 <code>String.join()</code>, 짧은 문자열 연결은 <code>+</code>를 씀</p>
+      </a><a class="note-card__context" id="note-context-55" data-notes-route="" href="/archive/note/technology/java/"><span class="sr-only">Collection: </span>Java</a></article><article class="note-card note-card--list" data-note-id="56">
+      <a class="note-card__link" href="/archive/note/technology/java/switch-expressions-and-patterns-in-java-14-and-21/" data-note-link="true" aria-labelledby="note-row-56" aria-describedby="note-context-56">
+        <h2 id="note-row-56" class="note-card__title" lang="en">Switch Expressions and Patterns in Java 14 and 21</h2>
+        <p class="note-card__summary" lang="ko"><code>switch</code> 식은 분기 결과를 반환하며, 가드가 없거나 컴파일 타임 상수 <code>true</code>인 상위 타입 패턴보다 하위 타입을 먼저 두고 null은 <code>case null</code>로 처리함</p>
+      </a><a class="note-card__context" id="note-context-56" data-notes-route="" href="/archive/note/technology/java/"><span class="sr-only">Collection: </span>Java</a></article><article class="note-card note-card--list" data-note-id="57">
+      <a class="note-card__link" href="/archive/note/technology/java/varargs-and-overloading/" data-note-link="true" aria-labelledby="note-row-57" aria-describedby="note-context-57">
+        <h2 id="note-row-57" class="note-card__title" lang="en">Varargs and Overloading</h2>
+        <p class="note-card__summary" lang="ko">가변 인자는 마지막 매개변수에서 배열로 받으며, 오버로드의 모호성과 잦은 호출의 배열 생성 비용을 확인함</p>
+      </a><a class="note-card__context" id="note-context-57" data-notes-route="" href="/archive/note/technology/java/"><span class="sr-only">Collection: </span>Java</a></article><article class="note-card note-card--list" data-note-id="58">
+      <a class="note-card__link" href="/archive/note/technology/java/primitive-void-and-boxed-void/" data-note-link="true" aria-labelledby="note-row-58" aria-describedby="note-context-58">
+        <h2 id="note-row-58" class="note-card__title" lang="en">Void vs void</h2>
+        <p class="note-card__summary" lang="ko">반환값 없는 메서드는 <code>void</code>로, 결과 없이 완료만 알리는 비동기 작업은 <code>CompletableFuture&lt;Void&gt;</code>로 표현함</p>
+      </a><a class="note-card__context" id="note-context-58" data-notes-route="" href="/archive/note/technology/java/"><span class="sr-only">Collection: </span>Java</a></article><article class="note-card note-card--list" data-note-id="47">
+      <a class="note-card__link" href="/archive/note/technology/java/final-variables-methods-and-classes/" data-note-link="true" aria-labelledby="note-row-47" aria-describedby="note-context-47">
+        <h2 id="note-row-47" class="note-card__title" lang="en">What final Restricts</h2>
+        <p class="note-card__summary" lang="ko"><code>final</code>은 변수 재할당·메서드 재정의·클래스 확장을 막으며, 참조한 객체의 상태는 바뀔 수 있음</p>
+      </a><a class="note-card__context" id="note-context-47" data-notes-route="" href="/archive/note/technology/java/"><span class="sr-only">Collection: </span>Java</a></article><article class="note-card note-card--list" data-note-id="77">
+      <a class="note-card__link" href="/archive/note/technology/spring/spring-qualifier-and-primary/" data-note-link="true" aria-labelledby="note-row-77" aria-describedby="note-context-77">
+        <h2 id="note-row-77" class="note-card__title" lang="en">@Qualifier and @Primary</h2>
+        <p class="note-card__summary" lang="ko">같은 타입의 빈이 여럿이면 <code>@Primary</code>로 기본 후보를 정하고, <code>@Qualifier</code>로 주입 후보를 좁힘</p>
+      </a><a class="note-card__context" id="note-context-77" data-notes-route="" href="/archive/note/technology/spring/"><span class="sr-only">Collection: </span>Spring</a></article><article class="note-card note-card--list" data-note-id="80">
+      <a class="note-card__link" href="/archive/note/technology/spring/spring-request-mapping-conditions/" data-note-link="true" aria-labelledby="note-row-80" aria-describedby="note-context-80">
+        <h2 id="note-row-80" class="note-card__title" lang="en">@Request<wbr>Mapping Conditions</h2>
+        <p class="note-card__summary" lang="ko">경로가 같아도 HTTP 메서드·헤더·파라미터와 요청·응답의 미디어 타입 조건에 따라 핸들러가 달라짐</p>
+      </a><a class="note-card__context" id="note-context-80" data-notes-route="" href="/archive/note/technology/spring/"><span class="sr-only">Collection: </span>Spring</a></article><article class="note-card note-card--list" data-note-id="64">
+      <a class="note-card__link" href="/archive/note/technology/spring/spring-bean-lifecycle-and-shutdown-order/" data-note-link="true" aria-labelledby="note-row-64" aria-describedby="note-context-64">
+        <h2 id="note-row-64" class="note-card__title" lang="en">Bean Lifecycle and Shutdown Order</h2>
+        <p class="note-card__summary" lang="ko">워커의 phase를 커넥션 팩토리보다 높게 두고, 종료 제한 시간 안에 마지막 Redis 쓰기를 마친 뒤 완료 콜백을 보냄</p>
+      </a><a class="note-card__context" id="note-context-64" data-notes-route="" href="/archive/note/technology/spring/"><span class="sr-only">Collection: </span>Spring</a></article><article class="note-card note-card--list" data-note-id="60">
+      <a class="note-card__link" href="/archive/note/technology/spring/bean-validation-valid-and-validated/" data-note-link="true" aria-labelledby="note-row-60" aria-describedby="note-context-60">
+        <h2 id="note-row-60" class="note-card__title" lang="en">Bean Validation with @Valid and @Validated</h2>
+        <p class="note-card__summary" lang="ko">중첩 DTO에는 <code>@Valid</code>로 검증을 전파하고, 서비스 메서드 검증에는 빈 클래스의 <code>@Validated</code>를 씀</p>
+      </a><a class="note-card__context" id="note-context-60" data-notes-route="" href="/archive/note/technology/spring/"><span class="sr-only">Collection: </span>Spring</a></article><article class="note-card note-card--list" data-note-id="61">
+      <a class="note-card__link" href="/archive/note/technology/spring/spring-data-jpa-bootstrap-mode/" data-note-link="true" aria-labelledby="note-row-61" aria-describedby="note-context-61">
+        <h2 id="note-row-61" class="note-card__title" lang="en">Bootstrap<wbr>Mode in Spring Data JPA</h2>
+        <p class="note-card__summary" lang="ko"><code>DEFAULT</code>는 보통 기동 중, <code>LAZY</code>는 첫 사용 때, <code>DEFERRED</code>는 컨텍스트 갱신 시점에 저장소를 검증함</p>
+      </a><a class="note-card__context" id="note-context-61" data-notes-route="" href="/archive/note/technology/spring/"><span class="sr-only">Collection: </span>Spring</a></article><article class="note-card note-card--list" data-note-id="62">
+      <a class="note-card__link" href="/archive/note/technology/spring/jpa-composite-keys-idclass-and-embeddedid/" data-note-link="true" aria-labelledby="note-row-62" aria-describedby="note-context-62">
+        <h2 id="note-row-62" class="note-card__title" lang="en">Composite Keys with @Id<wbr>Class and @Embedded<wbr>Id</h2>
+        <p class="note-card__summary" lang="ko">키 필드를 엔티티에 직접 두려면 <code>@IdClass</code>를, 값 객체 하나로 묶으려면 <code>@EmbeddedId</code>를 씀</p>
+      </a><a class="note-card__context" id="note-context-62" data-notes-route="" href="/archive/note/technology/spring/"><span class="sr-only">Collection: </span>Spring</a></article><article class="note-card note-card--list" data-note-id="63">
+      <a class="note-card__link" href="/archive/note/technology/spring/custom-repository-fragments-in-spring-data-jpa/" data-note-link="true" aria-labelledby="note-row-63" aria-describedby="note-context-63">
+        <h2 id="note-row-63" class="note-card__title" lang="en">Custom Repository Fragments in Spring Data JPA</h2>
+        <p class="note-card__summary" lang="ko">공통 동작을 인터페이스와 구현으로 묶어 필요한 저장소마다 같은 프래그먼트를 조합함</p>
+      </a><a class="note-card__context" id="note-context-63" data-notes-route="" href="/archive/note/technology/spring/"><span class="sr-only">Collection: </span>Spring</a></article><article class="note-card note-card--list" data-note-id="79">
+      <a class="note-card__link" href="/archive/note/technology/spring/spring-data-jpa-findbyid-vs-getreferencebyid/" data-note-link="true" aria-labelledby="note-row-79" aria-describedby="note-context-79">
+        <h2 id="note-row-79" class="note-card__title" lang="en">find<wbr>ById vs. get<wbr>Reference<wbr>ById</h2>
+        <p class="note-card__summary" lang="ko">실제 값이나 존재 여부는 <code>findById</code>로 확인하고, 연관관계에 참조만 필요하면 <code>getReferenceById</code>를 씀</p>
+      </a><a class="note-card__context" id="note-context-79" data-notes-route="" href="/archive/note/technology/spring/"><span class="sr-only">Collection: </span>Spring</a></article><article class="note-card note-card--list" data-note-id="66">
+      <a class="note-card__link" href="/archive/note/technology/spring/jackson-json-date-formatting/" data-note-link="true" aria-labelledby="note-row-66" aria-describedby="note-context-66">
+        <h2 id="note-row-66" class="note-card__title" lang="en">Formatting JSON Dates</h2>
+        <p class="note-card__summary" lang="ko">날짜 형식은 필드별로 <code>@JsonFormat</code>에, 공통 규칙은 Boot가 쓰는 매퍼의 타입별 설정에 두며, 오프셋을 보낼 때는 이를 담는 시간 타입을 선택함</p>
+      </a><a class="note-card__context" id="note-context-66" data-notes-route="" href="/archive/note/technology/spring/"><span class="sr-only">Collection: </span>Spring</a></article><article class="note-card note-card--list" data-note-id="67">
+      <a class="note-card__link" href="/archive/note/technology/spring/hibernate-in-clause-parameter-padding/" data-note-link="true" aria-labelledby="note-row-67" aria-describedby="note-context-67">
+        <h2 id="note-row-67" class="note-card__title" lang="en">Hibernate IN Clause Parameter Padding</h2>
+        <p class="note-card__summary" lang="ko">길이가 자주 달라지는 <code>IN</code> 절을 몇 가지 크기로 맞춰, DB가 캐시한 실행 계획을 재사용할 가능성을 높임</p>
+      </a><a class="note-card__context" id="note-context-67" data-notes-route="" href="/archive/note/technology/spring/"><span class="sr-only">Collection: </span>Spring</a></article><article class="note-card note-card--list" data-note-id="69">
+      <a class="note-card__link" href="/archive/note/technology/spring/hibernate-sql-logging-in-spring-boot/" data-note-link="true" aria-labelledby="note-row-69" aria-describedby="note-context-69">
+        <h2 id="note-row-69" class="note-card__title" lang="en">Hibernate SQL Logging in Spring Boot</h2>
+        <p class="note-card__summary" lang="ko">SQL은 <code>org.hibernate.SQL</code>의 DEBUG로 수집하고, 바인딩 값은 필요할 때만 버전에 맞는 로거의 TRACE로 확인함</p>
+      </a><a class="note-card__context" id="note-context-69" data-notes-route="" href="/archive/note/technology/spring/"><span class="sr-only">Collection: </span>Spring</a></article><article class="note-card note-card--list" data-note-id="73">
+      <a class="note-card__link" href="/archive/note/technology/spring/spring-boot-http-request-header-size-limits/" data-note-link="true" aria-labelledby="note-row-73" aria-describedby="note-context-73">
+        <h2 id="note-row-73" class="note-card__title" lang="en">HTTP Request Header Size Limits</h2>
+        <p class="note-card__summary" lang="ko">큰 헤더로 요청이 거절되면 쿠키·JWT·프록시 헤더부터 점검하고, 한도를 올리기 전에 어느 구간에서 거절됐는지 확인함</p>
+      </a><a class="note-card__context" id="note-context-73" data-notes-route="" href="/archive/note/technology/spring/"><span class="sr-only">Collection: </span>Spring</a></article><article class="note-card note-card--list" data-note-id="76">
+      <a class="note-card__link" href="/archive/note/technology/spring/interface-vs-dto-projections-in-spring-data-jpa/" data-note-link="true" aria-labelledby="note-row-76" aria-describedby="note-context-76">
+        <h2 id="note-row-76" class="note-card__title" lang="en">Interface vs. DTO Projections in Spring Data JPA</h2>
+        <p class="note-card__summary" lang="ko">닫힌 인터페이스는 속성 getter로, DTO는 생성자로 결과를 받으며 중첩 연관이나 열린 projection에서는 실제 조회 범위를 확인함</p>
+      </a><a class="note-card__context" id="note-context-76" data-notes-route="" href="/archive/note/technology/spring/"><span class="sr-only">Collection: </span>Spring</a></article><article class="note-card note-card--list" data-note-id="70">
+      <a class="note-card__link" href="/archive/note/technology/spring/jackson-annotations/" data-note-link="true" aria-labelledby="note-row-70" aria-describedby="note-context-70">
+        <h2 id="note-row-70" class="note-card__title" lang="en">Jackson Annotations</h2>
+        <p class="note-card__summary" lang="ko">DTO의 필드명·null 생략은 <code>@JsonProperty</code>·<code>@JsonInclude</code>로 정하고, 공통 규칙은 <code>ObjectMapper</code>에 둠</p>
+      </a><a class="note-card__context" id="note-context-70" data-notes-route="" href="/archive/note/technology/spring/"><span class="sr-only">Collection: </span>Spring</a></article><article class="note-card note-card--list" data-note-id="59">
+      <a class="note-card__link" href="/archive/note/technology/spring/jpa-attribute-converters/" data-note-link="true" aria-labelledby="note-row-59" aria-describedby="note-context-59">
+        <h2 id="note-row-59" class="note-card__title" lang="en">JPA Attribute<wbr>Converter</h2>
+        <p class="note-card__summary" lang="ko">DB에 남길 값이 enum 이름·순번과 다르면 명시적 코드값 매핑을 쓰고, 레거시 값 복원이나 오류 처리가 필요하면 <code>AttributeConverter</code>로 양방향 규칙을 정의함</p>
+      </a><a class="note-card__context" id="note-context-59" data-notes-route="" href="/archive/note/technology/spring/"><span class="sr-only">Collection: </span>Spring</a></article><article class="note-card note-card--list" data-note-id="72">
+      <a class="note-card__link" href="/archive/note/technology/spring/mapstruct-mapper-customization/" data-note-link="true" aria-labelledby="note-row-72" aria-describedby="note-context-72">
+        <h2 id="note-row-72" class="note-card__title" lang="en">Map<wbr>Struct Mapper Customization</h2>
+        <p class="note-card__summary" lang="ko">단위 변환은 <code>@Named</code> 메서드를 <code>qualifiedByName</code>으로 연결하고, 비즈니스 규칙은 도메인이나 서비스에 둠</p>
+      </a><a class="note-card__context" id="note-context-72" data-notes-route="" href="/archive/note/technology/spring/"><span class="sr-only">Collection: </span>Spring</a></article><article class="note-card note-card--list" data-note-id="74">
+      <a class="note-card__link" href="/archive/note/technology/spring/jpa-open-session-in-view/" data-note-link="true" aria-labelledby="note-row-74" aria-describedby="note-context-74">
+        <h2 id="note-row-74" class="note-card__title" lang="en">Open Session in View</h2>
+        <p class="note-card__summary" lang="ko">요청 끝까지 영속성 컨텍스트를 열면 직렬화 중에도 추가 SQL이 생길 수 있어, 쿼리 수를 통제할 API는 서비스 안에서 응답 데이터를 준비함</p>
+      </a><a class="note-card__context" id="note-context-74" data-notes-route="" href="/archive/note/technology/spring/"><span class="sr-only">Collection: </span>Spring</a></article><article class="note-card note-card--list" data-note-id="85">
+      <a class="note-card__link" href="/archive/note/technology/spring/openapi-and-swagger-ui-with-springdoc/" data-note-link="true" aria-labelledby="note-row-85" aria-describedby="note-context-85">
+        <h2 id="note-row-85" class="note-card__title" lang="en">OpenAPI and Swagger UI with springdoc</h2>
+        <p class="note-card__summary" lang="ko">MVC·WebFlux에 맞는 UI 스타터로 OpenAPI 문서와 Swagger UI를 제공하고 접근 범위를 제한함</p>
+      </a><a class="note-card__context" id="note-context-85" data-notes-route="" href="/archive/note/technology/spring/"><span class="sr-only">Collection: </span>Spring</a></article><article class="note-card note-card--list" data-note-id="78">
+      <a class="note-card__link" href="/archive/note/technology/spring/querydsl-with-spring-data-jpa/" data-note-link="true" aria-labelledby="note-row-78" aria-describedby="note-context-78">
+        <h2 id="note-row-78" class="note-card__title" lang="en">Querydsl with Spring Data JPA</h2>
+        <p class="note-card__summary" lang="ko">고정 조회는 보통 <code>@Query</code>로 충분하고, 동적 조건은 Q 타입과 <code>JPAQueryFactory</code>로 조합함</p>
+      </a><a class="note-card__context" id="note-context-78" data-notes-route="" href="/archive/note/technology/spring/"><span class="sr-only">Collection: </span>Spring</a></article><article class="note-card note-card--list" data-note-id="81">
+      <a class="note-card__link" href="/archive/note/technology/spring/spring-rest-template-with-apache-http-client/" data-note-link="true" aria-labelledby="note-row-81" aria-describedby="note-context-81">
+        <h2 id="note-row-81" class="note-card__title" lang="en">Rest<wbr>Template with Apache Http<wbr>Client</h2>
+        <p class="note-card__summary" lang="ko">연결 풀을 재사용하고, 풀에서 연결을 빌리는 시간·TCP 연결 시간·응답 읽기 시간을 각각 제한함</p>
+      </a><a class="note-card__context" id="note-context-81" data-notes-route="" href="/archive/note/technology/spring/"><span class="sr-only">Collection: </span>Spring</a></article><article class="note-card note-card--list" data-note-id="82">
+      <a class="note-card__link" href="/archive/note/technology/spring/spring-cloud-aws-service-starters/" data-note-link="true" aria-labelledby="note-row-82" aria-describedby="note-context-82">
+        <h2 id="note-row-82" class="note-card__title" lang="en">Spring Cloud AWS Service Starters</h2>
+        <p class="note-card__summary" lang="ko">S3·SQS 등 필요한 스타터만 추가하고 AWS 자격 증명·권한·리전을 배포 환경에 맞춤</p>
+      </a><a class="note-card__context" id="note-context-82" data-notes-route="" href="/archive/note/technology/spring/"><span class="sr-only">Collection: </span>Spring</a></article><article class="note-card note-card--list" data-note-id="68">
+      <a class="note-card__link" href="/archive/note/technology/spring/spring-data-jpa-query-methods/" data-note-link="true" aria-labelledby="note-row-68" aria-describedby="note-context-68">
+        <h2 id="note-row-68" class="note-card__title" lang="en">Spring Data JPA Query Methods</h2>
+        <p class="note-card__summary" lang="ko">읽기 쉬운 조건은 메서드 이름으로, 명시적인 조인·서브쿼리나 DB 전용 SQL은 선언 쿼리로 표현하고, 변경할 엔티티와 조회용 결과 타입을 구분함</p>
+      </a><a class="note-card__context" id="note-context-68" data-notes-route="" href="/archive/note/technology/spring/"><span class="sr-only">Collection: </span>Spring</a></article><article class="note-card note-card--list" data-note-id="83">
+      <a class="note-card__link" href="/archive/note/technology/spring/spring-session-with-redis/" data-note-link="true" aria-labelledby="note-row-83" aria-describedby="note-context-83">
+        <h2 id="note-row-83" class="note-card__title" lang="en">Spring Session with Redis</h2>
+        <p class="note-card__summary" lang="ko">여러 인스턴스가 같은 Redis 저장소·DB·네임스페이스와 호환되는 속성 형식을 쓰면 같은 세션 ID로 <code>HttpSession</code>을 복원함</p>
+      </a><a class="note-card__context" id="note-context-83" data-notes-route="" href="/archive/note/technology/spring/"><span class="sr-only">Collection: </span>Spring</a></article><article class="note-card note-card--list" data-note-id="75">
+      <a class="note-card__link" href="/archive/note/technology/spring/storing-json-with-jpa-and-hibernate/" data-note-link="true" aria-labelledby="note-row-75" aria-describedby="note-context-75">
+        <h2 id="note-row-75" class="note-card__title" lang="en">Storing JSON with JPA and Hibernate</h2>
+        <p class="note-card__summary" lang="ko">저장·복원만 하면 <code>AttributeConverter</code>로 문자열에 매핑하고, DB의 JSON 기능이 필요하면 Hibernate 6 이상의 JSON 매핑을 검토함</p>
+      </a><a class="note-card__context" id="note-context-75" data-notes-route="" href="/archive/note/technology/spring/"><span class="sr-only">Collection: </span>Spring</a></article><article class="note-card note-card--list" data-note-id="84">
+      <a class="note-card__link" href="/archive/note/technology/spring/spring-string-redis-template/" data-note-link="true" aria-labelledby="note-row-84" aria-describedby="note-context-84">
+        <h2 id="note-row-84" class="note-card__title" lang="en">String<wbr>Redis<wbr>Template</h2>
+        <p class="note-card__summary" lang="ko">캐시·토큰을 문자열 키와 값으로 저장하고, 복잡한 객체는 직렬화 형식을 먼저 정함</p>
+      </a><a class="note-card__context" id="note-context-84" data-notes-route="" href="/archive/note/technology/spring/"><span class="sr-only">Collection: </span>Spring</a></article><article class="note-card note-card--list" data-note-id="65">
+      <a class="note-card__link" href="/archive/note/technology/spring/spring-transactional-event-listener-phases/" data-note-link="true" aria-labelledby="note-row-65" aria-describedby="note-context-65">
+        <h2 id="note-row-65" class="note-card__title" lang="en">Transaction Phases with @Transactional<wbr>Event<wbr>Listener</h2>
+        <p class="note-card__summary" lang="ko">커밋 후 알림은 기본값인 <code>AFTER_COMMIT</code>에, 롤백 후처리는 <code>AFTER_ROLLBACK</code>에 연결함</p>
+      </a><a class="note-card__context" id="note-context-65" data-notes-route="" href="/archive/note/technology/spring/"><span class="sr-only">Collection: </span>Spring</a></article><article class="note-card note-card--list" data-note-id="87">
+      <a class="note-card__link" href="/archive/note/technology/spring/spring-transaction-synchronization-manager/" data-note-link="true" aria-labelledby="note-row-87" aria-describedby="note-context-87">
+        <h2 id="note-row-87" class="note-card__title" lang="en">Transaction<wbr>Synchronization<wbr>Manager</h2>
+        <p class="note-card__summary" lang="ko">명령형 트랜잭션 자원과 콜백은 현재 스레드에 묶여 <code>@Async</code>가 별도 스레드에서 실행되면 호출자의 트랜잭션이 자동 전파되지 않음</p>
+      </a><a class="note-card__context" id="note-context-87" data-notes-route="" href="/archive/note/technology/spring/"><span class="sr-only">Collection: </span>Spring</a></article><article class="note-card note-card--list" data-note-id="86">
+      <a class="note-card__link" href="/archive/note/technology/spring/unit-tests-vs-spring-context-tests/" data-note-link="true" aria-labelledby="note-row-86" aria-describedby="note-context-86">
+        <h2 id="note-row-86" class="note-card__title" lang="en">Unit Tests vs. Spring Context Tests</h2>
+        <p class="note-card__summary" lang="ko">서비스 로직은 테스트 대역으로 검증하고, 빈 연결·설정 바인딩·트랜잭션 프록시를 확인할 때는 Spring 컨텍스트를 사용함</p>
+      </a><a class="note-card__context" id="note-context-86" data-notes-route="" href="/archive/note/technology/spring/"><span class="sr-only">Collection: </span>Spring</a></article><article class="note-card note-card--list" data-note-id="35">
+      <a class="note-card__link" href="/archive/note/technology/messaging/kafka-partitions-and-consumer-groups/" data-note-link="true" aria-labelledby="note-row-35" aria-describedby="note-context-35">
+        <h2 id="note-row-35" class="note-card__title" lang="en">Kafka Partitions and Consumer Groups</h2>
+        <p class="note-card__summary" lang="ko">컨슈머 그룹마다 파티션 로그를 독립적으로 읽고, 이벤트가 보관돼 있으면 오프셋을 되돌려 재처리할 수 있음</p>
+      </a><a class="note-card__context" id="note-context-35" data-notes-route="" href="/archive/note/technology/messaging/"><span class="sr-only">Collection: </span>Messaging</a></article><article class="note-card note-card--list" data-note-id="22">
+      <a class="note-card__link" href="/archive/note/technology/java/lombok-data-on-dtos-and-jpa-entities/" data-note-link="true" aria-labelledby="note-row-22" aria-describedby="note-context-22">
+        <h2 id="note-row-22" class="note-card__title" lang="en">@Data on DTOs and JPA Entities</h2>
+        <p class="note-card__summary" lang="ko">가변 DTO에 <code>@Data</code>를 붙이면 접근자와 필드 기반 동등성 메서드가 생기며, JPA 엔티티는 상태 변경 경로와 동등성 기준을 직접 정함</p>
+      </a><a class="note-card__context" id="note-context-22" data-notes-route="" href="/archive/note/technology/java/"><span class="sr-only">Collection: </span>Java</a></article><article class="note-card note-card--list" data-note-id="25">
+      <a class="note-card__link" href="/archive/note/technology/java/bean-validation-vs-jpa-column-constraints/" data-note-link="true" aria-labelledby="note-row-25" aria-describedby="note-context-25">
+        <h2 id="note-row-25" class="note-card__title" lang="en">@Not<wbr>Null and @Size vs. @Column</h2>
+        <p class="note-card__summary" lang="ko"><code>@NotNull</code>·<code>@Size</code>는 검증 시점의 입력을 검사하며, <code>@Column</code>은 저장할 열의 길이와 null 허용 여부를 매핑함</p>
+      </a><a class="note-card__context" id="note-context-25" data-notes-route="" href="/archive/note/technology/java/"><span class="sr-only">Collection: </span>Java</a></article><article class="note-card note-card--list" data-note-id="28">
+      <a class="note-card__link" href="/archive/note/technology/java/lombok-superbuilder-inheritance/" data-note-link="true" aria-labelledby="note-row-28" aria-describedby="note-context-28">
+        <h2 id="note-row-28" class="note-card__title" lang="en">@Super<wbr>Builder and Inherited Fields</h2>
+        <p class="note-card__summary" lang="ko">상속 계층 전체에 <code>@SuperBuilder</code>를 붙이면 자식 빌더에서 부모 필드까지 설정할 수 있음</p>
+      </a><a class="note-card__context" id="note-context-28" data-notes-route="" href="/archive/note/technology/java/"><span class="sr-only">Collection: </span>Java</a></article><article class="note-card note-card--list" data-note-id="30">
+      <a class="note-card__link" href="/archive/note/technology/java/lombok-with-copying-values/" data-note-link="true" aria-labelledby="note-row-30" aria-describedby="note-context-30">
+        <h2 id="note-row-30" class="note-card__title" lang="en">Copying Values with @With</h2>
+        <p class="note-card__summary" lang="ko">기존 불변 객체의 일부만 바꿀 때는 <code>withXxx()</code>를, 처음부터 여러 필드를 채울 때는 빌더를 씀</p>
+      </a><a class="note-card__context" id="note-context-30" data-notes-route="" href="/archive/note/technology/java/"><span class="sr-only">Collection: </span>Java</a></article><article class="note-card note-card--list" data-note-id="29">
+      <a class="note-card__link" href="/archive/note/technology/java/lombok-utility-class-static-members/" data-note-link="true" aria-labelledby="note-row-29" aria-describedby="note-context-29">
+        <h2 id="note-row-29" class="note-card__title" lang="en">Static Members with @Utility<wbr>Class</h2>
+        <p class="note-card__summary" lang="ko"><code>@UtilityClass</code>는 모든 멤버를 정적으로 만들어 상태 없는 변환에 쓰며, 주문 취소처럼 상태와 결합된 규칙은 도메인 객체에 둠</p>
+      </a><a class="note-card__context" id="note-context-29" data-notes-route="" href="/archive/note/technology/java/"><span class="sr-only">Collection: </span>Java</a></article><article class="note-card note-card--list" data-note-id="33">
+      <a class="note-card__link" href="/archive/note/technology/java/streaming-large-excel-files-with-apache-poi/" data-note-link="true" aria-labelledby="note-row-33" aria-describedby="note-context-33">
+        <h2 id="note-row-33" class="note-card__title" lang="en">Streaming Large Excel Files with Apache POI</h2>
+        <p class="note-card__summary" lang="ko">새 행을 순차 추가하고 행 창 안에서 고칠 때는 SXSSF, 메모리에 들어가는 파일의 기존 셀 편집은 XSSF, 대용량 순차 읽기는 SAX를 사용함</p>
+      </a><a class="note-card__context" id="note-context-33" data-notes-route="" href="/archive/note/technology/java/"><span class="sr-only">Collection: </span>Java</a></article><article class="note-card note-card--list" data-note-id="23">
+      <a class="note-card__link" href="/archive/note/technology/spring/spring-data-jpa-auditing/" data-note-link="true" aria-labelledby="note-row-23" aria-describedby="note-context-23">
+        <h2 id="note-row-23" class="note-card__title" lang="en">@Enable<wbr>Jpa<wbr>Auditing</h2>
+        <p class="note-card__summary" lang="ko">생성·수정 시각을 자동 기록하고, 작성자나 수정자도 남기려면 <code>AuditorAware</code>로 현재 사용자를 제공함</p>
+      </a><a class="note-card__context" id="note-context-23" data-notes-route="" href="/archive/note/technology/spring/"><span class="sr-only">Collection: </span>Spring</a></article><article class="note-card note-card--list" data-note-id="24">
+      <a class="note-card__link" href="/archive/note/technology/spring/spring-data-jpa-modifying-queries/" data-note-link="true" aria-labelledby="note-row-24" aria-describedby="note-context-24">
+        <h2 id="note-row-24" class="note-card__title" lang="en">@Modifying</h2>
+        <p class="note-card__summary" lang="ko"><code>@Modifying</code>을 붙인 <code>@Query</code>로 일괄 변경하면 DB와 이미 읽어 둔 엔티티의 상태가 어긋날 수 있음</p>
+      </a><a class="note-card__context" id="note-context-24" data-notes-route="" href="/archive/note/technology/spring/"><span class="sr-only">Collection: </span>Spring</a></article><article class="note-card note-card--list" data-note-id="26">
+      <a class="note-card__link" href="/archive/note/technology/spring/spring-scheduled-tasks/" data-note-link="true" aria-labelledby="note-row-26" aria-describedby="note-context-26">
+        <h2 id="note-row-26" class="note-card__title" lang="en">@Scheduled</h2>
+        <p class="note-card__summary" lang="ko"><code>fixedRate</code>는 예정 시작 간격을, <code>fixedDelay</code>는 완료 후 대기를, <code>cron</code>은 달력상의 실행 시각을 정함</p>
+      </a><a class="note-card__context" id="note-context-26" data-notes-route="" href="/archive/note/technology/spring/"><span class="sr-only">Collection: </span>Spring</a></article><article class="note-card note-card--list" data-note-id="27">
+      <a class="note-card__link" href="/archive/note/technology/spring/hibernate-sql-restriction/" data-note-link="true" aria-labelledby="note-row-27" aria-describedby="note-context-27">
+        <h2 id="note-row-27" class="note-card__title" lang="en">@SQLRestriction</h2>
+        <p class="note-card__summary" lang="ko">고정 조회 조건은 <code>@SQLRestriction</code>에 두고, 목록 조건을 세션별로 바꾸려면 <code>@Filter</code>를 씀</p>
+      </a><a class="note-card__context" id="note-context-27" data-notes-route="" href="/archive/note/technology/spring/"><span class="sr-only">Collection: </span>Spring</a></article><article class="note-card note-card--list" data-note-id="32">
+      <a class="note-card__link" href="/archive/note/technology/spring/self-invocation-in-spring-aop/" data-note-link="true" aria-labelledby="note-row-32" aria-describedby="note-context-32">
+        <h2 id="note-row-32" class="note-card__title" lang="en">Self-Invocation in Spring AOP</h2>
+        <p class="note-card__summary" lang="ko">기본 프록시 방식에서는 같은 빈 안의 직접 호출이 트랜잭션·비동기 설정을 우회하며, 별도 빈의 프록시를 호출하면 그 설정이 적용됨</p>
+      </a><a class="note-card__context" id="note-context-32" data-notes-route="" href="/archive/note/technology/spring/"><span class="sr-only">Collection: </span>Spring</a></article><article class="note-card note-card--list" data-note-id="34">
+      <a class="note-card__link" href="/archive/note/technology/spring/spring-boot-application-runner/" data-note-link="true" aria-labelledby="note-row-34" aria-describedby="note-context-34">
+        <h2 id="note-row-34" class="note-card__title" lang="en">Spring Boot Application<wbr>Runner</h2>
+        <p class="note-card__summary" lang="ko">기동 작업에서 파싱된 옵션은 <code>ApplicationRunner</code>로, 원본 문자열 배열은 <code>CommandLineRunner</code>로 받음</p>
+      </a><a class="note-card__context" id="note-context-34" data-notes-route="" href="/archive/note/technology/spring/"><span class="sr-only">Collection: </span>Spring</a></article><article class="note-card note-card--list" data-note-id="21">
+      <a class="note-card__link" href="/archive/note/technology/spring/spring-async-thread-pools/" data-note-link="true" aria-labelledby="note-row-21" aria-describedby="note-context-21">
+        <h2 id="note-row-21" class="note-card__title" lang="en">Thread Pools for @Async</h2>
+        <p class="note-card__summary" lang="ko">DB·외부 API·CPU 한도에 맞춰 스레드 풀을 구성하고, 풀과 대기열이 모두 찼을 때의 처리 방식을 정함</p>
+      </a><a class="note-card__context" id="note-context-21" data-notes-route="" href="/archive/note/technology/spring/"><span class="sr-only">Collection: </span>Spring</a></article></section>
+      </div>
+      <section class="archive-content-view note-detail note-detail--inline" id="archive-detail-view" hidden>
+        <header class="note-detail__utility">
+          <a class="reader-back" href="/archive/" id="reader-back"><span class="icon icon--material material-symbols-outlined" aria-hidden="true">←</span><span>All notes</span></a>
+          <div class="note-detail__actions" aria-label="Note actions">
+            <button aria-label="Copy note" class="note-detail__action" data-note-action="copy" type="button">
+              <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⧉</span>
+            </button>
+          </div>
+        </header>
+        <article class="note-detail">
+          <header class="note-detail__header">
+            <nav aria-label="Breadcrumb" class="note-detail__breadcrumbs"></nav>
+            <div class="note-detail__headline">
+              <h1 class="note-detail__title" id="note-title" tabindex="-1"></h1>
+              <p class="note-detail__summary" id="note-summary"></p>
+            </div>
+          </header>
+          <div class="note-detail__layout">
+            <aside class="note-detail__rail" aria-label="Table of contents">
+              <details class="outline-disclosure" open>
+                <summary>
+                  Contents <span id="outline-count"></span><span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌄</span>
+                </summary>
+                <div id="note-outline"></div>
+              </details>
+            </aside>
+            <div class="note-detail__column">
+              <dl class="note-detail__facts">
+                <div>
+                  <dt>Published</dt>
+                  <dd id="note-published"></dd>
+                </div>
+                <div>
+                  <dt>Tags</dt>
+                  <dd class="note-detail__tag-list" id="note-tags"></dd>
+                </div>
+                <div>
+                  <dt>References</dt>
+                  <dd class="note-detail__references" id="note-references"></dd>
+                </div>
+              </dl>
+              <div class="note-detail__content" id="note-content"></div>
+            </div>
+          </div>
+          <div class="note-detail__footer-layer">
+            <footer class="note-detail__footer" id="note-detail-nav"></footer>
+          </div>
+        </article>
+      </section>
+      <footer class="archive-footer" hidden>
+        <div class="archive-footer__controls" id="archive-footer-panel"></div>
+      </footer>
+    </main>
+    <script defer src="/assets/js/shared/icons.js?v=reading-6"></script>
+    <script defer src="/assets/js/archive/route.js?v=note-folders-2"></script>
+    <script defer src="/assets/js/shell/sidebar.js?v=note-folders-1"></script>
+    <script defer src="/assets/js/shell/topbar.js?v=reading-5"></script>
+    <script defer src="/assets/js/shell/library.js?v=notes-navigation-1"></script>
+    <script defer src="/assets/js/shell/handoff.js?v=note-folders-2"></script>
+    <script defer src="/assets/js/note/detail-renderer.js?v=note-folders-1"></script>
+    <script defer src="/assets/js/note/detail-controller.js?v=permalinks-1"></script>
+    <script defer src="/assets/js/note/search.js?v=reading-8"></script>
+    <script defer src="/assets/js/note/view-controls.js?v=browse-8"></script>
+    <script defer src="/assets/js/note/list-renderer.js?v=note-folders-1"></script>
+    <script defer src="/assets/js/note/popular-tags.js?v=browse-7"></script>
+    <script defer src="/assets/js/note/archive-controller.js?v=note-folders-2"></script>
+  </body>
+</html>

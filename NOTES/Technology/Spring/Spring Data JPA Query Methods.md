@@ -1,5 +1,6 @@
 ---
 id: 68
+slug: spring-data-jpa-query-methods
 title: "Spring Data JPA Query Methods"
 summary: "읽기 쉬운 조건은 메서드 이름으로, 명시적인 조인·서브쿼리나 DB 전용 SQL은 선언 쿼리로 표현하고, 변경할 엔티티와 조회용 결과 타입을 구분함"
 tags:

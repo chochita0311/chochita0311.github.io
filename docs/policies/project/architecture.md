@@ -11,7 +11,7 @@
 - The site is a static web app built with HTML, CSS, and JavaScript.
 - `index.html` is the responsive site home linking to Notes, Design and recent writing.
 - `archive/index.html` is the canonical archive browse shell.
-- `archive/note/index.html` is the canonical note-list and note-detail shell. Both Notes entry files serve the same browse and reader markup and scripts. Keep shared UI changes in both files and retain each entry’s own canonical and Open Graph URLs.
+- `archive/note/index.html` serves the Notes root and supplies the template for the static category, collection and article pages. Each category, collection and article has its own HTML, canonical URL and Open Graph URL. A valid category or collection query at the root redirects to the corresponding directory, preserving search, tag, view and fragment. Both Notes shells share the same reader controls. Rebuild the generated pages after changing their template or shared markup.
 - `archive/design/index.html` owns the `Design` collection archive surface at `/archive/design/`.
 - The four entry pages share a 25-pixel cheetah mark. The served SVG keeps the original 256-pixel photograph, circular crop and geometry, with a quality-88 JPEG inside. The original SVG contains the PNG master. [Served mark](../../../assets/cheetah-mark.svg) · [Image master](../../../assets/favicon.svg)
 - `.nojekyll` keeps GitHub Pages from transforming note Markdown into `.html`, which preserves runtime fetches to `NOTES/**/*.md`.
@@ -19,6 +19,7 @@
 
 ## Generated Runtime Data
 
+- `scripts/generate-archives-index.mjs` builds the browse and search indexes and invokes `scripts/generate-note-pages.mjs` to render each Markdown article using the Notes shell and reader renderer. LinkeDOM is used at build time.
 - `assets/generated/archives-index.json` is the generated runtime archive index derived from `NOTES/`.
 - `assets/generated/archives-search-index.json` is the generated reverse search index derived from Markdown title, tags, and body content.
 - `sitemap.xml` is the generated crawl-discovery file for the root landing plus canonical archive browse and note-detail URLs.
@@ -28,7 +29,7 @@
 ## JavaScript Ownership
 
 - Routing:
-  - `assets/js/archive/route.js` owns canonical archive path parsing and URL generation for the browser runtime.
+  - `assets/js/archive/route.js` owns canonical archive path parsing and URL generation for the browser, generated articles and sitemap.
 - Shell:
   - `assets/js/shell/bootstrap.js` chooses the active appearance before paint, synchronizes explicit choices across tabs.
   - `assets/js/shell/sidebar.js` renders the Notes rail from the generated index, opens the current category, and coordinates category previews with the disclosure buttons. Visiting a new scope or successfully opening a different note reveals its category. Exploring another branch preserves the current selection.
@@ -44,6 +45,7 @@
   - `assets/js/note/popular-tags.js` owns archive-wide popular-tag counts and shortcuts, plus the searchable tag picker and its counts within the current results.
   - `assets/js/note/search.js` owns note search control and execution orchestration against the generated note search index.
   - `assets/js/note/detail-renderer.js` owns note Markdown parsing and rendered body construction.
+  - When the note reader displays a fenced code block, `assets/js/note/code-syntax.mjs` resolves its `data-code-language` label and loads the matching highlight.js grammars, including embedded languages. This module owns the Notes-specific [syntax rules](../archive/note/markdown-rendering.md#code-blocks). The source stays readable and copyable as the grammars load.
   - `assets/js/note/detail-controller.js` owns breadcrumb navigation, clipboard feedback, Contents focus and reference disclosures. It makes overflowing code and tables keyboard reachable and keeps a compact leading row header visible while a table scrolls.
 - Design:
   - `archive/design/elements/library/route-app.js` routes the Form Archive workspace, handles search submission and stores bookmarks. Its companion `route-catalog.js` renders the directory, search results, specimen variants and code views.
@@ -57,6 +59,7 @@
 - `assets/css/tokens.css` owns raw scales and reusable primitive values such as spacing, color bases, radius, typography scale, and shell dimensions.
 - `assets/css/base.css` owns browser-base element styling and shared base utility classes such as icon class primitives.
 - `assets/css/semantic.css` owns semantic variable mapping only, such as page-role colors and surfaces derived from tokens.
+- The Notes entry points load `assets/css/code-one-dark.css` for fenced code blocks in both appearances. It maps highlight.js classes such as `hljs-keyword` and `hljs-string` to the JetBrains One Dark palette. Ship the [One Dark ISC license](../../../assets/vendor/one-dark-LICENSE) with the palette. Design source views use the catalog’s appearance styles.
 - `assets/css/layouts.css` owns shell, page, and responsive layout structure, including shared archive canvas sizing and sticky shell regions.
 - `assets/css/components.css` owns reusable UI selectors and shared component typography behavior.
 - `assets/css/note/detail.css` owns note-detail-specific presentation and should not redefine shared archive shell layout.
@@ -79,7 +82,7 @@
 
 - `NOTES/` is the current durable Markdown archive.
 - The verified content shape is `NOTES/<category>/<collection>/<note>.md`.
-- Source note identity is owned by numeric Markdown frontmatter `id` values.
+- Numeric frontmatter `id` values identify notes internally. Each public article URL follows the category and collection folders and ends in the note’s stable `slug`.
 - Note metadata and generated static-index expectations are defined in [note-data-contract.md](../archive/note/note-data-contract.md).
 - Markdown body rendering behavior is defined in [markdown-rendering.md](../archive/note/markdown-rendering.md).
 - The published shell reads a generated note index plus Markdown source files at runtime.
@@ -133,6 +136,7 @@
 ## Constraints
 
 - Avoid introducing a build requirement for the published runtime.
+- The self-hosted highlight.js modules ship under `assets/vendor/highlight/`. After updating the pinned `@highlightjs/cdn-assets` development dependency, run `node scripts/import-code-grammars.mjs` to refresh the versioned modules, alias registry and upstream BSD 3-Clause license. Run `node scripts/check-note-code.mjs` to verify the rendered source.
 - Keep the visible archive model aligned to `NOTES/<category>/<collection>/<note>.md`.
 - Treat Markdown files as the only durable note content source.
 - Treat `assets/generated/archives-index.json` and `assets/generated/archives-search-index.json` as generated runtime output, not hand-edited source content.
@@ -145,8 +149,7 @@
 ## Maintenance Flow
 
 - Add or update notes under `NOTES/`.
-- The browse and search indexes derive from the notes. The reader builds its outline from the opened Markdown file. The sitemap consumes the browse index for its URLs and last-modified dates. Follow the [note maintenance workflow](../archive/note/note-maintenance-workflow.md#core-workflow) to rebuild and verify them after note changes.
-- Regenerate `sitemap.xml` from the current browse index when the note URL pattern changes.
+- The browse and search indexes derive from the notes. The reader builds its outline from the opened Markdown file. The sitemap consumes the browse index for its URLs and last-modified dates. After a note or its URL pattern changes, follow the [note maintenance workflow](../archive/note/note-maintenance-workflow.md#core-workflow) to rebuild and verify the static pages, indexes and sitemap together.
 - Update `robots.txt` if the sitemap filename or published domain changes.
 - Keep the visible category and collection structure aligned with the archive tree.
 - Verify the app against a local HTTP server before publishing.

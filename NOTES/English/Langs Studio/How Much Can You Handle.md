@@ -1,5 +1,6 @@
 ---
 id: 1
+slug: how-much-can-you-handle
 title: How Much Can You Handle?
 summary: Speaking prompts and vocabulary about patience, endurance, and emotional limits.
 created: 2025-10-30

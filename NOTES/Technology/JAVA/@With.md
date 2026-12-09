@@ -1,5 +1,6 @@
 ---
 id: 30
+slug: lombok-with-copying-values
 title: "Copying Values with @With"
 summary: "기존 불변 객체의 일부만 바꿀 때는 `withXxx()`를, 처음부터 여러 필드를 채울 때는 빌더를 씀"
 tags:

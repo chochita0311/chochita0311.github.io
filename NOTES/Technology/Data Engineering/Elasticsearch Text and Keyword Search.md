@@ -1,5 +1,6 @@
 ---
 id: 93
+slug: elasticsearch-text-and-keyword-search
 title: "Elasticsearch Text and Keyword Search"
 summary: "본문은 분석한 토큰으로 검색하고, 상태·식별자는 keyword 필터로 정확히 일치시킴"
 tags:

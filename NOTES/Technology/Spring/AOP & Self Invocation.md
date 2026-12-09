@@ -1,5 +1,6 @@
 ---
 id: 32
+slug: self-invocation-in-spring-aop
 title: "Self-Invocation in Spring AOP"
 summary: "기본 프록시 방식에서는 같은 빈 안의 직접 호출이 트랜잭션·비동기 설정을 우회하며, 별도 빈의 프록시를 호출하면 그 설정이 적용됨"
 tags:

@@ -1,6 +1,7 @@
 [
   {
     "id": 1,
+    "slug": "how-much-can-you-handle",
     "title": "How Much Can You Handle?",
     "summary": "Speaking prompts and vocabulary about patience, endurance, and emotional limits.",
     "tags": [
@@ -18,6 +19,7 @@
   },
   {
     "id": 2,
+    "slug": "job-interview",
     "title": "Job Interview",
     "summary": "Speaking prompts and vocabulary about personal strengths, work experience, and interview answers.",
     "tags": [
@@ -35,6 +37,7 @@
   },
   {
     "id": 3,
+    "slug": "restaurant",
     "title": "Restaurant",
     "summary": "Speaking prompts and vocabulary about eating out, ordering food, and memorable dining experiences.",
     "tags": [
@@ -52,6 +55,7 @@
   },
   {
     "id": 4,
+    "slug": "dealing-with-illness",
     "title": "Dealing with Illness",
     "summary": "Speaking prompts and vocabulary about symptoms, recovery habits, and health-related choices.",
     "tags": [
@@ -69,6 +73,7 @@
   },
   {
     "id": 5,
+    "slug": "bucket-list",
     "title": "Bucket List",
     "summary": "Speaking prompts and vocabulary about life goals, travel dreams, and long-term ambitions.",
     "tags": [
@@ -86,6 +91,7 @@
   },
   {
     "id": 6,
+    "slug": "family",
     "title": "Family",
     "summary": "Speaking prompts and vocabulary about parents, siblings, shared routines, and extended family.",
     "tags": [
@@ -103,6 +109,7 @@
   },
   {
     "id": 7,
+    "slug": "morality",
     "title": "Morality",
     "summary": "Speaking prompts and vocabulary about honesty, ethics, and modern moral dilemmas.",
     "tags": [
@@ -120,6 +127,7 @@
   },
   {
     "id": 8,
+    "slug": "study-habits",
     "title": "Study Habits",
     "summary": "Speaking prompts and vocabulary about study routines, techniques, and memorable learning experiences.",
     "tags": [
@@ -137,6 +145,7 @@
   },
   {
     "id": 9,
+    "slug": "elementary-school",
     "title": "Elementary School",
     "summary": "Speaking prompts and vocabulary about childhood school memories, teachers, and early friendships.",
     "tags": [
@@ -154,6 +163,7 @@
   },
   {
     "id": 10,
+    "slug": "sleep-habits",
     "title": "Sleep Habits",
     "summary": "Speaking prompts, vocabulary, and example paragraphs about sleep quality, routines, and rest.",
     "tags": [
@@ -171,6 +181,7 @@
   },
   {
     "id": 11,
+    "slug": "teamwork",
     "title": "Teamwork",
     "summary": "Speaking prompts and vocabulary about collaboration, group projects, and team culture.",
     "tags": [
@@ -188,6 +199,7 @@
   },
   {
     "id": 12,
+    "slug": "birthday",
     "title": "Birthday",
     "summary": "Speaking prompts and vocabulary about birthday celebrations, gifts, and memorable moments.",
     "tags": [
@@ -205,6 +217,7 @@
   },
   {
     "id": 13,
+    "slug": "gifts",
     "title": "Gifts",
     "summary": "Speaking prompts and vocabulary about giving, receiving, and choosing meaningful gifts.",
     "tags": [
@@ -222,6 +235,7 @@
   },
   {
     "id": 14,
+    "slug": "food-delivery",
     "title": "Food Delivery",
     "summary": "Speaking prompts and vocabulary about delivery apps, eating habits, and convenience versus cost.",
     "tags": [
@@ -239,6 +253,7 @@
   },
   {
     "id": 15,
+    "slug": "high-school",
     "title": "High School",
     "summary": "Speaking prompts and vocabulary about school life, classmates, teachers, and teenage memories.",
     "tags": [
@@ -256,6 +271,7 @@
   },
   {
     "id": 16,
+    "slug": "water-activities",
     "title": "Water Activities",
     "summary": "Speaking prompts and vocabulary for swimming, water parks, beaches, and pool safety.",
     "tags": [
@@ -273,6 +289,7 @@
   },
   {
     "id": 17,
+    "slug": "goals",
     "title": "Goals",
     "summary": "Speaking prompts and vocabulary about personal, academic, career, and health goals.",
     "tags": [
@@ -290,6 +307,7 @@
   },
   {
     "id": 18,
+    "slug": "accommodation",
     "title": "Accommodation",
     "summary": "Travel speaking prompts and useful expressions about hotels, guesthouses, and booking stays.",
     "tags": [
@@ -307,6 +325,7 @@
   },
   {
     "id": 19,
+    "slug": "money-management",
     "title": "Money Management",
     "summary": "Speaking prompts and vocabulary notes about budgeting, spending habits, and financial choices.",
     "tags": [
@@ -324,6 +343,7 @@
   },
   {
     "id": 20,
+    "slug": "chores-and-cleaning",
     "title": "Chores and Cleaning",
     "summary": "Vocabulary and speaking notes about chores, commuting, pets, and everyday cleaning routines.",
     "tags": [
@@ -341,6 +361,7 @@
   },
   {
     "id": 95,
+    "slug": "airflow-dag-runs-and-task-retries",
     "title": "Airflow DAG Runs and Task Retries",
     "summary": "하루 구간을 주는 timetable로 집계하고 시작 날짜를 키로 삼아, 재시도나 backfill에서도 같은 날짜의 행을 갱신함",
     "tags": [
@@ -358,6 +379,7 @@
   },
   {
     "id": 93,
+    "slug": "elasticsearch-text-and-keyword-search",
     "title": "Elasticsearch Text and Keyword Search",
     "summary": "본문은 분석한 토큰으로 검색하고, 상태·식별자는 keyword 필터로 정확히 일치시킴",
     "tags": [
@@ -374,6 +396,7 @@
   },
   {
     "id": 90,
+    "slug": "ctes-and-window-functions-in-mysql",
     "title": "CTEs and Window Functions in MySQL",
     "summary": "중간 결과는 CTE로 재사용하고, 행을 유지한 채 그룹별 순위·누계를 구할 때 윈도우 함수를 씀",
     "tags": [
@@ -390,6 +413,7 @@
   },
   {
     "id": 91,
+    "slug": "nosql-data-models-and-consistency",
     "title": "NoSQL Data Models and Consistency",
     "summary": "조회 경로에 맞춰 저장 모델과 파티션 키를 고르고, 원자적 쓰기와 읽기 일관성의 범위를 확인함",
     "tags": [
@@ -406,6 +430,7 @@
   },
   {
     "id": 92,
+    "slug": "redis-data-types-and-persistence",
     "title": "Redis Data Types and Persistence",
     "summary": "키에 수행할 연산으로 자료구조를 고르고, 허용할 데이터 손실 범위로 RDB와 AOF 정책을 정함",
     "tags": [
@@ -422,6 +447,7 @@
   },
   {
     "id": 36,
+    "slug": "mysql-index-and-query-planning",
     "title": "MySQL Index and Query Planning",
     "summary": "비교값의 타입을 컬럼에 맞추고, `EXPLAIN`으로 인덱스 접근 경로와 추가 정렬 여부를 확인함",
     "tags": [
@@ -439,6 +465,7 @@
   },
   {
     "id": 89,
+    "slug": "choosing-a-jvm-garbage-collector",
     "title": "Choosing a JVM Garbage Collector",
     "summary": "할당률·회수 후 점유량·정지 시간 분포를 측정해 처리량과 지연 목표에 맞는 GC를 고름",
     "tags": [
@@ -456,6 +483,7 @@
   },
   {
     "id": 88,
+    "slug": "jvm-class-loading-and-runtime-memory",
     "title": "JVM Class Loading and Runtime Memory",
     "summary": "클래스는 로딩·링킹·초기화를 거치며, 호출 프레임은 스레드별 스택에, 객체는 공유 힙에 놓임",
     "tags": [
@@ -472,6 +500,7 @@
   },
   {
     "id": 39,
+    "slug": "email-address-validation",
     "title": "Email Address Validation",
     "summary": "Bean Validation에서는 `@Email`을 우선하고, 엄격한 형식은 추가 패턴으로, 메일함 접근은 인증 메일로 확인함",
     "tags": [
@@ -486,6 +515,7 @@
   },
   {
     "id": 40,
+    "slug": "file-io-and-resource-cleanup",
     "title": "File I/O and Resource Cleanup",
     "summary": "필요한 상위 폴더는 `Files.createDirectories`로 만들고, 스트림은 `try-with-resources`로 닫음",
     "tags": [
@@ -501,6 +531,7 @@
   },
   {
     "id": 42,
+    "slug": "file-size-in-bytes",
     "title": "File Size in Bytes",
     "summary": "새 코드에서는 `Files.size(path)`로 바이트 수를 구하고, 빈 파일과 없는 경로를 구분할 필요가 없으면 기존 `File`의 `length()`도 쓸 수 있음",
     "tags": [
@@ -515,6 +546,7 @@
   },
   {
     "id": 41,
+    "slug": "generics-and-type-safety",
     "title": "Generics and Type Safety",
     "summary": "컴파일러가 `List<T>`의 원소 타입을 검사하며, 타입 소거로 실행 중에는 타입 인자 확인이 제한됨",
     "tags": [
@@ -529,6 +561,7 @@
   },
   {
     "id": 44,
+    "slug": "hashmap-vs-map-of",
     "title": "HashMap vs. Map.of",
     "summary": "수정할 맵은 `HashMap`을 쓰고, Java 9 이상에서 null 없는 고정 맵은 10쌍까지 `Map.of`, 그 이상은 `Map.ofEntries`로 생성함",
     "tags": [
@@ -543,6 +576,7 @@
   },
   {
     "id": 43,
+    "slug": "hashtable-vs-concurrenthashmap",
     "title": "Hashtable vs. ConcurrentHashMap",
     "summary": "여러 스레드가 읽고 갱신할 새 맵에는 `ConcurrentHashMap`을 우선하고, 한 키의 조회와 초기화는 `computeIfAbsent`로 묶음",
     "tags": [
@@ -558,6 +592,7 @@
   },
   {
     "id": 37,
+    "slug": "how-java-passes-arguments",
     "title": "How Java Passes Arguments",
     "summary": "기본형은 값을, 객체는 참조값을 복사해 전달하므로 객체 상태 변경은 호출자에게 보이고 매개변수 재할당은 메서드 안에서만 반영됨",
     "tags": [
@@ -572,6 +607,7 @@
   },
   {
     "id": 38,
+    "slug": "jvm-dns-cache-ttl",
     "title": "JVM DNS Cache TTL",
     "summary": "DNS 전환이 늦을 때 새 이름 조회 결과와 기존 연결의 상대 IP를 비교하고, 장애 조치 목표와 조회 비용에 맞춰 JVM 캐시 TTL을 정함",
     "tags": [
@@ -586,6 +622,7 @@
   },
   {
     "id": 48,
+    "slug": "multiline-strings-with-text-blocks",
     "title": "Multiline Strings with Text Blocks",
     "summary": "여러 줄 SQL·JSON은 Java 15부터 텍스트 블록으로 쓰고, 들여쓰기와 마지막 줄바꿈을 확인함",
     "tags": [
@@ -600,6 +637,7 @@
   },
   {
     "id": 45,
+    "slug": "nested-interfaces",
     "title": "Nested Interfaces",
     "summary": "한 타입에 귀속된 콜백은 공개 호출자가 여러 패키지에 있어도 그 타입 안에 두고, 독립된 계약을 여러 타입이 공유하면 최상위 인터페이스로 분리함",
     "tags": [
@@ -614,6 +652,7 @@
   },
   {
     "id": 49,
+    "slug": "no-arg-constructors-in-jpa-entities",
     "title": "No-Arg Constructors in JPA Entities",
     "summary": "JPA용 기본 생성자는 보통 `protected`로 두고, 도메인 규칙은 공개 생성자나 정적 팩토리에서 검사함",
     "tags": [
@@ -628,6 +667,7 @@
   },
   {
     "id": 50,
+    "slug": "optional-orelse-vs-orelseget",
     "title": "Optional.orElse() vs. orElseGet()",
     "summary": "기본값이 이미 있으면 `orElse()`를, 계산 비용이나 부작용이 있으면 값이 비었을 때만 계산하는 `orElseGet()`을 씀",
     "tags": [
@@ -642,6 +682,7 @@
   },
   {
     "id": 46,
+    "slug": "reading-jvm-options",
     "title": "Reading JVM Options",
     "summary": "`jcmd`로 시작 인자와 실행 중인 힙·GC·진단 플래그를 대조하고, `-D` 시스템 속성은 별도로 확인함",
     "tags": [
@@ -656,6 +697,7 @@
   },
   {
     "id": 51,
+    "slug": "records-as-data-carriers",
     "title": "Records as Data Carriers",
     "summary": "응답 DTO·조회 모델에는 `record`를 우선 검토하고, 같은 객체 안에서 상태를 계속 바꿔야 하면 일반 클래스를 씀",
     "tags": [
@@ -670,6 +712,7 @@
   },
   {
     "id": 52,
+    "slug": "reflection-tradeoffs",
     "title": "Reflection Tradeoffs",
     "summary": "프레임워크 API를 우선 쓰고, 리플렉션이 필요하면 호출을 한곳에 모아 필드 이름과 모듈 접근 조건을 테스트함",
     "tags": [
@@ -684,6 +727,7 @@
   },
   {
     "id": 54,
+    "slug": "stream-pitfalls-peek-and-tomap",
     "title": "Stream Pitfalls with peek() and toMap()",
     "summary": "`peek()`는 호출이 생략될 수 있어 관찰에만 쓰고, `Collectors.toMap()`에서는 중복 키를 거절하거나 병합 함수로 처리함",
     "tags": [
@@ -698,6 +742,7 @@
   },
   {
     "id": 53,
+    "slug": "streams-vs-for-loops",
     "title": "Streams vs. for Loops",
     "summary": "필터·변환이나 첫 일치는 스트림으로 표현하고, 인덱스·복잡한 분기·예외 흐름을 직접 제어하려면 `for` 루프를 씀",
     "tags": [
@@ -712,6 +757,7 @@
   },
   {
     "id": 55,
+    "slug": "string-concatenation-builder-join-and-plus",
     "title": "StringBuilder, String.join(), and +",
     "summary": "반복 누적은 `StringBuilder`, 구분자가 있는 목록은 `String.join()`, 짧은 문자열 연결은 `+`를 씀",
     "tags": [
@@ -727,6 +773,7 @@
   },
   {
     "id": 56,
+    "slug": "switch-expressions-and-patterns-in-java-14-and-21",
     "title": "Switch Expressions and Patterns in Java 14 and 21",
     "summary": "`switch` 식은 분기 결과를 반환하며, 가드가 없거나 컴파일 타임 상수 `true`인 상위 타입 패턴보다 하위 타입을 먼저 두고 null은 `case null`로 처리함",
     "tags": [
@@ -741,6 +788,7 @@
   },
   {
     "id": 57,
+    "slug": "varargs-and-overloading",
     "title": "Varargs and Overloading",
     "summary": "가변 인자는 마지막 매개변수에서 배열로 받으며, 오버로드의 모호성과 잦은 호출의 배열 생성 비용을 확인함",
     "tags": [
@@ -755,6 +803,7 @@
   },
   {
     "id": 58,
+    "slug": "primitive-void-and-boxed-void",
     "title": "Void vs void",
     "summary": "반환값 없는 메서드는 `void`로, 결과 없이 완료만 알리는 비동기 작업은 `CompletableFuture<Void>`로 표현함",
     "tags": [
@@ -769,6 +818,7 @@
   },
   {
     "id": 47,
+    "slug": "final-variables-methods-and-classes",
     "title": "What final Restricts",
     "summary": "`final`은 변수 재할당·메서드 재정의·클래스 확장을 막으며, 참조한 객체의 상태는 바뀔 수 있음",
     "tags": [
@@ -783,6 +833,7 @@
   },
   {
     "id": 22,
+    "slug": "lombok-data-on-dtos-and-jpa-entities",
     "title": "@Data on DTOs and JPA Entities",
     "summary": "가변 DTO에 `@Data`를 붙이면 접근자와 필드 기반 동등성 메서드가 생기며, JPA 엔티티는 상태 변경 경로와 동등성 기준을 직접 정함",
     "tags": [
@@ -798,6 +849,7 @@
   },
   {
     "id": 25,
+    "slug": "bean-validation-vs-jpa-column-constraints",
     "title": "@NotNull and @Size vs. @Column",
     "summary": "`@NotNull`·`@Size`는 검증 시점의 입력을 검사하며, `@Column`은 저장할 열의 길이와 null 허용 여부를 매핑함",
     "tags": [
@@ -815,6 +867,7 @@
   },
   {
     "id": 28,
+    "slug": "lombok-superbuilder-inheritance",
     "title": "@SuperBuilder and Inherited Fields",
     "summary": "상속 계층 전체에 `@SuperBuilder`를 붙이면 자식 빌더에서 부모 필드까지 설정할 수 있음",
     "tags": [
@@ -831,6 +884,7 @@
   },
   {
     "id": 30,
+    "slug": "lombok-with-copying-values",
     "title": "Copying Values with @With",
     "summary": "기존 불변 객체의 일부만 바꿀 때는 `withXxx()`를, 처음부터 여러 필드를 채울 때는 빌더를 씀",
     "tags": [
@@ -847,6 +901,7 @@
   },
   {
     "id": 29,
+    "slug": "lombok-utility-class-static-members",
     "title": "Static Members with @UtilityClass",
     "summary": "`@UtilityClass`는 모든 멤버를 정적으로 만들어 상태 없는 변환에 쓰며, 주문 취소처럼 상태와 결합된 규칙은 도메인 객체에 둠",
     "tags": [
@@ -863,6 +918,7 @@
   },
   {
     "id": 33,
+    "slug": "streaming-large-excel-files-with-apache-poi",
     "title": "Streaming Large Excel Files with Apache POI",
     "summary": "새 행을 순차 추가하고 행 창 안에서 고칠 때는 SXSSF, 메모리에 들어가는 파일의 기존 셀 편집은 XSSF, 대용량 순차 읽기는 SAX를 사용함",
     "tags": [
@@ -880,6 +936,7 @@
   },
   {
     "id": 94,
+    "slug": "message-acknowledgments-and-redelivery",
     "title": "Message Acknowledgments and Redelivery",
     "summary": "처리 ID와 재고 변경을 함께 커밋한 뒤 RabbitMQ ack·Kafka 오프셋 커밋·SQS 삭제로 완료를 알림",
     "tags": [
@@ -897,6 +954,7 @@
   },
   {
     "id": 35,
+    "slug": "kafka-partitions-and-consumer-groups",
     "title": "Kafka Partitions and Consumer Groups",
     "summary": "컨슈머 그룹마다 파티션 로그를 독립적으로 읽고, 이벤트가 보관돼 있으면 오프셋을 되돌려 재처리할 수 있음",
     "tags": [
@@ -914,6 +972,7 @@
   },
   {
     "id": 97,
+    "slug": "refactoring-and-the-strangler-fig-pattern",
     "title": "Refactoring and the Strangler Fig Pattern",
     "summary": "기존 동작을 테스트로 고정하고, 시스템을 교체할 때는 요청과 데이터 소유권을 기능별로 옮김",
     "tags": [
@@ -930,6 +989,7 @@
   },
   {
     "id": 96,
+    "slug": "sorting-algorithms-and-stability",
     "title": "Sorting Algorithms and Stability",
     "summary": "안정 정렬은 동점자의 입력 순서를 보존하며, 입력이 바뀌어도 순서를 고정하려면 동점자를 끝까지 구분하는 키를 추가함",
     "tags": [
@@ -946,6 +1006,7 @@
   },
   {
     "id": 98,
+    "slug": "http-calls-with-spring-webclient",
     "title": "HTTP Calls with WebClient",
     "summary": "상품 조회 예시에서 404와 계약이 허용한 204만 빈 결과로 받고, 본문 없는 200은 계약 오류로 처리하며 동시 호출 수·대기 시간·재시도를 제한함",
     "tags": [
@@ -963,6 +1024,7 @@
   },
   {
     "id": 71,
+    "slug": "spring-jdbc-template-batch-writes",
     "title": "Batch Writes with JdbcTemplate",
     "summary": "배치 크기는 묶을 매개변수 세트 수를, 커밋 경계는 실패 뒤 남는 변경을, 풀 크기는 동시에 빌릴 연결 수를 정함",
     "tags": [
@@ -978,6 +1040,7 @@
   },
   {
     "id": 31,
+    "slug": "spring-dependency-injection-in-abstract-classes",
     "title": "Dependency Injection in Abstract Classes",
     "summary": "의존성은 구체 빈의 생성자에서 부모 생성자로 넘기는 방식을 우선하고, 필요하면 상속한 setter로 주입함",
     "tags": [
@@ -994,6 +1057,7 @@
   },
   {
     "id": 77,
+    "slug": "spring-qualifier-and-primary",
     "title": "@Qualifier and @Primary",
     "summary": "같은 타입의 빈이 여럿이면 `@Primary`로 기본 후보를 정하고, `@Qualifier`로 주입 후보를 좁힘",
     "tags": [
@@ -1011,6 +1075,7 @@
   },
   {
     "id": 80,
+    "slug": "spring-request-mapping-conditions",
     "title": "@RequestMapping Conditions",
     "summary": "경로가 같아도 HTTP 메서드·헤더·파라미터와 요청·응답의 미디어 타입 조건에 따라 핸들러가 달라짐",
     "tags": [
@@ -1028,6 +1093,7 @@
   },
   {
     "id": 64,
+    "slug": "spring-bean-lifecycle-and-shutdown-order",
     "title": "Bean Lifecycle and Shutdown Order",
     "summary": "워커의 phase를 커넥션 팩토리보다 높게 두고, 종료 제한 시간 안에 마지막 Redis 쓰기를 마친 뒤 완료 콜백을 보냄",
     "tags": [
@@ -1043,6 +1109,7 @@
   },
   {
     "id": 60,
+    "slug": "bean-validation-valid-and-validated",
     "title": "Bean Validation with @Valid and @Validated",
     "summary": "중첩 DTO에는 `@Valid`로 검증을 전파하고, 서비스 메서드 검증에는 빈 클래스의 `@Validated`를 씀",
     "tags": [
@@ -1061,6 +1128,7 @@
   },
   {
     "id": 61,
+    "slug": "spring-data-jpa-bootstrap-mode",
     "title": "BootstrapMode in Spring Data JPA",
     "summary": "`DEFAULT`는 보통 기동 중, `LAZY`는 첫 사용 때, `DEFERRED`는 컨텍스트 갱신 시점에 저장소를 검증함",
     "tags": [
@@ -1079,6 +1147,7 @@
   },
   {
     "id": 62,
+    "slug": "jpa-composite-keys-idclass-and-embeddedid",
     "title": "Composite Keys with @IdClass and @EmbeddedId",
     "summary": "키 필드를 엔티티에 직접 두려면 `@IdClass`를, 값 객체 하나로 묶으려면 `@EmbeddedId`를 씀",
     "tags": [
@@ -1098,6 +1167,7 @@
   },
   {
     "id": 63,
+    "slug": "custom-repository-fragments-in-spring-data-jpa",
     "title": "Custom Repository Fragments in Spring Data JPA",
     "summary": "공통 동작을 인터페이스와 구현으로 묶어 필요한 저장소마다 같은 프래그먼트를 조합함",
     "tags": [
@@ -1116,6 +1186,7 @@
   },
   {
     "id": 79,
+    "slug": "spring-data-jpa-findbyid-vs-getreferencebyid",
     "title": "findById vs. getReferenceById",
     "summary": "실제 값이나 존재 여부는 `findById`로 확인하고, 연관관계에 참조만 필요하면 `getReferenceById`를 씀",
     "tags": [
@@ -1133,6 +1204,7 @@
   },
   {
     "id": 66,
+    "slug": "jackson-json-date-formatting",
     "title": "Formatting JSON Dates",
     "summary": "날짜 형식은 필드별로 `@JsonFormat`에, 공통 규칙은 Boot가 쓰는 매퍼의 타입별 설정에 두며, 오프셋을 보낼 때는 이를 담는 시간 타입을 선택함",
     "tags": [
@@ -1151,6 +1223,7 @@
   },
   {
     "id": 67,
+    "slug": "hibernate-in-clause-parameter-padding",
     "title": "Hibernate IN Clause Parameter Padding",
     "summary": "길이가 자주 달라지는 `IN` 절을 몇 가지 크기로 맞춰, DB가 캐시한 실행 계획을 재사용할 가능성을 높임",
     "tags": [
@@ -1168,6 +1241,7 @@
   },
   {
     "id": 69,
+    "slug": "hibernate-sql-logging-in-spring-boot",
     "title": "Hibernate SQL Logging in Spring Boot",
     "summary": "SQL은 `org.hibernate.SQL`의 DEBUG로 수집하고, 바인딩 값은 필요할 때만 버전에 맞는 로거의 TRACE로 확인함",
     "tags": [
@@ -1186,6 +1260,7 @@
   },
   {
     "id": 73,
+    "slug": "spring-boot-http-request-header-size-limits",
     "title": "HTTP Request Header Size Limits",
     "summary": "큰 헤더로 요청이 거절되면 쿠키·JWT·프록시 헤더부터 점검하고, 한도를 올리기 전에 어느 구간에서 거절됐는지 확인함",
     "tags": [
@@ -1204,6 +1279,7 @@
   },
   {
     "id": 76,
+    "slug": "interface-vs-dto-projections-in-spring-data-jpa",
     "title": "Interface vs. DTO Projections in Spring Data JPA",
     "summary": "닫힌 인터페이스는 속성 getter로, DTO는 생성자로 결과를 받으며 중첩 연관이나 열린 projection에서는 실제 조회 범위를 확인함",
     "tags": [
@@ -1221,6 +1297,7 @@
   },
   {
     "id": 70,
+    "slug": "jackson-annotations",
     "title": "Jackson Annotations",
     "summary": "DTO의 필드명·null 생략은 `@JsonProperty`·`@JsonInclude`로 정하고, 공통 규칙은 `ObjectMapper`에 둠",
     "tags": [
@@ -1238,6 +1315,7 @@
   },
   {
     "id": 59,
+    "slug": "jpa-attribute-converters",
     "title": "JPA AttributeConverter",
     "summary": "DB에 남길 값이 enum 이름·순번과 다르면 명시적 코드값 매핑을 쓰고, 레거시 값 복원이나 오류 처리가 필요하면 `AttributeConverter`로 양방향 규칙을 정의함",
     "tags": [
@@ -1256,6 +1334,7 @@
   },
   {
     "id": 72,
+    "slug": "mapstruct-mapper-customization",
     "title": "MapStruct Mapper Customization",
     "summary": "단위 변환은 `@Named` 메서드를 `qualifiedByName`으로 연결하고, 비즈니스 규칙은 도메인이나 서비스에 둠",
     "tags": [
@@ -1274,6 +1353,7 @@
   },
   {
     "id": 74,
+    "slug": "jpa-open-session-in-view",
     "title": "Open Session in View",
     "summary": "요청 끝까지 영속성 컨텍스트를 열면 직렬화 중에도 추가 SQL이 생길 수 있어, 쿼리 수를 통제할 API는 서비스 안에서 응답 데이터를 준비함",
     "tags": [
@@ -1292,6 +1372,7 @@
   },
   {
     "id": 85,
+    "slug": "openapi-and-swagger-ui-with-springdoc",
     "title": "OpenAPI and Swagger UI with springdoc",
     "summary": "MVC·WebFlux에 맞는 UI 스타터로 OpenAPI 문서와 Swagger UI를 제공하고 접근 범위를 제한함",
     "tags": [
@@ -1309,6 +1390,7 @@
   },
   {
     "id": 78,
+    "slug": "querydsl-with-spring-data-jpa",
     "title": "Querydsl with Spring Data JPA",
     "summary": "고정 조회는 보통 `@Query`로 충분하고, 동적 조건은 Q 타입과 `JPAQueryFactory`로 조합함",
     "tags": [
@@ -1324,6 +1406,7 @@
   },
   {
     "id": 81,
+    "slug": "spring-rest-template-with-apache-http-client",
     "title": "RestTemplate with Apache HttpClient",
     "summary": "연결 풀을 재사용하고, 풀에서 연결을 빌리는 시간·TCP 연결 시간·응답 읽기 시간을 각각 제한함",
     "tags": [
@@ -1339,6 +1422,7 @@
   },
   {
     "id": 82,
+    "slug": "spring-cloud-aws-service-starters",
     "title": "Spring Cloud AWS Service Starters",
     "summary": "S3·SQS 등 필요한 스타터만 추가하고 AWS 자격 증명·권한·리전을 배포 환경에 맞춤",
     "tags": [
@@ -1357,6 +1441,7 @@
   },
   {
     "id": 68,
+    "slug": "spring-data-jpa-query-methods",
     "title": "Spring Data JPA Query Methods",
     "summary": "읽기 쉬운 조건은 메서드 이름으로, 명시적인 조인·서브쿼리나 DB 전용 SQL은 선언 쿼리로 표현하고, 변경할 엔티티와 조회용 결과 타입을 구분함",
     "tags": [
@@ -1372,6 +1457,7 @@
   },
   {
     "id": 83,
+    "slug": "spring-session-with-redis",
     "title": "Spring Session with Redis",
     "summary": "여러 인스턴스가 같은 Redis 저장소·DB·네임스페이스와 호환되는 속성 형식을 쓰면 같은 세션 ID로 `HttpSession`을 복원함",
     "tags": [
@@ -1387,6 +1473,7 @@
   },
   {
     "id": 75,
+    "slug": "storing-json-with-jpa-and-hibernate",
     "title": "Storing JSON with JPA and Hibernate",
     "summary": "저장·복원만 하면 `AttributeConverter`로 문자열에 매핑하고, DB의 JSON 기능이 필요하면 Hibernate 6 이상의 JSON 매핑을 검토함",
     "tags": [
@@ -1402,6 +1489,7 @@
   },
   {
     "id": 84,
+    "slug": "spring-string-redis-template",
     "title": "StringRedisTemplate",
     "summary": "캐시·토큰을 문자열 키와 값으로 저장하고, 복잡한 객체는 직렬화 형식을 먼저 정함",
     "tags": [
@@ -1420,6 +1508,7 @@
   },
   {
     "id": 65,
+    "slug": "spring-transactional-event-listener-phases",
     "title": "Transaction Phases with @TransactionalEventListener",
     "summary": "커밋 후 알림은 기본값인 `AFTER_COMMIT`에, 롤백 후처리는 `AFTER_ROLLBACK`에 연결함",
     "tags": [
@@ -1438,6 +1527,7 @@
   },
   {
     "id": 87,
+    "slug": "spring-transaction-synchronization-manager",
     "title": "TransactionSynchronizationManager",
     "summary": "명령형 트랜잭션 자원과 콜백은 현재 스레드에 묶여 `@Async`가 별도 스레드에서 실행되면 호출자의 트랜잭션이 자동 전파되지 않음",
     "tags": [
@@ -1453,6 +1543,7 @@
   },
   {
     "id": 86,
+    "slug": "unit-tests-vs-spring-context-tests",
     "title": "Unit Tests vs. Spring Context Tests",
     "summary": "서비스 로직은 테스트 대역으로 검증하고, 빈 연결·설정 바인딩·트랜잭션 프록시를 확인할 때는 Spring 컨텍스트를 사용함",
     "tags": [
@@ -1470,6 +1561,7 @@
   },
   {
     "id": 23,
+    "slug": "spring-data-jpa-auditing",
     "title": "@EnableJpaAuditing",
     "summary": "생성·수정 시각을 자동 기록하고, 작성자나 수정자도 남기려면 `AuditorAware`로 현재 사용자를 제공함",
     "tags": [
@@ -1486,6 +1578,7 @@
   },
   {
     "id": 24,
+    "slug": "spring-data-jpa-modifying-queries",
     "title": "@Modifying",
     "summary": "`@Modifying`을 붙인 `@Query`로 일괄 변경하면 DB와 이미 읽어 둔 엔티티의 상태가 어긋날 수 있음",
     "tags": [
@@ -1503,6 +1596,7 @@
   },
   {
     "id": 26,
+    "slug": "spring-scheduled-tasks",
     "title": "@Scheduled",
     "summary": "`fixedRate`는 예정 시작 간격을, `fixedDelay`는 완료 후 대기를, `cron`은 달력상의 실행 시각을 정함",
     "tags": [
@@ -1519,6 +1613,7 @@
   },
   {
     "id": 27,
+    "slug": "hibernate-sql-restriction",
     "title": "@SQLRestriction",
     "summary": "고정 조회 조건은 `@SQLRestriction`에 두고, 목록 조건을 세션별로 바꾸려면 `@Filter`를 씀",
     "tags": [
@@ -1534,6 +1629,7 @@
   },
   {
     "id": 32,
+    "slug": "self-invocation-in-spring-aop",
     "title": "Self-Invocation in Spring AOP",
     "summary": "기본 프록시 방식에서는 같은 빈 안의 직접 호출이 트랜잭션·비동기 설정을 우회하며, 별도 빈의 프록시를 호출하면 그 설정이 적용됨",
     "tags": [
@@ -1551,6 +1647,7 @@
   },
   {
     "id": 34,
+    "slug": "spring-boot-application-runner",
     "title": "Spring Boot ApplicationRunner",
     "summary": "기동 작업에서 파싱된 옵션은 `ApplicationRunner`로, 원본 문자열 배열은 `CommandLineRunner`로 받음",
     "tags": [
@@ -1567,6 +1664,7 @@
   },
   {
     "id": 21,
+    "slug": "spring-async-thread-pools",
     "title": "Thread Pools for @Async",
     "summary": "DB·외부 API·CPU 한도에 맞춰 스레드 풀을 구성하고, 풀과 대기열이 모두 찼을 때의 처리 방식을 정함",
     "tags": [

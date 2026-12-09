@@ -1,5 +1,6 @@
 ---
 id: 49
+slug: no-arg-constructors-in-jpa-entities
 title: "No-Arg Constructors in JPA Entities"
 summary: "JPA용 기본 생성자는 보통 `protected`로 두고, 도메인 규칙은 공개 생성자나 정적 팩토리에서 검사함"
 tags:

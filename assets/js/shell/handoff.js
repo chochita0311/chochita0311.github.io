@@ -1,5 +1,5 @@
 (() => {
-  // The two Notes URLs share one renderer. Keep navigation inside the mounted
+  // Notes lists and articles share one renderer. Keep navigation inside the mounted
   // shell so the selected rail row and the list settle in the same frame.
   document.addEventListener("click", (event) => {
     if (
@@ -24,24 +24,20 @@
     }
     if (
       !document.getElementById("archive-list-view") ||
+      document.querySelector("#archive-list-view[data-prerendered]:not([hidden])") ||
       !link.matches(
         ".all-notes, .menu-overview, [data-notes-route], [data-topbar-category], .drawer-routes a, #archive-scope-parent, #reader-back, .browse-notes",
       )
     )
       return;
     const url = new URL(link.href);
-    if (
-      !["archive-home", "note-list"].includes(window.ArchiveRoutes.parsePathname(url.pathname).type)
-    )
-      return;
+    const route = window.ArchiveRoutes.parseCurrentLocation(url);
+    if (!route.noteList) return;
     event.preventDefault();
     window.dispatchEvent(
       new CustomEvent("archive:navigate", {
         detail: {
-          category: url.searchParams.get("category"),
-          collection: url.searchParams.get("collection"),
-          tag: url.searchParams.get("tag"),
-          query: url.searchParams.get("q") || "",
+          ...route,
           focusResults:
             Boolean(
               link.closest(".empty-actions, .note-card__context, .note-tag, #archive-scope-parent"),

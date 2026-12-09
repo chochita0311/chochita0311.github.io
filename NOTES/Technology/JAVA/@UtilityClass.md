@@ -1,5 +1,6 @@
 ---
 id: 29
+slug: lombok-utility-class-static-members
 title: "Static Members with @UtilityClass"
 summary: "`@UtilityClass`는 모든 멤버를 정적으로 만들어 상태 없는 변환에 쓰며, 주문 취소처럼 상태와 결합된 규칙은 도메인 객체에 둠"
 tags:

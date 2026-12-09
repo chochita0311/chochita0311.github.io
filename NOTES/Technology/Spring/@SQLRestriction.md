@@ -1,5 +1,6 @@
 ---
 id: 27
+slug: hibernate-sql-restriction
 title: "@SQLRestriction"
 summary: "고정 조회 조건은 `@SQLRestriction`에 두고, 목록 조건을 세션별로 바꾸려면 `@Filter`를 씀"
 tags:

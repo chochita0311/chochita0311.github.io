@@ -1,0 +1,226 @@
+<!doctype html>
+<!-- Generated from the Notes shell and Markdown. Edit the source, then run scripts/generate-archives-index.mjs. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Streams vs. for Loops | Chocheetah</title>
+    <meta content="필터·변환이나 첫 일치는 스트림으로 표현하고, 인덱스·복잡한 분기·예외 흐름을 직접 제어하려면 `for` 루프를 씀" name="description">
+    <meta content="Iihv-_r8hEfOZ_YFBbO7BxDTrLmGeOe9yaZqTDRqEAU" name="google-site-verification">
+    <meta content="Streams vs. for Loops | Chocheetah" property="og:title">
+    <meta content="필터·변환이나 첫 일치는 스트림으로 표현하고, 인덱스·복잡한 분기·예외 흐름을 직접 제어하려면 `for` 루프를 씀" property="og:description">
+    <meta content="article" property="og:type">
+    <meta content="https://chochita0311.github.io/archive/note/technology/java/streams-vs-for-loops/" property="og:url">
+    <meta content="https://chochita0311.github.io/assets/og-cheetah.jpg" property="og:image">
+    <meta content="1920" property="og:image:width">
+    <meta content="1280" property="og:image:height">
+    <meta content="summary_large_image" name="twitter:card">
+    <meta content="Streams vs. for Loops | Chocheetah" name="twitter:title">
+    <meta content="필터·변환이나 첫 일치는 스트림으로 표현하고, 인덱스·복잡한 분기·예외 흐름을 직접 제어하려면 `for` 루프를 씀" name="twitter:description">
+    <meta content="https://chochita0311.github.io/assets/og-cheetah.jpg" name="twitter:image">
+    <link href="/assets/cheetah-mark.svg" rel="icon" type="image/svg+xml">
+    <meta name="color-scheme" content="light dark">
+    <script src="/assets/js/shell/bootstrap.js?v=reading-3"></script>
+    <link href="/assets/css/app.css?v=reading-6" rel="stylesheet">
+    <link href="/assets/css/note/detail.css?v=permalinks-1" rel="stylesheet">
+    <link href="/assets/css/code-one-dark.css" rel="stylesheet">
+  <link href="https://chochita0311.github.io/archive/note/technology/java/streams-vs-for-loops/" rel="canonical"></head>
+  <body>
+    <a href="#main" class="skip-link">Skip to content</a>
+    <nav class="topbar" aria-label="Primary">
+      <a class="brand-title" href="/" aria-label="Chocheetah home"><img src="/assets/cheetah-mark.svg" alt="" width="25" height="25"><span>Chocheetah<span class="brand-dot">.</span></span></a>
+      <div class="topbar__nav">
+        <div class="nav-dropdown" id="topbar-categories">
+          <a class="nav-link" id="topbar-categories-trigger" aria-current="location" data-notes-route="/archive/note/" href="/archive/note/">Notes</a>
+          <button class="nav-dropdown__trigger" id="topbar-collections-toggle" aria-controls="topbar-categories-panel" aria-expanded="false" aria-label="Browse note collections" type="button">
+            <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌄</span>
+          </button>
+          <div id="topbar-categories-panel" class="nav-dropdown__panel" hidden></div>
+        </div>
+        <a class="nav-link" data-design-route="" href="/archive/design/">Design</a>
+      </div>
+      <div class="topbar__end">
+        <button class="icon-button library-trigger" type="button" aria-haspopup="dialog" aria-controls="library-dialog" aria-label="Open library">
+          <span aria-hidden="true" class="icon icon--material material-symbols-outlined">◧</span>
+        </button>
+        <button class="icon-button mobile-search" type="button" aria-controls="shell-search" aria-expanded="false" aria-label="Search notes">
+          <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌕</span>
+        </button>
+        <label class="search-field search-field--topbar" id="shell-search"><span aria-hidden="true" class="icon icon--material material-symbols-outlined search-field__icon">⌕</span><input id="archive-search-input" class="search-field__input" type="search" placeholder="Search notes" aria-label="Search notes"></label>
+        <div class="appearance" role="group" aria-label="Appearance">
+          <button data-appearance="light" type="button" aria-pressed="false" aria-label="Light mode" title="Light mode">
+            <span aria-hidden="true" class="icon icon--material material-symbols-outlined">☀</span>
+          </button>
+          <button data-appearance="dark" type="button" aria-pressed="false" aria-label="Dark mode" title="Dark mode">
+            <span aria-hidden="true" class="icon icon--material material-symbols-outlined">☾</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+    <dialog class="library-drawer" id="library-dialog" aria-labelledby="library-title">
+      <header class="drawer-head">
+        <h2 id="library-title">Library</h2>
+        <button class="icon-button" type="button" data-close-library="" aria-label="Close library">
+          <span aria-hidden="true" class="icon icon--material material-symbols-outlined">×</span>
+        </button>
+      </header>
+      <nav class="drawer-routes" aria-label="Sections">
+        <a href="/archive/note/" aria-current="location">Notes</a><a href="/archive/design/">Design</a>
+      </nav>
+    </dialog>
+    <aside class="sidebar note-library" data-library-panel="" aria-label="Note library">
+      <a href="/archive/" class="sidebar-link all-notes"><span aria-hidden="true" class="icon icon--material material-symbols-outlined">▤</span>
+        All notes <span class="library-count" id="all-notes-count"></span></a>
+      <nav class="sidebar__section" aria-labelledby="collections-label">
+        <h2 class="section-label" id="collections-label">Collections</h2>
+        <ul class="sidebar__category-list" id="sidebar-categories"></ul>
+      </nav>
+      <section class="sidebar__section sidebar__tags" aria-labelledby="popular-tags-label">
+        <h2 id="popular-tags-label" class="section-label">Popular tags</h2>
+        <div class="tag-cloud" id="popular-tags"></div>
+      </section>
+      <a id="last-opened-note" class="last-opened-note" hidden>
+        <span class="section-label">Last opened</span>
+        <strong></strong>
+      </a>
+    </aside>
+    <!-- Main Content Canvas -->
+    <main id="main" tabindex="-1" class="archive-main">
+      <p hidden class="archive-load-status" id="archive-load-status" role="status">Loading notes…</p>
+      <div class="archive-content-view" id="archive-list-view" hidden>
+        <header class="archive-hero">
+          <div class="archive-scope">
+            <a id="archive-scope-parent" hidden></a>
+            <div>
+              <h1 id="archive-scope-title" tabindex="-1">All notes</h1>
+              <span id="archive-scope-count" aria-live="polite" aria-atomic="true"></span>
+            </div>
+            <p id="archive-query" hidden></p>
+          </div>
+          <div class="archive-hero__controls">
+            <div class="archive-tag-filter">
+              <button id="archive-tag-filter" type="button" aria-label="Filter by tag" aria-expanded="false" aria-controls="archive-tag-panel" disabled>
+                <span id="archive-tag-label">Tags</span>
+                <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌄</span>
+              </button>
+              <div id="archive-tag-panel" class="tag-panel" role="group" aria-label="Tag filters" hidden>
+                <label class="tag-panel__search">
+                  <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌕</span>
+                  <input id="archive-tag-query" type="search" autocomplete="off" placeholder="Find a tag" aria-label="Find a tag">
+                </label>
+                <button type="button" class="tag-panel__action" data-clear-tag="" hidden>
+                  Clear tag
+                </button>
+                <p class="tag-panel__caption" id="archive-tag-caption" role="status"></p>
+                <div class="tag-panel__options" aria-labelledby="archive-tag-caption"></div>
+                <button type="button" class="tag-panel__action" data-show-tags="" hidden></button>
+              </div>
+            </div>
+            <div class="archive-page-size" id="archive-page-size-root">
+              <button id="archive-page-size-trigger" class="archive-page-size__trigger" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="archive-page-size-menu" aria-label="Notes per page">
+                <span><span id="archive-page-size-current">10</span> per page</span>
+                <span class="icon icon--material material-symbols-outlined archive-page-size__icon" aria-hidden="true">⌄</span>
+              </button>
+              <div id="archive-page-size-menu" class="archive-page-size__menu" role="menu" aria-label="Notes per page" hidden></div>
+            </div>
+            <div aria-label="Archive view mode" class="archive-view-toggle" role="group">
+              <button aria-label="List view" aria-pressed="true" class="archive-view-toggle__button archive-view-toggle__button--active" data-archive-view="list" title="List view" type="button">
+                <span aria-hidden="true" class="icon icon--material material-symbols-outlined">≡</span>
+              </button>
+              <button aria-label="Grid view" aria-pressed="false" class="archive-view-toggle__button" data-archive-view="grid" title="Grid view" type="button">
+                <span aria-hidden="true" class="icon icon--material material-symbols-outlined">▦</span>
+              </button>
+            </div>
+          </div>
+        </header>
+        <!-- Archive Note List -->
+        <section class="note-list" id="archive-note-list" aria-labelledby="archive-scope-title"></section>
+      </div>
+      <section data-prerendered="/archive/note/technology/java/streams-vs-for-loops/" class="archive-content-view note-detail note-detail--inline" id="archive-detail-view">
+        <header class="note-detail__utility">
+          <a class="reader-back" href="/archive/" id="reader-back"><span class="icon icon--material material-symbols-outlined" aria-hidden="true">←</span><span>All notes</span></a>
+          <div class="note-detail__actions" aria-label="Note actions">
+            <button aria-label="Copy note" class="note-detail__action" data-note-action="copy" type="button">
+              <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⧉</span>
+            </button>
+          </div>
+        </header>
+        <article class="note-detail">
+          <header class="note-detail__header">
+            <nav aria-label="Breadcrumb" class="note-detail__breadcrumbs"><a href="/archive/note/technology/">Technology</a> › <a href="/archive/note/technology/java/">JAVA</a></nav>
+            <div class="note-detail__headline">
+              <h1 lang="en" class="note-detail__title" id="note-title" tabindex="-1">Streams vs. for Loops</h1>
+              <p lang="ko" class="note-detail__summary" id="note-summary">필터·변환이나 첫 일치는 스트림으로 표현하고, 인덱스·복잡한 분기·예외 흐름을 직접 제어하려면 <code>for</code> 루프를 씀</p>
+            </div>
+          </header>
+          <div class="note-detail__layout">
+            <aside class="note-detail__rail" aria-label="Table of contents">
+              <details class="outline-disclosure" open>
+                <summary>
+                  Contents <span id="outline-count">7</span><span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌄</span>
+                </summary>
+                <div id="note-outline"><a data-note-outline-level="2" href="#%EB%91%90-%EC%8A%A4%ED%83%80%EC%9D%BC%EC%9D%98-%EC%B0%A8%EC%9D%B4">두 스타일의 차이</a><a data-note-outline-level="3" href="#%EA%B0%99%EC%9D%80-%EB%82%B4%EC%9A%A9%EC%9C%BC%EB%A1%9C-%EB%A7%8C%EB%93%A0-%EB%A6%AC%EC%8A%A4%ED%8A%B8%EB%A5%BC-%EC%88%98%EC%A0%95%ED%95%98%EB%A9%B4">같은 내용으로 만든 리스트를 수정하면?</a><a data-note-outline-level="2" href="#stream%EC%9D%B4-%EA%B0%95%ED%95%9C-%EA%B3%B3">Stream이 강한 곳</a><a data-note-outline-level="3" href="#%EC%B2%AB-%EC%9D%BC%EC%B9%98%EC%97%90%EC%84%9C-%EB%81%9D%EB%82%BC-%EB%95%8C">첫 일치에서 끝낼 때</a><a data-note-outline-level="2" href="#for-loop%EA%B0%80-%EA%B0%95%ED%95%9C-%EA%B3%B3">for-loop가 강한 곳</a><a data-note-outline-level="2" href="#%EC%84%B1%EB%8A%A5%EB%A7%8C%EC%9C%BC%EB%A1%9C-%EA%B2%B0%EB%A1%A0-%EB%82%B4%EB%A6%AC%EB%A9%B4-%EC%95%88-%EB%90%98%EB%8A%94-%EC%9D%B4%EC%9C%A0">성능만으로 결론 내리면 안 되는 이유</a><a data-note-outline-level="2" href="#references">References</a></div>
+              </details>
+            </aside>
+            <div class="note-detail__column">
+              <dl class="note-detail__facts">
+                <div>
+                  <dt>Published</dt>
+                  <dd id="note-published">2026-04-20</dd>
+                </div>
+                <div>
+                  <dt>Tags</dt>
+                  <dd class="note-detail__tag-list" id="note-tags"><a class="note-tag" href="/archive/note/?tag=technology">technology</a><a class="note-tag" href="/archive/note/?tag=java">java</a></dd>
+                </div>
+                <div>
+                  <dt>References</dt>
+                  <dd class="note-detail__references" id="note-references"><details><summary>3 sources</summary><a class="note-detail__reference-link" href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/stream/Stream.html#findFirst%28%29">docs.oracle.com/en/java</a> <a class="note-detail__reference-link" href="https://sigridjin.medium.com/java-stream-api%EB%8A%94-%EC%99%9C-for-loop%EB%B3%B4%EB%8B%A4-%EB%8A%90%EB%A6%B4%EA%B9%8C-50dec4b9974b">sigridjin.medium.com/java-stream-api%EB%8A%94-%EC%99%9C-for-loop%EB%B3%B4%EB%8B%A4-%EB%8A%90%EB%A6%B4%EA%B9%8C-50dec4b9974b</a> <a class="note-detail__reference-link" href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/stream/Stream.html#toList%28%29">docs.oracle.com/en/java</a> </details></dd>
+                </div>
+              </dl>
+              <div lang="ko" class="note-detail__content" id="note-content"><section class="note-detail__section"><p>활성 사용자의 이름을 입력 순서대로 모으는 일은 루프로도, 스트림으로도 표현할 수 있다. 어느 구현이 읽기 좋은지는 중간의 값을 변환하는 일이 중요한지, 반복 자체의 상태를 제어해야 하는지에 달려 있다.</p></section><section class="note-detail__section"><h2 id="두-스타일의-차이">두 스타일의 차이</h2><p><code class="note-detail__inline-code">users</code>를 같은 순서로 읽는 두 구현이다. 루프는 사용자를 방문해서 결과 목록에 추가하는 절차를, 스트림은 선택·변환·수집할 데이터를 차례로 보여 준다.</p>
+    <figure class="note-detail__code-block">
+      <figcaption class="note-detail__code-header">
+        <span class="note-detail__code-label">JAVA</span>
+        <button type="button" class="code-copy" aria-label="Copy code" title="Copy code"><span class="icon icon--material material-symbols-outlined" aria-hidden="true">⧉</span></button>
+      </figcaption>
+      <pre class="note-detail__code"><code data-code-language="java">record User(String name, boolean active) {}
+var users = List.of(new User("Kim", true), new User("Lee", false));
+
+List&lt;String&gt; loopNames = new ArrayList&lt;&gt;();
+for (User user : users) {
+    if (user.active()) {
+        loopNames.add(user.name());
+    }
+}
+
+List&lt;String&gt; streamNames = users.stream()
+    .filter(User::active)
+    .map(User::name)
+    .toList();</code></pre>
+    </figure></section><section class="note-detail__section"><h3 id="같은-내용으로-만든-리스트를-수정하면">같은 내용으로 만든 리스트를 수정하면?</h3><p>둘 다 <code class="note-detail__inline-code">[Kim]</code>을 얻지만 이후 목록이 허용하는 연산이 다르다. <code class="note-detail__inline-code">loopNames.add("Park")</code>는 성공하고, <code class="note-detail__inline-code">Stream.toList()</code>가 돌려준 목록에 같은 <code class="note-detail__inline-code">add</code>를 호출하면 <code class="note-detail__inline-code">UnsupportedOperationException</code>이 발생한다. 후속 코드가 수정하는 목록이어야 한다면 스트림에서도 <code class="note-detail__inline-code">collect(Collectors.toCollection(ArrayList::new))</code>로 <code class="note-detail__inline-code">ArrayList</code>에 수집할 수 있다. 변환의 입력과 값뿐 아니라 결과를 받는 쪽이 요구하는 계약을 맞춘다.</p></section><section class="note-detail__section"><h2 id="stream이-강한-곳">Stream이 강한 곳</h2><p>필터, 변환, 수집이 핵심인 읽기 로직에서는 각 연산의 입력과 결과를 따라가면 된다. 활성 여부 외에 이름 조건이 더 생겨도 필요한 필터를 조합할 수 있다. 모든 원소를 수집할 필요가 없는 질문에는 전용 연산이 있다.</p></section><section class="note-detail__section"><h3 id="첫-일치에서-끝낼-때">첫 일치에서 끝낼 때</h3><p><code class="note-detail__inline-code">users.stream().filter(User::active).findFirst()</code>는 순서상 첫 활성 사용자를 <code class="note-detail__inline-code">Optional&lt;User&gt;</code>로 돌려준다. 조건을 만족하는 사람이 아무도 없으면 빈 <code class="note-detail__inline-code">Optional</code>이다. 존재 여부만 필요하면 <code class="note-detail__inline-code">anyMatch(User::active)</code>가 <code class="note-detail__inline-code">true</code> 또는 <code class="note-detail__inline-code">false</code>를 돌려준다. 필요한 답을 찾으면 두 연산 모두 입력 끝까지 순회할 필요가 없다.</p></section><section class="note-detail__section"><h2 id="for-loop가-강한-곳">for-loop가 강한 곳</h2><p>단순히 순서대로 작업하거나 현재 인덱스를 기록해야 할 때는 루프에서 위치와 상태가 함께 보인다. 잘못된 입력은 복구하고 <code class="note-detail__inline-code">continue</code>하며 특정 종료 사유에서만 <code class="note-detail__inline-code">break</code>해야 한다면 각 분기에 중단점을 걸고 다음 상태를 확인하기 쉽다. 첫 일치를 찾는 일과 항목별 예외 복구·여러 종료 사유를 한꺼번에 제어하는 일은 요구사항이 다르다.</p></section><section class="note-detail__section"><h2 id="성능만으로-결론-내리면-안-되는-이유">성능만으로 결론 내리면 안 되는 이유</h2><p>반복이 실제 병목이라면 <code class="note-detail__inline-code">for</code> 루프를 비교 후보로 둔다. 같은 데이터 크기와 순서, 같은 종료 조건, 같은 가변성의 결과를 요구해야 읽기 방식의 비용을 비교할 수 있다. 전체 이름을 수정 가능한 목록에 담는 루프와 첫 일치만 찾는 스트림의 시간 차이는 서로 다른 작업의 차이이기도 하다. 병목이 확인되지 않았다면 팀이 변환 규칙이나 오류 처리를 더 쉽게 읽고 고칠 수 있는 표현을 고른다.</p></section><section class="note-detail__section"><h2 id="references">References</h2><ul class="note-detail__list"><li><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/stream/Stream.html#findFirst%28%29" target="_blank" rel="noreferrer">JDK · Stream.findFirst와 anyMatch</a></li><li><a href="https://sigridjin.medium.com/java-stream-api%EB%8A%94-%EC%99%9C-for-loop%EB%B3%B4%EB%8B%A4-%EB%8A%90%EB%A6%B4%EA%B9%8C-50dec4b9974b" target="_blank" rel="noreferrer">Java Stream API는 왜 for-loop보다 느릴까?</a></li><li><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/stream/Stream.html#toList%28%29" target="_blank" rel="noreferrer">JDK Stream.toList</a></li></ul></section></div>
+            </div>
+          </div>
+          <div class="note-detail__footer-layer">
+            <footer class="note-detail__footer" id="note-detail-nav"><a class="note-detail__nav note-detail__nav--previous" href="/archive/note/technology/java/stream-pitfalls-peek-and-tomap/" data-note-nav="54"><span class="note-detail__nav-label">Previous</span><span class="note-detail__nav-title">Stream Pitfalls with peek() and toMap()</span></a><a class="note-detail__nav note-detail__nav--next" href="/archive/note/technology/java/string-concatenation-builder-join-and-plus/" data-note-nav="55"><span class="note-detail__nav-label">Next</span><span class="note-detail__nav-title">StringBuilder, String.join(), and +</span></a></footer>
+          </div>
+        </article>
+      </section>
+      <footer class="archive-footer" hidden>
+        <div class="archive-footer__controls" id="archive-footer-panel"></div>
+      </footer>
+    </main>
+    <script defer src="/assets/js/shared/icons.js?v=reading-6"></script>
+    <script defer src="/assets/js/archive/route.js?v=note-folders-2"></script>
+    <script defer src="/assets/js/shell/sidebar.js?v=note-folders-1"></script>
+    <script defer src="/assets/js/shell/topbar.js?v=reading-5"></script>
+    <script defer src="/assets/js/shell/library.js?v=notes-navigation-1"></script>
+    <script defer src="/assets/js/shell/handoff.js?v=note-folders-2"></script>
+    <script defer src="/assets/js/note/detail-renderer.js?v=note-folders-1"></script>
+    <script defer src="/assets/js/note/detail-controller.js?v=permalinks-1"></script>
+    <script defer src="/assets/js/note/search.js?v=reading-8"></script>
+    <script defer src="/assets/js/note/view-controls.js?v=browse-8"></script>
+    <script defer src="/assets/js/note/list-renderer.js?v=note-folders-1"></script>
+    <script defer src="/assets/js/note/popular-tags.js?v=browse-7"></script>
+    <script defer src="/assets/js/note/archive-controller.js?v=note-folders-2"></script>
+  </body>
+</html>

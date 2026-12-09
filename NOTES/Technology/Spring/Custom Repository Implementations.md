@@ -1,5 +1,6 @@
 ---
 id: 63
+slug: custom-repository-fragments-in-spring-data-jpa
 title: "Custom Repository Fragments in Spring Data JPA"
 summary: "공통 동작을 인터페이스와 구현으로 묶어 필요한 저장소마다 같은 프래그먼트를 조합함"
 tags:

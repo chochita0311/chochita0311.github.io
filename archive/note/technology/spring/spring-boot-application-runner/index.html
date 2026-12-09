@@ -1,0 +1,235 @@
+<!doctype html>
+<!-- Generated from the Notes shell and Markdown. Edit the source, then run scripts/generate-archives-index.mjs. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Spring Boot ApplicationRunner | Chocheetah</title>
+    <meta content="기동 작업에서 파싱된 옵션은 `ApplicationRunner`로, 원본 문자열 배열은 `CommandLineRunner`로 받음" name="description">
+    <meta content="Iihv-_r8hEfOZ_YFBbO7BxDTrLmGeOe9yaZqTDRqEAU" name="google-site-verification">
+    <meta content="Spring Boot ApplicationRunner | Chocheetah" property="og:title">
+    <meta content="기동 작업에서 파싱된 옵션은 `ApplicationRunner`로, 원본 문자열 배열은 `CommandLineRunner`로 받음" property="og:description">
+    <meta content="article" property="og:type">
+    <meta content="https://chochita0311.github.io/archive/note/technology/spring/spring-boot-application-runner/" property="og:url">
+    <meta content="https://chochita0311.github.io/assets/og-cheetah.jpg" property="og:image">
+    <meta content="1920" property="og:image:width">
+    <meta content="1280" property="og:image:height">
+    <meta content="summary_large_image" name="twitter:card">
+    <meta content="Spring Boot ApplicationRunner | Chocheetah" name="twitter:title">
+    <meta content="기동 작업에서 파싱된 옵션은 `ApplicationRunner`로, 원본 문자열 배열은 `CommandLineRunner`로 받음" name="twitter:description">
+    <meta content="https://chochita0311.github.io/assets/og-cheetah.jpg" name="twitter:image">
+    <link href="/assets/cheetah-mark.svg" rel="icon" type="image/svg+xml">
+    <meta name="color-scheme" content="light dark">
+    <script src="/assets/js/shell/bootstrap.js?v=reading-3"></script>
+    <link href="/assets/css/app.css?v=reading-6" rel="stylesheet">
+    <link href="/assets/css/note/detail.css?v=permalinks-1" rel="stylesheet">
+    <link href="/assets/css/code-one-dark.css" rel="stylesheet">
+  <link href="https://chochita0311.github.io/archive/note/technology/spring/spring-boot-application-runner/" rel="canonical"></head>
+  <body>
+    <a href="#main" class="skip-link">Skip to content</a>
+    <nav class="topbar" aria-label="Primary">
+      <a class="brand-title" href="/" aria-label="Chocheetah home"><img src="/assets/cheetah-mark.svg" alt="" width="25" height="25"><span>Chocheetah<span class="brand-dot">.</span></span></a>
+      <div class="topbar__nav">
+        <div class="nav-dropdown" id="topbar-categories">
+          <a class="nav-link" id="topbar-categories-trigger" aria-current="location" data-notes-route="/archive/note/" href="/archive/note/">Notes</a>
+          <button class="nav-dropdown__trigger" id="topbar-collections-toggle" aria-controls="topbar-categories-panel" aria-expanded="false" aria-label="Browse note collections" type="button">
+            <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌄</span>
+          </button>
+          <div id="topbar-categories-panel" class="nav-dropdown__panel" hidden></div>
+        </div>
+        <a class="nav-link" data-design-route="" href="/archive/design/">Design</a>
+      </div>
+      <div class="topbar__end">
+        <button class="icon-button library-trigger" type="button" aria-haspopup="dialog" aria-controls="library-dialog" aria-label="Open library">
+          <span aria-hidden="true" class="icon icon--material material-symbols-outlined">◧</span>
+        </button>
+        <button class="icon-button mobile-search" type="button" aria-controls="shell-search" aria-expanded="false" aria-label="Search notes">
+          <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌕</span>
+        </button>
+        <label class="search-field search-field--topbar" id="shell-search"><span aria-hidden="true" class="icon icon--material material-symbols-outlined search-field__icon">⌕</span><input id="archive-search-input" class="search-field__input" type="search" placeholder="Search notes" aria-label="Search notes"></label>
+        <div class="appearance" role="group" aria-label="Appearance">
+          <button data-appearance="light" type="button" aria-pressed="false" aria-label="Light mode" title="Light mode">
+            <span aria-hidden="true" class="icon icon--material material-symbols-outlined">☀</span>
+          </button>
+          <button data-appearance="dark" type="button" aria-pressed="false" aria-label="Dark mode" title="Dark mode">
+            <span aria-hidden="true" class="icon icon--material material-symbols-outlined">☾</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+    <dialog class="library-drawer" id="library-dialog" aria-labelledby="library-title">
+      <header class="drawer-head">
+        <h2 id="library-title">Library</h2>
+        <button class="icon-button" type="button" data-close-library="" aria-label="Close library">
+          <span aria-hidden="true" class="icon icon--material material-symbols-outlined">×</span>
+        </button>
+      </header>
+      <nav class="drawer-routes" aria-label="Sections">
+        <a href="/archive/note/" aria-current="location">Notes</a><a href="/archive/design/">Design</a>
+      </nav>
+    </dialog>
+    <aside class="sidebar note-library" data-library-panel="" aria-label="Note library">
+      <a href="/archive/" class="sidebar-link all-notes"><span aria-hidden="true" class="icon icon--material material-symbols-outlined">▤</span>
+        All notes <span class="library-count" id="all-notes-count"></span></a>
+      <nav class="sidebar__section" aria-labelledby="collections-label">
+        <h2 class="section-label" id="collections-label">Collections</h2>
+        <ul class="sidebar__category-list" id="sidebar-categories"></ul>
+      </nav>
+      <section class="sidebar__section sidebar__tags" aria-labelledby="popular-tags-label">
+        <h2 id="popular-tags-label" class="section-label">Popular tags</h2>
+        <div class="tag-cloud" id="popular-tags"></div>
+      </section>
+      <a id="last-opened-note" class="last-opened-note" hidden>
+        <span class="section-label">Last opened</span>
+        <strong></strong>
+      </a>
+    </aside>
+    <!-- Main Content Canvas -->
+    <main id="main" tabindex="-1" class="archive-main">
+      <p hidden class="archive-load-status" id="archive-load-status" role="status">Loading notes…</p>
+      <div class="archive-content-view" id="archive-list-view" hidden>
+        <header class="archive-hero">
+          <div class="archive-scope">
+            <a id="archive-scope-parent" hidden></a>
+            <div>
+              <h1 id="archive-scope-title" tabindex="-1">All notes</h1>
+              <span id="archive-scope-count" aria-live="polite" aria-atomic="true"></span>
+            </div>
+            <p id="archive-query" hidden></p>
+          </div>
+          <div class="archive-hero__controls">
+            <div class="archive-tag-filter">
+              <button id="archive-tag-filter" type="button" aria-label="Filter by tag" aria-expanded="false" aria-controls="archive-tag-panel" disabled>
+                <span id="archive-tag-label">Tags</span>
+                <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌄</span>
+              </button>
+              <div id="archive-tag-panel" class="tag-panel" role="group" aria-label="Tag filters" hidden>
+                <label class="tag-panel__search">
+                  <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌕</span>
+                  <input id="archive-tag-query" type="search" autocomplete="off" placeholder="Find a tag" aria-label="Find a tag">
+                </label>
+                <button type="button" class="tag-panel__action" data-clear-tag="" hidden>
+                  Clear tag
+                </button>
+                <p class="tag-panel__caption" id="archive-tag-caption" role="status"></p>
+                <div class="tag-panel__options" aria-labelledby="archive-tag-caption"></div>
+                <button type="button" class="tag-panel__action" data-show-tags="" hidden></button>
+              </div>
+            </div>
+            <div class="archive-page-size" id="archive-page-size-root">
+              <button id="archive-page-size-trigger" class="archive-page-size__trigger" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="archive-page-size-menu" aria-label="Notes per page">
+                <span><span id="archive-page-size-current">10</span> per page</span>
+                <span class="icon icon--material material-symbols-outlined archive-page-size__icon" aria-hidden="true">⌄</span>
+              </button>
+              <div id="archive-page-size-menu" class="archive-page-size__menu" role="menu" aria-label="Notes per page" hidden></div>
+            </div>
+            <div aria-label="Archive view mode" class="archive-view-toggle" role="group">
+              <button aria-label="List view" aria-pressed="true" class="archive-view-toggle__button archive-view-toggle__button--active" data-archive-view="list" title="List view" type="button">
+                <span aria-hidden="true" class="icon icon--material material-symbols-outlined">≡</span>
+              </button>
+              <button aria-label="Grid view" aria-pressed="false" class="archive-view-toggle__button" data-archive-view="grid" title="Grid view" type="button">
+                <span aria-hidden="true" class="icon icon--material material-symbols-outlined">▦</span>
+              </button>
+            </div>
+          </div>
+        </header>
+        <!-- Archive Note List -->
+        <section class="note-list" id="archive-note-list" aria-labelledby="archive-scope-title"></section>
+      </div>
+      <section data-prerendered="/archive/note/technology/spring/spring-boot-application-runner/" class="archive-content-view note-detail note-detail--inline" id="archive-detail-view">
+        <header class="note-detail__utility">
+          <a class="reader-back" href="/archive/" id="reader-back"><span class="icon icon--material material-symbols-outlined" aria-hidden="true">←</span><span>All notes</span></a>
+          <div class="note-detail__actions" aria-label="Note actions">
+            <button aria-label="Copy note" class="note-detail__action" data-note-action="copy" type="button">
+              <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⧉</span>
+            </button>
+          </div>
+        </header>
+        <article class="note-detail">
+          <header class="note-detail__header">
+            <nav aria-label="Breadcrumb" class="note-detail__breadcrumbs"><a href="/archive/note/technology/">Technology</a> › <a href="/archive/note/technology/spring/">Spring</a></nav>
+            <div class="note-detail__headline">
+              <h1 lang="en" class="note-detail__title" id="note-title" tabindex="-1">Spring Boot Application<wbr>Runner</h1>
+              <p lang="ko" class="note-detail__summary" id="note-summary">기동 작업에서 파싱된 옵션은 <code>ApplicationRunner</code>로, 원본 문자열 배열은 <code>CommandLineRunner</code>로 받음</p>
+            </div>
+          </header>
+          <div class="note-detail__layout">
+            <aside class="note-detail__rail" aria-label="Table of contents">
+              <details class="outline-disclosure" open>
+                <summary>
+                  Contents <span id="outline-count">5</span><span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌄</span>
+                </summary>
+                <div id="note-outline"><a data-note-outline-level="2" href="#commandlinerunner%EC%99%80-%EC%9D%B8%EC%9E%90-%EC%B2%98%EB%A6%AC%EC%9D%98-%EC%B0%A8%EC%9D%B4">`CommandLineRunner`와 인자 처리의 차이</a><a data-note-outline-level="2" href="#conditionalonproperty%EB%A1%9C-%EA%B8%B0%EB%8F%99-%EC%9E%91%EC%97%85%EC%9D%84-%EC%84%A0%ED%83%9D%ED%95%98%EA%B8%B0">`@ConditionalOnProperty`로 기동 작업을 선택하기</a><a data-note-outline-level="2" href="#postconstruct%EC%99%80-runner%EC%9D%98-%EC%8B%A4%ED%96%89-%EC%88%9C%EC%84%9C">`@PostConstruct`와 runner의 실행 순서</a><a data-note-outline-level="3" href="#%EC%A4%80%EB%B9%84-%EC%99%84%EB%A3%8C-%EA%B8%B0%EB%8F%99-%EC%8B%A4%ED%8C%A8-%EB%8B%A4%EC%A4%91-%EC%9D%B8%EC%8A%A4%ED%84%B4%EC%8A%A4">준비 완료, 기동 실패, 다중 인스턴스</a><a data-note-outline-level="2" href="#references">References</a></div>
+              </details>
+            </aside>
+            <div class="note-detail__column">
+              <dl class="note-detail__facts">
+                <div>
+                  <dt>Published</dt>
+                  <dd id="note-published">2026-04-05</dd>
+                </div>
+                <div>
+                  <dt>Tags</dt>
+                  <dd class="note-detail__tag-list" id="note-tags"><a class="note-tag" href="/archive/note/?tag=java">java</a><a class="note-tag" href="/archive/note/?tag=spring-boot">spring-boot</a><a class="note-tag" href="/archive/note/?tag=application-runner">application-runner</a><a class="note-tag" href="/archive/note/?tag=startup">startup</a></dd>
+                </div>
+                <div>
+                  <dt>References</dt>
+                  <dd class="note-detail__references" id="note-references"><details><summary>5 sources</summary><a class="note-detail__reference-link" href="https://docs.spring.io/spring-boot/reference/features/spring-application.html">docs.spring.io/spring-boot/reference</a> <a class="note-detail__reference-link" href="https://docs.spring.io/spring-boot/3.5/api/java/org/springframework/boot/autoconfigure/condition/ConditionalOnProperty.html">docs.spring.io/spring-boot/3.5</a> <a class="note-detail__reference-link" href="https://www.baeldung.com/spring-conditionalonproperty">baeldung.com/spring-conditionalonproperty</a> <a class="note-detail__reference-link" href="https://docs.spring.io/spring-boot/reference/features/spring-application.html#features.spring-application.command-line-runner">docs.spring.io/spring-boot/reference</a> <a class="note-detail__reference-link" href="https://docs.spring.io/spring-boot/3.3/reference/features/spring-application.html">docs.spring.io/spring-boot/3.3</a> </details></dd>
+                </div>
+              </dl>
+              <div lang="ko" class="note-detail__content" id="note-content"><section class="note-detail__section"><p><code class="note-detail__inline-code">java -jar app.jar --mode=seed demo</code>로 기동하면 어느 runner에서든 같은 명령을 받는다. <code class="note-detail__inline-code">ApplicationRunner</code>에서는 <code class="note-detail__inline-code">mode</code> 옵션 값과 위치 인자 <code class="note-detail__inline-code">demo</code>를 따로 꺼낼 수 있다.</p></section><section class="note-detail__section"><h2 id="commandlinerunner와-인자-처리의-차이"><span class="note-detail__heading-term"><code class="note-detail__inline-code">Command<wbr>Line<wbr>Runner</code>와</span> 인자 처리의 차이</h2>
+    <figure class="note-detail__code-block">
+      <figcaption class="note-detail__code-header">
+        <span class="note-detail__code-label">JAVA</span>
+        <button type="button" class="code-copy" aria-label="Copy code" title="Copy code"><span class="icon icon--material material-symbols-outlined" aria-hidden="true">⧉</span></button>
+      </figcaption>
+      <pre class="note-detail__code"><code data-code-language="java">@Bean
+ApplicationRunner printStartupArgs() {
+    return args -&gt; {
+        System.out.println(args.getOptionValues("mode")); // [seed]
+        System.out.println(args.getNonOptionArgs());      // [demo]
+    };
+}</code></pre>
+    </figure><p><code class="note-detail__inline-code">CommandLineRunner</code>는 같은 실행에서 원본 문자열 배열 <code class="note-detail__inline-code">["--mode=seed", "demo"]</code>를 받는다. 옵션에 따라 데모 데이터를 적재하려면 <code class="note-detail__inline-code">ApplicationArguments</code>가 편하고, 다른 도구에 명령 인자를 그대로 넘긴다면 원본 배열을 쓰기 좋다.</p></section><section class="note-detail__section"><h2 id="conditionalonproperty로-기동-작업을-선택하기"><span class="note-detail__heading-term"><code class="note-detail__inline-code">@Conditional<wbr>On<wbr>Property</code>로</span> 기동 작업을 선택하기</h2><p>로컬에서는 데모 데이터를 적재하고 운영에서는 같은 애플리케이션을 적재 없이 시작할 수 있다. 환경별 설정은 runner 빈의 존재를, 해당 기동에 전달한 인자는 빈 안에서 실행할 작업을 결정한다.</p><p>다음 runner는 설정과 인자를 모두 검사한다. <code class="note-detail__inline-code">DemoCatalog</code>는 데모 데이터 적재를 담당하는 애플리케이션 빈이다.</p>
+    <figure class="note-detail__code-block">
+      <figcaption class="note-detail__code-header">
+        <span class="note-detail__code-label">JAVA</span>
+        <button type="button" class="code-copy" aria-label="Copy code" title="Copy code"><span class="icon icon--material material-symbols-outlined" aria-hidden="true">⧉</span></button>
+      </figcaption>
+      <pre class="note-detail__code"><code data-code-language="java">@Bean
+@ConditionalOnProperty(prefix = "app.startup", name = "enabled", havingValue = "true")
+ApplicationRunner startupRunner(DemoCatalog catalog) {
+    return args -&gt; {
+        if (List.of("seed").equals(args.getOptionValues("mode"))
+                &amp;&amp; args.getNonOptionArgs().contains("demo")) {
+            catalog.seedDemo();
+        }
+    };
+}</code></pre>
+    </figure><div class="note-detail__table-wrap"><table class="note-detail__table"><thead><tr><th scope="col" id="note-table:1:c0"><span class="note-detail__cell"><code class="note-detail__inline-code">app.<wbr>startup.<wbr>enabled</code></span></th><th scope="col" id="note-table:1:c1"><span class="note-detail__cell">실행 인자</span></th><th scope="col" id="note-table:1:c2"><span class="note-detail__cell note-detail__cell--compact">결과</span></th></tr></thead><tbody><tr><th scope="row" id="note-table:1:c0:r0" headers="note-table:1:c0"><span class="note-detail__cell">누락 또는 <code class="note-detail__inline-code">false</code></span></th><th scope="row" id="note-table:1:c1:r0" headers="note-table:1:c1"><span class="note-detail__cell"><code class="note-detail__inline-code">--mode=seed demo</code></span></th><td headers="note-table:1:c2 note-table:1:c0:r0 note-table:1:c1:r0"><span class="note-detail__cell note-detail__cell--prose">runner 빈이 등록되지 않는다.</span></td></tr><tr><th scope="row" id="note-table:1:c0:r1" headers="note-table:1:c0"><span class="note-detail__cell note-detail__cell--compact"><code class="note-detail__inline-code">true</code></span></th><th scope="row" id="note-table:1:c1:r1" headers="note-table:1:c1"><span class="note-detail__cell note-detail__cell--compact"><code class="note-detail__inline-code">demo</code></span></th><td headers="note-table:1:c2 note-table:1:c0:r1 note-table:1:c1:r1"><span class="note-detail__cell note-detail__cell--prose">runner는 실행되지만 <code class="note-detail__inline-code">mode</code> 값이 없어 적재하지 않는다.</span></td></tr><tr><th scope="row" id="note-table:1:c0:r2" headers="note-table:1:c0"><span class="note-detail__cell note-detail__cell--compact"><code class="note-detail__inline-code">true</code></span></th><th scope="row" id="note-table:1:c1:r2" headers="note-table:1:c1"><span class="note-detail__cell"><code class="note-detail__inline-code">--mode=seed demo</code></span></th><td headers="note-table:1:c2 note-table:1:c0:r2 note-table:1:c1:r2"><span class="note-detail__cell note-detail__cell--prose"><code class="note-detail__inline-code">mode</code> 값 목록이 정확히 <code class="note-detail__inline-code">[seed]</code>이고 위치 인자에 <code class="note-detail__inline-code">demo</code>가 있어 적재한다.</span></td></tr></tbody></table></div><p>같은 <code class="note-detail__inline-code">--mode=seed</code> 옵션을 두 번 주면 값 목록이 <code class="note-detail__inline-code">[seed, seed]</code>이므로 이 예제의 검사에는 통과하지 않는다.</p></section><section class="note-detail__section"><h2 id="postconstruct와-runner의-실행-순서"><span class="note-detail__heading-term"><code class="note-detail__inline-code">@Post<wbr>Construct</code>와</span> runner의 실행 순서</h2><p>빈 자체를 준비하는 <code class="note-detail__inline-code">@PostConstruct</code>는 각 빈의 초기화 때 호출된다. Boot는 컨텍스트를 갱신하고 <code class="note-detail__inline-code">ApplicationStartedEvent</code>를 발행한 뒤 애플리케이션 runner들을 실행한다. 여러 runner의 순서가 중요하면 <code class="note-detail__inline-code">@Order</code>나 <code class="note-detail__inline-code">Ordered</code>를 사용한다. 모두 정상적으로 끝난 뒤 <code class="note-detail__inline-code">ApplicationReadyEvent</code>와 <code class="note-detail__inline-code">ACCEPTING_TRAFFIC</code> readiness 신호가 차례로 발행된다. readiness를 따르는 라우터는 준비 중인 인스턴스를 새 요청의 대상으로 고르지 않는다. 준비된 다른 인스턴스가 있으면 그쪽이 요청을 받을 수 있다. 하나도 없을 때 대기시킬지 오류를 반환할지는 라우터 설정에 달려 있다.</p><p>예를 들어 빈 자신의 설정값을 검사해야 한다면 <code class="note-detail__inline-code">@PostConstruct</code>가 그 빈의 준비 시점을 드러낸다. 애플리케이션 컨텍스트 갱신 뒤 초기 데이터를 적재하고 이어서 캐시를 예열해야 한다면 runner를 기동 작업으로 등록하고 두 작업의 순서를 정할 수 있다. 이때 캐시가 완성되어야 첫 요청을 처리할 수 있는지도 함께 판단한다.</p></section><section class="note-detail__section"><h3 id="준비-완료-기동-실패-다중-인스턴스">준비 완료, 기동 실패, 다중 인스턴스</h3><p>캐시 예열이나 외부 상태 점검이 오래 걸리면 준비 완료가 늦어지고, runner에서 처리하지 않은 예외가 전파되면 기동이 실패할 수 있다. runner는 인스턴스가 기동할 때마다 실행된다. 세 인스턴스에서 전체 한 번만 적재하려면 중복 삽입을 막는 키나 별도의 실행 주체가 필요하다. 정기적으로 되풀이할 일은 스케줄러에 맡긴다.</p></section><section class="note-detail__section"><h2 id="references">References</h2><ul class="note-detail__list"><li><a href="https://docs.spring.io/spring-boot/reference/features/spring-application.html" target="_blank" rel="noreferrer">SpringApplication의 runner와 기동 이벤트 순서</a></li><li><a href="https://docs.spring.io/spring-boot/3.5/api/java/org/springframework/boot/autoconfigure/condition/ConditionalOnProperty.html" target="_blank" rel="noreferrer">ConditionalOnProperty의 일치 조건</a></li><li><a href="https://www.baeldung.com/spring-conditionalonproperty" target="_blank" rel="noreferrer">조건부 빈 등록 예제</a></li><li><a href="https://docs.spring.io/spring-boot/reference/features/spring-application.html#features.spring-application.command-line-runner" target="_blank" rel="noreferrer">ApplicationRunner와 CommandLineRunner</a> · <a href="https://docs.spring.io/spring-boot/3.3/reference/features/spring-application.html" target="_blank" rel="noreferrer">Spring Boot 3.3의 기동 생명주기</a></li></ul></section></div>
+            </div>
+          </div>
+          <div class="note-detail__footer-layer">
+            <footer class="note-detail__footer" id="note-detail-nav"><a class="note-detail__nav note-detail__nav--previous" href="/archive/note/technology/spring/self-invocation-in-spring-aop/" data-note-nav="32"><span class="note-detail__nav-label">Previous</span><span class="note-detail__nav-title">Self-Invocation in Spring AOP</span></a><a class="note-detail__nav note-detail__nav--next" href="/archive/note/technology/spring/spring-async-thread-pools/" data-note-nav="21"><span class="note-detail__nav-label">Next</span><span class="note-detail__nav-title">Thread Pools for @Async</span></a></footer>
+          </div>
+        </article>
+      </section>
+      <footer class="archive-footer" hidden>
+        <div class="archive-footer__controls" id="archive-footer-panel"></div>
+      </footer>
+    </main>
+    <script defer src="/assets/js/shared/icons.js?v=reading-6"></script>
+    <script defer src="/assets/js/archive/route.js?v=note-folders-2"></script>
+    <script defer src="/assets/js/shell/sidebar.js?v=note-folders-1"></script>
+    <script defer src="/assets/js/shell/topbar.js?v=reading-5"></script>
+    <script defer src="/assets/js/shell/library.js?v=notes-navigation-1"></script>
+    <script defer src="/assets/js/shell/handoff.js?v=note-folders-2"></script>
+    <script defer src="/assets/js/note/detail-renderer.js?v=note-folders-1"></script>
+    <script defer src="/assets/js/note/detail-controller.js?v=permalinks-1"></script>
+    <script defer src="/assets/js/note/search.js?v=reading-8"></script>
+    <script defer src="/assets/js/note/view-controls.js?v=browse-8"></script>
+    <script defer src="/assets/js/note/list-renderer.js?v=note-folders-1"></script>
+    <script defer src="/assets/js/note/popular-tags.js?v=browse-7"></script>
+    <script defer src="/assets/js/note/archive-controller.js?v=note-folders-2"></script>
+  </body>
+</html>

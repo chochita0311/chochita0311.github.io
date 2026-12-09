@@ -1,5 +1,6 @@
 ---
 id: 77
+slug: spring-qualifier-and-primary
 title: "@Qualifier and @Primary"
 summary: "같은 타입의 빈이 여럿이면 `@Primary`로 기본 후보를 정하고, `@Qualifier`로 주입 후보를 좁힘"
 tags:

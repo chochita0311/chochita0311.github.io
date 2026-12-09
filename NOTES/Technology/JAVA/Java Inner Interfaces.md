@@ -1,5 +1,6 @@
 ---
 id: 45
+slug: nested-interfaces
 title: "Nested Interfaces"
 summary: "한 타입에 귀속된 콜백은 공개 호출자가 여러 패키지에 있어도 그 타입 안에 두고, 독립된 계약을 여러 타입이 공유하면 최상위 인터페이스로 분리함"
 tags:

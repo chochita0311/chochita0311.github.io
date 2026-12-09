@@ -1,5 +1,6 @@
 ---
 id: 82
+slug: spring-cloud-aws-service-starters
 title: "Spring Cloud AWS Service Starters"
 summary: "S3·SQS 등 필요한 스타터만 추가하고 AWS 자격 증명·권한·리전을 배포 환경에 맞춤"
 tags:

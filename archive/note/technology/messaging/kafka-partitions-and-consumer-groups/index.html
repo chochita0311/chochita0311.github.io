@@ -1,0 +1,255 @@
+<!doctype html>
+<!-- Generated from the Notes shell and Markdown. Edit the source, then run scripts/generate-archives-index.mjs. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Kafka Partitions and Consumer Groups | Chocheetah</title>
+    <meta content="컨슈머 그룹마다 파티션 로그를 독립적으로 읽고, 이벤트가 보관돼 있으면 오프셋을 되돌려 재처리할 수 있음" name="description">
+    <meta content="Iihv-_r8hEfOZ_YFBbO7BxDTrLmGeOe9yaZqTDRqEAU" name="google-site-verification">
+    <meta content="Kafka Partitions and Consumer Groups | Chocheetah" property="og:title">
+    <meta content="컨슈머 그룹마다 파티션 로그를 독립적으로 읽고, 이벤트가 보관돼 있으면 오프셋을 되돌려 재처리할 수 있음" property="og:description">
+    <meta content="article" property="og:type">
+    <meta content="https://chochita0311.github.io/archive/note/technology/messaging/kafka-partitions-and-consumer-groups/" property="og:url">
+    <meta content="https://chochita0311.github.io/assets/og-cheetah.jpg" property="og:image">
+    <meta content="1920" property="og:image:width">
+    <meta content="1280" property="og:image:height">
+    <meta content="summary_large_image" name="twitter:card">
+    <meta content="Kafka Partitions and Consumer Groups | Chocheetah" name="twitter:title">
+    <meta content="컨슈머 그룹마다 파티션 로그를 독립적으로 읽고, 이벤트가 보관돼 있으면 오프셋을 되돌려 재처리할 수 있음" name="twitter:description">
+    <meta content="https://chochita0311.github.io/assets/og-cheetah.jpg" name="twitter:image">
+    <link href="/assets/cheetah-mark.svg" rel="icon" type="image/svg+xml">
+    <meta name="color-scheme" content="light dark">
+    <script src="/assets/js/shell/bootstrap.js?v=reading-3"></script>
+    <link href="/assets/css/app.css?v=reading-6" rel="stylesheet">
+    <link href="/assets/css/note/detail.css?v=permalinks-1" rel="stylesheet">
+    <link href="/assets/css/code-one-dark.css" rel="stylesheet">
+  <link href="https://chochita0311.github.io/archive/note/technology/messaging/kafka-partitions-and-consumer-groups/" rel="canonical"></head>
+  <body>
+    <a href="#main" class="skip-link">Skip to content</a>
+    <nav class="topbar" aria-label="Primary">
+      <a class="brand-title" href="/" aria-label="Chocheetah home"><img src="/assets/cheetah-mark.svg" alt="" width="25" height="25"><span>Chocheetah<span class="brand-dot">.</span></span></a>
+      <div class="topbar__nav">
+        <div class="nav-dropdown" id="topbar-categories">
+          <a class="nav-link" id="topbar-categories-trigger" aria-current="location" data-notes-route="/archive/note/" href="/archive/note/">Notes</a>
+          <button class="nav-dropdown__trigger" id="topbar-collections-toggle" aria-controls="topbar-categories-panel" aria-expanded="false" aria-label="Browse note collections" type="button">
+            <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌄</span>
+          </button>
+          <div id="topbar-categories-panel" class="nav-dropdown__panel" hidden></div>
+        </div>
+        <a class="nav-link" data-design-route="" href="/archive/design/">Design</a>
+      </div>
+      <div class="topbar__end">
+        <button class="icon-button library-trigger" type="button" aria-haspopup="dialog" aria-controls="library-dialog" aria-label="Open library">
+          <span aria-hidden="true" class="icon icon--material material-symbols-outlined">◧</span>
+        </button>
+        <button class="icon-button mobile-search" type="button" aria-controls="shell-search" aria-expanded="false" aria-label="Search notes">
+          <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌕</span>
+        </button>
+        <label class="search-field search-field--topbar" id="shell-search"><span aria-hidden="true" class="icon icon--material material-symbols-outlined search-field__icon">⌕</span><input id="archive-search-input" class="search-field__input" type="search" placeholder="Search notes" aria-label="Search notes"></label>
+        <div class="appearance" role="group" aria-label="Appearance">
+          <button data-appearance="light" type="button" aria-pressed="false" aria-label="Light mode" title="Light mode">
+            <span aria-hidden="true" class="icon icon--material material-symbols-outlined">☀</span>
+          </button>
+          <button data-appearance="dark" type="button" aria-pressed="false" aria-label="Dark mode" title="Dark mode">
+            <span aria-hidden="true" class="icon icon--material material-symbols-outlined">☾</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+    <dialog class="library-drawer" id="library-dialog" aria-labelledby="library-title">
+      <header class="drawer-head">
+        <h2 id="library-title">Library</h2>
+        <button class="icon-button" type="button" data-close-library="" aria-label="Close library">
+          <span aria-hidden="true" class="icon icon--material material-symbols-outlined">×</span>
+        </button>
+      </header>
+      <nav class="drawer-routes" aria-label="Sections">
+        <a href="/archive/note/" aria-current="location">Notes</a><a href="/archive/design/">Design</a>
+      </nav>
+    </dialog>
+    <aside class="sidebar note-library" data-library-panel="" aria-label="Note library">
+      <a href="/archive/" class="sidebar-link all-notes"><span aria-hidden="true" class="icon icon--material material-symbols-outlined">▤</span>
+        All notes <span class="library-count" id="all-notes-count"></span></a>
+      <nav class="sidebar__section" aria-labelledby="collections-label">
+        <h2 class="section-label" id="collections-label">Collections</h2>
+        <ul class="sidebar__category-list" id="sidebar-categories"></ul>
+      </nav>
+      <section class="sidebar__section sidebar__tags" aria-labelledby="popular-tags-label">
+        <h2 id="popular-tags-label" class="section-label">Popular tags</h2>
+        <div class="tag-cloud" id="popular-tags"></div>
+      </section>
+      <a id="last-opened-note" class="last-opened-note" hidden>
+        <span class="section-label">Last opened</span>
+        <strong></strong>
+      </a>
+    </aside>
+    <!-- Main Content Canvas -->
+    <main id="main" tabindex="-1" class="archive-main">
+      <p hidden class="archive-load-status" id="archive-load-status" role="status">Loading notes…</p>
+      <div class="archive-content-view" id="archive-list-view" hidden>
+        <header class="archive-hero">
+          <div class="archive-scope">
+            <a id="archive-scope-parent" hidden></a>
+            <div>
+              <h1 id="archive-scope-title" tabindex="-1">All notes</h1>
+              <span id="archive-scope-count" aria-live="polite" aria-atomic="true"></span>
+            </div>
+            <p id="archive-query" hidden></p>
+          </div>
+          <div class="archive-hero__controls">
+            <div class="archive-tag-filter">
+              <button id="archive-tag-filter" type="button" aria-label="Filter by tag" aria-expanded="false" aria-controls="archive-tag-panel" disabled>
+                <span id="archive-tag-label">Tags</span>
+                <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌄</span>
+              </button>
+              <div id="archive-tag-panel" class="tag-panel" role="group" aria-label="Tag filters" hidden>
+                <label class="tag-panel__search">
+                  <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌕</span>
+                  <input id="archive-tag-query" type="search" autocomplete="off" placeholder="Find a tag" aria-label="Find a tag">
+                </label>
+                <button type="button" class="tag-panel__action" data-clear-tag="" hidden>
+                  Clear tag
+                </button>
+                <p class="tag-panel__caption" id="archive-tag-caption" role="status"></p>
+                <div class="tag-panel__options" aria-labelledby="archive-tag-caption"></div>
+                <button type="button" class="tag-panel__action" data-show-tags="" hidden></button>
+              </div>
+            </div>
+            <div class="archive-page-size" id="archive-page-size-root">
+              <button id="archive-page-size-trigger" class="archive-page-size__trigger" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="archive-page-size-menu" aria-label="Notes per page">
+                <span><span id="archive-page-size-current">10</span> per page</span>
+                <span class="icon icon--material material-symbols-outlined archive-page-size__icon" aria-hidden="true">⌄</span>
+              </button>
+              <div id="archive-page-size-menu" class="archive-page-size__menu" role="menu" aria-label="Notes per page" hidden></div>
+            </div>
+            <div aria-label="Archive view mode" class="archive-view-toggle" role="group">
+              <button aria-label="List view" aria-pressed="true" class="archive-view-toggle__button archive-view-toggle__button--active" data-archive-view="list" title="List view" type="button">
+                <span aria-hidden="true" class="icon icon--material material-symbols-outlined">≡</span>
+              </button>
+              <button aria-label="Grid view" aria-pressed="false" class="archive-view-toggle__button" data-archive-view="grid" title="Grid view" type="button">
+                <span aria-hidden="true" class="icon icon--material material-symbols-outlined">▦</span>
+              </button>
+            </div>
+          </div>
+        </header>
+        <!-- Archive Note List -->
+        <section class="note-list" id="archive-note-list" aria-labelledby="archive-scope-title"></section>
+      </div>
+      <section data-prerendered="/archive/note/technology/messaging/kafka-partitions-and-consumer-groups/" class="archive-content-view note-detail note-detail--inline" id="archive-detail-view">
+        <header class="note-detail__utility">
+          <a class="reader-back" href="/archive/" id="reader-back"><span class="icon icon--material material-symbols-outlined" aria-hidden="true">←</span><span>All notes</span></a>
+          <div class="note-detail__actions" aria-label="Note actions">
+            <button aria-label="Copy note" class="note-detail__action" data-note-action="copy" type="button">
+              <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⧉</span>
+            </button>
+          </div>
+        </header>
+        <article class="note-detail">
+          <header class="note-detail__header">
+            <nav aria-label="Breadcrumb" class="note-detail__breadcrumbs"><a href="/archive/note/technology/">Technology</a> › <a href="/archive/note/technology/messaging/">Messaging</a></nav>
+            <div class="note-detail__headline">
+              <h1 lang="en" class="note-detail__title" id="note-title" tabindex="-1">Kafka Partitions and Consumer Groups</h1>
+              <p lang="ko" class="note-detail__summary" id="note-summary">컨슈머 그룹마다 파티션 로그를 독립적으로 읽고, 이벤트가 보관돼 있으면 오프셋을 되돌려 재처리할 수 있음</p>
+            </div>
+          </header>
+          <div class="note-detail__layout">
+            <aside class="note-detail__rail" aria-label="Table of contents">
+              <details class="outline-disclosure" open>
+                <summary>
+                  Contents <span id="outline-count">28</span><span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌄</span>
+                </summary>
+                <div id="note-outline"><a data-note-outline-level="2" href="#1-%EC%A3%BC%EB%AC%B8-%ED%95%9C-%EA%B1%B4%EC%9D%B4-%EB%A1%9C%EA%B7%B8%EC%97%90-%EA%B8%B0%EB%A1%9D%EB%90%98%EB%8A%94-%EA%B2%BD%EB%A1%9C">1. 주문 한 건이 로그에 기록되는 경로</a><a data-note-outline-level="3" href="#%ED%86%A0%ED%94%BD%EA%B3%BC-%EB%B8%8C%EB%A1%9C%EC%BB%A4">토픽과 브로커</a><a data-note-outline-level="3" href="#%ED%8C%8C%ED%8B%B0%EC%85%98%EC%9D%B4-%ED%95%84%EC%9A%94%ED%95%9C-%EC%9D%B4%EC%9C%A0">파티션이 필요한 이유</a><a data-note-outline-level="4" href="#%EC%88%9C%EC%B0%A8-%EC%93%B0%EA%B8%B0%EC%99%80-%EB%8C%80%EB%9F%89-%EC%9D%B4%EB%B2%A4%ED%8A%B8">순차 쓰기와 대량 이벤트</a><a data-note-outline-level="3" href="#%EC%98%A4%ED%94%84%EC%85%8B%EA%B3%BC-%EC%9D%BD%EA%B8%B0-%EC%9C%84%EC%B9%98">오프셋과 읽기 위치</a><a data-note-outline-level="2" href="#2-%ED%94%84%EB%A1%9C%EB%93%80%EC%84%9C%EC%99%80-%EC%BB%A8%EC%8A%88%EB%A8%B8%EC%9D%98-%EB%8F%99%EC%9E%91-%EB%B0%A9%EC%8B%9D">2. 프로듀서와 컨슈머의 동작 방식</a><a data-note-outline-level="3" href="#%ED%94%84%EB%A1%9C%EB%93%80%EC%84%9C%EA%B0%80-%ED%82%A4%EB%A1%9C-%ED%8C%8C%ED%8B%B0%EC%85%98%EC%9D%84-%EA%B3%A0%EB%A5%B4%EB%8A%94-%EB%B0%A9%EB%B2%95">프로듀서가 키로 파티션을 고르는 방법</a><a data-note-outline-level="3" href="#%EC%BB%A8%EC%8A%88%EB%A8%B8%EA%B0%80-%EA%B5%AC%EB%8F%85%ED%95%98%EA%B3%A0-poll%ED%95%98%EB%8A%94-%EA%B3%BC%EC%A0%95">컨슈머가 구독하고 poll하는 과정</a><a data-note-outline-level="3" href="#%EC%BB%A8%EC%8A%88%EB%A8%B8-%EA%B7%B8%EB%A3%B9%EC%9D%98-%ED%8C%8C%ED%8B%B0%EC%85%98-%ED%95%A0%EB%8B%B9">컨슈머 그룹의 파티션 할당</a><a data-note-outline-level="3" href="#%EA%B0%99%EC%9D%80-%EC%A3%BC%EB%AC%B8%EC%9D%84-%EA%B2%B0%EC%A0%9C%EC%99%80-%EC%9E%AC%EA%B3%A0%EA%B0%80-%EB%AA%A8%EB%91%90-%EB%B0%9B%EB%8A%94-%EB%B0%A9%EB%B2%95">같은 주문을 결제와 재고가 모두 받는 방법</a><a data-note-outline-level="2" href="#3-%EC%9D%B4%EB%B2%A4%ED%8A%B8-%EB%B3%B4%EA%B4%80%EA%B3%BC-%EC%9E%AC%EC%B2%98%EB%A6%AC">3. 이벤트 보관과 재처리</a><a data-note-outline-level="3" href="#%EB%B3%B4%EA%B4%80-%EA%B8%B0%EA%B0%84%EA%B3%BC-%EB%A1%9C%EA%B7%B8-%EC%95%95%EC%B6%95">보관 기간과 로그 압축</a><a data-note-outline-level="3" href="#%EB%90%98%EA%B0%90%EC%95%84%EB%8F%84-%EB%90%98%EB%8A%94-%EB%B2%94%EC%9C%84">되감아도 되는 범위</a><a data-note-outline-level="3" href="#%EC%99%B8%EB%B6%80-db-%EB%B0%98%EC%98%81%EA%B3%BC-%EC%A4%91%EB%B3%B5-%EC%B2%98%EB%A6%AC">외부 DB 반영과 중복 처리</a><a data-note-outline-level="2" href="#4-kafka-rabbitmq-sqs%EC%9D%98-%EC%84%A0%ED%83%9D-%EA%B8%B0%EC%A4%80">4. Kafka, RabbitMQ, SQS의 선택 기준</a><a data-note-outline-level="2" href="#5-kafka-%EC%82%AC%EC%9A%A9-%EC%98%88%EC%8B%9C">5. Kafka 사용 예시</a><a data-note-outline-level="3" href="#%EC%A3%BC%EB%AC%B8-%EC%9D%B4%EB%B2%A4%ED%8A%B8-%EC%A0%84%ED%8C%8C">주문 이벤트 전파</a><a data-note-outline-level="3" href="#%EB%A1%9C%EA%B7%B8-%EC%88%98%EC%A7%91">로그 수집</a><a data-note-outline-level="3" href="#cdc%EC%99%80-%EB%8D%B0%EC%9D%B4%ED%84%B0-%ED%8C%8C%EC%9D%B4%ED%94%84%EB%9D%BC%EC%9D%B8">CDC와 데이터 파이프라인</a><a data-note-outline-level="3" href="#%EC%A7%91%EA%B3%84-%EC%9E%AC%EC%83%9D%EC%84%B1">집계 재생성</a><a data-note-outline-level="2" href="#6-%EA%B2%B0%EC%A0%9C%EB%A7%8C-%EB%B0%80%EB%A6%B4-%EB%95%8C-%EC%BB%A8%EC%8A%88%EB%A8%B8%EB%A5%BC-%EB%8A%98%EB%A6%AC%EB%A9%B4-%EB%94%B0%EB%9D%BC%EC%9E%A1%EC%9D%84%EA%B9%8C">6. 결제만 밀릴 때, 컨슈머를 늘리면 따라잡을까?</a><a data-note-outline-level="3" href="#consumer-lag%EB%A5%BC-%ED%8C%8C%ED%8B%B0%EC%85%98%EB%B3%84%EB%A1%9C-%EC%9D%BD%EA%B8%B0">Consumer lag를 파티션별로 읽기</a><a data-note-outline-level="3" href="#%EC%BB%A8%EC%8A%88%EB%A8%B8-%EC%9E%A5%EC%95%A0%EB%A1%9C-backlog%EA%B0%80-%EC%8C%93%EC%9D%B4%EB%8A%94-%EA%B2%BD%EC%9A%B0">컨슈머 장애로 backlog가 쌓이는 경우</a><a data-note-outline-level="3" href="#%ED%8A%B9%EC%A0%95-%ED%8C%8C%ED%8B%B0%EC%85%98%EB%A7%8C-%EB%8A%90%EB%A6%B0-%EA%B2%BD%EC%9A%B0%EC%99%80-hot-partition">특정 파티션만 느린 경우와 Hot Partition</a><a data-note-outline-level="3" href="#rebalance%EB%A1%9C-%EB%8B%B4%EB%8B%B9-%ED%8C%8C%ED%8B%B0%EC%85%98%EC%9D%B4-%EB%B0%94%EB%80%8C%EB%8A%94-%EA%B2%BD%EC%9A%B0">Rebalance로 담당 파티션이 바뀌는 경우</a><a data-note-outline-level="3" href="#%ED%8A%B8%EB%9E%98%ED%94%BD-%EA%B8%89%EC%A6%9D%EA%B3%BC-%EC%B2%98%EB%A6%AC-%EB%B3%91%EB%AA%A9%EC%9D%84-%EA%B5%AC%EB%B6%84%ED%95%98%EB%8A%94-%EB%B0%A9%EB%B2%95">트래픽 급증과 처리 병목을 구분하는 방법</a><a data-note-outline-level="3" href="#%EA%B0%99%EC%9D%80-%EC%8B%A4%ED%8C%A8-%EB%A0%88%EC%BD%94%EB%93%9C%EC%97%90%EC%84%9C-%EC%9E%AC%EC%8B%9C%EB%8F%84%EB%A7%8C-%EB%B0%98%EB%B3%B5%EB%90%98%EB%8A%94-%EA%B2%BD%EC%9A%B0">같은 실패 레코드에서 재시도만 반복되는 경우</a><a data-note-outline-level="2" href="#references">References</a></div>
+              </details>
+            </aside>
+            <div class="note-detail__column">
+              <dl class="note-detail__facts">
+                <div>
+                  <dt>Published</dt>
+                  <dd id="note-published">2026-04-07</dd>
+                </div>
+                <div>
+                  <dt>Tags</dt>
+                  <dd class="note-detail__tag-list" id="note-tags"><a class="note-tag" href="/archive/note/?tag=kafka">kafka</a><a class="note-tag" href="/archive/note/?tag=messaging">messaging</a><a class="note-tag" href="/archive/note/?tag=event-streaming">event-streaming</a><a class="note-tag" href="/archive/note/?tag=distributed-system">distributed-system</a><a class="note-tag" href="/archive/note/?tag=pub-sub">pub-sub</a></dd>
+                </div>
+                <div>
+                  <dt>References</dt>
+                  <dd class="note-detail__references" id="note-references"><details><summary>11 sources</summary><a class="note-detail__reference-link" href="https://kafka.apache.org/40/configuration/producer-configs/">kafka.apache.org/40/configuration</a> <a class="note-detail__reference-link" href="https://kafka.apache.org/40/design/design/">kafka.apache.org/40/design</a> <a class="note-detail__reference-link" href="https://kafka.apache.org/40/configuration/topic-level-configs/">kafka.apache.org/40/configuration</a> <a class="note-detail__reference-link" href="https://kafka.apache.org/40/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html">kafka.apache.org/40/javadoc</a> <a class="note-detail__reference-link" href="https://kafka.apache.org/40/configuration/consumer-configs/">kafka.apache.org/40/configuration</a> <a class="note-detail__reference-link" href="https://kafka.apache.org/40/operations/basic-kafka-operations/">kafka.apache.org/40/operations</a> <a class="note-detail__reference-link" href="https://kafka.apache.org/41/operations/consumer-rebalance-protocol/">kafka.apache.org/41/operations</a> <a class="note-detail__reference-link" href="https://kafka.apache.org/blog/2026/02/17/apache-kafka-4.2.0-release-announcement/">kafka.apache.org/blog/2026</a> <a class="note-detail__reference-link" href="https://www.rabbitmq.com/docs/queues">rabbitmq.com/docs/queues</a> <a class="note-detail__reference-link" href="https://www.rabbitmq.com/docs/streams">rabbitmq.com/docs/streams</a> <a class="note-detail__reference-link" href="https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html">docs.aws.amazon.com/AWSSimpleQueueService/latest</a> </details></dd>
+                </div>
+              </dl>
+              <div lang="ko" class="note-detail__content" id="note-content"><section class="note-detail__section"><p>주문 한 건이 접수되면 결제 서비스와 재고 서비스가 모두 같은 주문을 받아야 한다. 결제가 늦어져도 재고 처리는 계속돼야 한다. Kafka에서는 주문 서비스가 이벤트를 한 번 기록하고, 결제와 재고가 같은 로그에서 각자 다음에 읽을 위치를 관리한다. 재고 집계가 틀렸다면 보관된 주문을 재고 쪽에서 다시 읽을 수도 있다.</p></section><section class="note-detail__section"><h2 id="1-주문-한-건이-로그에-기록되는-경로">1. 주문 한 건이 로그에 기록되는 경로</h2><p>Kafka는 이벤트를 전달하고 디스크에 보관하며, 여러 애플리케이션이 그 기록으로 후속 작업이나 스트림 처리를 할 수 있게 한다. 프로듀서(producer)가 브로커(broker)에 기록하고 컨슈머(consumer)가 브로커에서 가져온다. 어느 컨슈머가 읽었는지와 브로커가 언제 기록을 지우는지는 별개의 결정이다.</p></section><section class="note-detail__section"><h3 id="토픽과-브로커">토픽과 브로커</h3><p>토픽(topic)은 어떤 사건들을 한데 기록할지 정하는 이름이다. <code class="note-detail__inline-code">order-created</code>에는 주문 접수, <code class="note-detail__inline-code">payment-completed</code>에는 결제 완료, <code class="note-detail__inline-code">user-click</code>에는 클릭을 기록할 수 있다. 한 주문의 여러 상태 변경을 순서대로 읽어야 한다면 그 변경들을 <code class="note-detail__inline-code">order-events</code> 같은 한 토픽에 모아 같은 주문 키를 쓰는 설계도 가능하다. 브로커는 토픽을 구성하는 파티션의 데이터를 저장하고 읽기·쓰기 요청을 처리하는 Kafka 서버다.</p></section><section class="note-detail__section"><h3 id="파티션이-필요한-이유">파티션이 필요한 이유</h3><p>파티션(partition)은 한 토픽을 나누는 <strong>저장 단위이자 일반 컨슈머 그룹의 작업 분담 단위</strong>다. 아래는 한 토픽의 세 파티션에서 로그 끝부분만 발췌한 예다.</p>
+    <figure class="note-detail__code-block">
+      <figcaption class="note-detail__code-header">
+        <span class="note-detail__code-label">TEXT</span>
+        <button type="button" class="code-copy" aria-label="Copy code" title="Copy code"><span class="icon icon--material material-symbols-outlined" aria-hidden="true">⧉</span></button>
+      </figcaption>
+      <pre class="note-detail__code"><code data-code-language="text">order-created       offset → 주문 키
+partition 0          99 → order-42       100 → order-95
+partition 1          99 → order-34       100 → order-73
+partition 2          99 → order-18       100 → order-57</code></pre>
+    </figure><p>파티션을 여러 브로커에 나누면 한 서버가 모든 쓰기를 담당할 필요가 없다. 컨슈머도 서로 다른 파티션을 병렬로 읽을 수 있다. 순서는 각 파티션에 기록된 순서다. 파티션 0과 1의 레코드 가운데 무엇이 먼저 일어났는지를 두 로그의 위치만으로 정할 수 없다.</p></section><section class="note-detail__section"><h4 id="순차-쓰기와-대량-이벤트">순차 쓰기와 대량 이벤트</h4><p>브로커는 새 레코드를 해당 로그의 끝에 추가한다(append-only log). 프로듀서가 여러 레코드를 배치로 전송하면 브로커는 묶어서 순차적으로 기록하고 컨슈머도 묶어서 가져올 수 있다. 한 건마다 별도 네트워크 요청과 임의 위치 쓰기를 수행하는 비용을 줄이므로, 대량 로그와 클릭 스트림을 수집할 때 유리하다.</p></section><section class="note-detail__section"><h3 id="오프셋과-읽기-위치">오프셋과 읽기 위치</h3><p>브로커가 레코드를 기록할 때 붙이는 오프셋(offset)은 <strong>그 파티션 안에서의 위치</strong>다. 예를 들어 <code class="note-detail__inline-code">order-created</code>의 파티션 1, 오프셋 100은 <code class="note-detail__inline-code">order-73</code>이다. 파티션 0의 100은 다른 주문을 가리킨다. 레코드의 주소는 토픽·파티션·오프셋 세 값으로 읽는다. 로그 압축(compaction) 등으로 중간 레코드가 사라져도 뒤 레코드의 오프셋을 당겨 다시 매기지 않는다.</p><p>컨슈머가 마지막 <code class="note-detail__inline-code">poll</code>에서 받은 레코드의 다음 위치와 그룹이 <strong>커밋한 위치</strong>도 구분한다. 전자는 실행 중인 컨슈머의 진행 위치이고, 후자는 재시작하거나 파티션을 넘겨받은 멤버가 이어서 읽을 기준이다. <code class="note-detail__inline-code">poll</code>이 레코드를 돌려줬다는 사실만으로 결제나 재고 처리가 끝났다고 판단할 수는 없다.</p></section><section class="note-detail__section"><h2 id="2-프로듀서와-컨슈머의-동작-방식">2. 프로듀서와 컨슈머의 동작 방식</h2></section><section class="note-detail__section"><h3 id="프로듀서가-키로-파티션을-고르는-방법">프로듀서가 키로 파티션을 고르는 방법</h3><p>프로듀서는 <code class="note-detail__inline-code">ProducerRecord</code>에 토픽, 키, 값을 담아 보낸다. 아래는 문자열 직렬화기와 <code class="note-detail__inline-code">acks=all</code>을 설정한 프로듀서에서 발행 한 건의 확인 응답을 기다린 뒤 실제 저장 위치를 확인하는 예다.</p>
+    <figure class="note-detail__code-block">
+      <figcaption class="note-detail__code-header">
+        <span class="note-detail__code-label">JAVA</span>
+        <button type="button" class="code-copy" aria-label="Copy code" title="Copy code"><span class="icon icon--material material-symbols-outlined" aria-hidden="true">⧉</span></button>
+      </figcaption>
+      <pre class="note-detail__code"><code data-code-language="java">var record = new ProducerRecord&lt;String, String&gt;("order-created", "order-73", "created");
+RecordMetadata saved = producer.send(record).get();
+System.out.printf("%s / %d / %d%n", saved.topic(), saved.partition(), saved.offset());</code></pre>
+    </figure><p>Kafka 4.0 Java 클라이언트의 기본 키 라우팅에서 UTF-8 <code class="note-detail__inline-code">order-73</code>은 세 파티션 중 1로 간다. 그 파티션에서 다음에 붙일 오프셋이 100이라면 출력은 <code class="note-detail__inline-code">order-created / 1 / 100</code>이다. 키로 결정되는 것은 파티션이고, 100은 그때의 로그 위치다. 파티션을 직접 지정하지 않고 기본 키 기반 라우팅을 쓰면, 토픽의 파티션 수와 키의 직렬화 방식이 같은 동안 같은 키가 같은 파티션에 들어간다. 순서가 필요한 단위가 사용자라면 사용자 ID를, 주문이라면 주문 ID를 키로 선택한다.</p><p>같은 키를 줘도 발행 순서와 기록 순서가 달라질 수 있는 조건이 있다. 한 프로듀서가 같은 파티션으로 배치 A와 B를 연달아 보냈다고 하자. 멱등 발행을 끄고 재시도를 허용했으며 연결당 미확인 요청을 둘 이상 허용하면, A가 실패해 재전송되는 사이 B가 먼저 기록될 수 있다. 소비자는 로그에 기록된 B, A 순서로 읽는다. 파티션을 세 개에서 네 개로 늘리는 경우도 따로 본다. 같은 기본 해시에서 이후의 <code class="note-detail__inline-code">order-73</code>은 파티션 0으로 가고, 예전 레코드는 파티션 1에 남는다.</p></section><section class="note-detail__section"><h3 id="컨슈머가-구독하고-poll하는-과정">컨슈머가 구독하고 poll하는 과정</h3><p>컨슈머는 토픽을 구독하고 브로커에서 레코드를 가져온다(pull). 아래에서 <code class="note-detail__inline-code">subscribe</code>는 시작할 때 한 번 호출하고, 이후 처리 루프에서 <code class="note-detail__inline-code">poll</code>과 레코드 처리를 반복한다. 첫 <code class="note-detail__inline-code">poll</code>에서는 파티션 할당이 아직 끝나지 않았거나 제한 시간에 데이터가 없어 빈 결과가 나올 수 있다.</p>
+    <figure class="note-detail__code-block">
+      <figcaption class="note-detail__code-header">
+        <span class="note-detail__code-label">JAVA</span>
+        <button type="button" class="code-copy" aria-label="Copy code" title="Copy code"><span class="icon icon--material material-symbols-outlined" aria-hidden="true">⧉</span></button>
+      </figcaption>
+      <pre class="note-detail__code"><code data-code-language="java">consumer.subscribe(List.of("order-created"));
+var records = consumer.poll(Duration.ofMillis(100));
+for (var record : records) {
+    System.out.printf("%s / %d / %d / %s%n",
+        record.topic(), record.partition(), record.offset(), record.value());
+}</code></pre>
+    </figure></section><section class="note-detail__section"><h3 id="컨슈머-그룹의-파티션-할당">컨슈머 그룹의 파티션 할당</h3><p>같은 일을 나눠 맡을 결제 인스턴스끼리는 같은 <code class="note-detail__inline-code">group.id=payment</code>를 쓴다. 이들이 한 토픽을 <code class="note-detail__inline-code">subscribe</code>한 일반 컨슈머 그룹에서는 같은 시점에 한 파티션을 한 멤버에게 할당한다.</p><div class="note-detail__table-wrap"><table class="note-detail__table"><thead><tr><th scope="col" id="note-table:1:c0" data-align="end"><span class="note-detail__cell">토픽의 파티션</span></th><th scope="col" id="note-table:1:c1" data-align="end"><span class="note-detail__cell">결제 그룹의 컨슈머</span></th><th scope="col" id="note-table:1:c2"><span class="note-detail__cell">할당 결과</span></th></tr></thead><tbody><tr><td headers="note-table:1:c0 note-table:1:c1:r0" data-align="end"><span class="note-detail__cell note-detail__cell--compact">3</span></td><th scope="row" id="note-table:1:c1:r0" headers="note-table:1:c1" data-align="end"><span class="note-detail__cell note-detail__cell--compact">1</span></th><td headers="note-table:1:c2 note-table:1:c1:r0"><span class="note-detail__cell note-detail__cell--prose">한 멤버가 세 파티션을 모두 읽는다.</span></td></tr><tr><td headers="note-table:1:c0 note-table:1:c1:r1" data-align="end"><span class="note-detail__cell note-detail__cell--compact">3</span></td><th scope="row" id="note-table:1:c1:r1" headers="note-table:1:c1" data-align="end"><span class="note-detail__cell note-detail__cell--compact">3</span></th><td headers="note-table:1:c2 note-table:1:c1:r1"><span class="note-detail__cell note-detail__cell--prose">각 멤버가 한 파티션을 담당한다.</span></td></tr><tr><td headers="note-table:1:c0 note-table:1:c1:r2" data-align="end"><span class="note-detail__cell note-detail__cell--compact">3</span></td><th scope="row" id="note-table:1:c1:r2" headers="note-table:1:c1" data-align="end"><span class="note-detail__cell note-detail__cell--compact">5</span></th><td headers="note-table:1:c2 note-table:1:c1:r2"><span class="note-detail__cell note-detail__cell--prose">세 멤버가 처리하고 나머지 두 멤버는 할당 없이 대기한다.</span></td></tr></tbody></table></div><p>이 조건에서 동시에 파티션을 맡을 수 있는 멤버 수의 상한은 3이다. Kafka 4.2에서 정식 지원하는 <strong>share group</strong>은 별도의 소비 방식이다. 여러 컨슈머가 같은 파티션의 서로 다른 레코드를 동시에 처리하고 레코드별로 처리 결과를 확인하므로 위 표의 상한을 그대로 적용할 수 없다.</p></section><section class="note-detail__section"><h3 id="같은-주문을-결제와-재고가-모두-받는-방법">같은 주문을 결제와 재고가 모두 받는 방법</h3><p>결제는 <code class="note-detail__inline-code">group.id=payment</code>, 재고는 <code class="note-detail__inline-code">group.id=inventory</code>를 설정해 같은 <code class="note-detail__inline-code">order-created</code>를 구독한다. 파티션 1의 오프셋 100을 <strong>두 그룹 모두</strong> 읽는다. 일반 그룹에서 수동 커밋을 쓰려면 <code class="note-detail__inline-code">enable.auto.commit=false</code>로 설정하고, 해당 파티션에서 연속해 처리한 구간의 다음 위치를 커밋한다. 아래 예에서 100 다음에 읽을 오프셋은 101이다.</p><div class="note-detail__table-wrap"><table class="note-detail__table"><thead><tr><th scope="col"><span class="note-detail__cell note-detail__cell--prose">파티션 1에서 일어난 일</span></th><th scope="col" data-align="end"><span class="note-detail__cell note-detail__cell--prose">결제 그룹의 커밋 위치</span></th><th scope="col" data-align="end"><span class="note-detail__cell note-detail__cell--prose">재고 그룹의 커밋 위치</span></th></tr></thead><tbody><tr><th scope="row"><span class="note-detail__cell note-detail__cell--prose">두 그룹 모두 오프셋 100부터 처리할 차례</span></th><td data-align="end"><span class="note-detail__cell note-detail__cell--compact">100</span></td><td data-align="end"><span class="note-detail__cell note-detail__cell--compact">100</span></td></tr><tr><th scope="row"><span class="note-detail__cell note-detail__cell--prose">결제가 100의 주문 반영을 마치고 다음 위치를 커밋</span></th><td data-align="end"><span class="note-detail__cell note-detail__cell--compact">101</span></td><td data-align="end"><span class="note-detail__cell note-detail__cell--compact">100</span></td></tr><tr><th scope="row"><span class="note-detail__cell note-detail__cell--prose">재고가 자기 처리를 마치고 다음 위치를 커밋</span></th><td data-align="end"><span class="note-detail__cell note-detail__cell--compact">101</span></td><td data-align="end"><span class="note-detail__cell note-detail__cell--compact">101</span></td></tr></tbody></table></div><p>이처럼 처리 속도와 재시작 위치를 독립시킬 수 있다. 재고 그룹의 멤버를 하나 더 띄우면 재고 작업을 나눈다. 같은 주문을 자기 목적으로 읽어야 하는 분석 서비스는 별도 그룹으로 구독한다.</p></section><section class="note-detail__section"><h2 id="3-이벤트-보관과-재처리">3. 이벤트 보관과 재처리</h2></section><section class="note-detail__section"><h3 id="보관-기간과-로그-압축">보관 기간과 로그 압축</h3><p>컨슈머가 멈춘 동안에도 프로듀서는 계속 기록할 수 있다. 삭제 정책(<code class="note-detail__inline-code">cleanup.policy=delete</code>)에서는 보관 시간이나 크기 한도에 따라 오래된 로그 구간을 제거한다. 컨슈머의 커밋은 이 보관 기한을 연장하지 않는다. 장시간 중단될 수 있다면 필요한 복구 기간 동안의 유입량까지 고려해 보관 범위를 정한다.</p><p>로그 압축(<code class="note-detail__inline-code">compact</code>)은 같은 키의 과거 값들을 정리하고 최신 상태를 복구하는 데 쓰인다. 주문 상태를 여러 번 덮어쓴 이력이 전부 남는다고 전제할 수 없다. 현재 값을 복구하는 데 필요한 기록과, 과거의 모든 변화를 합산하는 데 필요한 기록은 다르다.</p></section><section class="note-detail__section"><h3 id="되감아도-되는-범위">되감아도 되는 범위</h3><p>재처리(replay)는 원하는 파티션의 과거 위치부터 다시 읽는 일이다. 장애로 놓친 구간을 복구하거나 집계를 다시 만들 때는 필요한 시작 오프셋부터 기록이 남아 있는지 먼저 확인한다. 기존 그룹을 되감을 수도 있고, 운영 그룹의 진행을 유지한 채 별도 그룹으로 읽을 수도 있다. 예를 들어 커밋 위치가 없는 새 그룹에 <code class="note-detail__inline-code">auto.offset.reset=earliest</code>를 설정하면 보관된 가장 이른 위치부터 읽는다. 이 설정은 사용할 수 있는 커밋 위치가 있는 기존 그룹을 되감지는 않는다.</p><p>기존 재고 그룹의 커밋 위치를 관리 도구로 바꾸려면 해당 그룹의 컨슈머를 모두 멈춘다. 아래 명령은 <code class="note-detail__inline-code">order-created</code>의 각 파티션에서 <strong>현재 남아 있는 가장 이른 위치</strong>를 미리 보여 준다.</p>
+    <figure class="note-detail__code-block note-detail__code-block--terminal">
+      <figcaption class="note-detail__code-header">
+        <span class="note-detail__code-label">Terminal</span>
+        <button type="button" class="code-copy" aria-label="Copy code" title="Copy code"><span class="icon icon--material material-symbols-outlined" aria-hidden="true">⧉</span></button>
+      </figcaption>
+      <pre class="note-detail__code"><code data-code-language="bash">kafka-consumer-groups.sh --bootstrap-server localhost:9092 --group inventory \
+  --reset-offsets --topic order-created --to-earliest --dry-run</code></pre>
+    </figure><p>대상 그룹·토픽·파티션과 새 위치를 확인한 뒤 <code class="note-detail__inline-code">--dry-run</code>을 <code class="note-detail__inline-code">--execute</code>로 바꾸어 적용하고 재고 컨슈머를 재시작한다. 결제 그룹의 위치는 그대로다. 필요한 구간이 이미 삭제되었거나 압축으로 빠졌다면, 오프셋을 조정해도 그 레코드를 복원할 수 없다.</p></section><section class="note-detail__section"><h3 id="외부-db-반영과-중복-처리">외부 DB 반영과 중복 처리</h3><p>결제 DB에 주문을 반영한 뒤 오프셋 커밋 직전에 프로세스가 끝나면 새 멤버는 이전 위치에서 그 주문을 다시 받는다(at-least-once). 결제나 재고 차감처럼 두 번 반영하면 안 되는 효과는 이벤트 ID로 식별한다. 예를 들어 재고 DB에서 처리 ID를 고유 키로 처음 기록한 경우에만 재고를 차감하고 두 변경을 같은 트랜잭션으로 커밋한다. 같은 ID를 다시 받으면 추가 차감을 건너뛸 수 있다. 오프셋 커밋을 먼저 해 버리면 반대 문제가 생긴다. 그 직후 DB 반영 전에 멈추면 새 멤버가 아직 처리하지 않은 주문을 건너뛴다.</p></section><section class="note-detail__section"><h2 id="4-kafka-rabbitmq-sqs의-선택-기준">4. Kafka, RabbitMQ, SQS의 선택 기준</h2><div class="note-detail__table-wrap"><table class="note-detail__table"><thead><tr><th scope="col"><span class="note-detail__cell note-detail__cell--compact">시스템</span></th><th scope="col"><span class="note-detail__cell">소비 방식</span></th><th scope="col"><span class="note-detail__cell">보관과 재처리</span></th><th scope="col"><span class="note-detail__cell">적합한 작업</span></th></tr></thead><tbody><tr><th scope="row"><span class="note-detail__cell note-detail__cell--prose">Kafka 일반 컨슈머 그룹</span></th><td><span class="note-detail__cell note-detail__cell--prose">컨슈머가 파티션에서 pull하고 그룹별 진행 위치를 커밋</span></td><td><span class="note-detail__cell note-detail__cell--prose">보관된 로그는 여러 그룹이 읽고, 그룹 하나만 되감아 재생할 수 있음</span></td><td><span class="note-detail__cell note-detail__cell--prose">이벤트 전파, 로그 수집, 재계산이 필요한 데이터 파이프라인</span></td></tr><tr><th scope="row"><span class="note-detail__cell">RabbitMQ 일반 큐</span></th><td><span class="note-detail__cell note-detail__cell--prose">일반 구독에서는 브로커가 전달하고 수동 ack로 완료를 알릴 수 있음</span></td><td><span class="note-detail__cell note-detail__cell--prose">ack한 메시지는 큐에서 제거. 미확인 전달은 재전달 가능. 이력 재생이 필요한 경우 별도의 RabbitMQ Streams가 보관 범위 내 읽기를 지원</span></td><td><span class="note-detail__cell note-detail__cell--prose">작업 라우팅, 처리 완료 확인, 실패한 작업의 재전달</span></td></tr><tr><th scope="row"><span class="note-detail__cell">Amazon SQS</span></th><td><span class="note-detail__cell note-detail__cell--prose">관리형 큐에서 소비자가 polling으로 받아 처리 후 삭제</span></td><td><span class="note-detail__cell note-detail__cell--prose">visibility timeout 동안 메시지를 일시적으로 숨긴다. 삭제 전에 이 시간이 지나면 다시 받을 수 있고 보관 기한도 적용된다. 표준 큐에서는 이 시간 안에도 중복 전달 가능</span></td><td><span class="note-detail__cell note-detail__cell--prose">AWS에서 큐 서버를 직접 관리하지 않고 비동기 작업을 분배</span></td></tr></tbody></table></div><p>이미 끝낸 작업이 다시 필요한지, 처리 중 실패한 작업만 재전달하면 되는지가 선택을 가른다. Kafka를 직접 운영할 때는 브로커 저장 공간, 파티션 분포, 그룹 지연과 재할당도 함께 관리한다.</p></section><section class="note-detail__section"><h2 id="5-kafka-사용-예시">5. Kafka 사용 예시</h2></section><section class="note-detail__section"><h3 id="주문-이벤트-전파">주문 이벤트 전파</h3><p>결제·재고·배송·알림·분석 서비스가 각자 컨슈머 그룹을 가지면 주문 서비스는 후속 서비스를 하나씩 호출할 필요가 없다. 주문 접수 이벤트를 한 번 기록하면 각 서비스가 자기 처리 속도로 읽는다. 예를 들어 알림 작업의 지연 때문에 결제까지 늦는다면, 두 작업이 한 컨슈머에서 같은 외부 호출을 기다리도록 묶여 있는지 살펴본다.</p></section><section class="note-detail__section"><h3 id="로그-수집">로그 수집</h3><p>여러 애플리케이션의 서비스 로그, 사용자 행동, 클릭 이벤트를 토픽으로 모은다. 저장용 그룹은 원본 로그를 장기 저장소로 옮기고 분석용 그룹은 같은 입력으로 실시간 클릭 수를 집계할 수 있다. 분석 작업이 잠시 멈춰도 저장 작업은 진행한다. 분석 작업은 재시작 위치부터 읽을 기록이 남아 있을 때 따라잡을 수 있다.</p></section><section class="note-detail__section"><h3 id="cdc와-데이터-파이프라인">CDC와 데이터 파이프라인</h3><p>CDC(change data capture)는 DB 행의 삽입·수정·삭제를 변경 이벤트로 내보내는 방식이다. 예를 들어 상품 가격이 바뀌면 검색 그룹은 해당 상품의 검색 문서를 갱신하고, 적재 그룹은 변경 이력을 데이터 웨어하우스로 옮기고, 통계 그룹은 집계 테이블에 반영한다. 한쪽의 적재 실패를 복구할 때 다른 저장소까지 다시 갱신할 필요가 없다.</p></section><section class="note-detail__section"><h3 id="집계-재생성">집계 재생성</h3><p>집계 규칙에 오류가 있었다면 새 그룹이 과거 주문을 읽어 별도 결과 테이블이나 스냅숏을 만들고 기존 집계와 비교할 수 있다. 현재 주문 상태만으로는 주문이 언제 접수되고 언제 취소되었는지 복원하기 어려우므로, 일별 접수·취소 수를 재계산하려면 해당 기간의 변경 이력이 남아 있어야 한다. 같은 재생으로 고객에게 알림을 다시 보내지 않도록 집계를 만드는 소비 경로와 외부 효과를 일으키는 소비 경로를 구분한다.</p></section><section class="note-detail__section"><h2 id="6-결제만-밀릴-때-컨슈머를-늘리면-따라잡을까">6. 결제만 밀릴 때, 컨슈머를 늘리면 따라잡을까?</h2></section><section class="note-detail__section"><h3 id="consumer-lag를-파티션별로-읽기">Consumer lag를 파티션별로 읽기</h3><p><code class="note-detail__inline-code">kafka-consumer-groups.sh --bootstrap-server localhost:9092 --group payment --describe</code>로 파티션별 커밋 위치와 로그 끝을 대조한다. 다음은 세 파티션 모두 멤버가 있고 파티션 1의 다음 위치 101을 아직 커밋하기 전인 <strong>예시 출력에서 발췌한 열</strong>이다.</p>
+    <figure class="note-detail__code-block">
+      <figcaption class="note-detail__code-header">
+        <span class="note-detail__code-label">TEXT</span>
+        <button type="button" class="code-copy" aria-label="Copy code" title="Copy code"><span class="icon icon--material material-symbols-outlined" aria-hidden="true">⧉</span></button>
+      </figcaption>
+      <pre class="note-detail__code"><code data-code-language="text">PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG
+0          200             200             0
+1          100             120             20
+2          140             140             0</code></pre>
+    </figure><p>파티션 1에서 lag는 <code class="note-detail__inline-code">LOG-END-OFFSET - CURRENT-OFFSET = 120 - 100 = 20</code>이다. <code class="note-detail__inline-code">CURRENT-OFFSET</code>은 그룹이 커밋한 다음 위치다. 이미 <code class="note-detail__inline-code">poll</code>했지만 아직 커밋하지 않은 구간도 차이에 포함될 수 있고, 로그에는 오프셋 사이에 빈자리가 있을 수 있다. 20을 미처리 주문 수나 남은 처리 시간으로 곧바로 환산할 수 없다. 연속 관측에서 어느 그룹의 어느 파티션이 벌어지는지부터 본다.</p></section><section class="note-detail__section"><h3 id="컨슈머-장애로-backlog가-쌓이는-경우">컨슈머 장애로 backlog가 쌓이는 경우</h3><p>프로듀서는 계속 쓰는데 결제 프로세스가 내려가거나 네트워크가 끊기면 처리를 기다리는 이벤트(backlog)가 쌓인다. 뒤에서 그 결제 완료를 기다리는 배송·알림·통계 적재까지 늦어질 수 있다.</p><ol class="note-detail__list note-detail__list--ordered"><li>컨슈머 프로세스와 로그로 종료나 연결 끊김이 있었는지 확인한다.</li><li>결제 그룹에서 멤버가 빠진 시각, 재할당된 파티션, 그 파티션의 lag를 대조한다. 이미 다른 멤버가 처리를 이어받았는지도 본다.</li><li>장애 멤버를 복구한다. 살아 있는 한 멤버가 여러 파티션을 떠안았다면 멤버를 추가해 분담할 수 있다.</li><li>밀린 구간을 따라잡으려면 소비 처리율이 새 유입률을 넘어야 한다. DB 일괄 쓰기나 처리 자원 조정 후 파티션별 차이가 실제로 줄어드는지 본다. 복구 기준 오프셋이 보관 범위 안인지도 확인한다.</li></ol></section><section class="note-detail__section"><h3 id="특정-파티션만-느린-경우와-hot-partition">특정 파티션만 느린 경우와 Hot Partition</h3><p>위 예에서 파티션 1의 lag만 계속 늘어난다면 담당 컨슈머의 처리 시간과 키별 유입량을 함께 본다. 인기 상품 ID 하나에 기록이 몰리면 같은 그룹에서 한 멤버만 바쁜 <strong>핫 파티션(hot partition)</strong>이 생긴다. 유입 분포가 고른데 같은 이벤트에서만 처리가 오래 걸린다면 그 이벤트의 연산이나 DB·외부 API 호출을 살핀다.</p><p>세 파티션을 이미 세 멤버가 맡았다면 네 번째 멤버는 할당을 받지 못한다. 고르게 분산된 여러 키를 더 나눌 때는 파티션 추가가 도움이 될 수 있지만 인기 키 하나는 계속 한 곳으로 간다. 키를 더 잘게 나누면 순서 보장 범위도 그 단위로 좁아진다. 파티션 수를 늘리면 해시가 같은 키라도 이후 레코드의 목적지가 바뀔 수 있고, 기존 레코드는 자동으로 새 파티션에 옮겨지지 않는다.</p></section><section class="note-detail__section"><h3 id="rebalance로-담당-파티션이-바뀌는-경우">Rebalance로 담당 파티션이 바뀌는 경우</h3><p>멤버의 추가·이탈·장애나 구독·파티션 구성 변화로 그룹의 할당을 다시 정하는 과정을 리밸런스(rebalance)라 한다. 배포와 재시작이 반복되면 파티션을 넘겨주는 동안 처리가 일시적으로 늦어질 수 있다. 배포 시각, 그룹 멤버의 증감, 어떤 파티션이 이동했는지를 먼저 맞춰 본다. 멤버가 살아 있는데 재할당이 반복되면 한 번 받은 배치를 처리하는 시간이 <code class="note-detail__inline-code">max.poll.interval.ms</code>를 넘기는지도 확인한다. 이 경우 한 번에 가져오는 양이나 처리 시간을 줄일 수 있다.</p><p>Kafka 4.0부터 정식 지원하는 <code class="note-detail__inline-code">group.protocol=consumer</code>에서는 브로커가 할당을 조정하고 멤버가 변경분을 점진적으로 반영한다. 실제 사용 중인 프로토콜과 이동한 파티션을 확인해야 배포 지연의 범위를 판단할 수 있다.</p></section><section class="note-detail__section"><h3 id="트래픽-급증과-처리-병목을-구분하는-방법">트래픽 급증과 처리 병목을 구분하는 방법</h3><p>여러 파티션의 lag가 함께 늘면 유입률, 컨슈머 처리율·처리 시간, 실패율을 같은 기간에 비교한다.</p><div class="note-detail__table-wrap"><table class="note-detail__table"><thead><tr><th scope="col"><span class="note-detail__cell note-detail__cell--compact">관찰</span></th><th scope="col"><span class="note-detail__cell">그다음 확인과 대응</span></th></tr></thead><tbody><tr><th scope="row"><span class="note-detail__cell note-detail__cell--prose">프로듀서 유입률이 급증했고 건당 처리 시간은 비슷함</span></th><td><span class="note-detail__cell note-detail__cell--prose">할당을 나눌 파티션이 남았다면 컨슈머를 자동 확장한다. <code class="note-detail__inline-code">poll</code> 결과를 묶어 처리하고 급증이 끝난 뒤 backlog가 줄어드는지 본다.</span></td></tr><tr><th scope="row"><span class="note-detail__cell note-detail__cell--prose">유입률은 비슷한데 DB·외부 API 응답이나 CPU 연산이 느려짐</span></th><td><span class="note-detail__cell note-detail__cell--prose">어느 단계의 시간이 늘었는지 측정한다. 반복 DB 쓰기는 일괄 처리하고, 재사용 가능한 조회라면 캐시를 검토한다. 포화된 DB에 컨슈머만 추가하면 호출이 더 몰릴 수 있다.</span></td></tr><tr><th scope="row"><span class="note-detail__cell note-detail__cell--prose">통계 적재처럼 늦춰도 되는 작업이 결제 처리를 계속 가로막음</span></th><td><span class="note-detail__cell note-detail__cell--prose">핵심 작업과 독립적으로 실행할 수 있는 소비 경로를 별도 그룹으로 분리한다. 이후 두 그룹의 lag와 처리 지연을 따로 본다.</span></td></tr></tbody></table></div></section><section class="note-detail__section"><h3 id="같은-실패-레코드에서-재시도만-반복되는-경우">같은 실패 레코드에서 재시도만 반복되는 경우</h3><p>같은 파티션·오프셋에서 오류가 반복되면 프로세스를 늘리거나 재시작해도 같은 입력을 다시 만난다. 일시적인 외부 오류에는 횟수와 대기 시간을 정해 재시도한다. 계속 실패하는 입력을 별도 재시도 경로나 실패 큐(DLQ)로 옮길 때는 원래 레코드의 위치와 실패 이유를 남겨 수정 후 다시 처리할 수 있게 한다. 같은 키의 뒤 레코드가 앞으로 가도 되는지 먼저 확인하고, 실패 레코드를 따로 보관하는 데 성공한 뒤에만 건너뛸 위치를 커밋한다.</p></section><section class="note-detail__section"><h2 id="references">References</h2><ul class="note-detail__list"><li><a href="https://kafka.apache.org/40/configuration/producer-configs/" target="_blank" rel="noreferrer">Kafka 4.0 · 프로듀서 재시도와 순서 보장 조건</a></li><li><a href="https://kafka.apache.org/40/design/design/" target="_blank" rel="noreferrer">Apache Kafka · 파티션, 배치, 로그 보존과 압축</a></li><li><a href="https://kafka.apache.org/40/configuration/producer-configs/" target="_blank" rel="noreferrer">Apache Kafka · 프로듀서의 키 기반 파티션 선택</a></li><li><a href="https://kafka.apache.org/40/configuration/topic-level-configs/" target="_blank" rel="noreferrer">Apache Kafka · 토픽의 cleanup.policy와 보관 한도</a></li><li><a href="https://kafka.apache.org/40/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html" target="_blank" rel="noreferrer">KafkaConsumer · 오프셋, 그룹, poll과 수동 커밋</a></li><li><a href="https://kafka.apache.org/40/configuration/consumer-configs/" target="_blank" rel="noreferrer">Apache Kafka · 컨슈머의 auto.offset.reset과 poll 제한</a></li><li><a href="https://kafka.apache.org/40/operations/basic-kafka-operations/" target="_blank" rel="noreferrer">Apache Kafka · 파티션 증설, 컨슈머 그룹 조회, 오프셋 재설정</a></li><li><a href="https://kafka.apache.org/41/operations/consumer-rebalance-protocol/" target="_blank" rel="noreferrer">Kafka 4 · 컨슈머 리밸런스 프로토콜</a></li><li><a href="https://kafka.apache.org/blog/2026/02/17/apache-kafka-4.2.0-release-announcement/" target="_blank" rel="noreferrer">Kafka 4.2 · 일반 컨슈머 그룹과 별개인 share group</a></li><li><a href="https://www.rabbitmq.com/docs/queues" target="_blank" rel="noreferrer">RabbitMQ · 일반 큐와 확인 응답</a> · <a href="https://www.rabbitmq.com/docs/streams" target="_blank" rel="noreferrer">RabbitMQ Streams · 보관과 재생</a></li><li><a href="https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html" target="_blank" rel="noreferrer">Amazon SQS · 메시지 수신과 visibility timeout</a></li></ul></section></div>
+            </div>
+          </div>
+          <div class="note-detail__footer-layer">
+            <footer class="note-detail__footer" id="note-detail-nav"><a class="note-detail__nav note-detail__nav--previous" href="/archive/note/technology/messaging/message-acknowledgments-and-redelivery/" data-note-nav="94"><span class="note-detail__nav-label">Previous</span><span class="note-detail__nav-title">Message Acknowledgments and Redelivery</span></a><div class="note-detail__nav note-detail__nav--next note-detail__nav--disabled"><span class="note-detail__nav-label">Next</span><span class="note-detail__nav-title">None</span></div></footer>
+          </div>
+        </article>
+      </section>
+      <footer class="archive-footer" hidden>
+        <div class="archive-footer__controls" id="archive-footer-panel"></div>
+      </footer>
+    </main>
+    <script defer src="/assets/js/shared/icons.js?v=reading-6"></script>
+    <script defer src="/assets/js/archive/route.js?v=note-folders-2"></script>
+    <script defer src="/assets/js/shell/sidebar.js?v=note-folders-1"></script>
+    <script defer src="/assets/js/shell/topbar.js?v=reading-5"></script>
+    <script defer src="/assets/js/shell/library.js?v=notes-navigation-1"></script>
+    <script defer src="/assets/js/shell/handoff.js?v=note-folders-2"></script>
+    <script defer src="/assets/js/note/detail-renderer.js?v=note-folders-1"></script>
+    <script defer src="/assets/js/note/detail-controller.js?v=permalinks-1"></script>
+    <script defer src="/assets/js/note/search.js?v=reading-8"></script>
+    <script defer src="/assets/js/note/view-controls.js?v=browse-8"></script>
+    <script defer src="/assets/js/note/list-renderer.js?v=note-folders-1"></script>
+    <script defer src="/assets/js/note/popular-tags.js?v=browse-7"></script>
+    <script defer src="/assets/js/note/archive-controller.js?v=note-folders-2"></script>
+  </body>
+</html>

@@ -1,0 +1,225 @@
+<!doctype html>
+<!-- Generated from the Notes shell and Markdown. Edit the source, then run scripts/generate-archives-index.mjs. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Optional.orElse() vs. orElseGet() | Chocheetah</title>
+    <meta content="기본값이 이미 있으면 `orElse()`를, 계산 비용이나 부작용이 있으면 값이 비었을 때만 계산하는 `orElseGet()`을 씀" name="description">
+    <meta content="Iihv-_r8hEfOZ_YFBbO7BxDTrLmGeOe9yaZqTDRqEAU" name="google-site-verification">
+    <meta content="Optional.orElse() vs. orElseGet() | Chocheetah" property="og:title">
+    <meta content="기본값이 이미 있으면 `orElse()`를, 계산 비용이나 부작용이 있으면 값이 비었을 때만 계산하는 `orElseGet()`을 씀" property="og:description">
+    <meta content="article" property="og:type">
+    <meta content="https://chochita0311.github.io/archive/note/technology/java/optional-orelse-vs-orelseget/" property="og:url">
+    <meta content="https://chochita0311.github.io/assets/og-cheetah.jpg" property="og:image">
+    <meta content="1920" property="og:image:width">
+    <meta content="1280" property="og:image:height">
+    <meta content="summary_large_image" name="twitter:card">
+    <meta content="Optional.orElse() vs. orElseGet() | Chocheetah" name="twitter:title">
+    <meta content="기본값이 이미 있으면 `orElse()`를, 계산 비용이나 부작용이 있으면 값이 비었을 때만 계산하는 `orElseGet()`을 씀" name="twitter:description">
+    <meta content="https://chochita0311.github.io/assets/og-cheetah.jpg" name="twitter:image">
+    <link href="/assets/cheetah-mark.svg" rel="icon" type="image/svg+xml">
+    <meta name="color-scheme" content="light dark">
+    <script src="/assets/js/shell/bootstrap.js?v=reading-3"></script>
+    <link href="/assets/css/app.css?v=reading-6" rel="stylesheet">
+    <link href="/assets/css/note/detail.css?v=permalinks-1" rel="stylesheet">
+    <link href="/assets/css/code-one-dark.css" rel="stylesheet">
+  <link href="https://chochita0311.github.io/archive/note/technology/java/optional-orelse-vs-orelseget/" rel="canonical"></head>
+  <body>
+    <a href="#main" class="skip-link">Skip to content</a>
+    <nav class="topbar" aria-label="Primary">
+      <a class="brand-title" href="/" aria-label="Chocheetah home"><img src="/assets/cheetah-mark.svg" alt="" width="25" height="25"><span>Chocheetah<span class="brand-dot">.</span></span></a>
+      <div class="topbar__nav">
+        <div class="nav-dropdown" id="topbar-categories">
+          <a class="nav-link" id="topbar-categories-trigger" aria-current="location" data-notes-route="/archive/note/" href="/archive/note/">Notes</a>
+          <button class="nav-dropdown__trigger" id="topbar-collections-toggle" aria-controls="topbar-categories-panel" aria-expanded="false" aria-label="Browse note collections" type="button">
+            <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌄</span>
+          </button>
+          <div id="topbar-categories-panel" class="nav-dropdown__panel" hidden></div>
+        </div>
+        <a class="nav-link" data-design-route="" href="/archive/design/">Design</a>
+      </div>
+      <div class="topbar__end">
+        <button class="icon-button library-trigger" type="button" aria-haspopup="dialog" aria-controls="library-dialog" aria-label="Open library">
+          <span aria-hidden="true" class="icon icon--material material-symbols-outlined">◧</span>
+        </button>
+        <button class="icon-button mobile-search" type="button" aria-controls="shell-search" aria-expanded="false" aria-label="Search notes">
+          <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌕</span>
+        </button>
+        <label class="search-field search-field--topbar" id="shell-search"><span aria-hidden="true" class="icon icon--material material-symbols-outlined search-field__icon">⌕</span><input id="archive-search-input" class="search-field__input" type="search" placeholder="Search notes" aria-label="Search notes"></label>
+        <div class="appearance" role="group" aria-label="Appearance">
+          <button data-appearance="light" type="button" aria-pressed="false" aria-label="Light mode" title="Light mode">
+            <span aria-hidden="true" class="icon icon--material material-symbols-outlined">☀</span>
+          </button>
+          <button data-appearance="dark" type="button" aria-pressed="false" aria-label="Dark mode" title="Dark mode">
+            <span aria-hidden="true" class="icon icon--material material-symbols-outlined">☾</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+    <dialog class="library-drawer" id="library-dialog" aria-labelledby="library-title">
+      <header class="drawer-head">
+        <h2 id="library-title">Library</h2>
+        <button class="icon-button" type="button" data-close-library="" aria-label="Close library">
+          <span aria-hidden="true" class="icon icon--material material-symbols-outlined">×</span>
+        </button>
+      </header>
+      <nav class="drawer-routes" aria-label="Sections">
+        <a href="/archive/note/" aria-current="location">Notes</a><a href="/archive/design/">Design</a>
+      </nav>
+    </dialog>
+    <aside class="sidebar note-library" data-library-panel="" aria-label="Note library">
+      <a href="/archive/" class="sidebar-link all-notes"><span aria-hidden="true" class="icon icon--material material-symbols-outlined">▤</span>
+        All notes <span class="library-count" id="all-notes-count"></span></a>
+      <nav class="sidebar__section" aria-labelledby="collections-label">
+        <h2 class="section-label" id="collections-label">Collections</h2>
+        <ul class="sidebar__category-list" id="sidebar-categories"></ul>
+      </nav>
+      <section class="sidebar__section sidebar__tags" aria-labelledby="popular-tags-label">
+        <h2 id="popular-tags-label" class="section-label">Popular tags</h2>
+        <div class="tag-cloud" id="popular-tags"></div>
+      </section>
+      <a id="last-opened-note" class="last-opened-note" hidden>
+        <span class="section-label">Last opened</span>
+        <strong></strong>
+      </a>
+    </aside>
+    <!-- Main Content Canvas -->
+    <main id="main" tabindex="-1" class="archive-main">
+      <p hidden class="archive-load-status" id="archive-load-status" role="status">Loading notes…</p>
+      <div class="archive-content-view" id="archive-list-view" hidden>
+        <header class="archive-hero">
+          <div class="archive-scope">
+            <a id="archive-scope-parent" hidden></a>
+            <div>
+              <h1 id="archive-scope-title" tabindex="-1">All notes</h1>
+              <span id="archive-scope-count" aria-live="polite" aria-atomic="true"></span>
+            </div>
+            <p id="archive-query" hidden></p>
+          </div>
+          <div class="archive-hero__controls">
+            <div class="archive-tag-filter">
+              <button id="archive-tag-filter" type="button" aria-label="Filter by tag" aria-expanded="false" aria-controls="archive-tag-panel" disabled>
+                <span id="archive-tag-label">Tags</span>
+                <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌄</span>
+              </button>
+              <div id="archive-tag-panel" class="tag-panel" role="group" aria-label="Tag filters" hidden>
+                <label class="tag-panel__search">
+                  <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌕</span>
+                  <input id="archive-tag-query" type="search" autocomplete="off" placeholder="Find a tag" aria-label="Find a tag">
+                </label>
+                <button type="button" class="tag-panel__action" data-clear-tag="" hidden>
+                  Clear tag
+                </button>
+                <p class="tag-panel__caption" id="archive-tag-caption" role="status"></p>
+                <div class="tag-panel__options" aria-labelledby="archive-tag-caption"></div>
+                <button type="button" class="tag-panel__action" data-show-tags="" hidden></button>
+              </div>
+            </div>
+            <div class="archive-page-size" id="archive-page-size-root">
+              <button id="archive-page-size-trigger" class="archive-page-size__trigger" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="archive-page-size-menu" aria-label="Notes per page">
+                <span><span id="archive-page-size-current">10</span> per page</span>
+                <span class="icon icon--material material-symbols-outlined archive-page-size__icon" aria-hidden="true">⌄</span>
+              </button>
+              <div id="archive-page-size-menu" class="archive-page-size__menu" role="menu" aria-label="Notes per page" hidden></div>
+            </div>
+            <div aria-label="Archive view mode" class="archive-view-toggle" role="group">
+              <button aria-label="List view" aria-pressed="true" class="archive-view-toggle__button archive-view-toggle__button--active" data-archive-view="list" title="List view" type="button">
+                <span aria-hidden="true" class="icon icon--material material-symbols-outlined">≡</span>
+              </button>
+              <button aria-label="Grid view" aria-pressed="false" class="archive-view-toggle__button" data-archive-view="grid" title="Grid view" type="button">
+                <span aria-hidden="true" class="icon icon--material material-symbols-outlined">▦</span>
+              </button>
+            </div>
+          </div>
+        </header>
+        <!-- Archive Note List -->
+        <section class="note-list" id="archive-note-list" aria-labelledby="archive-scope-title"></section>
+      </div>
+      <section data-prerendered="/archive/note/technology/java/optional-orelse-vs-orelseget/" class="archive-content-view note-detail note-detail--inline" id="archive-detail-view">
+        <header class="note-detail__utility">
+          <a class="reader-back" href="/archive/" id="reader-back"><span class="icon icon--material material-symbols-outlined" aria-hidden="true">←</span><span>All notes</span></a>
+          <div class="note-detail__actions" aria-label="Note actions">
+            <button aria-label="Copy note" class="note-detail__action" data-note-action="copy" type="button">
+              <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⧉</span>
+            </button>
+          </div>
+        </header>
+        <article class="note-detail">
+          <header class="note-detail__header">
+            <nav aria-label="Breadcrumb" class="note-detail__breadcrumbs"><a href="/archive/note/technology/">Technology</a> › <a href="/archive/note/technology/java/">JAVA</a></nav>
+            <div class="note-detail__headline">
+              <h1 lang="en" class="note-detail__title" id="note-title" tabindex="-1">Optional.or<wbr>Else() vs. or<wbr>Else<wbr>Get()</h1>
+              <p lang="ko" class="note-detail__summary" id="note-summary">기본값이 이미 있으면 <code>orElse()</code>를, 계산 비용이나 부작용이 있으면 값이 비었을 때만 계산하는 <code>orElseGet()</code>을 씀</p>
+            </div>
+          </header>
+          <div class="note-detail__layout">
+            <aside class="note-detail__rail" aria-label="Table of contents">
+              <details class="outline-disclosure" open>
+                <summary>
+                  Contents <span id="outline-count">5</span><span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌄</span>
+                </summary>
+                <div id="note-outline"><a data-note-outline-level="2" href="#orelse%EC%99%80-orelseget%EC%9D%98-%ED%8F%89%EA%B0%80-%EC%8B%9C%EC%A0%90">`orElse`와 `orElseGet`의 평가 시점</a><a data-note-outline-level="3" href="#%EA%B0%99%EC%9D%80-%EB%B0%98%ED%99%98%EA%B0%92%EC%97%90-%EB%A1%9C%EA%B7%B8%EA%B0%80-%EB%AA%87-%EB%B2%88-%EB%82%A8%EC%9D%84%EA%B9%8C">같은 반환값에 로그가 몇 번 남을까?</a><a data-note-outline-level="2" href="#%EA%B3%84%EC%82%B0-%EB%B9%84%EC%9A%A9%EA%B3%BC-%EB%B6%80%EC%9E%91%EC%9A%A9%EC%9D%B4-%EB%8B%AC%EB%9D%BC%EC%A7%80%EB%8A%94-%EA%B2%BD%EC%9A%B0">계산 비용과 부작용이 달라지는 경우</a><a data-note-outline-level="2" href="#%EC%A4%80%EB%B9%84%EB%90%9C-%EA%B8%B0%EB%B3%B8%EA%B0%92%EA%B3%BC-%ED%95%84%EC%9A%94%ED%95%A0-%EB%95%8C-%EB%A7%8C%EB%93%9C%EB%8A%94-%EA%B8%B0%EB%B3%B8%EA%B0%92">준비된 기본값과 필요할 때 만드는 기본값</a><a data-note-outline-level="2" href="#references">References</a></div>
+              </details>
+            </aside>
+            <div class="note-detail__column">
+              <dl class="note-detail__facts">
+                <div>
+                  <dt>Published</dt>
+                  <dd id="note-published">2026-04-20</dd>
+                </div>
+                <div>
+                  <dt>Tags</dt>
+                  <dd class="note-detail__tag-list" id="note-tags"><a class="note-tag" href="/archive/note/?tag=technology">technology</a><a class="note-tag" href="/archive/note/?tag=java">java</a></dd>
+                </div>
+                <div>
+                  <dt>References</dt>
+                  <dd class="note-detail__references" id="note-references"><details><summary>2 sources</summary><a class="note-detail__reference-link" href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Optional.html">docs.oracle.com/en/java</a> <a class="note-detail__reference-link" href="https://www.baeldung.com/java-optional-or-else-vs-or-else-get">baeldung.com/java-optional-or-else-vs-or-else-get</a> </details></dd>
+                </div>
+              </dl>
+              <div lang="ko" class="note-detail__content" id="note-content"><section class="note-detail__section"><p><code class="note-detail__inline-code">Optional</code>에 이름이 있으면 두 메서드 모두 그 이름을 반환한다. 둘 중 어느 쪽을 쓸지 결정하려면 반환값과 기본값을 <strong>계산한 횟수</strong>를 따로 살펴야 한다.</p></section><section class="note-detail__section"><h2 id="orelse와-orelseget의-평가-시점"><span class="note-detail__heading-term"><code class="note-detail__inline-code">or<wbr>Else</code>와</span> <span class="note-detail__heading-term"><code class="note-detail__inline-code">or<wbr>Else<wbr>Get</code>의</span> 평가 시점</h2><p><code class="note-detail__inline-code">orElse(value)</code>는 기본값 자체를 인자로 받는다. Java는 호출 전에 인자를 먼저 평가하므로 <code class="note-detail__inline-code">orElse(fallback())</code>에서는 이름이 이미 있어도 <code class="note-detail__inline-code">fallback()</code>을 실행한다. <code class="note-detail__inline-code">orElseGet(supplier)</code>는 기본값을 만들 함수를 받고, <code class="note-detail__inline-code">Optional</code>이 비었을 때 그 함수의 <code class="note-detail__inline-code">get()</code>을 호출한다.</p></section><section class="note-detail__section"><h3 id="같은-반환값에-로그가-몇-번-남을까">같은 반환값에 로그가 몇 번 남을까?</h3><p>기본값을 만드는 함수가 호출될 때마다 로그 한 줄을 남긴다고 하자.</p>
+    <figure class="note-detail__code-block">
+      <figcaption class="note-detail__code-header">
+        <span class="note-detail__code-label">JAVA</span>
+        <button type="button" class="code-copy" aria-label="Copy code" title="Copy code"><span class="icon icon--material material-symbols-outlined" aria-hidden="true">⧉</span></button>
+      </figcaption>
+      <pre class="note-detail__code"><code data-code-language="java">static String fallback() {
+    System.out.println("fallback");
+    return "guest";
+}</code></pre>
+    </figure>
+    <figure class="note-detail__code-block">
+      <figcaption class="note-detail__code-header">
+        <span class="note-detail__code-label">JAVA</span>
+        <button type="button" class="code-copy" aria-label="Copy code" title="Copy code"><span class="icon icon--material material-symbols-outlined" aria-hidden="true">⧉</span></button>
+      </figcaption>
+      <pre class="note-detail__code"><code data-code-language="java">Optional&lt;String&gt; name = Optional.of("kim");
+String eager = name.orElse(fallback());
+String lazy  = name.orElseGet(() -&gt; fallback());</code></pre>
+    </figure><p>아래는 호출식을 각각 한 번 실행할 때의 결과다.</p><div class="note-detail__table-wrap"><table class="note-detail__table"><thead><tr><th scope="col"><span class="note-detail__cell"><code class="note-detail__inline-code">name</code>의 값</span></th><th scope="col"><span class="note-detail__cell"><code class="note-detail__inline-code">or<wbr>Else(fallback())</code></span></th><th scope="col"><span class="note-detail__cell"><code class="note-detail__inline-code">or<wbr>Else<wbr>Get(() -&gt; fallback())</code></span></th></tr></thead><tbody><tr><th scope="row"><span class="note-detail__cell"><code class="note-detail__inline-code">Optional.<wbr>of("kim")</code></span></th><td><span class="note-detail__cell note-detail__cell--prose"><code class="note-detail__inline-code">"kim"</code> 반환, 로그 1회</span></td><td><span class="note-detail__cell note-detail__cell--prose"><code class="note-detail__inline-code">"kim"</code> 반환, 로그 없음</span></td></tr><tr><th scope="row"><span class="note-detail__cell"><code class="note-detail__inline-code">Optional.<wbr>empty()</code></span></th><td><span class="note-detail__cell note-detail__cell--prose"><code class="note-detail__inline-code">"guest"</code> 반환, 로그 1회</span></td><td><span class="note-detail__cell note-detail__cell--prose"><code class="note-detail__inline-code">"guest"</code> 반환, 로그 1회</span></td></tr></tbody></table></div></section><section class="note-detail__section"><h2 id="계산-비용과-부작용이-달라지는-경우">계산 비용과 부작용이 달라지는 경우</h2><p>기본값이 DB 조회 결과이거나 새로 만들어야 하는 객체라면 이름이 이미 있는 요청에서도 조회·생성 비용이 발생할 수 있다. 로그 기록, 외부 호출, 상태 변경은 반환 문자열만 확인하는 테스트로 놓치기 쉽다. 예를 들어 기본값 조회가 예외를 던지면 <code class="note-detail__inline-code">orElse(fallback())</code>는 이미 있는 <code class="note-detail__inline-code">"kim"</code>을 반환하기도 전에 실패한다. 같은 상황에서 <code class="note-detail__inline-code">orElseGet(() -&gt; fallback())</code>는 이름이 있으면 조회 함수를 호출하지 않는다.</p></section><section class="note-detail__section"><h2 id="준비된-기본값과-필요할-때-만드는-기본값">준비된 기본값과 필요할 때 만드는 기본값</h2><p>상수나 이미 들고 있는 값은 <code class="note-detail__inline-code">name.orElse("guest")</code>처럼 넘기면 된다. 값을 구하는 작업을 빈 경우로 한정하려면 DB 조회나 객체 생성을 <code class="note-detail__inline-code">orElseGet</code>에 건네는 함수 <strong>안에</strong> 둔다. 먼저 <code class="note-detail__inline-code">String value = fallback();</code>를 실행해 두고 <code class="note-detail__inline-code">orElseGet(() -&gt; value)</code>를 쓰면 함수가 나중에 값을 반환하더라도 비용과 부작용은 이미 발생한 뒤다.</p></section><section class="note-detail__section"><h2 id="references">References</h2><ul class="note-detail__list"><li><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Optional.html" target="_blank" rel="noreferrer">JDK · Optional.orElse와 orElseGet</a></li><li><a href="https://www.baeldung.com/java-optional-or-else-vs-or-else-get" target="_blank" rel="noreferrer">Baeldung: <code class="note-detail__inline-code">orElse()</code> vs <code class="note-detail__inline-code">orElseGet()</code></a></li></ul></section></div>
+            </div>
+          </div>
+          <div class="note-detail__footer-layer">
+            <footer class="note-detail__footer" id="note-detail-nav"><a class="note-detail__nav note-detail__nav--previous" href="/archive/note/technology/java/no-arg-constructors-in-jpa-entities/" data-note-nav="49"><span class="note-detail__nav-label">Previous</span><span class="note-detail__nav-title">No-Arg Constructors in JPA Entities</span></a><a class="note-detail__nav note-detail__nav--next" href="/archive/note/technology/java/reading-jvm-options/" data-note-nav="46"><span class="note-detail__nav-label">Next</span><span class="note-detail__nav-title">Reading JVM Options</span></a></footer>
+          </div>
+        </article>
+      </section>
+      <footer class="archive-footer" hidden>
+        <div class="archive-footer__controls" id="archive-footer-panel"></div>
+      </footer>
+    </main>
+    <script defer src="/assets/js/shared/icons.js?v=reading-6"></script>
+    <script defer src="/assets/js/archive/route.js?v=note-folders-2"></script>
+    <script defer src="/assets/js/shell/sidebar.js?v=note-folders-1"></script>
+    <script defer src="/assets/js/shell/topbar.js?v=reading-5"></script>
+    <script defer src="/assets/js/shell/library.js?v=notes-navigation-1"></script>
+    <script defer src="/assets/js/shell/handoff.js?v=note-folders-2"></script>
+    <script defer src="/assets/js/note/detail-renderer.js?v=note-folders-1"></script>
+    <script defer src="/assets/js/note/detail-controller.js?v=permalinks-1"></script>
+    <script defer src="/assets/js/note/search.js?v=reading-8"></script>
+    <script defer src="/assets/js/note/view-controls.js?v=browse-8"></script>
+    <script defer src="/assets/js/note/list-renderer.js?v=note-folders-1"></script>
+    <script defer src="/assets/js/note/popular-tags.js?v=browse-7"></script>
+    <script defer src="/assets/js/note/archive-controller.js?v=note-folders-2"></script>
+  </body>
+</html>

@@ -1,5 +1,6 @@
 ---
 id: 17
+slug: goals
 title: Goals
 summary: Speaking prompts and vocabulary about personal, academic, career, and health goals.
 created: 2025-07-29

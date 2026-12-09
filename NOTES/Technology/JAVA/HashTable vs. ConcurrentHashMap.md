@@ -1,5 +1,6 @@
 ---
 id: 43
+slug: hashtable-vs-concurrenthashmap
 title: "Hashtable vs. ConcurrentHashMap"
 summary: "여러 스레드가 읽고 갱신할 새 맵에는 `ConcurrentHashMap`을 우선하고, 한 키의 조회와 초기화는 `computeIfAbsent`로 묶음"
 tags:

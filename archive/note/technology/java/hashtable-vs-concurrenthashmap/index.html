@@ -1,0 +1,227 @@
+<!doctype html>
+<!-- Generated from the Notes shell and Markdown. Edit the source, then run scripts/generate-archives-index.mjs. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Hashtable vs. ConcurrentHashMap | Chocheetah</title>
+    <meta content="여러 스레드가 읽고 갱신할 새 맵에는 `ConcurrentHashMap`을 우선하고, 한 키의 조회와 초기화는 `computeIfAbsent`로 묶음" name="description">
+    <meta content="Iihv-_r8hEfOZ_YFBbO7BxDTrLmGeOe9yaZqTDRqEAU" name="google-site-verification">
+    <meta content="Hashtable vs. ConcurrentHashMap | Chocheetah" property="og:title">
+    <meta content="여러 스레드가 읽고 갱신할 새 맵에는 `ConcurrentHashMap`을 우선하고, 한 키의 조회와 초기화는 `computeIfAbsent`로 묶음" property="og:description">
+    <meta content="article" property="og:type">
+    <meta content="https://chochita0311.github.io/archive/note/technology/java/hashtable-vs-concurrenthashmap/" property="og:url">
+    <meta content="https://chochita0311.github.io/assets/og-cheetah.jpg" property="og:image">
+    <meta content="1920" property="og:image:width">
+    <meta content="1280" property="og:image:height">
+    <meta content="summary_large_image" name="twitter:card">
+    <meta content="Hashtable vs. ConcurrentHashMap | Chocheetah" name="twitter:title">
+    <meta content="여러 스레드가 읽고 갱신할 새 맵에는 `ConcurrentHashMap`을 우선하고, 한 키의 조회와 초기화는 `computeIfAbsent`로 묶음" name="twitter:description">
+    <meta content="https://chochita0311.github.io/assets/og-cheetah.jpg" name="twitter:image">
+    <link href="/assets/cheetah-mark.svg" rel="icon" type="image/svg+xml">
+    <meta name="color-scheme" content="light dark">
+    <script src="/assets/js/shell/bootstrap.js?v=reading-3"></script>
+    <link href="/assets/css/app.css?v=reading-6" rel="stylesheet">
+    <link href="/assets/css/note/detail.css?v=permalinks-1" rel="stylesheet">
+    <link href="/assets/css/code-one-dark.css" rel="stylesheet">
+  <link href="https://chochita0311.github.io/archive/note/technology/java/hashtable-vs-concurrenthashmap/" rel="canonical"></head>
+  <body>
+    <a href="#main" class="skip-link">Skip to content</a>
+    <nav class="topbar" aria-label="Primary">
+      <a class="brand-title" href="/" aria-label="Chocheetah home"><img src="/assets/cheetah-mark.svg" alt="" width="25" height="25"><span>Chocheetah<span class="brand-dot">.</span></span></a>
+      <div class="topbar__nav">
+        <div class="nav-dropdown" id="topbar-categories">
+          <a class="nav-link" id="topbar-categories-trigger" aria-current="location" data-notes-route="/archive/note/" href="/archive/note/">Notes</a>
+          <button class="nav-dropdown__trigger" id="topbar-collections-toggle" aria-controls="topbar-categories-panel" aria-expanded="false" aria-label="Browse note collections" type="button">
+            <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌄</span>
+          </button>
+          <div id="topbar-categories-panel" class="nav-dropdown__panel" hidden></div>
+        </div>
+        <a class="nav-link" data-design-route="" href="/archive/design/">Design</a>
+      </div>
+      <div class="topbar__end">
+        <button class="icon-button library-trigger" type="button" aria-haspopup="dialog" aria-controls="library-dialog" aria-label="Open library">
+          <span aria-hidden="true" class="icon icon--material material-symbols-outlined">◧</span>
+        </button>
+        <button class="icon-button mobile-search" type="button" aria-controls="shell-search" aria-expanded="false" aria-label="Search notes">
+          <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌕</span>
+        </button>
+        <label class="search-field search-field--topbar" id="shell-search"><span aria-hidden="true" class="icon icon--material material-symbols-outlined search-field__icon">⌕</span><input id="archive-search-input" class="search-field__input" type="search" placeholder="Search notes" aria-label="Search notes"></label>
+        <div class="appearance" role="group" aria-label="Appearance">
+          <button data-appearance="light" type="button" aria-pressed="false" aria-label="Light mode" title="Light mode">
+            <span aria-hidden="true" class="icon icon--material material-symbols-outlined">☀</span>
+          </button>
+          <button data-appearance="dark" type="button" aria-pressed="false" aria-label="Dark mode" title="Dark mode">
+            <span aria-hidden="true" class="icon icon--material material-symbols-outlined">☾</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+    <dialog class="library-drawer" id="library-dialog" aria-labelledby="library-title">
+      <header class="drawer-head">
+        <h2 id="library-title">Library</h2>
+        <button class="icon-button" type="button" data-close-library="" aria-label="Close library">
+          <span aria-hidden="true" class="icon icon--material material-symbols-outlined">×</span>
+        </button>
+      </header>
+      <nav class="drawer-routes" aria-label="Sections">
+        <a href="/archive/note/" aria-current="location">Notes</a><a href="/archive/design/">Design</a>
+      </nav>
+    </dialog>
+    <aside class="sidebar note-library" data-library-panel="" aria-label="Note library">
+      <a href="/archive/" class="sidebar-link all-notes"><span aria-hidden="true" class="icon icon--material material-symbols-outlined">▤</span>
+        All notes <span class="library-count" id="all-notes-count"></span></a>
+      <nav class="sidebar__section" aria-labelledby="collections-label">
+        <h2 class="section-label" id="collections-label">Collections</h2>
+        <ul class="sidebar__category-list" id="sidebar-categories"></ul>
+      </nav>
+      <section class="sidebar__section sidebar__tags" aria-labelledby="popular-tags-label">
+        <h2 id="popular-tags-label" class="section-label">Popular tags</h2>
+        <div class="tag-cloud" id="popular-tags"></div>
+      </section>
+      <a id="last-opened-note" class="last-opened-note" hidden>
+        <span class="section-label">Last opened</span>
+        <strong></strong>
+      </a>
+    </aside>
+    <!-- Main Content Canvas -->
+    <main id="main" tabindex="-1" class="archive-main">
+      <p hidden class="archive-load-status" id="archive-load-status" role="status">Loading notes…</p>
+      <div class="archive-content-view" id="archive-list-view" hidden>
+        <header class="archive-hero">
+          <div class="archive-scope">
+            <a id="archive-scope-parent" hidden></a>
+            <div>
+              <h1 id="archive-scope-title" tabindex="-1">All notes</h1>
+              <span id="archive-scope-count" aria-live="polite" aria-atomic="true"></span>
+            </div>
+            <p id="archive-query" hidden></p>
+          </div>
+          <div class="archive-hero__controls">
+            <div class="archive-tag-filter">
+              <button id="archive-tag-filter" type="button" aria-label="Filter by tag" aria-expanded="false" aria-controls="archive-tag-panel" disabled>
+                <span id="archive-tag-label">Tags</span>
+                <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌄</span>
+              </button>
+              <div id="archive-tag-panel" class="tag-panel" role="group" aria-label="Tag filters" hidden>
+                <label class="tag-panel__search">
+                  <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌕</span>
+                  <input id="archive-tag-query" type="search" autocomplete="off" placeholder="Find a tag" aria-label="Find a tag">
+                </label>
+                <button type="button" class="tag-panel__action" data-clear-tag="" hidden>
+                  Clear tag
+                </button>
+                <p class="tag-panel__caption" id="archive-tag-caption" role="status"></p>
+                <div class="tag-panel__options" aria-labelledby="archive-tag-caption"></div>
+                <button type="button" class="tag-panel__action" data-show-tags="" hidden></button>
+              </div>
+            </div>
+            <div class="archive-page-size" id="archive-page-size-root">
+              <button id="archive-page-size-trigger" class="archive-page-size__trigger" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="archive-page-size-menu" aria-label="Notes per page">
+                <span><span id="archive-page-size-current">10</span> per page</span>
+                <span class="icon icon--material material-symbols-outlined archive-page-size__icon" aria-hidden="true">⌄</span>
+              </button>
+              <div id="archive-page-size-menu" class="archive-page-size__menu" role="menu" aria-label="Notes per page" hidden></div>
+            </div>
+            <div aria-label="Archive view mode" class="archive-view-toggle" role="group">
+              <button aria-label="List view" aria-pressed="true" class="archive-view-toggle__button archive-view-toggle__button--active" data-archive-view="list" title="List view" type="button">
+                <span aria-hidden="true" class="icon icon--material material-symbols-outlined">≡</span>
+              </button>
+              <button aria-label="Grid view" aria-pressed="false" class="archive-view-toggle__button" data-archive-view="grid" title="Grid view" type="button">
+                <span aria-hidden="true" class="icon icon--material material-symbols-outlined">▦</span>
+              </button>
+            </div>
+          </div>
+        </header>
+        <!-- Archive Note List -->
+        <section class="note-list" id="archive-note-list" aria-labelledby="archive-scope-title"></section>
+      </div>
+      <section data-prerendered="/archive/note/technology/java/hashtable-vs-concurrenthashmap/" class="archive-content-view note-detail note-detail--inline" id="archive-detail-view">
+        <header class="note-detail__utility">
+          <a class="reader-back" href="/archive/" id="reader-back"><span class="icon icon--material material-symbols-outlined" aria-hidden="true">←</span><span>All notes</span></a>
+          <div class="note-detail__actions" aria-label="Note actions">
+            <button aria-label="Copy note" class="note-detail__action" data-note-action="copy" type="button">
+              <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⧉</span>
+            </button>
+          </div>
+        </header>
+        <article class="note-detail">
+          <header class="note-detail__header">
+            <nav aria-label="Breadcrumb" class="note-detail__breadcrumbs"><a href="/archive/note/technology/">Technology</a> › <a href="/archive/note/technology/java/">JAVA</a></nav>
+            <div class="note-detail__headline">
+              <h1 lang="en" class="note-detail__title" id="note-title" tabindex="-1">Hashtable vs. Concurrent<wbr>Hash<wbr>Map</h1>
+              <p lang="ko" class="note-detail__summary" id="note-summary">여러 스레드가 읽고 갱신할 새 맵에는 <code>ConcurrentHashMap</code>을 우선하고, 한 키의 조회와 초기화는 <code>computeIfAbsent</code>로 묶음</p>
+            </div>
+          </header>
+          <div class="note-detail__layout">
+            <aside class="note-detail__rail" aria-label="Table of contents">
+              <details class="outline-disclosure" open>
+                <summary>
+                  Contents <span id="outline-count">6</span><span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌄</span>
+                </summary>
+                <div id="note-outline"><a data-note-outline-level="2" href="#%EC%B0%A8%EC%9D%B4%EC%9D%98-%ED%95%B5%EC%8B%AC">차이의 핵심</a><a data-note-outline-level="2" href="#%ED%95%9C-%ED%82%A4%EC%97%90-%EB%8C%80%ED%95%B4-%EC%83%9D%EC%84%B1%EA%B3%BC-%EB%93%B1%EB%A1%9D%EC%9D%84-%EB%AC%B6%EA%B8%B0">한 키에 대해 생성과 등록을 묶기</a><a data-note-outline-level="2" href="#concurrenthashmap%EC%9D%84-%EC%93%B8-%EB%95%8C-%EC%A3%BC%EC%9D%98%ED%95%A0-%EC%A0%90">`ConcurrentHashMap`을 쓸 때 주의할 점</a><a data-note-outline-level="3" href="#%EC%96%B4%EB%96%A4-%EC%9B%90%EC%9E%90-%EC%97%B0%EC%82%B0%EC%9D%84-%EA%B3%A0%EB%A5%BC%EA%B9%8C">어떤 원자 연산을 고를까</a><a data-note-outline-level="2" href="#%EB%91%90-%EB%A7%B5%EC%9D%98-null-%EC%B2%98%EB%A6%AC">두 맵의 null 처리</a><a data-note-outline-level="2" href="#references">References</a></div>
+              </details>
+            </aside>
+            <div class="note-detail__column">
+              <dl class="note-detail__facts">
+                <div>
+                  <dt>Published</dt>
+                  <dd id="note-published">2026-04-20</dd>
+                </div>
+                <div>
+                  <dt>Tags</dt>
+                  <dd class="note-detail__tag-list" id="note-tags"><a class="note-tag" href="/archive/note/?tag=technology">technology</a><a class="note-tag" href="/archive/note/?tag=java">java</a><a class="note-tag" href="/archive/note/?tag=computeifabsent">computeifabsent</a></dd>
+                </div>
+                <div>
+                  <dt>References</dt>
+                  <dd class="note-detail__references" id="note-references"><details><summary>4 sources</summary><a class="note-detail__reference-link" href="https://github.com/openjdk/jdk/blob/jdk-21-ga/src/java.base/share/classes/java/util/Hashtable.java">github.com/openjdk/jdk</a> <a class="note-detail__reference-link" href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ConcurrentHashMap.html#computeIfAbsent%28K,java.util.function.Function%29">docs.oracle.com/en/java</a> <a class="note-detail__reference-link" href="https://www.baeldung.com/java-hashtable-vs-concurrenthashmap">baeldung.com/java-hashtable-vs-concurrenthashmap</a> <a class="note-detail__reference-link" href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Hashtable.html">docs.oracle.com/en/java</a> </details></dd>
+                </div>
+              </dl>
+              <div lang="ko" class="note-detail__content" id="note-content"><section class="note-detail__section"><p>두 스레드가 같은 키를 동시에 처음 보았을 때, <code class="note-detail__inline-code">get</code>과 <code class="note-detail__inline-code">put</code>이 각각 안전해도 둘 다 초기값을 만들 수 있다. <code class="note-detail__inline-code">ConcurrentHashMap</code>에서는 이 두 동작을 <code class="note-detail__inline-code">computeIfAbsent</code>로 묶을 수 있다.</p></section><section class="note-detail__section"><h2 id="차이의-핵심">차이의 핵심</h2><p><code class="note-detail__inline-code">Hashtable</code>은 일반적인 조회와 갱신을 인스턴스 단위로 동기화한다. 같은 테이블에 두 스레드가 접근하면 서로 다른 키를 처리할 때도 같은 잠금을 두고 기다릴 수 있다. <code class="note-detail__inline-code">ConcurrentHashMap</code>의 일반적인 조회는 잠금을 요구하지 않고 여러 갱신이 동시에 진행될 수 있다. 읽기와 쓰기가 섞인 새 캐시·세션 저장소·등록부에는 이 차이가 선택 기준이다. 기존 인터페이스가 <code class="note-detail__inline-code">Hashtable</code> 타입을 요구하면 호환성도 고려한다.</p></section><section class="note-detail__section"><h2 id="한-키에-대해-생성과-등록을-묶기">한 키에 대해 생성과 등록을 묶기</h2><p>세션이 없을 때 하나만 만들려는 다음 코드는 개별 메서드가 동기화된 <code class="note-detail__inline-code">Hashtable</code>에서도 경쟁할 수 있다.</p>
+    <figure class="note-detail__code-block">
+      <figcaption class="note-detail__code-header">
+        <span class="note-detail__code-label">JAVA</span>
+        <button type="button" class="code-copy" aria-label="Copy code" title="Copy code"><span class="icon icon--material material-symbols-outlined" aria-hidden="true">⧉</span></button>
+      </figcaption>
+      <pre class="note-detail__code"><code data-code-language="java">if (!sessions.containsKey(userId)) {
+    sessions.put(userId, new Session(userId));
+}</code></pre>
+    </figure><p>스레드 A가 키가 없다고 확인하고 <code class="note-detail__inline-code">put</code>하기 전에 B도 같은 확인을 끝낼 수 있다. 둘 다 세션을 만든 뒤 나중의 <code class="note-detail__inline-code">put</code>이 앞의 세션을 교체한다. 조회와 등록이라는 두 메서드 사이에 다른 스레드가 들어갈 수 있기 때문이다.</p>
+    <figure class="note-detail__code-block">
+      <figcaption class="note-detail__code-header">
+        <span class="note-detail__code-label">JAVA</span>
+        <button type="button" class="code-copy" aria-label="Copy code" title="Copy code"><span class="icon icon--material material-symbols-outlined" aria-hidden="true">⧉</span></button>
+      </figcaption>
+      <pre class="note-detail__code"><code data-code-language="java">record Session(String userId) {}
+
+ConcurrentHashMap&lt;String, Session&gt; sessions = new ConcurrentHashMap&lt;&gt;();
+Session first = sessions.computeIfAbsent("u1", Session::new);
+Session second = sessions.computeIfAbsent("u1", Session::new);
+boolean shared = first == second;  // true</code></pre>
+    </figure><p><code class="note-detail__inline-code">ConcurrentHashMap.computeIfAbsent</code>는 한 키의 조회·계산·등록을 원자적으로 수행한다. 매핑이 유지되는 동안 후속 호출은 기존 세션을 받는다. 맵 선언만 <code class="note-detail__inline-code">Hashtable&lt;String, Session&gt; sessions = new Hashtable&lt;&gt;();</code>로 바꿔도 두 번째 호출이 저장된 매핑을 읽으므로 같은 객체를 받는다.</p><p>차이는 <code class="note-detail__inline-code">"u1"</code>을 계산하는 동안 다른 스레드가 <code class="note-detail__inline-code">"u2"</code>를 조회할 때 드러난다. OpenJDK 21의 <code class="note-detail__inline-code">Hashtable.computeIfAbsent</code>는 계산 중 인스턴스의 잠금을 잡는다. <code class="note-detail__inline-code">Hashtable.get</code>도 같은 잠금을 기다리고, <code class="note-detail__inline-code">ConcurrentHashMap.get</code>은 일반적으로 다른 키의 계산이 끝날 때까지 기다릴 필요가 없다.</p></section><section class="note-detail__section"><h2 id="concurrenthashmap을-쓸-때-주의할-점"><span class="note-detail__heading-term"><code class="note-detail__inline-code">Concurrent<wbr>Hash<wbr>Map</code>을</span> 쓸 때 주의할 점</h2><p>계산 함수가 <code class="note-detail__inline-code">null</code>을 돌려주면 값을 등록하지 않으므로 다음 호출이 다시 계산할 수 있다. 계산에 실패해 예외가 전달되거나, 등록된 세션을 나중에 제거해도 키가 비면 다시 계산할 수 있다. 한 번의 초기화가 프로세스 전체에서 영원히 한 번만 실행된다고 기대하면 안 된다. 계산 중에는 다른 갱신이 기다릴 수 있으므로 함수는 짧게 유지하고 그 안에서 같은 맵을 변경하지 않는다.</p></section><section class="note-detail__section"><h3 id="어떤-원자-연산을-고를까">어떤 원자 연산을 고를까</h3><div class="note-detail__table-wrap"><table class="note-detail__table"><thead><tr><th scope="col"><span class="note-detail__cell note-detail__cell--prose">한 키에서 끝내야 하는 작업</span></th><th scope="col"><span class="note-detail__cell"><code class="note-detail__inline-code">Concurrent<wbr>Hash<wbr>Map</code> 연산</span></th></tr></thead><tbody><tr><th scope="row"><span class="note-detail__cell note-detail__cell--prose">없을 때만 세션을 만들어 등록</span></th><td><span class="note-detail__cell"><code class="note-detail__inline-code">compute<wbr>If<wbr>Absent(key, factory)</code></span></td></tr><tr><th scope="row"><span class="note-detail__cell note-detail__cell--prose">이미 준비한 후보 값을 없을 때만 등록</span></th><td><span class="note-detail__cell"><code class="note-detail__inline-code">put<wbr>If<wbr>Absent(key, value)</code></span></td></tr><tr><th scope="row"><span class="note-detail__cell note-detail__cell--prose">현재 값의 유무를 보고 새 값 계산</span></th><td><span class="note-detail__cell"><code class="note-detail__inline-code">compute(key, function)</code></span></td></tr><tr><th scope="row"><span class="note-detail__cell note-detail__cell--prose">첫 건은 1로 넣고 후속 건은 기존 횟수에 1을 더함</span></th><td><span class="note-detail__cell"><code class="note-detail__inline-code">merge(key, 1, Integer::<wbr>sum)</code></span></td></tr></tbody></table></div><p><code class="note-detail__inline-code">putIfAbsent(key, new Session(key))</code>는 기존 값이 있어도 호출 전에 후보 객체를 만든다. 생성 비용까지 피하고 싶을 때는 <code class="note-detail__inline-code">computeIfAbsent</code>가 맞다. 두 키의 상태가 함께 바뀌어야 하는 규칙은 한 키 연산 여러 번을 호출해도 원자적이지 않다. 그 규칙을 읽고 쓰는 모든 경로가 함께 따르는 동기화 경계를 정해야 한다.</p></section><section class="note-detail__section"><h2 id="두-맵의-null-처리">두 맵의 null 처리</h2><p><code class="note-detail__inline-code">Hashtable</code>과 <code class="note-detail__inline-code">ConcurrentHashMap</code>은 모두 null 키와 null 값을 거절한다. 따라서 <code class="note-detail__inline-code">get(key) == null</code>이면 <strong>그 조회 시점</strong>에 매핑이 없었다는 뜻이다. 이후 값이 여전히 없는지까지 보장하지 않으므로, 그 결과에 따라 등록하려면 조회와 대입을 위의 조건부 연산으로 묶는다.</p></section><section class="note-detail__section"><h2 id="references">References</h2><ul class="note-detail__list"><li><a href="https://github.com/openjdk/jdk/blob/jdk-21-ga/src/java.base/share/classes/java/util/Hashtable.java" target="_blank" rel="noreferrer">OpenJDK 21 · Hashtable의 get과 computeIfAbsent 구현</a></li><li><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ConcurrentHashMap.html#computeIfAbsent%28K,java.util.function.Function%29" target="_blank" rel="noreferrer">JDK ConcurrentHashMap · computeIfAbsent의 원자성과 계산 함수의 제약</a></li><li><a href="https://www.baeldung.com/java-hashtable-vs-concurrenthashmap" target="_blank" rel="noreferrer">Baeldung: Hashtable vs ConcurrentHashMap</a></li><li><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Hashtable.html" target="_blank" rel="noreferrer">JDK Hashtable</a></li></ul></section></div>
+            </div>
+          </div>
+          <div class="note-detail__footer-layer">
+            <footer class="note-detail__footer" id="note-detail-nav"><a class="note-detail__nav note-detail__nav--previous" href="/archive/note/technology/java/hashmap-vs-map-of/" data-note-nav="44"><span class="note-detail__nav-label">Previous</span><span class="note-detail__nav-title">HashMap vs. Map.of</span></a><a class="note-detail__nav note-detail__nav--next" href="/archive/note/technology/java/how-java-passes-arguments/" data-note-nav="37"><span class="note-detail__nav-label">Next</span><span class="note-detail__nav-title">How Java Passes Arguments</span></a></footer>
+          </div>
+        </article>
+      </section>
+      <footer class="archive-footer" hidden>
+        <div class="archive-footer__controls" id="archive-footer-panel"></div>
+      </footer>
+    </main>
+    <script defer src="/assets/js/shared/icons.js?v=reading-6"></script>
+    <script defer src="/assets/js/archive/route.js?v=note-folders-2"></script>
+    <script defer src="/assets/js/shell/sidebar.js?v=note-folders-1"></script>
+    <script defer src="/assets/js/shell/topbar.js?v=reading-5"></script>
+    <script defer src="/assets/js/shell/library.js?v=notes-navigation-1"></script>
+    <script defer src="/assets/js/shell/handoff.js?v=note-folders-2"></script>
+    <script defer src="/assets/js/note/detail-renderer.js?v=note-folders-1"></script>
+    <script defer src="/assets/js/note/detail-controller.js?v=permalinks-1"></script>
+    <script defer src="/assets/js/note/search.js?v=reading-8"></script>
+    <script defer src="/assets/js/note/view-controls.js?v=browse-8"></script>
+    <script defer src="/assets/js/note/list-renderer.js?v=note-folders-1"></script>
+    <script defer src="/assets/js/note/popular-tags.js?v=browse-7"></script>
+    <script defer src="/assets/js/note/archive-controller.js?v=note-folders-2"></script>
+  </body>
+</html>

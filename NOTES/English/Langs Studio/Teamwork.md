@@ -1,5 +1,6 @@
 ---
 id: 11
+slug: teamwork
 title: Teamwork
 summary: Speaking prompts and vocabulary about collaboration, group projects, and team culture.
 created: 2025-08-26

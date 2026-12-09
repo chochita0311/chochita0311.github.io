@@ -1,5 +1,6 @@
 ---
 id: 28
+slug: lombok-superbuilder-inheritance
 title: "@SuperBuilder and Inherited Fields"
 summary: "상속 계층 전체에 `@SuperBuilder`를 붙이면 자식 빌더에서 부모 필드까지 설정할 수 있음"
 tags:

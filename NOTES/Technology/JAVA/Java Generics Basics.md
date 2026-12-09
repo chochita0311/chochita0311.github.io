@@ -1,5 +1,6 @@
 ---
 id: 41
+slug: generics-and-type-safety
 title: "Generics and Type Safety"
 summary: "컴파일러가 `List<T>`의 원소 타입을 검사하며, 타입 소거로 실행 중에는 타입 인자 확인이 제한됨"
 tags:

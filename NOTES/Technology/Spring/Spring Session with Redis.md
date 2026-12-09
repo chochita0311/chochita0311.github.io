@@ -1,5 +1,6 @@
 ---
 id: 83
+slug: spring-session-with-redis
 title: "Spring Session with Redis"
 summary: "여러 인스턴스가 같은 Redis 저장소·DB·네임스페이스와 호환되는 속성 형식을 쓰면 같은 세션 ID로 `HttpSession`을 복원함"
 tags:

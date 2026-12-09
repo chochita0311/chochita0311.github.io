@@ -124,7 +124,7 @@ function closingDelimiter(text, start, open, close) {
 
 function* externalLinks(text) {
   const starts = /\[|https?:\/\/[^\s<>"`]+/g;
-  for (let match; (match = starts.exec(text));) {
+  for (let match; (match = starts.exec(text)); ) {
     const start = match.index;
     if (match[0] === "[") {
       const labelEnd = closingDelimiter(text, start, "[", "]");
@@ -254,156 +254,30 @@ function applyInlineMarkdown(value, context) {
   );
 }
 
-function normalizeCodeFenceLabel(rawLabel) {
-  if (!rawLabel) {
-    return "";
-  }
-
-  return rawLabel.trim().toLowerCase();
-}
-
 const shellLabels = ["bash", "sh", "zsh", "shell", "console", "terminal"];
 
 function getCodeBlockPresentation(label) {
-  const normalized = normalizeCodeFenceLabel(label);
+  const normalized = label.trim().toLowerCase();
 
   if (shellLabels.includes(normalized)) {
     return {
       label: "Terminal",
+      language: "bash",
       variantClass: " note-detail__code-block--terminal",
     };
   }
 
-  if (!normalized) {
-    return {
-      label: "Code",
-      variantClass: "",
-    };
-  }
-
   return {
-    label: normalized === "md" ? "Markdown" : normalized.toUpperCase(),
+    label: normalized === "md" ? "Markdown" : normalized.toUpperCase() || "Code",
+    language: normalized,
     variantClass: "",
   };
-}
-
-function tokenPattern(tokens, flags = "g") {
-  const alternatives = Object.entries(tokens).map(([kind, regex]) => `(?<${kind}>${regex.source})`);
-  return new RegExp(alternatives.join("|"), flags);
-}
-
-const javaKeywords = new Set(
-  (
-    "abstract assert boolean break byte case catch char class const continue default do double " +
-    "else enum extends final finally float for goto if implements import instanceof int interface " +
-    "long native new package private protected public record return sealed short static strictfp " +
-    "super switch synchronized this throw throws transient try void volatile while permits var " +
-    "yield null true false"
-  ).split(" "),
-);
-
-const quotedPair = /"(?:\\[\s\S]|[^"\\])*"|'(?:''|[^'])*'/;
-const decimalNumber = /-?\b\d[\d_]*(?:\.\d[\d_]*)?(?:[eE][+-]?\d+)?\b/;
-const hashComment = /(?:^|[ \t])#[^\n]*/;
-const tokenPatterns = {
-  java: tokenPattern(
-    {
-      comment: /\/\/[^\n]*|\/\*[\s\S]*?(?:\*\/|$)/,
-      string: /"""(?:\\[\s\S]|(?!""")[\s\S])*(?:"""|$)|"(?:\\.|[^"\\\n])*"?|'(?:\\.|[^'\\\n])*'?/,
-      annotation: /@[\p{ID_Start}$_][\p{ID_Continue}$]*/u,
-      number:
-        /\b(?:0[xX][\da-fA-F_]+|0[bB][01_]+|\d[\d_]*(?:\.\d[\d_]*)?(?:[eE][+-]?\d[\d_]*)?)[lLfFdD]?/,
-      identifier: /[\p{ID_Start}$_][\p{ID_Continue}$]*/u,
-    },
-    "gu",
-  ),
-  bash: tokenPattern(
-    {
-      comment: hashComment,
-      plain: /\\[\s\S]/,
-      string: quotedPair,
-      keyword:
-        /\b(?:if|then|else|fi|for|in|do|done|case|esac|while|function|export|local|unset|return|source)\b/,
-      attr: /(?:^|[ \t])--?[a-zA-Z0-9-]+/,
-      variable: /\$\w+|\$\{[^}\n]+\}/,
-    },
-    "gm",
-  ),
-  json: tokenPattern({
-    attr: /"(?:\\.|[^"\\\n])*"(?=\s*:)/,
-    string: /"(?:\\.|[^"\\\n])*"?/,
-    number: decimalNumber,
-    keyword: /\b(?:true|false|null)\b/,
-  }),
-  yaml: tokenPattern(
-    {
-      comment: hashComment,
-      string: quotedPair,
-      attr: /^[ \t]*[\w.-]+(?=[ \t]*:)/,
-      keyword: /\b(?:true|false|null|yes|no|on|off)\b/,
-      number: decimalNumber,
-      // Keep a plain scalar together up to a comment, flow delimiter or line end.
-      // Its later words can start with a literal quote. A standalone dash starts a list.
-      plain: /[-?](?=\s|$)|[^\s[\]{},:#'"](?:[^\s[\]{},:]|[ \t]+(?=[^\s[\]{},:#]))*/,
-    },
-    "gm",
-  ),
-  sql: tokenPattern(
-    {
-      comment: /--[^\n]*|\/\*[\s\S]*?(?:\*\/|$)/,
-      string: /'(?:''|\\[\s\S]|[^'\\])*'?/,
-      keyword:
-        /\b(?:SELECT|FROM|WHERE|GROUP|BY|ORDER|HAVING|LIMIT|INSERT|INTO|VALUES|UPDATE|SET|DELETE|JOIN|LEFT|RIGHT|INNER|OUTER|ON|AS|AND|OR|NOT|NULL|IS|IN|LIKE|EXISTS|DISTINCT|CREATE|ALTER|DROP|TABLE|INDEX|VIEW|UNION|ALL)\b/,
-      number: decimalNumber,
-    },
-    "gi",
-  ),
-};
-
-function javaIdentifierKind(token, preceding, code, end) {
-  if (javaKeywords.has(token)) return "keyword";
-  if (/^\p{Lu}/u.test(token)) return "type";
-  if (/::\s*$/u.test(preceding) || /^\s*\(/u.test(code.slice(end))) return "method";
-}
-
-function highlightCode(code, label) {
-  const normalized = normalizeCodeFenceLabel(label);
-  if (normalized === "diff") {
-    return escapeHtml(code)
-      .replace(/^(\+.*)$/gm, '<span class="note-detail__code-diff-add">$1</span>')
-      .replace(/^(-.*)$/gm, '<span class="note-detail__code-diff-remove">$1</span>')
-      .replace(/^(@@.*)$/gm, '<span class="note-detail__code-diff-meta">$1</span>');
-  }
-  const language = shellLabels.includes(normalized)
-    ? "bash"
-    : normalized === "yml"
-      ? "yaml"
-      : normalized;
-  if (!Object.hasOwn(tokenPatterns, language)) return escapeHtml(code);
-
-  // Match source text once. Escaping and markup belong exclusively to the output.
-  let html = "";
-  let end = 0;
-  for (const match of code.matchAll(tokenPatterns[language])) {
-    const preceding = code.slice(end, match.index);
-    const token = match[0];
-    end = match.index + token.length;
-    const group = Object.keys(match.groups).find((kind) => match.groups[kind] !== undefined);
-    const kind = group === "identifier" ? javaIdentifierKind(token, preceding, code, end) : group;
-    const literal = escapeHtml(token);
-    html += escapeHtml(preceding);
-    html +=
-      kind && kind !== "plain"
-        ? `<span class="note-detail__code-${kind}">${literal}</span>`
-        : literal;
-  }
-  return html + escapeHtml(code.slice(end));
 }
 
 function renderCodeBlock(lines, label = "") {
   const presentation = getCodeBlockPresentation(label);
   const escapedLabel = escapeHtml(presentation.label);
-  const highlightedCode = highlightCode(lines.join("\n"), label);
+  const source = escapeHtml(lines.join("\n"));
 
   return `
     <figure class="note-detail__code-block${presentation.variantClass}">
@@ -411,9 +285,8 @@ function renderCodeBlock(lines, label = "") {
         <span class="note-detail__code-label">${escapedLabel}</span>
         <button type="button" class="code-copy" aria-label="Copy code" title="Copy code">${window.AppIcons.renderIcon(window.AppIcons.ICONS.actions.copy)}</button>
       </figcaption>
-      <pre class="note-detail__code"><code>${highlightedCode}</code></pre>
-    </figure>
-  `;
+      <pre class="note-detail__code"><code data-code-language="${escapeHtml(presentation.language)}">${source}</code></pre>
+    </figure>`;
 }
 
 function renderList(items, ordered) {
@@ -741,7 +614,9 @@ function renderMarkdown(markdown, options = {}) {
       continue;
     }
 
-    const numberedBoldHeadingMatch = normalizedLine.match(/^(?:[0-9]+(?:\)|️⃣)?\s*)?\*\*(.+?)\*\*$/u);
+    const numberedBoldHeadingMatch = normalizedLine.match(
+      /^(?:[0-9]+(?:\)|️⃣)?\s*)?\*\*(.+?)\*\*$/u,
+    );
 
     // Older language notes use bold-only blocks as headings. A bold continuation
     // of an existing paragraph is emphasis and belongs in that paragraph.
@@ -890,8 +765,61 @@ async function loadNoteData(notePath, fetchPrefix = "") {
   };
 }
 
+function noteListTitle(scope) {
+  return scope ? `${scope} notes | Chocheetah` : "Notes | Chocheetah";
+}
+
+function noteNavigationMarkup(previous, next) {
+  function neighbor(label, note) {
+    const className = "note-detail__nav note-detail__nav--" + label.toLowerCase();
+    const caption = `<span class="note-detail__nav-label">${label}</span>`;
+    if (!note) {
+      return `<div class="${className} note-detail__nav--disabled">${caption}<span class="note-detail__nav-title">None</span></div>`;
+    }
+    const href = window.ArchiveRoutes.buildNoteDetailPath(note);
+    return `<a class="${className}" href="${href}" data-note-nav="${note.id}">${caption}<span class="note-detail__nav-title">${escapeHtml(note.title)}</span></a>`;
+  }
+  return neighbor("Previous", previous) + neighbor("Next", next);
+}
+
+function setPageMetadata(doc, url, note, scope) {
+  const title = note ? `${note.title} | Chocheetah` : noteListTitle(scope);
+  const description =
+    note?.summary ||
+    (scope
+      ? `Browse ${scope} notes in the Chocheetah archive.`
+      : "Browse long-term notes in the Chocheetah archive.");
+  doc.title = title;
+  for (const meta of doc.querySelectorAll(
+    'meta[property="og:title"], meta[name="twitter:title"]',
+  )) {
+    meta.setAttribute("content", title);
+  }
+  for (const meta of doc.querySelectorAll(
+    'meta[name="description"], meta[property="og:description"], meta[name="twitter:description"]',
+  )) {
+    meta.setAttribute("content", description);
+  }
+  doc
+    .querySelector('meta[property="og:type"]')
+    .setAttribute("content", note ? "article" : "website");
+  doc.querySelector('meta[property="og:url"]').setAttribute("content", url);
+  let link = doc.querySelector('link[rel="canonical"]');
+  if (!link) {
+    link = doc.createElement("link");
+    link.rel = "canonical";
+    doc.head.append(link);
+  }
+  link.setAttribute("href", url);
+}
+
 window.NoteDetailRenderer = {
   escapeHtml,
+  extractReferences,
+  renderMarkdown,
+  setPageMetadata,
+  noteNavigationMarkup,
+  noteListTitle,
   summaryMarkup,
   outlineMarkup: (text) => applyInlineMarkdown(text, "outline"),
   titleMarkup,

@@ -1,5 +1,6 @@
 ---
 id: 14
+slug: food-delivery
 title: Food Delivery
 summary: Speaking prompts and vocabulary about delivery apps, eating habits, and convenience versus cost.
 created: 2025-08-07

@@ -35,6 +35,7 @@ This example shows the authoring field order using the stored values of an exist
 ```md
 ---
 id: 34
+slug: spring-boot-application-runner
 title: "Spring Boot ApplicationRunner"
 summary: "기동 작업에서 파싱된 옵션은 `ApplicationRunner`로, 원본 문자열 배열은 `CommandLineRunner`로 받음"
 tags:
@@ -53,22 +54,29 @@ updated: 2026-12-07
 
 - Strict field order:
   - `id`
+  - `slug`
+  - `aliases` when a published article has moved
   - `title`
   - `summary`
   - `tags`
   - `created`
   - `updated`
-- Authors must use this order for the fields present in new and normalized notes. Check that the numeric ID is positive and unique across the archive. The generator rejects missing or non-digit IDs but accepts reordered fields, zero and duplicate IDs. A successful build alone cannot establish a note’s identity.
+- Authors must use this order for the fields present in new and normalized notes. The generator accepts reordered fields and rejects missing or invalid IDs and slugs, duplicate IDs, and duplicate public paths.
 - Required:
   - `id`
     - stable, unique positive integer
     - source-of-truth note identity
     - generated outputs must use this numeric `id` directly
     - follow the [ID rules](#id-rules) when adding or moving a note
+  - `slug`
+    - article segment in `/archive/note/<category>/<collection>/<slug>/`, unique within its collection
+    - choose readable words separated by single hyphens; use lowercase, NFC-normalized letters or digits. Korean words are supported.
+    - keep the published slug when editing the title or filename. The source category and collection supply the two parent segments, with lowercase words separated by hyphens
   - `title`
     - primary display title for lists and reading view
   - `summary`
     - short preview text for archive cards and search results
+- Optional after `slug`: `aliases` is a list of former article paths, used for a published move. Each starts with `/archive/note/`, includes the previous category, collection and article segments, and ends with `/`. The generator serves each old path as a redirect to the current article and excludes it from the sitemap.
 - Recommended:
   - `tags`
     - array of normalized strings
@@ -99,6 +107,7 @@ updated: 2026-12-07
 ## Generated Data Contract
 
 - Generate these runtime artifacts for the static UI:
+  - static category, collection and article pages under `archive/note/<category>/<collection>/<slug>/`. Each level has its own `index.html`
   - browse metadata index: `assets/generated/archives-index.json`
   - reverse search index: `assets/generated/archives-search-index.json`
 - Generator script:
@@ -113,6 +122,7 @@ updated: 2026-12-07
 [
   {
     "id": 34,
+    "slug": "spring-boot-application-runner",
     "title": "Spring Boot ApplicationRunner",
     "summary": "기동 작업에서 파싱된 옵션은 `ApplicationRunner`로, 원본 문자열 배열은 `CommandLineRunner`로 받음",
     "tags": ["java", "spring-boot", "application-runner", "startup"],
@@ -136,8 +146,8 @@ updated: 2026-12-07
 - Tag click:
   - filter notes by exact tag match
 - Reading:
-  - the reader resolves the note ID to its Markdown path through the browse index
-  - the opened file supplies the title, summary, tags, publication date, body and Contents. A future reader could serve generated HTML.
+  - the reader looks up an incoming article URL by its category, collection and slug
+  - direct links serve an HTML article with its title, description, canonical URL, body and Contents. The interactive reader uses the original Markdown for navigation and copy.
 - The current Notes shortcut remembers one Last opened ID. The bookmark contract below applies if saving multiple notes is introduced.
 
 ## Bookmark Contract
@@ -172,10 +182,11 @@ updated: 2026-12-07
 ## ID Rules
 
 - Keep the same `id` when a note is renamed, moved or reordered. A deliberate identity split is the exception. [Moving notes between collections](./note-maintenance-workflow.md#move-notes-between-collections)
-- `id` is a numeric source identifier, not a slug.
+- `id` is an internal record key for the search index, Last opened and reader navigation. Article links use the category, collection and slug. The router ignores the `id` query parameter, so `/archive/note/?id=95` displays the Notes list.
 - During the initial migration, notes received IDs in the order they appeared in the menu at the time.
 - Assign each new note the next integer after the current maximum `id`.
-- Do not keep a parallel `slug`, `legacy_id`, or other secondary identifier field unless a future approved plan adds it explicitly.
+- Adding a parallel identifier such as `legacy_id` requires an explicitly approved plan.
+- Record any previous published article path under `aliases` when changing its category, collection or slug. Legacy category and collection queries lead to their directory URLs with the search, tag and view preserved.
 
 ## Working Guidance
 

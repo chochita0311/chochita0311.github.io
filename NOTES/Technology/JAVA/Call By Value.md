@@ -1,5 +1,6 @@
 ---
 id: 37
+slug: how-java-passes-arguments
 title: "How Java Passes Arguments"
 summary: "기본형은 값을, 객체는 참조값을 복사해 전달하므로 객체 상태 변경은 호출자에게 보이고 매개변수 재할당은 메서드 안에서만 반영됨"
 tags:

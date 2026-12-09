@@ -3,4 +3,5 @@
 **/node_modules/
 **/tmp/
 **/assets/generated/**
+**/assets/vendor/highlight/**
 favicon.ico

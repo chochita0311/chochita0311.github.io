@@ -1,5 +1,6 @@
 ---
 id: 4
+slug: dealing-with-illness
 title: Dealing with Illness
 summary: Speaking prompts and vocabulary about symptoms, recovery habits, and health-related choices.
 created: 2025-10-16

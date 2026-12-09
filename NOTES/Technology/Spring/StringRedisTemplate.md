@@ -1,5 +1,6 @@
 ---
 id: 84
+slug: spring-string-redis-template
 title: "StringRedisTemplate"
 summary: "캐시·토큰을 문자열 키와 값으로 저장하고, 복잡한 객체는 직렬화 형식을 먼저 정함"
 tags:

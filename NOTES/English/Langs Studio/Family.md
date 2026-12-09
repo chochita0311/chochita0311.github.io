@@ -1,5 +1,6 @@
 ---
 id: 6
+slug: family
 title: Family
 summary: Speaking prompts and vocabulary about parents, siblings, shared routines, and extended family.
 created: 2025-09-30

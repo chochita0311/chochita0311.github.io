@@ -1,5 +1,6 @@
 ---
 id: 61
+slug: spring-data-jpa-bootstrap-mode
 title: "BootstrapMode in Spring Data JPA"
 summary: "`DEFAULT`는 보통 기동 중, `LAZY`는 첫 사용 때, `DEFERRED`는 컨텍스트 갱신 시점에 저장소를 검증함"
 tags:

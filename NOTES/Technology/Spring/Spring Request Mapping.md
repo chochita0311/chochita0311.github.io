@@ -1,5 +1,6 @@
 ---
 id: 80
+slug: spring-request-mapping-conditions
 title: "@RequestMapping Conditions"
 summary: "경로가 같아도 HTTP 메서드·헤더·파라미터와 요청·응답의 미디어 타입 조건에 따라 핸들러가 달라짐"
 tags:

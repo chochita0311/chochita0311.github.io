@@ -1,5 +1,6 @@
 ---
 id: 22
+slug: lombok-data-on-dtos-and-jpa-entities
 title: "@Data on DTOs and JPA Entities"
 summary: "가변 DTO에 `@Data`를 붙이면 접근자와 필드 기반 동등성 메서드가 생기며, JPA 엔티티는 상태 변경 경로와 동등성 기준을 직접 정함"
 tags:

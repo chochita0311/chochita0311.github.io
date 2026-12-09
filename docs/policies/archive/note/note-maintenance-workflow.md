@@ -34,17 +34,20 @@
 2. Normalize the filename so it is topic-based and searchable.
 3. Add or normalize frontmatter using the contract field order:
    - `id`
+   - `slug`
+   - `aliases` when an existing article has moved
    - `title`
    - `summary`
    - `tags`
    - `created`
    - `updated`
-4. Keep the Markdown body as the durable reading source. For a revision, preserve the ID and set `updated` to the date of the meaningful change. For a Technology note, check the title, summary and technical sources against what the reader came to do. A short lookup can give the fact and its scope. When a claim depends on an example, check that the example shows the result. For a revised chapter, follow the original topics through Contents to their explanations, examples and qualifications. [Technical Note Writing Standard](./technical-note-writing-standard.md)
+4. Keep the Markdown body as the durable reading source. For a revision, preserve the ID and slug and set `updated` to the date of the meaningful change. For a Technology note, check the title, summary and technical sources against what the reader came to do. A short lookup can give the fact and its scope. When a claim depends on an example, check that the example shows the result. For a revised chapter, follow the original topics through Contents to their explanations, examples and qualifications. [Technical Note Writing Standard](./technical-note-writing-standard.md)
 5. If the note has source links, move them into a final `## References` section instead of leaving them scattered through the draft body.
-6. Rebuild the browse and search indexes, then generate the sitemap from the updated browse index. This refreshes the sitemap’s last-modified dates even when note URLs stay the same.
+6. Install the development dependencies with `npm ci` on a fresh checkout. Rebuild the static articles and both indexes, then generate the sitemap. The same command refreshes the article HTML after a Notes shell or Markdown renderer change.
 
    ```bash
-   node scripts/generate-archives-index.mjs && node scripts/generate-sitemap.mjs
+   npm run generate:notes
+   node scripts/check-note-urls.mjs
    ```
 
 7. Check the generated records and open the note in the local preview. [Verify changes](#verify-changes)
@@ -55,7 +58,7 @@
 ### Add A New Note
 
 - Create the Markdown file in the target collection.
-- Assign the next available numeric `id` after the current maximum.
+- Assign the next available numeric `id` after the current maximum and choose a descriptive `slug` unique within its collection.
 - Write a short `summary` for list/search preview.
 - Use normalized tags when they help search or filtering.
 - Set `created` and `updated` in `YYYY-MM-DD`.
@@ -65,21 +68,22 @@
 
 - Convert link dumps or loose notes into the repository frontmatter shape before treating them as complete.
 - When a raw note contains links, rewrite it so the explanation reads as a note and move the links into a final `## References` section.
-- Do not leave imported notes without numeric `id`.
+- Give each imported note its own numeric `id` and public `slug`.
 - If imported notes have no summary yet, add a short working summary instead of leaving the field empty.
 - If imported notes arrive with date-prefixed filenames, rename them to topic-based filenames and keep the date in frontmatter.
 
 ### Move Notes Between Collections
 
 - Move the Markdown file to the new collection path.
-- Keep the same `id` unless there is a deliberate identity split.
+- Keep the same `id` unless you deliberately split the note’s identity. Keep its `slug` if available in the destination collection, and choose a distinct slug if it is already in use there.
+- If the previous path was published, append it to the `aliases` list in frontmatter. For example, moving a note from Java to Spring can retain `/archive/note/technology/java/reading-jvm-options/` as an alias. If the note returns to a former path, remove that new canonical path from `aliases`. Each remaining alias points directly to the current article after a rebuild.
 - Update `updated` when the move is meaningful archive maintenance.
 - Regenerate archive indexes.
 - Regenerate sitemap after the archive indexes are current.
 
 ### Create Or Rename A Collection
 
-- Create or rename the folder under the owning category path in `NOTES/`.
+- Create or rename the folder under the owning category path in `NOTES/`. For a rename that changes article URLs, retain each previously published article path in its note’s `aliases` list.
 - Place at least one note in the collection for it to appear in the archive.
 - Follow the rebuild sequence in the [core workflow](#core-workflow). The browse index supplies the taxonomy for the menu and scoped search results, and the sitemap lists the collection URLs.
 - Find the collection under its category in the preview menu and check the displayed name.
@@ -87,18 +91,23 @@
 
 ## Generated Outputs
 
+- `archive/note/<category>/index.html` and `archive/note/<category>/<collection>/index.html`
+  - static lists of the notes in each source folder
+- `archive/note/<category>/<collection>/<slug>/index.html`
+  - directly served article, including its metadata, visible body and section links
 - `assets/generated/archives-index.json`
   - browse metadata for sidebar, archive lists, and note lookup
 - `assets/generated/archives-search-index.json`
   - reverse search index derived from title, tags, and body text
 - `sitemap.xml`
-  - crawl-discovery output for home, archive, category, collection, and note URLs
+  - includes the home and archive entrances, each Notes category and collection, and every note’s canonical article URL. Design contributes `/archive/design/` because its individual specimens open through fragments within that page.
+  - an article uses its own `updated` date, or its creation date when `updated` is absent. If the selected date is unusable, the entry omits `lastmod`. The home, browse pages and Design entrance also omit it because their own revision dates are not tracked.
 
 ## Verify Changes
 
-- In `assets/generated/archives-index.json`, find exactly one record for the note’s positive ID. Check its path, category, collection and displayed metadata.
+- In `assets/generated/archives-index.json`, find exactly one record for the note’s positive ID. Check its Markdown source path, displayed metadata and the category, collection and slug that form its public URL.
 - If the note contains an eligible search term, look it up in `assets/generated/archives-search-index.json` and check for the note ID. A move alone can leave these term-to-ID entries unchanged. [Archive Search Contract](./archive-search-contract.md)
-- In `sitemap.xml`, check the ID-based note URL, its expected last-modified date when available, and the affected category and collection URLs. A note with no usable date has no `lastmod` element. When the last note leaves a collection, its old collection URL drops out of the sitemap. Check direct Markdown links to the moved file as well.
+- In `sitemap.xml`, check the slug-based note URL, its expected last-modified date when available, and the affected category and collection URLs. A note with no usable date has no `lastmod` element. When the last note leaves a collection, its old collection URL drops out of the sitemap. Check direct Markdown links to the moved file as well.
 - Open the note from its listing in the [local preview](../../../../README.md#run-locally). Check the title and summary in both places, follow the Contents entries to their headings, and open the cited passages from References.
 - `robots.txt` still points at the published sitemap location when sitemap ownership changes.
 

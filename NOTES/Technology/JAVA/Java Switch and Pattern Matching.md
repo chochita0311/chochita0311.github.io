@@ -1,5 +1,6 @@
 ---
 id: 56
+slug: switch-expressions-and-patterns-in-java-14-and-21
 title: "Switch Expressions and Patterns in Java 14 and 21"
 summary: "`switch` 식은 분기 결과를 반환하며, 가드가 없거나 컴파일 타임 상수 `true`인 상위 타입 패턴보다 하위 타입을 먼저 두고 null은 `case null`로 처리함"
 tags:

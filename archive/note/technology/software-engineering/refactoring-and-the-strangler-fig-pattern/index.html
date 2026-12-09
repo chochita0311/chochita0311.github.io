@@ -1,0 +1,206 @@
+<!doctype html>
+<!-- Generated from the Notes shell and Markdown. Edit the source, then run scripts/generate-archives-index.mjs. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Refactoring and the Strangler Fig Pattern | Chocheetah</title>
+    <meta content="기존 동작을 테스트로 고정하고, 시스템을 교체할 때는 요청과 데이터 소유권을 기능별로 옮김" name="description">
+    <meta content="Iihv-_r8hEfOZ_YFBbO7BxDTrLmGeOe9yaZqTDRqEAU" name="google-site-verification">
+    <meta content="Refactoring and the Strangler Fig Pattern | Chocheetah" property="og:title">
+    <meta content="기존 동작을 테스트로 고정하고, 시스템을 교체할 때는 요청과 데이터 소유권을 기능별로 옮김" property="og:description">
+    <meta content="article" property="og:type">
+    <meta content="https://chochita0311.github.io/archive/note/technology/software-engineering/refactoring-and-the-strangler-fig-pattern/" property="og:url">
+    <meta content="https://chochita0311.github.io/assets/og-cheetah.jpg" property="og:image">
+    <meta content="1920" property="og:image:width">
+    <meta content="1280" property="og:image:height">
+    <meta content="summary_large_image" name="twitter:card">
+    <meta content="Refactoring and the Strangler Fig Pattern | Chocheetah" name="twitter:title">
+    <meta content="기존 동작을 테스트로 고정하고, 시스템을 교체할 때는 요청과 데이터 소유권을 기능별로 옮김" name="twitter:description">
+    <meta content="https://chochita0311.github.io/assets/og-cheetah.jpg" name="twitter:image">
+    <link href="/assets/cheetah-mark.svg" rel="icon" type="image/svg+xml">
+    <meta name="color-scheme" content="light dark">
+    <script src="/assets/js/shell/bootstrap.js?v=reading-3"></script>
+    <link href="/assets/css/app.css?v=reading-6" rel="stylesheet">
+    <link href="/assets/css/note/detail.css?v=permalinks-1" rel="stylesheet">
+    <link href="/assets/css/code-one-dark.css" rel="stylesheet">
+  <link href="https://chochita0311.github.io/archive/note/technology/software-engineering/refactoring-and-the-strangler-fig-pattern/" rel="canonical"></head>
+  <body>
+    <a href="#main" class="skip-link">Skip to content</a>
+    <nav class="topbar" aria-label="Primary">
+      <a class="brand-title" href="/" aria-label="Chocheetah home"><img src="/assets/cheetah-mark.svg" alt="" width="25" height="25"><span>Chocheetah<span class="brand-dot">.</span></span></a>
+      <div class="topbar__nav">
+        <div class="nav-dropdown" id="topbar-categories">
+          <a class="nav-link" id="topbar-categories-trigger" aria-current="location" data-notes-route="/archive/note/" href="/archive/note/">Notes</a>
+          <button class="nav-dropdown__trigger" id="topbar-collections-toggle" aria-controls="topbar-categories-panel" aria-expanded="false" aria-label="Browse note collections" type="button">
+            <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌄</span>
+          </button>
+          <div id="topbar-categories-panel" class="nav-dropdown__panel" hidden></div>
+        </div>
+        <a class="nav-link" data-design-route="" href="/archive/design/">Design</a>
+      </div>
+      <div class="topbar__end">
+        <button class="icon-button library-trigger" type="button" aria-haspopup="dialog" aria-controls="library-dialog" aria-label="Open library">
+          <span aria-hidden="true" class="icon icon--material material-symbols-outlined">◧</span>
+        </button>
+        <button class="icon-button mobile-search" type="button" aria-controls="shell-search" aria-expanded="false" aria-label="Search notes">
+          <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌕</span>
+        </button>
+        <label class="search-field search-field--topbar" id="shell-search"><span aria-hidden="true" class="icon icon--material material-symbols-outlined search-field__icon">⌕</span><input id="archive-search-input" class="search-field__input" type="search" placeholder="Search notes" aria-label="Search notes"></label>
+        <div class="appearance" role="group" aria-label="Appearance">
+          <button data-appearance="light" type="button" aria-pressed="false" aria-label="Light mode" title="Light mode">
+            <span aria-hidden="true" class="icon icon--material material-symbols-outlined">☀</span>
+          </button>
+          <button data-appearance="dark" type="button" aria-pressed="false" aria-label="Dark mode" title="Dark mode">
+            <span aria-hidden="true" class="icon icon--material material-symbols-outlined">☾</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+    <dialog class="library-drawer" id="library-dialog" aria-labelledby="library-title">
+      <header class="drawer-head">
+        <h2 id="library-title">Library</h2>
+        <button class="icon-button" type="button" data-close-library="" aria-label="Close library">
+          <span aria-hidden="true" class="icon icon--material material-symbols-outlined">×</span>
+        </button>
+      </header>
+      <nav class="drawer-routes" aria-label="Sections">
+        <a href="/archive/note/" aria-current="location">Notes</a><a href="/archive/design/">Design</a>
+      </nav>
+    </dialog>
+    <aside class="sidebar note-library" data-library-panel="" aria-label="Note library">
+      <a href="/archive/" class="sidebar-link all-notes"><span aria-hidden="true" class="icon icon--material material-symbols-outlined">▤</span>
+        All notes <span class="library-count" id="all-notes-count"></span></a>
+      <nav class="sidebar__section" aria-labelledby="collections-label">
+        <h2 class="section-label" id="collections-label">Collections</h2>
+        <ul class="sidebar__category-list" id="sidebar-categories"></ul>
+      </nav>
+      <section class="sidebar__section sidebar__tags" aria-labelledby="popular-tags-label">
+        <h2 id="popular-tags-label" class="section-label">Popular tags</h2>
+        <div class="tag-cloud" id="popular-tags"></div>
+      </section>
+      <a id="last-opened-note" class="last-opened-note" hidden>
+        <span class="section-label">Last opened</span>
+        <strong></strong>
+      </a>
+    </aside>
+    <!-- Main Content Canvas -->
+    <main id="main" tabindex="-1" class="archive-main">
+      <p hidden class="archive-load-status" id="archive-load-status" role="status">Loading notes…</p>
+      <div class="archive-content-view" id="archive-list-view" hidden>
+        <header class="archive-hero">
+          <div class="archive-scope">
+            <a id="archive-scope-parent" hidden></a>
+            <div>
+              <h1 id="archive-scope-title" tabindex="-1">All notes</h1>
+              <span id="archive-scope-count" aria-live="polite" aria-atomic="true"></span>
+            </div>
+            <p id="archive-query" hidden></p>
+          </div>
+          <div class="archive-hero__controls">
+            <div class="archive-tag-filter">
+              <button id="archive-tag-filter" type="button" aria-label="Filter by tag" aria-expanded="false" aria-controls="archive-tag-panel" disabled>
+                <span id="archive-tag-label">Tags</span>
+                <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌄</span>
+              </button>
+              <div id="archive-tag-panel" class="tag-panel" role="group" aria-label="Tag filters" hidden>
+                <label class="tag-panel__search">
+                  <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌕</span>
+                  <input id="archive-tag-query" type="search" autocomplete="off" placeholder="Find a tag" aria-label="Find a tag">
+                </label>
+                <button type="button" class="tag-panel__action" data-clear-tag="" hidden>
+                  Clear tag
+                </button>
+                <p class="tag-panel__caption" id="archive-tag-caption" role="status"></p>
+                <div class="tag-panel__options" aria-labelledby="archive-tag-caption"></div>
+                <button type="button" class="tag-panel__action" data-show-tags="" hidden></button>
+              </div>
+            </div>
+            <div class="archive-page-size" id="archive-page-size-root">
+              <button id="archive-page-size-trigger" class="archive-page-size__trigger" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="archive-page-size-menu" aria-label="Notes per page">
+                <span><span id="archive-page-size-current">10</span> per page</span>
+                <span class="icon icon--material material-symbols-outlined archive-page-size__icon" aria-hidden="true">⌄</span>
+              </button>
+              <div id="archive-page-size-menu" class="archive-page-size__menu" role="menu" aria-label="Notes per page" hidden></div>
+            </div>
+            <div aria-label="Archive view mode" class="archive-view-toggle" role="group">
+              <button aria-label="List view" aria-pressed="true" class="archive-view-toggle__button archive-view-toggle__button--active" data-archive-view="list" title="List view" type="button">
+                <span aria-hidden="true" class="icon icon--material material-symbols-outlined">≡</span>
+              </button>
+              <button aria-label="Grid view" aria-pressed="false" class="archive-view-toggle__button" data-archive-view="grid" title="Grid view" type="button">
+                <span aria-hidden="true" class="icon icon--material material-symbols-outlined">▦</span>
+              </button>
+            </div>
+          </div>
+        </header>
+        <!-- Archive Note List -->
+        <section class="note-list" id="archive-note-list" aria-labelledby="archive-scope-title"></section>
+      </div>
+      <section data-prerendered="/archive/note/technology/software-engineering/refactoring-and-the-strangler-fig-pattern/" class="archive-content-view note-detail note-detail--inline" id="archive-detail-view">
+        <header class="note-detail__utility">
+          <a class="reader-back" href="/archive/" id="reader-back"><span class="icon icon--material material-symbols-outlined" aria-hidden="true">←</span><span>All notes</span></a>
+          <div class="note-detail__actions" aria-label="Note actions">
+            <button aria-label="Copy note" class="note-detail__action" data-note-action="copy" type="button">
+              <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⧉</span>
+            </button>
+          </div>
+        </header>
+        <article class="note-detail">
+          <header class="note-detail__header">
+            <nav aria-label="Breadcrumb" class="note-detail__breadcrumbs"><a href="/archive/note/technology/">Technology</a> › <a href="/archive/note/technology/software-engineering/">Software Engineering</a></nav>
+            <div class="note-detail__headline">
+              <h1 lang="en" class="note-detail__title" id="note-title" tabindex="-1">Refactoring and the Strangler Fig Pattern</h1>
+              <p lang="ko" class="note-detail__summary" id="note-summary">기존 동작을 테스트로 고정하고, 시스템을 교체할 때는 요청과 데이터 소유권을 기능별로 옮김</p>
+            </div>
+          </header>
+          <div class="note-detail__layout">
+            <aside class="note-detail__rail" aria-label="Table of contents">
+              <details class="outline-disclosure" open>
+                <summary>
+                  Contents <span id="outline-count">8</span><span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌄</span>
+                </summary>
+                <div id="note-outline"><a data-note-outline-level="2" href="#1-%EC%BD%94%EB%93%9C-%EC%95%88%EC%97%90%EC%84%9C-%EB%8F%99%EC%9E%91%EC%9D%84-%EB%B3%B4%EC%A1%B4%ED%95%98%EB%8A%94-%EB%B3%80%EA%B2%BD">1. 코드 안에서 동작을 보존하는 변경</a><a data-note-outline-level="2" href="#2-%EA%B8%B0%EB%8A%A5-%ED%95%98%EB%82%98%EC%94%A9-%EC%83%88-%EC%8B%9C%EC%8A%A4%ED%85%9C%EC%9C%BC%EB%A1%9C-%EC%98%AE%EA%B8%B0%EA%B8%B0">2. 기능 하나씩 새 시스템으로 옮기기</a><a data-note-outline-level="3" href="#%EB%8F%85%EB%A6%BD%EC%A0%81%EC%9C%BC%EB%A1%9C-%EC%A0%84%ED%99%98%ED%95%A0-%EA%B8%B0%EB%8A%A5%EA%B3%BC-%EB%B9%84%EA%B5%90%ED%95%A0-%EA%B3%84%EC%95%BD">독립적으로 전환할 기능과 비교할 계약</a><a data-note-outline-level="3" href="#%EC%9D%BD%EA%B8%B0%EC%99%80-%EC%93%B0%EA%B8%B0%EC%9D%98-%EC%86%8C%EC%9C%A0%EA%B6%8C%EC%9D%84-%EC%98%AE%EA%B8%B0%EB%8A%94-%EC%88%9C%EC%84%9C">읽기와 쓰기의 소유권을 옮기는 순서</a><a data-note-outline-level="3" href="#%EC%93%B0%EA%B8%B0-%EC%A0%84%ED%99%98-%EB%92%A4-%EC%9D%BD%EA%B8%B0%EB%A5%BC-%EB%90%98%EB%8F%8C%EB%A6%AC%EB%8A%94-%EC%A1%B0%EA%B1%B4">쓰기 전환 뒤 읽기를 되돌리는 조건</a><a data-note-outline-level="3" href="#%EA%B5%AC-%EA%B5%AC%ED%98%84%EC%9D%84-%EC%A0%9C%EA%B1%B0%ED%95%A0-%EC%88%98-%EC%9E%88%EB%8A%94-%EC%8B%9C%EC%A0%90">구 구현을 제거할 수 있는 시점</a><a data-note-outline-level="2" href="#3-%EC%A0%84%ED%99%98-%EC%A4%91%EC%97%90-%EA%B5%AC%EB%B2%84%EC%A0%84%EA%B3%BC-%EC%8B%A0%EB%B2%84%EC%A0%84%EC%9D%B4-%ED%95%A8%EA%BB%98-%EB%8F%99%EC%9E%91%ED%95%A0-%EB%95%8C">3. 전환 중에 구버전과 신버전이 함께 동작할 때</a><a data-note-outline-level="2" href="#references">References</a></div>
+              </details>
+            </aside>
+            <div class="note-detail__column">
+              <dl class="note-detail__facts">
+                <div>
+                  <dt>Published</dt>
+                  <dd id="note-published">2026-12-07</dd>
+                </div>
+                <div>
+                  <dt>Tags</dt>
+                  <dd class="note-detail__tag-list" id="note-tags"><a class="note-tag" href="/archive/note/?tag=refactoring">refactoring</a><a class="note-tag" href="/archive/note/?tag=strangler-fig">strangler-fig</a><a class="note-tag" href="/archive/note/?tag=migration">migration</a><a class="note-tag" href="/archive/note/?tag=testing">testing</a></dd>
+                </div>
+                <div>
+                  <dt>References</dt>
+                  <dd class="note-detail__references" id="note-references"><details><summary>7 sources</summary><a class="note-detail__reference-link" href="https://refactoring.com/">refactoring.com</a> <a class="note-detail__reference-link" href="https://martinfowler.com/bliki/StranglerFigApplication.html">martinfowler.com/bliki/StranglerFigApplication.html</a> <a class="note-detail__reference-link" href="https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/strangler-fig.html">docs.aws.amazon.com/prescriptive-guidance/latest</a> <a class="note-detail__reference-link" href="https://martinfowler.com/bliki/BranchByAbstraction.html">martinfowler.com/bliki/BranchByAbstraction.html</a> <a class="note-detail__reference-link" href="https://martinfowler.com/bliki/ParallelChange.html">martinfowler.com/bliki/ParallelChange.html</a> <a class="note-detail__reference-link" href="https://learn.microsoft.com/en-us/azure/architecture/patterns/anti-corruption-layer">learn.microsoft.com/en-us/azure</a> <a class="note-detail__reference-link" href="https://martinfowler.com/articles/feature-toggles.html">martinfowler.com/articles/feature-toggles.html</a> </details></dd>
+                </div>
+              </dl>
+              <div lang="ko" class="note-detail__content" id="note-content"><section class="note-detail__section"><p>가격 계산 함수를 합칠 때는 같은 주문에 같은 금액이 나오는지 확인한다. 가격 조회를 다른 서비스로 옮길 때는 한 가지가 더 필요하다. <strong>가격이 바뀐 뒤에도 이전 시스템이 최신 값을 읽을 수 있는가?</strong> 이전 저장소에 가격 변경이 반영되지 않았다면, 조회 경로만 되돌렸을 때 옛 가격이 노출된다.</p></section><section class="note-detail__section"><h2 id="1-코드-안에서-동작을-보존하는-변경">1. 코드 안에서 동작을 보존하는 변경</h2><p>예를 들어 10원 단위로 반올림하고 음수 가격을 거부하는 기존 정책이 있다고 하자. 함수를 추출하기 전에 0원 → 0원, 1,004원 → 1,000원, 1,005원 → 1,010원, 음수 → 기존 예외를 테스트에 고정한다. 중복 계산이나 긴 조건문을 한 단계씩 바꾼 뒤 같은 테스트를 돌린다. 반올림을 버림으로 바꾼다면 그 변경에는 새 기대값과 가격 정책을 바꾼 이유를 별도로 기록한다.</p></section><section class="note-detail__section"><h2 id="2-기능-하나씩-새-시스템으로-옮기기">2. 기능 하나씩 새 시스템으로 옮기기</h2><p>Strangler Fig는 기존 시스템을 운영하면서 경계에서 요청을 나눠 기능별로 교체하는 방식이다.</p></section><section class="note-detail__section"><h3 id="독립적으로-전환할-기능과-비교할-계약">독립적으로 전환할 기능과 비교할 계약</h3><p>가격 조회만 새 경로로 보내도 주문과 결제가 계속 동작하는지 확인한다. 두 구현이 받을 요청, 통화·금액, 없는 상품의 응답을 정한다. 가격 변경을 넘길 때는 저장할 값과 알림을 보낼 조건까지 합의하고, 두 구현 중 하나만 외부 효과를 실행하도록 한다.</p></section><section class="note-detail__section"><h3 id="읽기와-쓰기의-소유권을-옮기는-순서">읽기와 쓰기의 소유권을 옮기는 순서</h3><div class="note-detail__table-wrap"><table class="note-detail__table"><thead><tr><th scope="col"><span class="note-detail__cell">전환 단계</span></th><th scope="col"><span class="note-detail__cell">읽기와 쓰기의 주인</span></th><th scope="col"><span class="note-detail__cell note-detail__cell--prose">다음 단계로 넘어갈 근거</span></th></tr></thead><tbody><tr><th scope="row"><span class="note-detail__cell">결과 비교</span></th><td><span class="note-detail__cell note-detail__cell--prose">기존 서비스가 응답하고 쓴다. 새 서비스는 같은 조회를 받아 결과만 계산한다.</span></td><td><span class="note-detail__cell note-detail__cell--prose">같은 입력에서 금액·오류가 일치하는가? 비교 경로의 결제·알림 같은 외부 효과는 격리한다.</span></td></tr><tr><th scope="row"><span class="note-detail__cell">일부 읽기 전환</span></th><td><span class="note-detail__cell note-detail__cell--prose">기존 서비스가 계속 쓰고, 일부 조회에 새 서비스가 응답한다.</span></td><td><span class="note-detail__cell note-detail__cell--prose">기존 서비스가 승인한 가격을 새 경로에서도 약속한 시점에 읽을 수 있는지 확인한다. 금액·버전, 오류율과 지연을 대조한다. 구 경로가 최신이면 읽기를 되돌릴 수 있다.</span></td></tr><tr><th scope="row"><span class="note-detail__cell">쓰기 전환</span></th><td><span class="note-detail__cell note-detail__cell--prose">새 저장소가 가격 갱신을 맡는다. 예를 들어 10,000원에서 12,000원으로 바뀐다.</span></td><td><span class="note-detail__cell note-detail__cell--prose">구 저장소가 여전히 10,000원이면 라우팅 복귀만으로는 이전 가격이 노출된다. 어느 쪽이 새 쓰기를 맡을지 정하고, 전환 중 들어온 갱신분까지 반영해 값을 대조해야 읽기를 되돌릴 수 있다.</span></td></tr><tr><th scope="row"><span class="note-detail__cell">이전 경로 제거</span></th><td><span class="note-detail__cell note-detail__cell--prose">모든 호출자와 데이터가 이동했고 기존 경로의 호출이 사라졌다.</span></td><td><span class="note-detail__cell note-detail__cell--prose">전환용 플래그·라우팅·중복 쓰기를 제거한다.</span></td></tr></tbody></table></div><p>예를 들어 구 서비스가 가격을 9,000원에서 10,000원으로 갱신해 버전 18을 승인했다. <strong>갱신 직후 조회에 새 가격을 보장</strong>한다면 새 서비스도 첫 조회에 10,000원과 버전 18을 반환해야 한다. 둘 다 같은 원본을 캐시 없이 읽어도 갱신 전부터 열린 트랜잭션의 스냅샷에는 옛 가격이 남을 수 있다. 승인 뒤 시작한 실제 조회가 요구한 버전을 보는지 확인한다. 새 경로가 복제본이나 캐시를 읽으면 빠른 200 응답에도 9,000원이 남을 수 있다. 상품 화면에서만 최대 2초 지연을 허용했다면 승인 2초 뒤에도 버전 17인 경우가 전환을 멈출 기준이다. 결제처럼 즉시 반영이 필요한 경로는 별도로 판정한다.</p><p>작은 단위로 전환하면 실패의 영향도 그 단위로 줄일 수 있다. 공유 테이블이나 숨은 호출자가 있으면 실제 전환 단위가 커지고, 공존 기간에는 두 경로를 함께 배포하고 관찰해야 한다.</p></section><section class="note-detail__section"><h3 id="쓰기-전환-뒤-읽기를-되돌리는-조건">쓰기 전환 뒤 읽기를 되돌리는 조건</h3><p>새 저장소에 승인한 12,000원을 구 저장소에 복사해 값을 대조했다고 하자. 그 직후 새 가격이 한 번 더 갱신되면 방금 끝난 대조는 이미 과거의 상태를 설명한다. 새 쓰기를 받지 않도록 막고, 이미 진행 중인 쓰기가 완료되거나 더는 커밋할 수 없게 된 뒤 마지막 승인 버전을 정한다. 이 버전까지 구 저장소에 반영한 다음 실제 구 조회 경로로 새 요청을 보낸다. 그 요청이 마지막 승인 가격과 버전을 반환하는지 확인한 뒤 읽기와 쓰기 트래픽을 돌린다. 이 확인은 저장소를 직접 읽는 경로와 캐시·복제본을 거치는 경로에 모두 필요하다. 쓰기를 멈출 수 없는 서비스라면 두 경로가 공존하는 동안 변경을 전달하고 어디까지 반영했는지 추적하는 장치가 필요하다.</p><p>중단 없이 가격 쓰기를 받아야 한다면 <strong>어느 시스템이 지금 쓰기를 승인할 수 있는지</strong>와 <strong>구 경로가 어디까지 반영했는지</strong>를 함께 알아야 한다. 예를 들어 구 경로가 버전 19까지 따라잡은 직후 새 시스템이 버전 20을 승인했다면, '지연 0건'으로 보였던 한 번의 측정으로는 복귀할 수 없다. 인계 경계에서 이전 소유자의 뒤늦은 쓰기를 막고 그 소유자가 마지막으로 승인한 버전까지 반영됐음을 확인한다. 인계 중에도 요청을 받으려면 도착한 요청을 내구성 있는 큐에 보관할 수 있다. 이때 접수와 가격 변경 승인을 구분하고, 새 소유자가 순서대로 커밋한 뒤에만 승인을 알린다. 이어 받을 소유자가 쓰기를 처리하고 실제 조회도 그 가격과 버전을 반환하는지 확인한다.</p></section><section class="note-detail__section"><h3 id="구-구현을-제거할-수-있는-시점">구 구현을 제거할 수 있는 시점</h3><p>웹 요청을 다 옮겨도 야간 배치가 구 저장소에서 가격을 읽고 있다면 이전 구현은 여전히 사용 중이다. 남은 호출자와 저장 데이터를 옮기고 실제 호출이 사라졌음을 확인한 뒤에 구 구현과 전환용 라우팅을 함께 제거한다.</p></section><section class="note-detail__section"><h2 id="3-전환-중에-구버전과-신버전이-함께-동작할-때">3. 전환 중에 구버전과 신버전이 함께 동작할 때</h2><div class="note-detail__table-wrap"><table class="note-detail__table"><thead><tr><th scope="col"><span class="note-detail__cell">바꾸는 대상</span></th><th scope="col"><span class="note-detail__cell note-detail__cell--prose">두 버전이 공존하는 방법</span></th></tr></thead><tbody><tr><th scope="row"><span class="note-detail__cell">내부 구현</span></th><td><span class="note-detail__cell note-detail__cell--prose"><strong>Branch by Abstraction</strong>은 호출자가 쓰는 인터페이스 뒤에 구·신 구현을 둔다. 호출자를 순차 전환한 뒤 기존 구현을 제거한다.</span></td></tr><tr><th scope="row"><span class="note-detail__cell">DB 스키마</span></th><td><span class="note-detail__cell note-detail__cell--prose"><strong>Expand and Contract</strong>로 새 열을 먼저 추가한다. 구버전이 읽을 값을 유지하면서 데이터를 채우고, 새 열을 읽는 코드로 전환한다. 구버전의 읽기·쓰기가 사라진 뒤에야 이전 열을 제거한다.</span></td></tr><tr><th scope="row"><span class="note-detail__cell">도메인 모델</span></th><td><span class="note-detail__cell note-detail__cell--prose"><strong>Anti-Corruption Layer</strong>가 경계에서 값과 의미를 번역한다. 예를 들어 구 시스템의 상태 코드 두 개가 새 시스템에서 같은 상태인지 변환 규칙으로 명시한다.</span></td></tr><tr><th scope="row"><span class="note-detail__cell note-detail__cell--compact">활성화·비교</span></th><td><span class="note-detail__cell note-detail__cell--prose"><strong>Feature Toggle</strong>로 적용 대상을 좁힌다. 병행 실행이나 <strong>shadow traffic</strong>으로 같은 입력의 결과를 비교할 때 시험 경로의 외부 쓰기·알림은 격리한다.</span></td></tr></tbody></table></div><p>구버전이 계속 올바른 값을 읽는 동안에는 플래그로 이전 경로를 다시 선택할 수 있다. 공존이 끝나면 임시 플래그와 중복 쓰기를 제거한다.</p></section><section class="note-detail__section"><h2 id="references">References</h2><ul class="note-detail__list"><li><a href="https://refactoring.com/" target="_blank" rel="noreferrer">Martin Fowler · Refactoring</a></li><li><a href="https://martinfowler.com/bliki/StranglerFigApplication.html" target="_blank" rel="noreferrer">Martin Fowler · Strangler Fig</a></li><li><a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/strangler-fig.html" target="_blank" rel="noreferrer">AWS · 단계적 교체 중 두 저장소 동기화</a></li><li><a href="https://martinfowler.com/bliki/BranchByAbstraction.html" target="_blank" rel="noreferrer">Martin Fowler · Branch by Abstraction</a></li><li><a href="https://martinfowler.com/bliki/ParallelChange.html" target="_blank" rel="noreferrer">Martin Fowler · Parallel Change의 확장·이행·축소</a></li><li><a href="https://learn.microsoft.com/en-us/azure/architecture/patterns/anti-corruption-layer" target="_blank" rel="noreferrer">Azure Architecture Center · Anti-Corruption Layer</a></li><li><a href="https://martinfowler.com/articles/feature-toggles.html" target="_blank" rel="noreferrer">Martin Fowler · Feature Toggles</a></li></ul></section></div>
+            </div>
+          </div>
+          <div class="note-detail__footer-layer">
+            <footer class="note-detail__footer" id="note-detail-nav"><div class="note-detail__nav note-detail__nav--previous note-detail__nav--disabled"><span class="note-detail__nav-label">Previous</span><span class="note-detail__nav-title">None</span></div><a class="note-detail__nav note-detail__nav--next" href="/archive/note/technology/software-engineering/sorting-algorithms-and-stability/" data-note-nav="96"><span class="note-detail__nav-label">Next</span><span class="note-detail__nav-title">Sorting Algorithms and Stability</span></a></footer>
+          </div>
+        </article>
+      </section>
+      <footer class="archive-footer" hidden>
+        <div class="archive-footer__controls" id="archive-footer-panel"></div>
+      </footer>
+    </main>
+    <script defer src="/assets/js/shared/icons.js?v=reading-6"></script>
+    <script defer src="/assets/js/archive/route.js?v=note-folders-2"></script>
+    <script defer src="/assets/js/shell/sidebar.js?v=note-folders-1"></script>
+    <script defer src="/assets/js/shell/topbar.js?v=reading-5"></script>
+    <script defer src="/assets/js/shell/library.js?v=notes-navigation-1"></script>
+    <script defer src="/assets/js/shell/handoff.js?v=note-folders-2"></script>
+    <script defer src="/assets/js/note/detail-renderer.js?v=note-folders-1"></script>
+    <script defer src="/assets/js/note/detail-controller.js?v=permalinks-1"></script>
+    <script defer src="/assets/js/note/search.js?v=reading-8"></script>
+    <script defer src="/assets/js/note/view-controls.js?v=browse-8"></script>
+    <script defer src="/assets/js/note/list-renderer.js?v=note-folders-1"></script>
+    <script defer src="/assets/js/note/popular-tags.js?v=browse-7"></script>
+    <script defer src="/assets/js/note/archive-controller.js?v=note-folders-2"></script>
+  </body>
+</html>

@@ -1,5 +1,6 @@
 ---
 id: 91
+slug: nosql-data-models-and-consistency
 title: "NoSQL Data Models and Consistency"
 summary: "조회 경로에 맞춰 저장 모델과 파티션 키를 고르고, 원자적 쓰기와 읽기 일관성의 범위를 확인함"
 tags:

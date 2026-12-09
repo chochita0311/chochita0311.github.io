@@ -1,0 +1,206 @@
+<!doctype html>
+<!-- Generated from the Notes shell and Markdown. Edit the source, then run scripts/generate-archives-index.mjs. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>NoSQL Data Models and Consistency | Chocheetah</title>
+    <meta content="조회 경로에 맞춰 저장 모델과 파티션 키를 고르고, 원자적 쓰기와 읽기 일관성의 범위를 확인함" name="description">
+    <meta content="Iihv-_r8hEfOZ_YFBbO7BxDTrLmGeOe9yaZqTDRqEAU" name="google-site-verification">
+    <meta content="NoSQL Data Models and Consistency | Chocheetah" property="og:title">
+    <meta content="조회 경로에 맞춰 저장 모델과 파티션 키를 고르고, 원자적 쓰기와 읽기 일관성의 범위를 확인함" property="og:description">
+    <meta content="article" property="og:type">
+    <meta content="https://chochita0311.github.io/archive/note/technology/database/nosql-data-models-and-consistency/" property="og:url">
+    <meta content="https://chochita0311.github.io/assets/og-cheetah.jpg" property="og:image">
+    <meta content="1920" property="og:image:width">
+    <meta content="1280" property="og:image:height">
+    <meta content="summary_large_image" name="twitter:card">
+    <meta content="NoSQL Data Models and Consistency | Chocheetah" name="twitter:title">
+    <meta content="조회 경로에 맞춰 저장 모델과 파티션 키를 고르고, 원자적 쓰기와 읽기 일관성의 범위를 확인함" name="twitter:description">
+    <meta content="https://chochita0311.github.io/assets/og-cheetah.jpg" name="twitter:image">
+    <link href="/assets/cheetah-mark.svg" rel="icon" type="image/svg+xml">
+    <meta name="color-scheme" content="light dark">
+    <script src="/assets/js/shell/bootstrap.js?v=reading-3"></script>
+    <link href="/assets/css/app.css?v=reading-6" rel="stylesheet">
+    <link href="/assets/css/note/detail.css?v=permalinks-1" rel="stylesheet">
+    <link href="/assets/css/code-one-dark.css" rel="stylesheet">
+  <link href="https://chochita0311.github.io/archive/note/technology/database/nosql-data-models-and-consistency/" rel="canonical"></head>
+  <body>
+    <a href="#main" class="skip-link">Skip to content</a>
+    <nav class="topbar" aria-label="Primary">
+      <a class="brand-title" href="/" aria-label="Chocheetah home"><img src="/assets/cheetah-mark.svg" alt="" width="25" height="25"><span>Chocheetah<span class="brand-dot">.</span></span></a>
+      <div class="topbar__nav">
+        <div class="nav-dropdown" id="topbar-categories">
+          <a class="nav-link" id="topbar-categories-trigger" aria-current="location" data-notes-route="/archive/note/" href="/archive/note/">Notes</a>
+          <button class="nav-dropdown__trigger" id="topbar-collections-toggle" aria-controls="topbar-categories-panel" aria-expanded="false" aria-label="Browse note collections" type="button">
+            <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌄</span>
+          </button>
+          <div id="topbar-categories-panel" class="nav-dropdown__panel" hidden></div>
+        </div>
+        <a class="nav-link" data-design-route="" href="/archive/design/">Design</a>
+      </div>
+      <div class="topbar__end">
+        <button class="icon-button library-trigger" type="button" aria-haspopup="dialog" aria-controls="library-dialog" aria-label="Open library">
+          <span aria-hidden="true" class="icon icon--material material-symbols-outlined">◧</span>
+        </button>
+        <button class="icon-button mobile-search" type="button" aria-controls="shell-search" aria-expanded="false" aria-label="Search notes">
+          <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌕</span>
+        </button>
+        <label class="search-field search-field--topbar" id="shell-search"><span aria-hidden="true" class="icon icon--material material-symbols-outlined search-field__icon">⌕</span><input id="archive-search-input" class="search-field__input" type="search" placeholder="Search notes" aria-label="Search notes"></label>
+        <div class="appearance" role="group" aria-label="Appearance">
+          <button data-appearance="light" type="button" aria-pressed="false" aria-label="Light mode" title="Light mode">
+            <span aria-hidden="true" class="icon icon--material material-symbols-outlined">☀</span>
+          </button>
+          <button data-appearance="dark" type="button" aria-pressed="false" aria-label="Dark mode" title="Dark mode">
+            <span aria-hidden="true" class="icon icon--material material-symbols-outlined">☾</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+    <dialog class="library-drawer" id="library-dialog" aria-labelledby="library-title">
+      <header class="drawer-head">
+        <h2 id="library-title">Library</h2>
+        <button class="icon-button" type="button" data-close-library="" aria-label="Close library">
+          <span aria-hidden="true" class="icon icon--material material-symbols-outlined">×</span>
+        </button>
+      </header>
+      <nav class="drawer-routes" aria-label="Sections">
+        <a href="/archive/note/" aria-current="location">Notes</a><a href="/archive/design/">Design</a>
+      </nav>
+    </dialog>
+    <aside class="sidebar note-library" data-library-panel="" aria-label="Note library">
+      <a href="/archive/" class="sidebar-link all-notes"><span aria-hidden="true" class="icon icon--material material-symbols-outlined">▤</span>
+        All notes <span class="library-count" id="all-notes-count"></span></a>
+      <nav class="sidebar__section" aria-labelledby="collections-label">
+        <h2 class="section-label" id="collections-label">Collections</h2>
+        <ul class="sidebar__category-list" id="sidebar-categories"></ul>
+      </nav>
+      <section class="sidebar__section sidebar__tags" aria-labelledby="popular-tags-label">
+        <h2 id="popular-tags-label" class="section-label">Popular tags</h2>
+        <div class="tag-cloud" id="popular-tags"></div>
+      </section>
+      <a id="last-opened-note" class="last-opened-note" hidden>
+        <span class="section-label">Last opened</span>
+        <strong></strong>
+      </a>
+    </aside>
+    <!-- Main Content Canvas -->
+    <main id="main" tabindex="-1" class="archive-main">
+      <p hidden class="archive-load-status" id="archive-load-status" role="status">Loading notes…</p>
+      <div class="archive-content-view" id="archive-list-view" hidden>
+        <header class="archive-hero">
+          <div class="archive-scope">
+            <a id="archive-scope-parent" hidden></a>
+            <div>
+              <h1 id="archive-scope-title" tabindex="-1">All notes</h1>
+              <span id="archive-scope-count" aria-live="polite" aria-atomic="true"></span>
+            </div>
+            <p id="archive-query" hidden></p>
+          </div>
+          <div class="archive-hero__controls">
+            <div class="archive-tag-filter">
+              <button id="archive-tag-filter" type="button" aria-label="Filter by tag" aria-expanded="false" aria-controls="archive-tag-panel" disabled>
+                <span id="archive-tag-label">Tags</span>
+                <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌄</span>
+              </button>
+              <div id="archive-tag-panel" class="tag-panel" role="group" aria-label="Tag filters" hidden>
+                <label class="tag-panel__search">
+                  <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌕</span>
+                  <input id="archive-tag-query" type="search" autocomplete="off" placeholder="Find a tag" aria-label="Find a tag">
+                </label>
+                <button type="button" class="tag-panel__action" data-clear-tag="" hidden>
+                  Clear tag
+                </button>
+                <p class="tag-panel__caption" id="archive-tag-caption" role="status"></p>
+                <div class="tag-panel__options" aria-labelledby="archive-tag-caption"></div>
+                <button type="button" class="tag-panel__action" data-show-tags="" hidden></button>
+              </div>
+            </div>
+            <div class="archive-page-size" id="archive-page-size-root">
+              <button id="archive-page-size-trigger" class="archive-page-size__trigger" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="archive-page-size-menu" aria-label="Notes per page">
+                <span><span id="archive-page-size-current">10</span> per page</span>
+                <span class="icon icon--material material-symbols-outlined archive-page-size__icon" aria-hidden="true">⌄</span>
+              </button>
+              <div id="archive-page-size-menu" class="archive-page-size__menu" role="menu" aria-label="Notes per page" hidden></div>
+            </div>
+            <div aria-label="Archive view mode" class="archive-view-toggle" role="group">
+              <button aria-label="List view" aria-pressed="true" class="archive-view-toggle__button archive-view-toggle__button--active" data-archive-view="list" title="List view" type="button">
+                <span aria-hidden="true" class="icon icon--material material-symbols-outlined">≡</span>
+              </button>
+              <button aria-label="Grid view" aria-pressed="false" class="archive-view-toggle__button" data-archive-view="grid" title="Grid view" type="button">
+                <span aria-hidden="true" class="icon icon--material material-symbols-outlined">▦</span>
+              </button>
+            </div>
+          </div>
+        </header>
+        <!-- Archive Note List -->
+        <section class="note-list" id="archive-note-list" aria-labelledby="archive-scope-title"></section>
+      </div>
+      <section data-prerendered="/archive/note/technology/database/nosql-data-models-and-consistency/" class="archive-content-view note-detail note-detail--inline" id="archive-detail-view">
+        <header class="note-detail__utility">
+          <a class="reader-back" href="/archive/" id="reader-back"><span class="icon icon--material material-symbols-outlined" aria-hidden="true">←</span><span>All notes</span></a>
+          <div class="note-detail__actions" aria-label="Note actions">
+            <button aria-label="Copy note" class="note-detail__action" data-note-action="copy" type="button">
+              <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⧉</span>
+            </button>
+          </div>
+        </header>
+        <article class="note-detail">
+          <header class="note-detail__header">
+            <nav aria-label="Breadcrumb" class="note-detail__breadcrumbs"><a href="/archive/note/technology/">Technology</a> › <a href="/archive/note/technology/database/">DATABASE</a></nav>
+            <div class="note-detail__headline">
+              <h1 lang="en" class="note-detail__title" id="note-title" tabindex="-1">NoSQL Data Models and Consistency</h1>
+              <p lang="ko" class="note-detail__summary" id="note-summary">조회 경로에 맞춰 저장 모델과 파티션 키를 고르고, 원자적 쓰기와 읽기 일관성의 범위를 확인함</p>
+            </div>
+          </header>
+          <div class="note-detail__layout">
+            <aside class="note-detail__rail" aria-label="Table of contents">
+              <details class="outline-disclosure" open>
+                <summary>
+                  Contents <span id="outline-count">6</span><span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌄</span>
+                </summary>
+                <div id="note-outline"><a data-note-outline-level="2" href="#%EC%A1%B0%ED%9A%8C-%EA%B2%BD%EB%A1%9C%EC%97%90-%EB%A7%9E%EB%8A%94-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EB%AA%A8%EB%8D%B8">조회 경로에 맞는 데이터 모델</a><a data-note-outline-level="2" href="#%EB%B6%84%EC%82%B0-%ED%82%A4%EC%99%80-%EC%8A%A4%ED%82%A4%EB%A7%88">분산 키와 스키마</a><a data-note-outline-level="3" href="#%EA%B5%AC%ED%98%95-%EB%AC%B8%EC%84%9C%EC%99%80-%EC%8B%A0%ED%98%95-%EB%AC%B8%EC%84%9C%EB%A5%BC-%ED%95%A8%EA%BB%98-%EC%9D%BD%EB%8A%94-%EA%B8%B0%EA%B0%84">구형 문서와 신형 문서를 함께 읽는 기간</a><a data-note-outline-level="2" href="#%EC%96%B4%EB%94%94%EA%B9%8C%EC%A7%80-%EC%9B%90%EC%9E%90%EC%A0%81%EC%9D%B4%EA%B3%A0-%EC%96%B8%EC%A0%9C-%EC%9D%BD%EC%9D%84-%EC%88%98-%EC%9E%88%EB%82%98">어디까지 원자적이고 언제 읽을 수 있나</a><a data-note-outline-level="3" href="#%EC%A3%BC%EB%AC%B8-%EC%8A%B9%EC%9D%B8-%EC%A7%81%ED%9B%84-%EC%96%B4%EB%8A%90-%EA%B2%BD%EB%A1%9C%EB%A1%9C-%EC%9D%BD%EC%9D%84%EA%B9%8C">주문 승인 직후 어느 경로로 읽을까?</a><a data-note-outline-level="2" href="#references">References</a></div>
+              </details>
+            </aside>
+            <div class="note-detail__column">
+              <dl class="note-detail__facts">
+                <div>
+                  <dt>Published</dt>
+                  <dd id="note-published">2026-12-07</dd>
+                </div>
+                <div>
+                  <dt>Tags</dt>
+                  <dd class="note-detail__tag-list" id="note-tags"><a class="note-tag" href="/archive/note/?tag=nosql">nosql</a><a class="note-tag" href="/archive/note/?tag=data-modeling">data-modeling</a><a class="note-tag" href="/archive/note/?tag=consistency">consistency</a><a class="note-tag" href="/archive/note/?tag=partitioning">partitioning</a></dd>
+                </div>
+                <div>
+                  <dt>References</dt>
+                  <dd class="note-detail__references" id="note-references"><details><summary>7 sources</summary><a class="note-detail__reference-link" href="https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_Query.html">docs.aws.amazon.com/amazondynamodb/latest</a> <a class="note-detail__reference-link" href="https://www.mongodb.com/docs/manual/core/transactions-production-consideration/">mongodb.com/docs/manual</a> <a class="note-detail__reference-link" href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/V2globaltables_HowItWorks.html">docs.aws.amazon.com/amazondynamodb/latest</a> <a class="note-detail__reference-link" href="https://aws.amazon.com/nosql/">aws.amazon.com/nosql</a> <a class="note-detail__reference-link" href="https://www.mongodb.com/docs/manual/core/write-operations-atomicity/">mongodb.com/docs/manual</a> <a class="note-detail__reference-link" href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.ReadConsistency.html">docs.aws.amazon.com/amazondynamodb/latest</a> <a class="note-detail__reference-link" href="https://www.ibm.com/think/topics/cap-theorem">ibm.com/think/topics</a> </details></dd>
+                </div>
+              </dl>
+              <div lang="ko" class="note-detail__content" id="note-content"><section class="note-detail__section"><p>세션을 ID 하나로 읽는 서비스와 친구의 친구를 여러 단계 따라가는 서비스는 필요한 인덱스와 데이터 배치가 다르다. 저장할 JSON의 모양만 보고 데이터베이스를 고르면 실제 조회 때 전체 파티션을 훑게 될 수 있다.</p></section><section class="note-detail__section"><h2 id="조회-경로에-맞는-데이터-모델">조회 경로에 맞는 데이터 모델</h2><div class="note-detail__table-wrap"><table class="note-detail__table"><thead><tr><th scope="col"><span class="note-detail__cell note-detail__cell--compact">모델</span></th><th scope="col"><span class="note-detail__cell">향하는 조회</span></th><th scope="col"><span class="note-detail__cell note-detail__cell--prose">설계할 때 확인할 점</span></th></tr></thead><tbody><tr><th scope="row"><span class="note-detail__cell note-detail__cell--compact">키–값</span></th><td><span class="note-detail__cell note-detail__cell--prose">세션 ID로 값 하나 읽기. Redis, DynamoDB</span></td><td><span class="note-detail__cell note-detail__cell--prose">키를 모르는 조회와 보조 인덱스 비용</span></td></tr><tr><th scope="row"><span class="note-detail__cell note-detail__cell--compact">문서</span></th><td><span class="note-detail__cell note-detail__cell--prose">상품과 함께 조회하는 속성을 문서 하나에 저장. MongoDB</span></td><td><span class="note-detail__cell note-detail__cell--prose">문서 성장, 중복 필드 업데이트, 검증 규칙</span></td></tr><tr><th scope="row"><span class="note-detail__cell">와이드 컬럼</span></th><td><span class="note-detail__cell note-detail__cell--prose">장치와 날짜별로 시간 순서의 측정값 읽기. Cassandra</span></td><td><span class="note-detail__cell note-detail__cell--prose">파티션 키로 조회 범위를 좁히고 파티션 내부 정렬 키를 정함</span></td></tr><tr><th scope="row"><span class="note-detail__cell note-detail__cell--compact">그래프</span></th><td><span class="note-detail__cell note-detail__cell--prose">사용자 사이의 관계나 여러 단계의 경로 찾기. Neo4j</span></td><td><span class="note-detail__cell note-detail__cell--prose">간선 방향, 탐색 깊이, 연결이 몰린 노드의 비용</span></td></tr></tbody></table></div></section><section class="note-detail__section"><h2 id="분산-키와-스키마">분산 키와 스키마</h2><p>수평 확장이 가능한 제품도 한 키에 작업이 집중되면 그 파티션이 병목이다. 장치 ID와 날짜를 파티션 키로 묶으면 한 파티션에 쌓이는 이력은 하루치로 한정된다. 그 장치의 당일 쓰기는 여전히 같은 키에 몰리고, 여러 달을 읽는 쿼리는 날짜별 결과를 합쳐야 한다. 예를 들어 30일 조회라면 한 장치에 대해 날짜별 파티션의 결과를 모은다. 파티션을 더 잘게 나누면 쓰기를 분산할 여지는 커지지만 같은 조회가 찾아갈 키도 늘어난다.</p><p>1월 1일 00:00 UTC부터 1월 31일 00:00 UTC 직전까지, 한 장치의 온전한 30일치를 조회한다고 하자. 장치·날짜 키를 시간 단위로 자르면 읽을 키는 30개에서 최대 720개가 된다. 한 시간에 들어오는 쓰기는 여전히 같은 키로 간다. 같은 날짜 안에서도 쓰기를 나누려면 각 이벤트를 서로 다른 버킷에 보낼 값이 필요하다. 이벤트 ID를 고르게 네 버킷에 배정하고 버킷까지 파티션 키에 넣으면 동시 쓰기가 분산될 수 있고, 30일 조회는 최대 120개 키의 결과를 합쳐야 한다. 하나의 파티션에 보관할 기간과 같은 순간에 쓰기를 받을 파티션 수는 서로 다른 설계 변수다.</p></section><section class="note-detail__section"><h3 id="구형-문서와-신형-문서를-함께-읽는-기간">구형 문서와 신형 문서를 함께 읽는 기간</h3><p>유연한 문서 스키마도 필드 타입을 바꾸는 동안 구형 문서와 신형 문서를 어떻게 읽을지 정해야 한다. 구형 문서에 배송지가 문자열로, 신형 문서에는 주소 객체로 들어 있다면 읽는 쪽이 두 형식을 처리하도록 배포한 뒤 기존 문서를 이행할 수 있다.</p></section><section class="note-detail__section"><h2 id="어디까지-원자적이고-언제-읽을-수-있나">어디까지 원자적이고 언제 읽을 수 있나</h2><p>MongoDB의 한 문서 쓰기는 원자적이다. 여러 문서의 쓰기를 한 트랜잭션으로 묶으려면 복제 세트 또는 샤딩 클러스터를 사용해야 한다. 단독 서버에서는 이 트랜잭션을 실행할 수 없다. 여러 값을 한 번에 바꿔야 하는지, 같은 문서에 두어도 되는지가 모델을 바꾼다. 예를 들어 주문과 그 항목을 한 문서에서 함께 갱신하는 설계와 상품별 재고 문서까지 함께 바꾸는 설계는 필요한 트랜잭션 범위가 다르다.</p></section><section class="note-detail__section"><h3 id="주문-승인-직후-어느-경로로-읽을까">주문 승인 직후 어느 경로로 읽을까?</h3><p>DynamoDB에서는 테이블과 로컬 보조 인덱스에서 강한 일관성 읽기를 선택할 수 있지만 글로벌 보조 인덱스는 최종 일관성 읽기를 제공한다. 글로벌 보조 인덱스의 <code class="note-detail__inline-code">Query</code>에 <code class="note-detail__inline-code">ConsistentRead=true</code>를 주면 최신 버전을 기다려 주는 대신 <code class="note-detail__inline-code">ValidationException</code>이 발생한다.</p><p>예를 들어 주문 승인 직후 확인 화면이 주문 ID를 이미 안다면, 쓰기를 승인한 리전의 DynamoDB 기본 테이블에서 키와 <code class="note-detail__inline-code">ConsistentRead=true</code>로 해당 변경을 확인할 수 있다. 다중 리전 최종 일관성(MREC) 글로벌 테이블에서 다른 리전으로 읽기를 보내면 그 리전에는 쓰기가 아직 복제되지 않았을 수 있다. 같은 주문을 '승인됨' 상태로 검색하는 글로벌 보조 인덱스에는 잠시 결과가 없을 수 있다. 확인 화면에서 그 검색 결과만 보고 주문 승인을 재실행하면 중복 처리 위험이 생긴다.</p><p>네트워크가 분할돼 복제본끼리 통신할 수 없다고 하자. 정상인 노드가 받은 모든 요청에 응답하려면 반대편에서 승인한 최신 쓰기를 모른 채 오래된 값을 내줄 수 있다. 최신 쓰기를 보지 못한 읽기를 허용하지 않으면 그동안 일부 요청은 대기하거나 실패한다. 주문 승인 확인과 잠시 늦어도 되는 검색 목록은 이 선택이 달라질 수 있다.</p></section><section class="note-detail__section"><h2 id="references">References</h2><ul class="note-detail__list"><li><a href="https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_Query.html" target="_blank" rel="noreferrer">DynamoDB · Query의 ConsistentRead와 보조 인덱스</a></li><li><a href="https://www.mongodb.com/docs/manual/core/transactions-production-consideration/" target="_blank" rel="noreferrer">MongoDB · 다중 문서 트랜잭션을 지원하는 배포 형태</a></li><li><a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/V2globaltables_HowItWorks.html" target="_blank" rel="noreferrer">DynamoDB · 글로벌 테이블의 리전 간 일관성</a></li></ul><ul class="note-detail__list"><li><a href="https://aws.amazon.com/nosql/" target="_blank" rel="noreferrer">AWS · NoSQL 데이터 모델</a></li><li><a href="https://www.mongodb.com/docs/manual/core/write-operations-atomicity/" target="_blank" rel="noreferrer">MongoDB · 원자성과 트랜잭션</a></li><li><a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.ReadConsistency.html" target="_blank" rel="noreferrer">DynamoDB · 읽기 일관성과 인덱스</a></li><li><a href="https://www.ibm.com/think/topics/cap-theorem" target="_blank" rel="noreferrer">IBM · 네트워크 분할 중의 일관성과 가용성</a></li></ul></section></div>
+            </div>
+          </div>
+          <div class="note-detail__footer-layer">
+            <footer class="note-detail__footer" id="note-detail-nav"><a class="note-detail__nav note-detail__nav--previous" href="/archive/note/technology/database/ctes-and-window-functions-in-mysql/" data-note-nav="90"><span class="note-detail__nav-label">Previous</span><span class="note-detail__nav-title">CTEs and Window Functions in MySQL</span></a><a class="note-detail__nav note-detail__nav--next" href="/archive/note/technology/database/redis-data-types-and-persistence/" data-note-nav="92"><span class="note-detail__nav-label">Next</span><span class="note-detail__nav-title">Redis Data Types and Persistence</span></a></footer>
+          </div>
+        </article>
+      </section>
+      <footer class="archive-footer" hidden>
+        <div class="archive-footer__controls" id="archive-footer-panel"></div>
+      </footer>
+    </main>
+    <script defer src="/assets/js/shared/icons.js?v=reading-6"></script>
+    <script defer src="/assets/js/archive/route.js?v=note-folders-2"></script>
+    <script defer src="/assets/js/shell/sidebar.js?v=note-folders-1"></script>
+    <script defer src="/assets/js/shell/topbar.js?v=reading-5"></script>
+    <script defer src="/assets/js/shell/library.js?v=notes-navigation-1"></script>
+    <script defer src="/assets/js/shell/handoff.js?v=note-folders-2"></script>
+    <script defer src="/assets/js/note/detail-renderer.js?v=note-folders-1"></script>
+    <script defer src="/assets/js/note/detail-controller.js?v=permalinks-1"></script>
+    <script defer src="/assets/js/note/search.js?v=reading-8"></script>
+    <script defer src="/assets/js/note/view-controls.js?v=browse-8"></script>
+    <script defer src="/assets/js/note/list-renderer.js?v=note-folders-1"></script>
+    <script defer src="/assets/js/note/popular-tags.js?v=browse-7"></script>
+    <script defer src="/assets/js/note/archive-controller.js?v=note-folders-2"></script>
+  </body>
+</html>

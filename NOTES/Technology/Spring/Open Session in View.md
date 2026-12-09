@@ -1,5 +1,6 @@
 ---
 id: 74
+slug: jpa-open-session-in-view
 title: "Open Session in View"
 summary: "요청 끝까지 영속성 컨텍스트를 열면 직렬화 중에도 추가 SQL이 생길 수 있어, 쿼리 수를 통제할 API는 서비스 안에서 응답 데이터를 준비함"
 tags:

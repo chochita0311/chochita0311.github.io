@@ -1,8 +1,8 @@
 import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
+import routes from "../assets/js/archive/route.js";
 
 const ROOT_DIR = process.cwd();
-const SITE_URL = "https://chochita0311.github.io/";
 const ARCHIVE_INDEX_PATH = path.join(ROOT_DIR, "assets", "generated", "archives-index.json");
 const OUTPUT_PATH = path.join(ROOT_DIR, "sitemap.xml");
 
@@ -22,128 +22,36 @@ function normalizeDate(value) {
     return null;
   }
 
-  if (/^\d{4}-\d{2}-\d{2}$/.test(normalized)) {
-    return normalized;
-  }
-
   const parsed = new Date(normalized);
 
   if (Number.isNaN(parsed.getTime())) {
     return null;
   }
 
-  return parsed.toISOString().slice(0, 10);
+  const iso = parsed.toISOString().slice(0, 10);
+  if (/^\d{4}-\d{2}-\d{2}$/.test(normalized) && normalized !== iso) return null;
+  return iso;
 }
 
-function latestArchiveDate(notes) {
-  const dates = notes
-    .map((note) => normalizeDate(note.updated || note.created || note.date))
-    .filter(Boolean)
-    .sort();
-
-  return dates.at(-1) || null;
-}
-
-function encodeSegment(segment) {
-  return encodeURIComponent(String(segment ?? "").trim());
-}
-
-function buildAbsoluteUrl(pathname) {
-  return new URL(pathname, SITE_URL).toString();
-}
-
-function buildNoteUrl(noteId) {
-  return buildAbsoluteUrl(`/archive/note?id=${encodeSegment(noteId)}`);
-}
-
-function buildCategoryUrl(category) {
-  return buildAbsoluteUrl(`/archive/note?category=${encodeSegment(category)}`);
-}
-
-function buildCollectionUrl(category, collection) {
-  return buildAbsoluteUrl(
-    `/archive/note?category=${encodeSegment(category)}&collection=${encodeSegment(collection)}`,
-  );
-}
-
-function latestDateForNotes(notes) {
-  return latestArchiveDate(notes);
-}
-
-function groupedNotes(notes, keyBuilder) {
-  const groups = new Map();
-
+function sitemapEntries(notes) {
+  // Only articles have a source date for their own content.
+  const paths = new Map([
+    [routes.buildLandingPath(), null],
+    [routes.buildArchiveHomePath(), null],
+    [routes.buildNoteListPath(), null],
+    [routes.buildDesignPath(), null],
+  ]);
   for (const note of notes) {
-    const key = keyBuilder(note);
-
-    if (!groups.has(key)) {
-      groups.set(key, []);
-    }
-
-    groups.get(key).push(note);
+    paths.set(routes.buildCategoryPath(note.category), null);
+    paths.set(routes.buildCollectionPath(note.category, note.collection), null);
+    paths.set(
+      routes.buildNoteDetailPath(note),
+      normalizeDate(note.updated || note.created || note.date),
+    );
   }
-
-  return groups;
-}
-
-function buildCategoryEntries(notes) {
-  return [...groupedNotes(notes, (note) => note.category).entries()].map(([category, items]) => ({
-    loc: buildCategoryUrl(category),
-    lastmod: latestDateForNotes(items),
-  }));
-}
-
-function buildCollectionEntries(notes) {
-  return [...groupedNotes(notes, (note) => `${note.category}::${note.collection}`).entries()].map(
-    ([key, items]) => {
-      const [category, collection] = key.split("::");
-
-      return {
-        loc: buildCollectionUrl(category, collection),
-        lastmod: latestDateForNotes(items),
-      };
-    },
-  );
-}
-
-function dedupeEntries(entries) {
-  const seen = new Set();
-
-  return entries.filter((entry) => {
-    if (seen.has(entry.loc)) {
-      return false;
-    }
-
-    seen.add(entry.loc);
-    return true;
-  });
-}
-
-function sortEntries(entries) {
-  return [...entries].sort((left, right) => left.loc.localeCompare(right.loc));
-}
-
-function buildArchiveEntries(notes) {
-  return [
-    {
-      loc: buildAbsoluteUrl("/archive/"),
-      lastmod: latestArchiveDate(notes),
-    },
-    {
-      loc: buildAbsoluteUrl("/archive/note/"),
-      lastmod: latestArchiveDate(notes),
-    },
-    {
-      loc: buildAbsoluteUrl("/archive/design/"),
-      lastmod: latestArchiveDate(notes),
-    },
-    ...buildCategoryEntries(notes),
-    ...buildCollectionEntries(notes),
-    ...notes.map((note) => ({
-      loc: buildNoteUrl(note.id),
-      lastmod: normalizeDate(note.updated || note.created || note.date),
-    })),
-  ];
+  return [...paths]
+    .map(([path, lastmod]) => ({ loc: routes.canonicalUrl(path), lastmod }))
+    .sort((left, right) => left.loc.localeCompare(right.loc));
 }
 
 function buildUrlEntry({ loc, lastmod }) {
@@ -160,21 +68,12 @@ function buildUrlEntry({ loc, lastmod }) {
 async function main() {
   const rawIndex = await readFile(ARCHIVE_INDEX_PATH, "utf8");
   const notes = JSON.parse(rawIndex);
-  const homeLastmod = latestArchiveDate(notes);
-  const urls = sortEntries(
-    dedupeEntries([
-      {
-        loc: SITE_URL,
-        lastmod: homeLastmod,
-      },
-      ...buildArchiveEntries(notes),
-    ]),
-  );
-
+  if (notes.some((note) => !note.slug))
+    throw new Error("Rebuild the Notes index before generating the sitemap.");
   const sitemap = [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-    ...urls.map(buildUrlEntry),
+    ...sitemapEntries(notes).map(buildUrlEntry),
     "</urlset>",
     "",
   ].join("\n");

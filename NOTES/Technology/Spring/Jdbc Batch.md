@@ -1,5 +1,6 @@
 ---
 id: 71
+slug: spring-jdbc-template-batch-writes
 title: "Batch Writes with JdbcTemplate"
 summary: "배치 크기는 묶을 매개변수 세트 수를, 커밋 경계는 실패 뒤 남는 변경을, 풀 크기는 동시에 빌릴 연결 수를 정함"
 tags:

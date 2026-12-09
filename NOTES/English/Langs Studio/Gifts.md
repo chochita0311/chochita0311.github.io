@@ -1,5 +1,6 @@
 ---
 id: 13
+slug: gifts
 title: Gifts
 summary: Speaking prompts and vocabulary about giving, receiving, and choosing meaningful gifts.
 created: 2025-08-12

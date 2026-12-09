@@ -1,5 +1,6 @@
 ---
 id: 98
+slug: http-calls-with-spring-webclient
 title: "HTTP Calls with WebClient"
 summary: "상품 조회 예시에서 404와 계약이 허용한 204만 빈 결과로 받고, 본문 없는 200은 계약 오류로 처리하며 동시 호출 수·대기 시간·재시도를 제한함"
 tags:

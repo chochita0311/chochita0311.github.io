@@ -1,5 +1,6 @@
 ---
 id: 60
+slug: bean-validation-valid-and-validated
 title: "Bean Validation with @Valid and @Validated"
 summary: "중첩 DTO에는 `@Valid`로 검증을 전파하고, 서비스 메서드 검증에는 빈 클래스의 `@Validated`를 씀"
 tags:

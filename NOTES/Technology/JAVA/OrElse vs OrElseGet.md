@@ -1,5 +1,6 @@
 ---
 id: 50
+slug: optional-orelse-vs-orelseget
 title: "Optional.orElse() vs. orElseGet()"
 summary: "기본값이 이미 있으면 `orElse()`를, 계산 비용이나 부작용이 있으면 값이 비었을 때만 계산하는 `orElseGet()`을 씀"
 tags:

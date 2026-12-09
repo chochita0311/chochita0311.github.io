@@ -1,5 +1,6 @@
 ---
 id: 89
+slug: choosing-a-jvm-garbage-collector
 title: "Choosing a JVM Garbage Collector"
 summary: "할당률·회수 후 점유량·정지 시간 분포를 측정해 처리량과 지연 목표에 맞는 GC를 고름"
 tags:

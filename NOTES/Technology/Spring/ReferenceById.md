@@ -1,5 +1,6 @@
 ---
 id: 79
+slug: spring-data-jpa-findbyid-vs-getreferencebyid
 title: "findById vs. getReferenceById"
 summary: "실제 값이나 존재 여부는 `findById`로 확인하고, 연관관계에 참조만 필요하면 `getReferenceById`를 씀"
 tags:

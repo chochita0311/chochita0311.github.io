@@ -1,5 +1,6 @@
 ---
 id: 15
+slug: high-school
 title: High School
 summary: Speaking prompts and vocabulary about school life, classmates, teachers, and teenage memories.
 created: 2025-08-05

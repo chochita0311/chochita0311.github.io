@@ -1,5 +1,6 @@
 ---
 id: 38
+slug: jvm-dns-cache-ttl
 title: "JVM DNS Cache TTL"
 summary: "DNS 전환이 늦을 때 새 이름 조회 결과와 기존 연결의 상대 IP를 비교하고, 장애 조치 목표와 조회 비용에 맞춰 JVM 캐시 TTL을 정함"
 tags:

@@ -1,5 +1,6 @@
 ---
 id: 73
+slug: spring-boot-http-request-header-size-limits
 title: "HTTP Request Header Size Limits"
 summary: "큰 헤더로 요청이 거절되면 쿠키·JWT·프록시 헤더부터 점검하고, 한도를 올리기 전에 어느 구간에서 거절됐는지 확인함"
 tags:

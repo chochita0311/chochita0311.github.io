@@ -7,6 +7,9 @@
 
 ## Near-Term Priorities
 - The separately deferred route-boot stabilization pass has no date recorded here.
+- Defer the custom GitHub Pages 404 page to a future design pass. A mistyped path such as `/archive/not/technology` currently shows the default server error. When picking this up, design a way back to the library and verify that the missing path still returns HTTP 404.
+- Defer the guestbook. When revisiting it, decide where readers’ messages will be stored, how the owner will moderate them, and whether individual notes should also accept comments.
+- Defer visitor statistics and public counters. When revisiting them, distinguish visitor counts from page views, evaluate GA4 for the owner’s reports, and decide which counts, if any, to show on the home page or individual notes.
 - Reduce ambiguity between Markdown archive content and UI preview data.
 - Keep the generated note index simple for now while preparing the runtime for future archive growth.
 - Keep the generated archive index field set under review so it stays lean for current browse needs without blocking future features such as bookmarks, tag search, and richer sorting.

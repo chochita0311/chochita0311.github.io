@@ -1,5 +1,6 @@
 ---
 id: 8
+slug: study-habits
 title: Study Habits
 summary: Speaking prompts and vocabulary about study routines, techniques, and memorable learning experiences.
 created: 2025-09-09

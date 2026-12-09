@@ -54,52 +54,43 @@
     return "/archive/design/";
   }
 
-  function buildNoteQueryBasePath() {
-    return "/archive/note";
+  function folderSlug(name) {
+    return name
+      .normalize("NFC")
+      .toLowerCase()
+      .replace(/[^\p{L}\p{M}\p{N}]+/gu, "-")
+      .replace(/^-|-$/g, "");
   }
 
-  function appendQuery(path, params) {
-    const search = new URLSearchParams();
-
-    Object.entries(params).forEach(([key, value]) => {
-      if (value === null || value === undefined || value === "") {
-        return;
-      }
-
-      search.set(key, String(value));
-    });
-
-    const queryString = search.toString();
-    return queryString ? `${path}?${queryString}` : path;
+  function isUrlSlug(value) {
+    return (
+      typeof value === "string" &&
+      value === value.normalize("NFC").toLowerCase() &&
+      /^[\p{L}\p{N}][\p{L}\p{M}\p{N}]*(?:-[\p{L}\p{N}][\p{L}\p{M}\p{N}]*)*$/u.test(value)
+    );
   }
 
   function buildCategoryPath(category, { viewMode = "list" } = {}) {
-    return appendViewQuery(
-      appendQuery(buildNoteQueryBasePath(), {
-        category,
-      }),
-      viewMode,
-    );
+    const path = buildNoteListPath() + encodeURIComponent(folderSlug(category)) + "/";
+    return viewMode === "grid" ? appendViewQuery(path, viewMode) : path;
   }
 
   function buildCollectionPath(category, collection, { viewMode = "list" } = {}) {
-    return appendViewQuery(
-      appendQuery(buildNoteQueryBasePath(), {
-        category,
-        collection,
-      }),
-      viewMode,
+    const path = buildCategoryPath(category) + encodeURIComponent(folderSlug(collection)) + "/";
+    return viewMode === "grid" ? appendViewQuery(path, viewMode) : path;
+  }
+
+  function buildNoteDetailPath(note) {
+    if (!note?.category || !note.collection || !note.slug) {
+      throw new TypeError("A note URL requires a category, collection and slug.");
+    }
+    return (
+      buildCollectionPath(note.category, note.collection) + encodeURIComponent(note.slug) + "/"
     );
   }
 
-  function buildNoteDetailPath(noteId) {
-    return appendQuery(buildNoteQueryBasePath(), {
-      id: noteId,
-    });
-  }
-
   function appendViewQuery(path, viewMode) {
-    const url = new URL(path, window.location.origin);
+    const url = new URL(canonicalUrl(path));
     if (viewMode === "grid") url.searchParams.set("view", "grid");
     else url.searchParams.delete("view");
     return url.pathname + url.search + url.hash;
@@ -108,7 +99,7 @@
   function buildPathForState({
     category = null,
     collection = null,
-    noteId = null,
+    note = null,
     viewMode = "list",
     query = "",
     tag = "",
@@ -116,9 +107,8 @@
   } = {}) {
     let path = buildArchiveHomePath();
 
-    if (noteId !== null && noteId !== undefined && noteId !== "") {
-      path = buildNoteDetailPath(noteId);
-      return path;
+    if (note) {
+      return buildNoteDetailPath(note);
     } else if (category && collection) {
       path = buildCollectionPath(category, collection, { viewMode });
     } else if (category) {
@@ -127,7 +117,7 @@
       path = buildNoteListPath();
     }
 
-    const url = new URL(appendViewQuery(path, viewMode), window.location.origin);
+    const url = new URL(canonicalUrl(appendViewQuery(path, viewMode)));
     if (query) url.searchParams.set("q", query);
     if (tag) url.searchParams.set("tag", tag);
     return url.pathname + url.search;
@@ -143,7 +133,6 @@
         normalizedPath: buildLandingPath(),
         category: null,
         collection: null,
-        noteId: null,
         archiveHome: false,
         noteList: false,
       };
@@ -155,7 +144,6 @@
         normalizedPath,
         category: null,
         collection: null,
-        noteId: null,
         archiveHome: false,
         noteList: false,
       };
@@ -167,7 +155,6 @@
         normalizedPath: buildArchiveHomePath(),
         category: null,
         collection: null,
-        noteId: null,
         archiveHome: true,
         noteList: true,
       };
@@ -182,7 +169,6 @@
         normalizedPath: `${normalizedPath}/`,
         category: null,
         collection: null,
-        noteId: null,
         archiveHome: false,
         noteList: false,
       };
@@ -194,9 +180,23 @@
         normalizedPath: buildNoteListPath(),
         category: null,
         collection: null,
-        noteId: null,
         archiveHome: false,
         noteList: true,
+      };
+    }
+
+    if (segments.length >= 3 && segments.length <= 5) {
+      const [, , category, collection, article] = segments;
+      return {
+        type: article ? "note-detail" : collection ? "note-collection" : "note-category",
+        normalizedPath: normalizedPath + "/",
+        categorySlug: category.normalize("NFC"),
+        collectionSlug: collection?.normalize("NFC") || null,
+        noteSlug: article?.normalize("NFC") || null,
+        category: null,
+        collection: null,
+        archiveHome: false,
+        noteList: !article,
       };
     }
 
@@ -206,31 +206,35 @@
       normalizedPath: `${normalizedPath}/`,
       category: null,
       collection: null,
-      noteId: null,
       archiveHome: false,
       noteList: false,
     };
   }
 
-  function parseCurrentLocation() {
-    const route = parsePathname(window.location.pathname);
-    const searchParams = new URLSearchParams(window.location.search);
-    const noteIdParam = searchParams.get("id");
+  // Resolve public folder spellings (e.g. "java") to the source taxonomy ("JAVA").
+  function resolveScope(route, notes) {
+    if (!route.categorySlug) return route;
+    const match = notes.find(
+      (note) =>
+        folderSlug(note.category) === route.categorySlug &&
+        (!route.collectionSlug || folderSlug(note.collection) === route.collectionSlug),
+    );
+    return {
+      ...route,
+      category: match?.category ?? route.categorySlug,
+      collection: route.collectionSlug ? (match?.collection ?? route.collectionSlug) : null,
+    };
+  }
+
+  function parseCurrentLocation(location = window.location) {
+    const route = parsePathname(location.pathname);
+    const searchParams = new URLSearchParams(location.search);
     const category = searchParams.get("category");
     const collection = searchParams.get("collection");
-    const noteId = /^\d+$/.test(String(noteIdParam || ""))
-      ? Number.parseInt(noteIdParam, 10)
-      : null;
     let type = route.type;
 
-    if (route.type === "note-list") {
-      if (noteId !== null) {
-        type = "note-detail";
-      } else if (category && collection) {
-        type = "note-collection";
-      } else if (category) {
-        type = "note-category";
-      }
+    if (route.type === "note-list" && category) {
+      type = collection ? "note-collection" : "note-category";
     }
 
     return {
@@ -240,16 +244,15 @@
       tag: searchParams.get("tag") || null,
       category: route.type === "note-list" ? category : route.category,
       collection: route.type === "note-list" ? collection : route.collection,
-      noteId: route.type === "note-list" ? noteId : route.noteId,
       viewMode: searchParams.get("view") === "grid" ? "grid" : "list",
     };
   }
 
   function canonicalUrl(path) {
-    return new URL(path, window.location.origin).toString();
+    return new URL(path, "https://chochita0311.github.io/").href;
   }
 
-  window.ArchiveRoutes = {
+  const routes = {
     appendViewQuery,
     buildArchiveHomePath,
     buildCategoryPath,
@@ -260,9 +263,14 @@
     buildNoteListPath,
     buildPathForState,
     canonicalUrl,
+    folderSlug,
+    isUrlSlug,
     normalizePathname,
     parseCurrentLocation,
     parsePathname,
+    resolveScope,
     siteRoot,
   };
+  if (typeof module !== "undefined" && module.exports) module.exports = routes;
+  else window.ArchiveRoutes = routes;
 })();

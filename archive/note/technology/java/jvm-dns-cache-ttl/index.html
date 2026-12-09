@@ -1,0 +1,254 @@
+<!doctype html>
+<!-- Generated from the Notes shell and Markdown. Edit the source, then run scripts/generate-archives-index.mjs. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>JVM DNS Cache TTL | Chocheetah</title>
+    <meta content="DNS 전환이 늦을 때 새 이름 조회 결과와 기존 연결의 상대 IP를 비교하고, 장애 조치 목표와 조회 비용에 맞춰 JVM 캐시 TTL을 정함" name="description">
+    <meta content="Iihv-_r8hEfOZ_YFBbO7BxDTrLmGeOe9yaZqTDRqEAU" name="google-site-verification">
+    <meta content="JVM DNS Cache TTL | Chocheetah" property="og:title">
+    <meta content="DNS 전환이 늦을 때 새 이름 조회 결과와 기존 연결의 상대 IP를 비교하고, 장애 조치 목표와 조회 비용에 맞춰 JVM 캐시 TTL을 정함" property="og:description">
+    <meta content="article" property="og:type">
+    <meta content="https://chochita0311.github.io/archive/note/technology/java/jvm-dns-cache-ttl/" property="og:url">
+    <meta content="https://chochita0311.github.io/assets/og-cheetah.jpg" property="og:image">
+    <meta content="1920" property="og:image:width">
+    <meta content="1280" property="og:image:height">
+    <meta content="summary_large_image" name="twitter:card">
+    <meta content="JVM DNS Cache TTL | Chocheetah" name="twitter:title">
+    <meta content="DNS 전환이 늦을 때 새 이름 조회 결과와 기존 연결의 상대 IP를 비교하고, 장애 조치 목표와 조회 비용에 맞춰 JVM 캐시 TTL을 정함" name="twitter:description">
+    <meta content="https://chochita0311.github.io/assets/og-cheetah.jpg" name="twitter:image">
+    <link href="/assets/cheetah-mark.svg" rel="icon" type="image/svg+xml">
+    <meta name="color-scheme" content="light dark">
+    <script src="/assets/js/shell/bootstrap.js?v=reading-3"></script>
+    <link href="/assets/css/app.css?v=reading-6" rel="stylesheet">
+    <link href="/assets/css/note/detail.css?v=permalinks-1" rel="stylesheet">
+    <link href="/assets/css/code-one-dark.css" rel="stylesheet">
+  <link href="https://chochita0311.github.io/archive/note/technology/java/jvm-dns-cache-ttl/" rel="canonical"></head>
+  <body>
+    <a href="#main" class="skip-link">Skip to content</a>
+    <nav class="topbar" aria-label="Primary">
+      <a class="brand-title" href="/" aria-label="Chocheetah home"><img src="/assets/cheetah-mark.svg" alt="" width="25" height="25"><span>Chocheetah<span class="brand-dot">.</span></span></a>
+      <div class="topbar__nav">
+        <div class="nav-dropdown" id="topbar-categories">
+          <a class="nav-link" id="topbar-categories-trigger" aria-current="location" data-notes-route="/archive/note/" href="/archive/note/">Notes</a>
+          <button class="nav-dropdown__trigger" id="topbar-collections-toggle" aria-controls="topbar-categories-panel" aria-expanded="false" aria-label="Browse note collections" type="button">
+            <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌄</span>
+          </button>
+          <div id="topbar-categories-panel" class="nav-dropdown__panel" hidden></div>
+        </div>
+        <a class="nav-link" data-design-route="" href="/archive/design/">Design</a>
+      </div>
+      <div class="topbar__end">
+        <button class="icon-button library-trigger" type="button" aria-haspopup="dialog" aria-controls="library-dialog" aria-label="Open library">
+          <span aria-hidden="true" class="icon icon--material material-symbols-outlined">◧</span>
+        </button>
+        <button class="icon-button mobile-search" type="button" aria-controls="shell-search" aria-expanded="false" aria-label="Search notes">
+          <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌕</span>
+        </button>
+        <label class="search-field search-field--topbar" id="shell-search"><span aria-hidden="true" class="icon icon--material material-symbols-outlined search-field__icon">⌕</span><input id="archive-search-input" class="search-field__input" type="search" placeholder="Search notes" aria-label="Search notes"></label>
+        <div class="appearance" role="group" aria-label="Appearance">
+          <button data-appearance="light" type="button" aria-pressed="false" aria-label="Light mode" title="Light mode">
+            <span aria-hidden="true" class="icon icon--material material-symbols-outlined">☀</span>
+          </button>
+          <button data-appearance="dark" type="button" aria-pressed="false" aria-label="Dark mode" title="Dark mode">
+            <span aria-hidden="true" class="icon icon--material material-symbols-outlined">☾</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+    <dialog class="library-drawer" id="library-dialog" aria-labelledby="library-title">
+      <header class="drawer-head">
+        <h2 id="library-title">Library</h2>
+        <button class="icon-button" type="button" data-close-library="" aria-label="Close library">
+          <span aria-hidden="true" class="icon icon--material material-symbols-outlined">×</span>
+        </button>
+      </header>
+      <nav class="drawer-routes" aria-label="Sections">
+        <a href="/archive/note/" aria-current="location">Notes</a><a href="/archive/design/">Design</a>
+      </nav>
+    </dialog>
+    <aside class="sidebar note-library" data-library-panel="" aria-label="Note library">
+      <a href="/archive/" class="sidebar-link all-notes"><span aria-hidden="true" class="icon icon--material material-symbols-outlined">▤</span>
+        All notes <span class="library-count" id="all-notes-count"></span></a>
+      <nav class="sidebar__section" aria-labelledby="collections-label">
+        <h2 class="section-label" id="collections-label">Collections</h2>
+        <ul class="sidebar__category-list" id="sidebar-categories"></ul>
+      </nav>
+      <section class="sidebar__section sidebar__tags" aria-labelledby="popular-tags-label">
+        <h2 id="popular-tags-label" class="section-label">Popular tags</h2>
+        <div class="tag-cloud" id="popular-tags"></div>
+      </section>
+      <a id="last-opened-note" class="last-opened-note" hidden>
+        <span class="section-label">Last opened</span>
+        <strong></strong>
+      </a>
+    </aside>
+    <!-- Main Content Canvas -->
+    <main id="main" tabindex="-1" class="archive-main">
+      <p hidden class="archive-load-status" id="archive-load-status" role="status">Loading notes…</p>
+      <div class="archive-content-view" id="archive-list-view" hidden>
+        <header class="archive-hero">
+          <div class="archive-scope">
+            <a id="archive-scope-parent" hidden></a>
+            <div>
+              <h1 id="archive-scope-title" tabindex="-1">All notes</h1>
+              <span id="archive-scope-count" aria-live="polite" aria-atomic="true"></span>
+            </div>
+            <p id="archive-query" hidden></p>
+          </div>
+          <div class="archive-hero__controls">
+            <div class="archive-tag-filter">
+              <button id="archive-tag-filter" type="button" aria-label="Filter by tag" aria-expanded="false" aria-controls="archive-tag-panel" disabled>
+                <span id="archive-tag-label">Tags</span>
+                <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌄</span>
+              </button>
+              <div id="archive-tag-panel" class="tag-panel" role="group" aria-label="Tag filters" hidden>
+                <label class="tag-panel__search">
+                  <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌕</span>
+                  <input id="archive-tag-query" type="search" autocomplete="off" placeholder="Find a tag" aria-label="Find a tag">
+                </label>
+                <button type="button" class="tag-panel__action" data-clear-tag="" hidden>
+                  Clear tag
+                </button>
+                <p class="tag-panel__caption" id="archive-tag-caption" role="status"></p>
+                <div class="tag-panel__options" aria-labelledby="archive-tag-caption"></div>
+                <button type="button" class="tag-panel__action" data-show-tags="" hidden></button>
+              </div>
+            </div>
+            <div class="archive-page-size" id="archive-page-size-root">
+              <button id="archive-page-size-trigger" class="archive-page-size__trigger" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="archive-page-size-menu" aria-label="Notes per page">
+                <span><span id="archive-page-size-current">10</span> per page</span>
+                <span class="icon icon--material material-symbols-outlined archive-page-size__icon" aria-hidden="true">⌄</span>
+              </button>
+              <div id="archive-page-size-menu" class="archive-page-size__menu" role="menu" aria-label="Notes per page" hidden></div>
+            </div>
+            <div aria-label="Archive view mode" class="archive-view-toggle" role="group">
+              <button aria-label="List view" aria-pressed="true" class="archive-view-toggle__button archive-view-toggle__button--active" data-archive-view="list" title="List view" type="button">
+                <span aria-hidden="true" class="icon icon--material material-symbols-outlined">≡</span>
+              </button>
+              <button aria-label="Grid view" aria-pressed="false" class="archive-view-toggle__button" data-archive-view="grid" title="Grid view" type="button">
+                <span aria-hidden="true" class="icon icon--material material-symbols-outlined">▦</span>
+              </button>
+            </div>
+          </div>
+        </header>
+        <!-- Archive Note List -->
+        <section class="note-list" id="archive-note-list" aria-labelledby="archive-scope-title"></section>
+      </div>
+      <section data-prerendered="/archive/note/technology/java/jvm-dns-cache-ttl/" class="archive-content-view note-detail note-detail--inline" id="archive-detail-view">
+        <header class="note-detail__utility">
+          <a class="reader-back" href="/archive/" id="reader-back"><span class="icon icon--material material-symbols-outlined" aria-hidden="true">←</span><span>All notes</span></a>
+          <div class="note-detail__actions" aria-label="Note actions">
+            <button aria-label="Copy note" class="note-detail__action" data-note-action="copy" type="button">
+              <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⧉</span>
+            </button>
+          </div>
+        </header>
+        <article class="note-detail">
+          <header class="note-detail__header">
+            <nav aria-label="Breadcrumb" class="note-detail__breadcrumbs"><a href="/archive/note/technology/">Technology</a> › <a href="/archive/note/technology/java/">JAVA</a></nav>
+            <div class="note-detail__headline">
+              <h1 lang="en" class="note-detail__title" id="note-title" tabindex="-1">JVM DNS Cache TTL</h1>
+              <p lang="ko" class="note-detail__summary" id="note-summary">DNS 전환이 늦을 때 새 이름 조회 결과와 기존 연결의 상대 IP를 비교하고, 장애 조치 목표와 조회 비용에 맞춰 JVM 캐시 TTL을 정함</p>
+            </div>
+          </header>
+          <div class="note-detail__layout">
+            <aside class="note-detail__rail" aria-label="Table of contents">
+              <details class="outline-disclosure" open>
+                <summary>
+                  Contents <span id="outline-count">9</span><span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌄</span>
+                </summary>
+                <div id="note-outline"><a data-note-outline-level="2" href="#1-dns-%EC%A0%84%ED%99%98%EC%9D%84-%EC%A0%90%EA%B2%80%ED%95%A0-%ED%99%98%EA%B2%BD">1. DNS 전환을 점검할 환경</a><a data-note-outline-level="3" href="#%EC%99%9C-%EA%B0%80%EB%81%94-%EC%97%B0%EA%B2%B0%EC%9D%B4-%EC%95%88-%EB%90%9C%EB%8B%A4-%EA%B0%99%EC%9D%80-%EC%A6%9D%EC%83%81%EC%9C%BC%EB%A1%9C-%EB%B3%B4%EC%9D%B4%EB%82%98">왜 "가끔 연결이 안 된다" 같은 증상으로 보이나</a><a data-note-outline-level="2" href="#2-%ED%95%B5%EC%8B%AC-%EC%84%A4%EC%A0%95">2. 핵심 설정</a><a data-note-outline-level="3" href="#%ED%95%9C-jvm%EC%97%90%EC%84%9C-%EC%BA%90%EC%8B%9C-%EB%A7%8C%EB%A3%8C-%EC%A0%84%ED%9B%84%EC%9D%98-%EC%A3%BC%EC%86%8C-%ED%99%95%EC%9D%B8%ED%95%98%EA%B8%B0">한 JVM에서 캐시 만료 전후의 주소 확인하기</a><a data-note-outline-level="3" href="#%EC%84%B1%EA%B3%B5%EC%8B%A4%ED%8C%A8%EB%A7%8C%EB%A3%8C%EB%90%9C-%EC%A3%BC%EC%86%8C%EC%9D%98-%EB%B3%B4%EA%B4%80-%EC%8B%9C%EA%B0%84">성공·실패·만료된 주소의 보관 시간</a><a data-note-outline-level="2" href="#3-%EC%83%88-dns-%EC%A1%B0%ED%9A%8C%EC%99%80-%EA%B8%B0%EC%A1%B4-%EC%97%B0%EA%B2%B0%EC%9D%84-%EB%82%98%EB%88%A0-%EC%B6%94%EC%A0%81%ED%95%98%EA%B8%B0">3. 새 DNS 조회와 기존 연결을 나눠 추적하기</a><a data-note-outline-level="3" href="#%ED%95%A8%EA%BB%98-%EB%B4%90%EC%95%BC-%ED%95%A0-%EA%B2%83">함께 봐야 할 것</a><a data-note-outline-level="2" href="#4-%EB%84%88%EB%AC%B4-%EC%A7%A7%EA%B2%8C-%EC%9E%A1%EB%8A%94-%EA%B2%83%EB%8F%84-%EB%8B%B5%EC%9D%80-%EC%95%84%EB%8B%88%EB%8B%A4">4. 너무 짧게 잡는 것도 답은 아니다</a><a data-note-outline-level="2" href="#references">References</a></div>
+              </details>
+            </aside>
+            <div class="note-detail__column">
+              <dl class="note-detail__facts">
+                <div>
+                  <dt>Published</dt>
+                  <dd id="note-published">2026-04-20</dd>
+                </div>
+                <div>
+                  <dt>Tags</dt>
+                  <dd class="note-detail__tag-list" id="note-tags"><a class="note-tag" href="/archive/note/?tag=technology">technology</a><a class="note-tag" href="/archive/note/?tag=java">java</a></dd>
+                </div>
+                <div>
+                  <dt>References</dt>
+                  <dd class="note-detail__references" id="note-references"><details><summary>9 sources</summary><a class="note-detail__reference-link" href="https://docs.oracle.com/en/java/javase/25/security/security-properties-file.html">docs.oracle.com/en/java</a> <a class="note-detail__reference-link" href="https://github.com/openjdk/jdk17u/blob/master/src/java.base/share/classes/java/net/InetAddress.java">github.com/openjdk/jdk17u</a> <a class="note-detail__reference-link" href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/net/InetAddress.html">docs.oracle.com/en/java</a> <a class="note-detail__reference-link" href="https://github.com/openjdk/jdk/blob/jdk-25-ga/src/java.base/share/classes/sun/net/InetAddressCachePolicy.java#L89-L106">github.com/openjdk/jdk</a> <a class="note-detail__reference-link" href="https://github.com/openjdk/jdk/blob/jdk-25-ga/src/java.base/share/classes/java/net/InetAddress.java#L1072-L1093">github.com/openjdk/jdk</a> <a class="note-detail__reference-link" href="https://medium.com/naverfinancial/jvm%EC%9D%98-dns-cache-%EC%84%A4%EC%A0%95%EC%97%90-%EB%94%B0%EB%A5%B8-%EA%B0%B1%EC%8B%A0%EC%8B%9C%EA%B0%84-%ED%85%8C%EC%8A%A4%ED%8A%B8-c66d7b871302">medium.com/naverfinancial/jvm%EC%9D%98-dns-cache-%EC%84%A4%EC%A0%95%EC%97%90-%EB%94%B0%EB%A5%B8-%EA%B0%B1%EC%8B%A0%EC%8B%9C%EA%B0%84-%ED%85%8C%EC%8A%A4%ED%8A%B8-c66d7b871302</a> <a class="note-detail__reference-link" href="https://hongchangsub.com/dns-cache-ttl/">hongchangsub.com/dns-cache-ttl</a> <a class="note-detail__reference-link" href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/net/doc-files/net-properties.html">docs.oracle.com/en/java</a> <a class="note-detail__reference-link" href="https://raw.githubusercontent.com/openjdk/jdk/jdk-21-ga/src/java.base/share/classes/sun/net/InetAddressCachePolicy.java">raw.githubusercontent.com/openjdk/jdk</a> </details></dd>
+                </div>
+              </dl>
+              <div lang="ko" class="note-detail__content" id="note-content"><section class="note-detail__section"><p>로드밸런서 교체, 외부 API 이전, Redis나 메시지 브로커의 장애 조치에서는 서비스 이름은 그대로여도 대상 IP가 바뀐다. JVM의 <code class="note-detail__inline-code">InetAddress</code>가 예전 이름 조회 결과를 캐시하고 있으면 새 연결도 그 IP로 열 수 있다.</p></section><section class="note-detail__section"><h2 id="1-dns-전환을-점검할-환경">1. DNS 전환을 점검할 환경</h2><p>클라우드 엔드포인트가 자주 교체되거나 GSLB처럼 DNS 응답으로 여러 지역에 트래픽을 배분하는 환경에서는 주소 변경이 실제 요청에 반영되기까지 걸리는 시간이 복구 목표에 들어간다. 공개된 JVM DNS 캐시 갱신 실험처럼, DNS 응답이 바뀐 시점과 같은 JVM의 조회 결과가 바뀐 시점을 따로 기록하면 그 차이를 확인할 수 있다.</p></section><section class="note-detail__section"><h3 id="왜-가끔-연결이-안-된다-같은-증상으로-보이나">왜 "가끔 연결이 안 된다" 같은 증상으로 보이나</h3><p>인스턴스마다 마지막 조회 시각과 풀에 열린 연결의 수명이 다르다. 새 주소를 받은 인스턴스는 성공하고, 서비스가 내려간 옛 주소를 가진 인스턴스만 연결 오류를 낼 수 있다. 장애 직후 재시작하면 그 프로세스의 캐시와 풀이 함께 사라진다. 원인을 구별하려면 영향받은 인스턴스에서 먼저 두 상태를 기록한다.</p></section><section class="note-detail__section"><h2 id="2-핵심-설정">2. 핵심 설정</h2><p>성공한 주소 조회를 30초 동안 보관하는 예다. <code class="note-detail__inline-code">networkaddress.cache.ttl</code>은 <strong>Java 보안 속성</strong>이므로 배포할 JDK의 <code class="note-detail__inline-code">conf/security/java.security</code> 등 보안 속성 설정을 사용한다.</p>
+    <figure class="note-detail__code-block">
+      <figcaption class="note-detail__code-header">
+        <span class="note-detail__code-label">PROPERTIES</span>
+        <button type="button" class="code-copy" aria-label="Copy code" title="Copy code"><span class="icon icon--material material-symbols-outlined" aria-hidden="true">⧉</span></button>
+      </figcaption>
+      <pre class="note-detail__code"><code data-code-language="properties">networkaddress.cache.ttl=30</code></pre>
+    </figure><p>OpenJDK 21은 이 보안 속성이 없거나 정수로 해석되지 않을 때에만 구현 전용 <strong>시스템 속성</strong> <code class="note-detail__inline-code">-Dsun.net.inetaddr.ttl=30</code>도 읽는다. 유효한 보안 속성이 있으면 그 값이 우선한다. 로컬·개발·운영에서 사용하는 JVM의 구현과 실제 설정 파일을 따로 확인한다.</p></section><section class="note-detail__section"><h3 id="한-jvm에서-캐시-만료-전후의-주소-확인하기">한 JVM에서 캐시 만료 전후의 주소 확인하기</h3><p>운영 DNS를 바꾸지 않고도 주소가 어디에 남는지 확인할 수 있다. OpenJDK 17에서 빈 디렉터리에 추가 보안 속성 파일을 만든다. 이 디렉터리의 <code class="note-detail__inline-code">hosts</code>는 실험에서만 쓰는 파일이다.</p>
+    <figure class="note-detail__code-block note-detail__code-block--terminal">
+      <figcaption class="note-detail__code-header">
+        <span class="note-detail__code-label">Terminal</span>
+        <button type="button" class="code-copy" aria-label="Copy code" title="Copy code"><span class="icon icon--material material-symbols-outlined" aria-hidden="true">⧉</span></button>
+      </figcaption>
+      <pre class="note-detail__code"><code data-code-language="bash">printf 'networkaddress.cache.ttl=2\n' &gt; extra.security</code></pre>
+    </figure>
+    <figure class="note-detail__code-block">
+      <figcaption class="note-detail__code-header">
+        <span class="note-detail__code-label">JAVA</span>
+        <button type="button" class="code-copy" aria-label="Copy code" title="Copy code"><span class="icon icon--material material-symbols-outlined" aria-hidden="true">⧉</span></button>
+      </figcaption>
+      <pre class="note-detail__code"><code data-code-language="java">// DnsProbe.java
+import java.net.InetAddress;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.security.Security;
+
+public class DnsProbe {
+    public static void main(String[] args) throws Exception {
+        String name = "sample.example.test";
+        Path hosts = Path.of(System.getProperty("jdk.net.hosts.file"));
+        System.out.println("TTL=" + Security.getProperty("networkaddress.cache.ttl"));
+        Files.writeString(hosts, "192.0.2.10 " + name + "\n");
+        System.out.println(InetAddress.getByName(name).getHostAddress());
+        Files.writeString(hosts, "192.0.2.20 " + name + "\n");
+        System.out.println(InetAddress.getByName(name).getHostAddress());
+        Thread.sleep(3_000);
+        System.out.println(InetAddress.getByName(name).getHostAddress());
+    }
+}</code></pre>
+    </figure>
+    <figure class="note-detail__code-block note-detail__code-block--terminal">
+      <figcaption class="note-detail__code-header">
+        <span class="note-detail__code-label">Terminal</span>
+        <button type="button" class="code-copy" aria-label="Copy code" title="Copy code"><span class="icon icon--material material-symbols-outlined" aria-hidden="true">⧉</span></button>
+      </figcaption>
+      <pre class="note-detail__code"><code data-code-language="bash">javac DnsProbe.java
+java "-Djava.security.properties=file:$PWD/extra.security" \
+     "-Djdk.net.hosts.file=$PWD/hosts" DnsProbe</code></pre>
+    </figure><p>첫 실행에서는 <code class="note-detail__inline-code">TTL=2</code>와 함께 주소 끝자리가 <code class="note-detail__inline-code">.10 → .10 → .20</code> 순서로 보인다. 파일은 두 번째 조회 전에 이미 바뀌었지만 첫 조회의 캐시가 2초간 유효하다. 이제 <code class="note-detail__inline-code">extra.security</code>의 값만 <code class="note-detail__inline-code">0</code>으로 바꾸고 같은 명령으로 새 JVM을 시작한다. 같은 파일 변경에도 <code class="note-detail__inline-code">.10 → .20 → .20</code>이 나온다. 두 실행의 <strong>두 번째 조회</strong>가 캐시의 효과를 드러낸다.</p><p>보안 속성 파일을 지정할 때 등호 하나는 기본 파일에 설정을 덧붙인다. 이 실험은 OpenJDK의 파일 기반 이름 조회를 사용한다. 실제 DNS 리졸버와 이미 열린 소켓은 아래 표처럼 별도로 관찰한다.</p></section><section class="note-detail__section"><h3 id="성공실패만료된-주소의-보관-시간">성공·실패·만료된 주소의 보관 시간</h3><div class="note-detail__table-wrap"><table class="note-detail__table"><thead><tr><th scope="col"><span class="note-detail__cell note-detail__cell--prose">JDK 25 보안 속성</span></th><th scope="col"><span class="note-detail__cell">보관하는 결과</span></th><th scope="col"><span class="note-detail__cell note-detail__cell--prose">전환 때 확인할 동작</span></th></tr></thead><tbody><tr><th scope="row"><span class="note-detail__cell"><code class="note-detail__inline-code">networkaddress.<wbr>cache.<wbr>ttl</code></span></th><td><span class="note-detail__cell">성공한 이름 조회</span></td><td><span class="note-detail__cell note-detail__cell--prose">유효 시간 안의 재조회는 캐시에서 답할 수 있음</span></td></tr><tr><th scope="row"><span class="note-detail__cell"><code class="note-detail__inline-code">networkaddress.<wbr>cache.<wbr>negative.<wbr>ttl</code></span></th><td><span class="note-detail__cell">이름 조회의 실패</span></td><td><span class="note-detail__cell note-detail__cell--prose">방금 복구된 이름도 실패 캐시가 유효하면 바로 재조회하지 않을 수 있음</span></td></tr><tr><th scope="row"><span class="note-detail__cell"><code class="note-detail__inline-code">networkaddress.<wbr>cache.<wbr>stale.<wbr>ttl</code></span></th><td><span class="note-detail__cell note-detail__cell--prose">만료된 과거 성공 응답</span></td><td><span class="note-detail__cell note-detail__cell--prose">양의 유한한 성공 TTL로 캐시한 주소는 갱신에 실패해도 stale 보관 기간 안에서 재사용할 수 있음</span></td></tr></tbody></table></div><p>OpenJDK 25에서는 성공 TTL과 stale TTL이 모두 양수면 성공 TTL이 지난 뒤의 조회가 갱신을 시도한다. 갱신에 실패해도 마지막 성공 응답은 성공 TTL이 끝난 뒤 stale TTL만큼 더 사용할 수 있다. 성공 TTL을 <code class="note-detail__inline-code">0</code>으로 두면 성공한 주소를 캐시하지 않으므로 갱신 실패 때 꺼낼 주소가 없다.</p><p>위 hosts 파일 실험을 OpenJDK 25에서 다음처럼 바꿔 실행했다. 처음에는 같은 이름이 <code class="note-detail__inline-code">192.0.2.10</code>으로 조회된다. 그다음에는 주소를 바꾸는 대신 파일에 <code class="note-detail__inline-code">127.0.0.1 localhost</code> 한 줄만 남기고, 중간 조회 없이 31초 뒤에 같은 이름을 다시 조회한다. 추가 보안 속성 파일에서 stale TTL은 60초, negative TTL은 0초로 고정하고 성공 TTL만 바꿔 JVM을 각각 새로 시작했다.</p><div class="note-detail__table-wrap"><table class="note-detail__table"><thead><tr><th scope="col" data-align="end"><span class="note-detail__cell">성공 TTL</span></th><th scope="col"><span class="note-detail__cell note-detail__cell--prose">31초 뒤 조회 결과</span></th><th scope="col"><span class="note-detail__cell note-detail__cell--compact">이유</span></th></tr></thead><tbody><tr><th scope="row" data-align="end"><span class="note-detail__cell note-detail__cell--compact">30초</span></th><td><span class="note-detail__cell">이전 주소 <code class="note-detail__inline-code">192.0.2.10</code></span></td><td><span class="note-detail__cell note-detail__cell--prose">갱신 조회는 실패했지만 첫 성공 응답을 재사용할 수 있다.</span></td></tr><tr><th scope="row" data-align="end"><span class="note-detail__cell note-detail__cell--compact">0초</span></th><td><span class="note-detail__cell"><code class="note-detail__inline-code">Unknown<wbr>Host<wbr>Exception</code></span></td><td><span class="note-detail__cell note-detail__cell--prose">첫 조회가 성공해도 그 주소를 캐시하지 않는다.</span></td></tr></tbody></table></div><p>stale TTL이 성공 TTL보다 짧아도 적용된다. 성공 TTL을 4초, stale TTL을 3초로 두고 새 JVM에서 각각 확인하니 5초 뒤 조회는 이전 주소를 반환했고 8초 뒤 조회는 실패했다. 첫 조회부터 실패했다면 재사용할 성공 응답이 없다. 그 실패를 얼마나 오래 기억할지는 negative TTL이 정한다.</p></section><section class="note-detail__section"><h2 id="3-새-dns-조회와-기존-연결을-나눠-추적하기">3. 새 DNS 조회와 기존 연결을 나눠 추적하기</h2><p><code class="note-detail__inline-code">api.example.test</code>의 대상이 <code class="note-detail__inline-code">192.0.2.10</code>에서 <code class="note-detail__inline-code">192.0.2.20</code>으로 바뀌고, HTTP 풀에는 이전 서버로 열린 소켓이 하나 있다고 하자. 다음은 최초 조회부터 센 <strong>예시 시간</strong>이다.</p><div class="note-detail__table-wrap"><table class="note-detail__table"><thead><tr><th scope="col"><span class="note-detail__cell">시점과 동작</span></th><th scope="col"><span class="note-detail__cell">예상되는 관찰</span></th><th scope="col"><span class="note-detail__cell note-detail__cell--compact">이유</span></th></tr></thead><tbody><tr><th scope="row"><span class="note-detail__cell note-detail__cell--prose">0초, 이름을 조회하고 연결 생성</span></th><td><span class="note-detail__cell note-detail__cell--prose">조회 IP와 원격 IP 모두 <code class="note-detail__inline-code">.10</code></span></td><td><span class="note-detail__cell note-detail__cell--prose">그 주소로 연결을 열었음</span></td></tr><tr><th scope="row"><span class="note-detail__cell note-detail__cell--prose">10초, DNS는 <code class="note-detail__inline-code">.20</code>으로 전환되고 같은 JVM이 재조회</span></th><td><span class="note-detail__cell note-detail__cell--prose">이름 조회가 여전히 <code class="note-detail__inline-code">.10</code>일 수 있음</span></td><td><span class="note-detail__cell note-detail__cell--prose">최초 성공 응답의 TTL 30초 안에 있음</span></td></tr><tr><th scope="row"><span class="note-detail__cell note-detail__cell--prose">31초, JVM이 다시 조회하고 하위 리졸버가 <code class="note-detail__inline-code">.20</code>으로 응답</span></th><td><span class="note-detail__cell note-detail__cell--prose">새 조회는 <code class="note-detail__inline-code">.20</code>, 기존 소켓을 재사용한 요청의 원격 IP는 <code class="note-detail__inline-code">.10</code></span></td><td><span class="note-detail__cell note-detail__cell--prose">열린 소켓의 상대는 DNS 갱신으로 바뀌지 않음</span></td></tr></tbody></table></div></section><section class="note-detail__section"><h3 id="함께-봐야-할-것">함께 봐야 할 것</h3><p>영향받은 <strong>같은 인스턴스</strong>에서 <code class="note-detail__inline-code">InetAddress.getAllByName(host)</code> 결과와 실제 요청 연결의 원격 IP를 비교한다. 새 조회가 <code class="note-detail__inline-code">.20</code>인데 요청이 여전히 <code class="note-detail__inline-code">.10</code>으로 가면 풀의 연결 수명과 교체 시점을 확인한다. 새 조회부터 <code class="note-detail__inline-code">.10</code>이면 JVM의 캐시와 갱신 실패, OS 및 상위 DNS의 실제 응답과 남은 TTL을 차례로 본다. 클라이언트가 별도 리졸버를 쓰면 그 경로의 응답도 대조한다.</p></section><section class="note-detail__section"><h2 id="4-너무-짧게-잡는-것도-답은-아니다">4. 너무 짧게 잡는 것도 답은 아니다</h2><p>TTL을 줄이면 JVM이 하위 리졸버를 더 자주 찾고, DNS가 느리거나 실패할 때 그 영향도 더 자주 받는다. 장애 조치 때 이전 IP로 <strong>새 연결</strong>을 시도해도 되는 시간, 갱신 실패 중 이전 IP를 쓸지, 늘어나는 조회 비용을 함께 따져 정한다. <strong>이미 열린 연결</strong>까지 교체해야 하는 시한은 풀의 재사용·교체 정책으로 맞춘다.</p></section><section class="note-detail__section"><h2 id="references">References</h2><ul class="note-detail__list"><li><a href="https://docs.oracle.com/en/java/javase/25/security/security-properties-file.html" target="_blank" rel="noreferrer">JDK · 추가 보안 속성 파일 적용</a></li><li><a href="https://github.com/openjdk/jdk17u/blob/master/src/java.base/share/classes/java/net/InetAddress.java" target="_blank" rel="noreferrer">OpenJDK 17 · 파일 기반 이름 조회 구현</a></li><li><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/net/InetAddress.html" target="_blank" rel="noreferrer">JDK 25 InetAddress · 성공·실패·만료된 주소의 캐시</a></li><li><a href="https://github.com/openjdk/jdk/blob/jdk-25-ga/src/java.base/share/classes/sun/net/InetAddressCachePolicy.java#L89-L106" target="_blank" rel="noreferrer">OpenJDK 25 · 성공 TTL에 따라 stale 설정을 읽는 조건</a></li><li><a href="https://github.com/openjdk/jdk/blob/jdk-25-ga/src/java.base/share/classes/java/net/InetAddress.java#L1072-L1093" target="_blank" rel="noreferrer">OpenJDK 25 · 성공 응답의 갱신 시각과 최종 만료 시각 계산</a></li><li><a href="https://medium.com/naverfinancial/jvm%EC%9D%98-dns-cache-%EC%84%A4%EC%A0%95%EC%97%90-%EB%94%B0%EB%A5%B8-%EA%B0%B1%EC%8B%A0%EC%8B%9C%EA%B0%84-%ED%85%8C%EC%8A%A4%ED%8A%B8-c66d7b871302" target="_blank" rel="noreferrer">JVM의 DNS Cache 설정에 따른 갱신시간 테스트</a></li><li><a href="https://hongchangsub.com/dns-cache-ttl/" target="_blank" rel="noreferrer">DNS Cache TTL 설정</a></li><li><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/net/doc-files/net-properties.html" target="_blank" rel="noreferrer">JDK networking properties</a></li><li><a href="https://raw.githubusercontent.com/openjdk/jdk/jdk-21-ga/src/java.base/share/classes/sun/net/InetAddressCachePolicy.java" target="_blank" rel="noreferrer">OpenJDK 21 InetAddressCachePolicy</a></li></ul></section></div>
+            </div>
+          </div>
+          <div class="note-detail__footer-layer">
+            <footer class="note-detail__footer" id="note-detail-nav"><a class="note-detail__nav note-detail__nav--previous" href="/archive/note/technology/java/how-java-passes-arguments/" data-note-nav="37"><span class="note-detail__nav-label">Previous</span><span class="note-detail__nav-title">How Java Passes Arguments</span></a><a class="note-detail__nav note-detail__nav--next" href="/archive/note/technology/java/multiline-strings-with-text-blocks/" data-note-nav="48"><span class="note-detail__nav-label">Next</span><span class="note-detail__nav-title">Multiline Strings with Text Blocks</span></a></footer>
+          </div>
+        </article>
+      </section>
+      <footer class="archive-footer" hidden>
+        <div class="archive-footer__controls" id="archive-footer-panel"></div>
+      </footer>
+    </main>
+    <script defer src="/assets/js/shared/icons.js?v=reading-6"></script>
+    <script defer src="/assets/js/archive/route.js?v=note-folders-2"></script>
+    <script defer src="/assets/js/shell/sidebar.js?v=note-folders-1"></script>
+    <script defer src="/assets/js/shell/topbar.js?v=reading-5"></script>
+    <script defer src="/assets/js/shell/library.js?v=notes-navigation-1"></script>
+    <script defer src="/assets/js/shell/handoff.js?v=note-folders-2"></script>
+    <script defer src="/assets/js/note/detail-renderer.js?v=note-folders-1"></script>
+    <script defer src="/assets/js/note/detail-controller.js?v=permalinks-1"></script>
+    <script defer src="/assets/js/note/search.js?v=reading-8"></script>
+    <script defer src="/assets/js/note/view-controls.js?v=browse-8"></script>
+    <script defer src="/assets/js/note/list-renderer.js?v=note-folders-1"></script>
+    <script defer src="/assets/js/note/popular-tags.js?v=browse-7"></script>
+    <script defer src="/assets/js/note/archive-controller.js?v=note-folders-2"></script>
+  </body>
+</html>

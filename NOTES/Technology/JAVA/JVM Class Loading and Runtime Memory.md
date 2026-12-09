@@ -1,5 +1,6 @@
 ---
 id: 88
+slug: jvm-class-loading-and-runtime-memory
 title: "JVM Class Loading and Runtime Memory"
 summary: "클래스는 로딩·링킹·초기화를 거치며, 호출 프레임은 스레드별 스택에, 객체는 공유 힙에 놓임"
 tags:

@@ -1,5 +1,6 @@
 ---
 id: 26
+slug: spring-scheduled-tasks
 title: "@Scheduled"
 summary: "`fixedRate`는 예정 시작 간격을, `fixedDelay`는 완료 후 대기를, `cron`은 달력상의 실행 시각을 정함"
 tags:

@@ -1,0 +1,233 @@
+<!doctype html>
+<!-- Generated from the Notes shell and Markdown. Edit the source, then run scripts/generate-archives-index.mjs. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>@NotNull and @Size vs. @Column | Chocheetah</title>
+    <meta content="`@NotNull`·`@Size`는 검증 시점의 입력을 검사하며, `@Column`은 저장할 열의 길이와 null 허용 여부를 매핑함" name="description">
+    <meta content="Iihv-_r8hEfOZ_YFBbO7BxDTrLmGeOe9yaZqTDRqEAU" name="google-site-verification">
+    <meta content="@NotNull and @Size vs. @Column | Chocheetah" property="og:title">
+    <meta content="`@NotNull`·`@Size`는 검증 시점의 입력을 검사하며, `@Column`은 저장할 열의 길이와 null 허용 여부를 매핑함" property="og:description">
+    <meta content="article" property="og:type">
+    <meta content="https://chochita0311.github.io/archive/note/technology/java/bean-validation-vs-jpa-column-constraints/" property="og:url">
+    <meta content="https://chochita0311.github.io/assets/og-cheetah.jpg" property="og:image">
+    <meta content="1920" property="og:image:width">
+    <meta content="1280" property="og:image:height">
+    <meta content="summary_large_image" name="twitter:card">
+    <meta content="@NotNull and @Size vs. @Column | Chocheetah" name="twitter:title">
+    <meta content="`@NotNull`·`@Size`는 검증 시점의 입력을 검사하며, `@Column`은 저장할 열의 길이와 null 허용 여부를 매핑함" name="twitter:description">
+    <meta content="https://chochita0311.github.io/assets/og-cheetah.jpg" name="twitter:image">
+    <link href="/assets/cheetah-mark.svg" rel="icon" type="image/svg+xml">
+    <meta name="color-scheme" content="light dark">
+    <script src="/assets/js/shell/bootstrap.js?v=reading-3"></script>
+    <link href="/assets/css/app.css?v=reading-6" rel="stylesheet">
+    <link href="/assets/css/note/detail.css?v=permalinks-1" rel="stylesheet">
+    <link href="/assets/css/code-one-dark.css" rel="stylesheet">
+  <link href="https://chochita0311.github.io/archive/note/technology/java/bean-validation-vs-jpa-column-constraints/" rel="canonical"></head>
+  <body>
+    <a href="#main" class="skip-link">Skip to content</a>
+    <nav class="topbar" aria-label="Primary">
+      <a class="brand-title" href="/" aria-label="Chocheetah home"><img src="/assets/cheetah-mark.svg" alt="" width="25" height="25"><span>Chocheetah<span class="brand-dot">.</span></span></a>
+      <div class="topbar__nav">
+        <div class="nav-dropdown" id="topbar-categories">
+          <a class="nav-link" id="topbar-categories-trigger" aria-current="location" data-notes-route="/archive/note/" href="/archive/note/">Notes</a>
+          <button class="nav-dropdown__trigger" id="topbar-collections-toggle" aria-controls="topbar-categories-panel" aria-expanded="false" aria-label="Browse note collections" type="button">
+            <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌄</span>
+          </button>
+          <div id="topbar-categories-panel" class="nav-dropdown__panel" hidden></div>
+        </div>
+        <a class="nav-link" data-design-route="" href="/archive/design/">Design</a>
+      </div>
+      <div class="topbar__end">
+        <button class="icon-button library-trigger" type="button" aria-haspopup="dialog" aria-controls="library-dialog" aria-label="Open library">
+          <span aria-hidden="true" class="icon icon--material material-symbols-outlined">◧</span>
+        </button>
+        <button class="icon-button mobile-search" type="button" aria-controls="shell-search" aria-expanded="false" aria-label="Search notes">
+          <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌕</span>
+        </button>
+        <label class="search-field search-field--topbar" id="shell-search"><span aria-hidden="true" class="icon icon--material material-symbols-outlined search-field__icon">⌕</span><input id="archive-search-input" class="search-field__input" type="search" placeholder="Search notes" aria-label="Search notes"></label>
+        <div class="appearance" role="group" aria-label="Appearance">
+          <button data-appearance="light" type="button" aria-pressed="false" aria-label="Light mode" title="Light mode">
+            <span aria-hidden="true" class="icon icon--material material-symbols-outlined">☀</span>
+          </button>
+          <button data-appearance="dark" type="button" aria-pressed="false" aria-label="Dark mode" title="Dark mode">
+            <span aria-hidden="true" class="icon icon--material material-symbols-outlined">☾</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+    <dialog class="library-drawer" id="library-dialog" aria-labelledby="library-title">
+      <header class="drawer-head">
+        <h2 id="library-title">Library</h2>
+        <button class="icon-button" type="button" data-close-library="" aria-label="Close library">
+          <span aria-hidden="true" class="icon icon--material material-symbols-outlined">×</span>
+        </button>
+      </header>
+      <nav class="drawer-routes" aria-label="Sections">
+        <a href="/archive/note/" aria-current="location">Notes</a><a href="/archive/design/">Design</a>
+      </nav>
+    </dialog>
+    <aside class="sidebar note-library" data-library-panel="" aria-label="Note library">
+      <a href="/archive/" class="sidebar-link all-notes"><span aria-hidden="true" class="icon icon--material material-symbols-outlined">▤</span>
+        All notes <span class="library-count" id="all-notes-count"></span></a>
+      <nav class="sidebar__section" aria-labelledby="collections-label">
+        <h2 class="section-label" id="collections-label">Collections</h2>
+        <ul class="sidebar__category-list" id="sidebar-categories"></ul>
+      </nav>
+      <section class="sidebar__section sidebar__tags" aria-labelledby="popular-tags-label">
+        <h2 id="popular-tags-label" class="section-label">Popular tags</h2>
+        <div class="tag-cloud" id="popular-tags"></div>
+      </section>
+      <a id="last-opened-note" class="last-opened-note" hidden>
+        <span class="section-label">Last opened</span>
+        <strong></strong>
+      </a>
+    </aside>
+    <!-- Main Content Canvas -->
+    <main id="main" tabindex="-1" class="archive-main">
+      <p hidden class="archive-load-status" id="archive-load-status" role="status">Loading notes…</p>
+      <div class="archive-content-view" id="archive-list-view" hidden>
+        <header class="archive-hero">
+          <div class="archive-scope">
+            <a id="archive-scope-parent" hidden></a>
+            <div>
+              <h1 id="archive-scope-title" tabindex="-1">All notes</h1>
+              <span id="archive-scope-count" aria-live="polite" aria-atomic="true"></span>
+            </div>
+            <p id="archive-query" hidden></p>
+          </div>
+          <div class="archive-hero__controls">
+            <div class="archive-tag-filter">
+              <button id="archive-tag-filter" type="button" aria-label="Filter by tag" aria-expanded="false" aria-controls="archive-tag-panel" disabled>
+                <span id="archive-tag-label">Tags</span>
+                <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌄</span>
+              </button>
+              <div id="archive-tag-panel" class="tag-panel" role="group" aria-label="Tag filters" hidden>
+                <label class="tag-panel__search">
+                  <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌕</span>
+                  <input id="archive-tag-query" type="search" autocomplete="off" placeholder="Find a tag" aria-label="Find a tag">
+                </label>
+                <button type="button" class="tag-panel__action" data-clear-tag="" hidden>
+                  Clear tag
+                </button>
+                <p class="tag-panel__caption" id="archive-tag-caption" role="status"></p>
+                <div class="tag-panel__options" aria-labelledby="archive-tag-caption"></div>
+                <button type="button" class="tag-panel__action" data-show-tags="" hidden></button>
+              </div>
+            </div>
+            <div class="archive-page-size" id="archive-page-size-root">
+              <button id="archive-page-size-trigger" class="archive-page-size__trigger" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="archive-page-size-menu" aria-label="Notes per page">
+                <span><span id="archive-page-size-current">10</span> per page</span>
+                <span class="icon icon--material material-symbols-outlined archive-page-size__icon" aria-hidden="true">⌄</span>
+              </button>
+              <div id="archive-page-size-menu" class="archive-page-size__menu" role="menu" aria-label="Notes per page" hidden></div>
+            </div>
+            <div aria-label="Archive view mode" class="archive-view-toggle" role="group">
+              <button aria-label="List view" aria-pressed="true" class="archive-view-toggle__button archive-view-toggle__button--active" data-archive-view="list" title="List view" type="button">
+                <span aria-hidden="true" class="icon icon--material material-symbols-outlined">≡</span>
+              </button>
+              <button aria-label="Grid view" aria-pressed="false" class="archive-view-toggle__button" data-archive-view="grid" title="Grid view" type="button">
+                <span aria-hidden="true" class="icon icon--material material-symbols-outlined">▦</span>
+              </button>
+            </div>
+          </div>
+        </header>
+        <!-- Archive Note List -->
+        <section class="note-list" id="archive-note-list" aria-labelledby="archive-scope-title"></section>
+      </div>
+      <section data-prerendered="/archive/note/technology/java/bean-validation-vs-jpa-column-constraints/" class="archive-content-view note-detail note-detail--inline" id="archive-detail-view">
+        <header class="note-detail__utility">
+          <a class="reader-back" href="/archive/" id="reader-back"><span class="icon icon--material material-symbols-outlined" aria-hidden="true">←</span><span>All notes</span></a>
+          <div class="note-detail__actions" aria-label="Note actions">
+            <button aria-label="Copy note" class="note-detail__action" data-note-action="copy" type="button">
+              <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⧉</span>
+            </button>
+          </div>
+        </header>
+        <article class="note-detail">
+          <header class="note-detail__header">
+            <nav aria-label="Breadcrumb" class="note-detail__breadcrumbs"><a href="/archive/note/technology/">Technology</a> › <a href="/archive/note/technology/java/">JAVA</a></nav>
+            <div class="note-detail__headline">
+              <h1 lang="en" class="note-detail__title" id="note-title" tabindex="-1">@Not<wbr>Null and @Size vs. @Column</h1>
+              <p lang="ko" class="note-detail__summary" id="note-summary"><code>@NotNull</code>·<code>@Size</code>는 검증 시점의 입력을 검사하며, <code>@Column</code>은 저장할 열의 길이와 null 허용 여부를 매핑함</p>
+            </div>
+          </header>
+          <div class="note-detail__layout">
+            <aside class="note-detail__rail" aria-label="Table of contents">
+              <details class="outline-disclosure" open>
+                <summary>
+                  Contents <span id="outline-count">6</span><span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌄</span>
+                </summary>
+                <div id="note-outline"><a data-note-outline-level="2" href="#%EB%A8%BC%EC%A0%80-%EB%A0%88%EC%9D%B4%EC%96%B4%EB%A5%BC-%EB%82%98%EB%88%A0%EC%84%9C-%EB%B4%90%EC%95%BC-%ED%95%9C%EB%8B%A4">먼저 레이어를 나눠서 봐야 한다</a><a data-note-outline-level="2" href="#%EC%99%9C-notnull%EC%9D%B4-%EC%A4%91%EC%9A%94%ED%95%9C%EA%B0%80">왜 `@NotNull`이 중요한가</a><a data-note-outline-level="2" href="#size%EC%99%80-%EC%BB%AC%EB%9F%BC-%EA%B8%B8%EC%9D%B4%EB%A5%BC-%EA%B0%99%EC%9D%80-%EC%9D%98%EB%AF%B8%EB%A1%9C-%EB%B3%B4%EB%A9%B4-%EC%95%88-%EB%90%98%EB%8A%94-%EC%9D%B4%EC%9C%A0">`@Size`와 컬럼 길이를 같은 의미로 보면 안 되는 이유</a><a data-note-outline-level="2" href="#hibernate-%EC%9E%90%EB%8F%99-ddl-%EB%B0%98%EC%98%81%EC%9D%80-%EB%B3%B4%EB%84%88%EC%8A%A4%EB%A1%9C-%EB%B3%B4%EB%8A%94-%ED%8E%B8%EC%9D%B4-%EB%82%AB%EB%8B%A4">Hibernate 자동 DDL 반영은 보너스로 보는 편이 낫다</a><a data-note-outline-level="3" href="#%EA%B0%99%EC%9D%80-%EA%B0%92%EC%9D%B4-%EB%8D%B0%EC%9D%B4%ED%84%B0%EB%B2%A0%EC%9D%B4%EC%8A%A4%EC%97%90-%EC%A7%81%EC%A0%91-%EB%93%A4%EC%96%B4%EC%98%A4%EB%A9%B4">같은 값이 데이터베이스에 직접 들어오면</a><a data-note-outline-level="2" href="#references">References</a></div>
+              </details>
+            </aside>
+            <div class="note-detail__column">
+              <dl class="note-detail__facts">
+                <div>
+                  <dt>Published</dt>
+                  <dd id="note-published">2026-04-05</dd>
+                </div>
+                <div>
+                  <dt>Tags</dt>
+                  <dd class="note-detail__tag-list" id="note-tags"><a class="note-tag" href="/archive/note/?tag=java">java</a><a class="note-tag" href="/archive/note/?tag=validation">validation</a><a class="note-tag" href="/archive/note/?tag=hibernate">hibernate</a><a class="note-tag" href="/archive/note/?tag=notnull">notnull</a><a class="note-tag" href="/archive/note/?tag=size">size</a></dd>
+                </div>
+                <div>
+                  <dt>References</dt>
+                  <dd class="note-detail__references" id="note-references"><details><summary>5 sources</summary><a class="note-detail__reference-link" href="https://jakarta.ee/specifications/bean-validation/3.1/apidocs/jakarta/validation/constraints/Size.html">jakarta.ee/specifications/bean-validation</a> <a class="note-detail__reference-link" href="https://jakarta.ee/specifications/persistence/3.2/apidocs/jakarta.persistence/jakarta/persistence/Column.html">jakarta.ee/specifications/persistence</a> <a class="note-detail__reference-link" href="https://docs.hibernate.org/validator/8.0/reference/en-US/html_single/#validator-checkconstraints-db">docs.hibernate.org/validator/8.0</a> <a class="note-detail__reference-link" href="https://melonturtle.netlify.app/hibernate-column-size/">melonturtle.netlify.app/hibernate-column-size</a> <a class="note-detail__reference-link" href="https://jakarta.ee/specifications/bean-validation/3.1/apidocs/jakarta/validation/constraints/NotNull.html">jakarta.ee/specifications/bean-validation</a> </details></dd>
+                </div>
+              </dl>
+              <div lang="ko" class="note-detail__content" id="note-content"><section class="note-detail__section"><p>닉네임 길이를 제한하는 필드에는 두 번의 검사 기회가 있다. 요청 검증에서는 <code class="note-detail__inline-code">@Size</code>가 길이를 보고 <code class="note-detail__inline-code">@NotNull</code>이 누락을 잡는다. 직접 SQL로 쓰는 경우에도 같은 규칙이 필요하면 실제 테이블의 열 정의를 확인해야 한다.</p></section><section class="note-detail__section"><h2 id="먼저-레이어를-나눠서-봐야-한다">먼저 레이어를 나눠서 봐야 한다</h2>
+    <figure class="note-detail__code-block">
+      <figcaption class="note-detail__code-header">
+        <span class="note-detail__code-label">JAVA</span>
+        <button type="button" class="code-copy" aria-label="Copy code" title="Copy code"><span class="icon icon--material material-symbols-outlined" aria-hidden="true">⧉</span></button>
+      </figcaption>
+      <pre class="note-detail__code"><code data-code-language="java">@Entity
+public class UserProfile {
+    @Id
+    private Long id;
+
+    @NotNull
+    @Size(max = 20)
+    @Column(length = 20, nullable = false)
+    private String nickname;
+}</code></pre>
+    </figure><p>같은 닉네임에 붙인 세 선언은 적용되는 시점이 다르다. <code class="note-detail__inline-code">@NotNull</code>은 검증할 때 값이 <code class="note-detail__inline-code">null</code>인지 보고, <code class="note-detail__inline-code">@Size</code>는 값이 있을 때 길이를 검사한다. Java <code class="note-detail__inline-code">String</code>은 <code class="note-detail__inline-code">length()</code>가 세는 UTF-16 코드 단위가 기준이다. 사용자가 화면에서 한 글자로 보는 이모지나 조합 문자는 여러 단위를 쓸 수 있다. 컬렉션·맵·배열에서는 원소 수가 기준이다. <code class="note-detail__inline-code">@Column</code>은 영속성 제공자가 사용할 열 매핑으로, 문자열 열의 길이와 null 허용 여부를 스키마 생성에 전달한다.</p></section><section class="note-detail__section"><h2 id="왜-notnull이-중요한가">왜 <span class="note-detail__heading-term"><code class="note-detail__inline-code">@Not<wbr>Null</code>이</span> 중요한가</h2><p>DB에 쓰기 전에 필수 입력을 거절하려면 요청 객체에 제약을 선언하고 검증을 실행한다. 예를 들어 <code class="note-detail__inline-code">Validator</code> 인스턴스에서 <code class="note-detail__inline-code">validator.validate(request)</code>를 호출하면 위반 항목을 얻는다. 프레임워크가 요청을 받을 때 검증하도록 설정할 수도 있다.</p>
+    <figure class="note-detail__code-block">
+      <figcaption class="note-detail__code-header">
+        <span class="note-detail__code-label">JAVA</span>
+        <button type="button" class="code-copy" aria-label="Copy code" title="Copy code"><span class="icon icon--material material-symbols-outlined" aria-hidden="true">⧉</span></button>
+      </figcaption>
+      <pre class="note-detail__code"><code data-code-language="java">public class SignupRequest {
+    @NotNull
+    @Size(min = 2, max = 20)
+    private String nickname;
+}</code></pre>
+    </figure><div class="note-detail__table-wrap"><table class="note-detail__table"><thead><tr><th scope="col"><span class="note-detail__cell note-detail__cell--compact">입력</span></th><th scope="col"><span class="note-detail__cell">위반하는 제약</span></th><th scope="col"><span class="note-detail__cell note-detail__cell--compact">이유</span></th></tr></thead><tbody><tr><th scope="row"><span class="note-detail__cell note-detail__cell--compact"><code class="note-detail__inline-code">null</code></span></th><td><span class="note-detail__cell note-detail__cell--compact"><code class="note-detail__inline-code">@Not<wbr>Null</code></span></td><td><span class="note-detail__cell"><code class="note-detail__inline-code">@Size</code>는 <code class="note-detail__inline-code">null</code>을 허용함</span></td></tr><tr><th scope="row"><span class="note-detail__cell note-detail__cell--compact"><code class="note-detail__inline-code">"a"</code></span></th><td><span class="note-detail__cell note-detail__cell--compact"><code class="note-detail__inline-code">@Size</code></span></td><td><span class="note-detail__cell note-detail__cell--prose">길이 1은 최솟값보다 작음</span></td></tr><tr><th scope="row"><span class="note-detail__cell">ASCII 문자 20개</span></th><td><span class="note-detail__cell note-detail__cell--compact">없음</span></td><td><span class="note-detail__cell">양쪽 경계값을 포함함</span></td></tr><tr><th scope="row"><span class="note-detail__cell note-detail__cell--prose">공백 두 개 <code class="note-detail__inline-code">"  "</code></span></th><td><span class="note-detail__cell note-detail__cell--compact">없음</span></td><td><span class="note-detail__cell note-detail__cell--prose">값이 존재하고 길이가 2다. 공백만 있는 이름까지 거절하려면 <code class="note-detail__inline-code">@Not<wbr>Blank</code>가 필요함</span></td></tr><tr><th scope="row"><span class="note-detail__cell">ASCII 문자 21개</span></th><td><span class="note-detail__cell note-detail__cell--compact"><code class="note-detail__inline-code">@Size</code></span></td><td><span class="note-detail__cell">최댓값을 초과함</span></td></tr><tr><th scope="row"><span class="note-detail__cell"><code class="note-detail__inline-code">"😀".<wbr>repeat(11)</code></span></th><td><span class="note-detail__cell note-detail__cell--compact"><code class="note-detail__inline-code">@Size</code></span></td><td><span class="note-detail__cell note-detail__cell--prose">이 이모지는 UTF-16 코드 단위 두 개를 사용하므로 길이는 22</span></td></tr></tbody></table></div><p>검증 제공자가 등록된 환경에서는 <code class="note-detail__inline-code">validator.validateValue(SignupRequest.class, "nickname", input)</code>에 표의 값을 하나씩 넣어 이 속성의 위반 집합을 확인할 수 있다. 빈 집합이면 선언한 입력 제약을 통과한 것이다. 이 호출은 DB에 쓰기를 수행하지 않는다.</p><p><code class="note-detail__inline-code">@Column(nullable = false)</code>만 두면 요청 바인딩이 끝나도 누락된 입력이 그대로 남을 수 있다. DTO에서 먼저 검증하면 저장을 시도하기 전에 어떤 필드를 고쳐야 할지 돌려줄 수 있다. 엔티티 자체에도 지켜야 할 규칙이라면 영속화 시점의 엔티티 검증에 별도로 적용할 수 있다.</p></section><section class="note-detail__section"><h2 id="size와-컬럼-길이를-같은-의미로-보면-안-되는-이유"><span class="note-detail__heading-term"><code class="note-detail__inline-code">@Size</code>와</span> 컬럼 길이를 같은 의미로 보면 안 되는 이유</h2><p>ASCII 닉네임이라면 API가 50자까지 받고 DB는 255자 열을 유지할 수 있다. 반대로 저장 열은 50자여도 새 요청을 20자로 제한할 수 있다. 후자의 경우 ASCII 21자는 DB 열에 들어가도 요청의 <code class="note-detail__inline-code">@Size(max = 20)</code>에서 거절된다. 정책을 좁히기 위해 이미 저장된 데이터까지 잘라 내거나, DB 열을 넓히면서 API의 허용 범위까지 바꿀 필요는 없다.</p></section><section class="note-detail__section"><h2 id="hibernate-자동-ddl-반영은-보너스로-보는-편이-낫다">Hibernate 자동 DDL 반영은 보너스로 보는 편이 낫다</h2><p>Hibernate ORM과 Hibernate Validator가 연동된 스키마 생성에서는 엔티티의 <code class="note-detail__inline-code">@NotNull</code>이 <code class="note-detail__inline-code">NOT NULL</code>에, 문자열의 <code class="note-detail__inline-code">@Size(max = ...)</code>가 열 길이에 영향을 줄 수 있다. 이 동작은 스키마를 생성할 때 적용된다. DTO 제약을 수정하는 것만으로 운영 DB의 기존 열이 바뀌지는 않으므로 적용된 DDL을 확인한다.</p></section><section class="note-detail__section"><h3 id="같은-값이-데이터베이스에-직접-들어오면">같은 값이 데이터베이스에 직접 들어오면</h3><p>SQL로 <code class="note-detail__inline-code">NULL</code>을 쓰는 배치에는 가입 DTO의 validator가 관여하지 않는다. 그 쓰기를 거절하는 것은 실제 열에 적용한 <code class="note-detail__inline-code">NOT NULL</code> 제약이다. 요청에는 사용자에게 알려 줄 입력 규칙을, 엔티티에는 영속 모델의 제약과 매핑을, DB에는 어느 경로로 써도 지켜야 할 무결성 조건을 둔다.</p></section><section class="note-detail__section"><h2 id="references">References</h2><ul class="note-detail__list"><li><a href="https://jakarta.ee/specifications/bean-validation/3.1/apidocs/jakarta/validation/constraints/Size.html" target="_blank" rel="noreferrer">Jakarta Validation · @Size의 길이 기준과 null 처리</a></li><li><a href="https://jakarta.ee/specifications/persistence/3.2/apidocs/jakarta.persistence/jakarta/persistence/Column.html" target="_blank" rel="noreferrer">Jakarta Persistence · Column</a></li><li><a href="https://docs.hibernate.org/validator/8.0/reference/en-US/html_single/#validator-checkconstraints-db" target="_blank" rel="noreferrer">Hibernate Validator · DB 스키마 생성 연동</a></li><li><a href="https://melonturtle.netlify.app/hibernate-column-size/" target="_blank" rel="noreferrer">Hibernate는 <code class="note-detail__inline-code">@Column</code>과 <code class="note-detail__inline-code">@Size</code> 사용 시 길이를 어떻게 판단할까</a></li><li><a href="https://jakarta.ee/specifications/bean-validation/3.1/apidocs/jakarta/validation/constraints/NotNull.html" target="_blank" rel="noreferrer">Jakarta Validation · @NotNull의 검증 대상</a></li></ul></section></div>
+            </div>
+          </div>
+          <div class="note-detail__footer-layer">
+            <footer class="note-detail__footer" id="note-detail-nav"><a class="note-detail__nav note-detail__nav--previous" href="/archive/note/technology/java/lombok-data-on-dtos-and-jpa-entities/" data-note-nav="22"><span class="note-detail__nav-label">Previous</span><span class="note-detail__nav-title">@Data on DTOs and JPA Entities</span></a><a class="note-detail__nav note-detail__nav--next" href="/archive/note/technology/java/lombok-superbuilder-inheritance/" data-note-nav="28"><span class="note-detail__nav-label">Next</span><span class="note-detail__nav-title">@SuperBuilder and Inherited Fields</span></a></footer>
+          </div>
+        </article>
+      </section>
+      <footer class="archive-footer" hidden>
+        <div class="archive-footer__controls" id="archive-footer-panel"></div>
+      </footer>
+    </main>
+    <script defer src="/assets/js/shared/icons.js?v=reading-6"></script>
+    <script defer src="/assets/js/archive/route.js?v=note-folders-2"></script>
+    <script defer src="/assets/js/shell/sidebar.js?v=note-folders-1"></script>
+    <script defer src="/assets/js/shell/topbar.js?v=reading-5"></script>
+    <script defer src="/assets/js/shell/library.js?v=notes-navigation-1"></script>
+    <script defer src="/assets/js/shell/handoff.js?v=note-folders-2"></script>
+    <script defer src="/assets/js/note/detail-renderer.js?v=note-folders-1"></script>
+    <script defer src="/assets/js/note/detail-controller.js?v=permalinks-1"></script>
+    <script defer src="/assets/js/note/search.js?v=reading-8"></script>
+    <script defer src="/assets/js/note/view-controls.js?v=browse-8"></script>
+    <script defer src="/assets/js/note/list-renderer.js?v=note-folders-1"></script>
+    <script defer src="/assets/js/note/popular-tags.js?v=browse-7"></script>
+    <script defer src="/assets/js/note/archive-controller.js?v=note-folders-2"></script>
+  </body>
+</html>

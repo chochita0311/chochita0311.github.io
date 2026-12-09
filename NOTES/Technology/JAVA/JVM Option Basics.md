@@ -1,5 +1,6 @@
 ---
 id: 46
+slug: reading-jvm-options
 title: "Reading JVM Options"
 summary: "`jcmd`로 시작 인자와 실행 중인 힙·GC·진단 플래그를 대조하고, `-D` 시스템 속성은 별도로 확인함"
 tags:

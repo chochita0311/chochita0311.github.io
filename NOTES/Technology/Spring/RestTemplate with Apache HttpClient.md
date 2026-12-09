@@ -1,5 +1,6 @@
 ---
 id: 81
+slug: spring-rest-template-with-apache-http-client
 title: "RestTemplate with Apache HttpClient"
 summary: "연결 풀을 재사용하고, 풀에서 연결을 빌리는 시간·TCP 연결 시간·응답 읽기 시간을 각각 제한함"
 tags:

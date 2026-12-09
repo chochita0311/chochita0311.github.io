@@ -1,5 +1,6 @@
 ---
 id: 9
+slug: elementary-school
 title: Elementary School
 summary: Speaking prompts and vocabulary about childhood school memories, teachers, and early friendships.
 created: 2025-09-02

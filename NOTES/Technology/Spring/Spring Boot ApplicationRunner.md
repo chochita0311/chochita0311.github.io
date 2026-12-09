@@ -1,5 +1,6 @@
 ---
 id: 34
+slug: spring-boot-application-runner
 title: "Spring Boot ApplicationRunner"
 summary: "기동 작업에서 파싱된 옵션은 `ApplicationRunner`로, 원본 문자열 배열은 `CommandLineRunner`로 받음"
 tags:

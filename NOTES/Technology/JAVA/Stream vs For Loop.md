@@ -1,5 +1,6 @@
 ---
 id: 53
+slug: streams-vs-for-loops
 title: "Streams vs. for Loops"
 summary: "필터·변환이나 첫 일치는 스트림으로 표현하고, 인덱스·복잡한 분기·예외 흐름을 직접 제어하려면 `for` 루프를 씀"
 tags:

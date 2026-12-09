@@ -1,5 +1,6 @@
 ---
 id: 78
+slug: querydsl-with-spring-data-jpa
 title: "Querydsl with Spring Data JPA"
 summary: "고정 조회는 보통 `@Query`로 충분하고, 동적 조건은 Q 타입과 `JPAQueryFactory`로 조합함"
 tags:

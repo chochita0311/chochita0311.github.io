@@ -1,5 +1,6 @@
 ---
 id: 23
+slug: spring-data-jpa-auditing
 title: "@EnableJpaAuditing"
 summary: "생성·수정 시각을 자동 기록하고, 작성자나 수정자도 남기려면 `AuditorAware`로 현재 사용자를 제공함"
 tags:

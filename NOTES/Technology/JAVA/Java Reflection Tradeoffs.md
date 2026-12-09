@@ -1,5 +1,6 @@
 ---
 id: 52
+slug: reflection-tradeoffs
 title: "Reflection Tradeoffs"
 summary: "프레임워크 API를 우선 쓰고, 리플렉션이 필요하면 호출을 한곳에 모아 필드 이름과 모듈 접근 조건을 테스트함"
 tags:

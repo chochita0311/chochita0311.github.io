@@ -1,5 +1,6 @@
 ---
 id: 25
+slug: bean-validation-vs-jpa-column-constraints
 title: "@NotNull and @Size vs. @Column"
 summary: "`@NotNull`·`@Size`는 검증 시점의 입력을 검사하며, `@Column`은 저장할 열의 길이와 null 허용 여부를 매핑함"
 tags:

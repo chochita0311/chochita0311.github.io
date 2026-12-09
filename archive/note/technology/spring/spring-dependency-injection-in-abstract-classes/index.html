@@ -1,0 +1,244 @@
+<!doctype html>
+<!-- Generated from the Notes shell and Markdown. Edit the source, then run scripts/generate-archives-index.mjs. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Dependency Injection in Abstract Classes | Chocheetah</title>
+    <meta content="의존성은 구체 빈의 생성자에서 부모 생성자로 넘기는 방식을 우선하고, 필요하면 상속한 setter로 주입함" name="description">
+    <meta content="Iihv-_r8hEfOZ_YFBbO7BxDTrLmGeOe9yaZqTDRqEAU" name="google-site-verification">
+    <meta content="Dependency Injection in Abstract Classes | Chocheetah" property="og:title">
+    <meta content="의존성은 구체 빈의 생성자에서 부모 생성자로 넘기는 방식을 우선하고, 필요하면 상속한 setter로 주입함" property="og:description">
+    <meta content="article" property="og:type">
+    <meta content="https://chochita0311.github.io/archive/note/technology/spring/spring-dependency-injection-in-abstract-classes/" property="og:url">
+    <meta content="https://chochita0311.github.io/assets/og-cheetah.jpg" property="og:image">
+    <meta content="1920" property="og:image:width">
+    <meta content="1280" property="og:image:height">
+    <meta content="summary_large_image" name="twitter:card">
+    <meta content="Dependency Injection in Abstract Classes | Chocheetah" name="twitter:title">
+    <meta content="의존성은 구체 빈의 생성자에서 부모 생성자로 넘기는 방식을 우선하고, 필요하면 상속한 setter로 주입함" name="twitter:description">
+    <meta content="https://chochita0311.github.io/assets/og-cheetah.jpg" name="twitter:image">
+    <link href="/assets/cheetah-mark.svg" rel="icon" type="image/svg+xml">
+    <meta name="color-scheme" content="light dark">
+    <script src="/assets/js/shell/bootstrap.js?v=reading-3"></script>
+    <link href="/assets/css/app.css?v=reading-6" rel="stylesheet">
+    <link href="/assets/css/note/detail.css?v=permalinks-1" rel="stylesheet">
+    <link href="/assets/css/code-one-dark.css" rel="stylesheet">
+  <link href="https://chochita0311.github.io/archive/note/technology/spring/spring-dependency-injection-in-abstract-classes/" rel="canonical"></head>
+  <body>
+    <a href="#main" class="skip-link">Skip to content</a>
+    <nav class="topbar" aria-label="Primary">
+      <a class="brand-title" href="/" aria-label="Chocheetah home"><img src="/assets/cheetah-mark.svg" alt="" width="25" height="25"><span>Chocheetah<span class="brand-dot">.</span></span></a>
+      <div class="topbar__nav">
+        <div class="nav-dropdown" id="topbar-categories">
+          <a class="nav-link" id="topbar-categories-trigger" aria-current="location" data-notes-route="/archive/note/" href="/archive/note/">Notes</a>
+          <button class="nav-dropdown__trigger" id="topbar-collections-toggle" aria-controls="topbar-categories-panel" aria-expanded="false" aria-label="Browse note collections" type="button">
+            <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌄</span>
+          </button>
+          <div id="topbar-categories-panel" class="nav-dropdown__panel" hidden></div>
+        </div>
+        <a class="nav-link" data-design-route="" href="/archive/design/">Design</a>
+      </div>
+      <div class="topbar__end">
+        <button class="icon-button library-trigger" type="button" aria-haspopup="dialog" aria-controls="library-dialog" aria-label="Open library">
+          <span aria-hidden="true" class="icon icon--material material-symbols-outlined">◧</span>
+        </button>
+        <button class="icon-button mobile-search" type="button" aria-controls="shell-search" aria-expanded="false" aria-label="Search notes">
+          <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌕</span>
+        </button>
+        <label class="search-field search-field--topbar" id="shell-search"><span aria-hidden="true" class="icon icon--material material-symbols-outlined search-field__icon">⌕</span><input id="archive-search-input" class="search-field__input" type="search" placeholder="Search notes" aria-label="Search notes"></label>
+        <div class="appearance" role="group" aria-label="Appearance">
+          <button data-appearance="light" type="button" aria-pressed="false" aria-label="Light mode" title="Light mode">
+            <span aria-hidden="true" class="icon icon--material material-symbols-outlined">☀</span>
+          </button>
+          <button data-appearance="dark" type="button" aria-pressed="false" aria-label="Dark mode" title="Dark mode">
+            <span aria-hidden="true" class="icon icon--material material-symbols-outlined">☾</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+    <dialog class="library-drawer" id="library-dialog" aria-labelledby="library-title">
+      <header class="drawer-head">
+        <h2 id="library-title">Library</h2>
+        <button class="icon-button" type="button" data-close-library="" aria-label="Close library">
+          <span aria-hidden="true" class="icon icon--material material-symbols-outlined">×</span>
+        </button>
+      </header>
+      <nav class="drawer-routes" aria-label="Sections">
+        <a href="/archive/note/" aria-current="location">Notes</a><a href="/archive/design/">Design</a>
+      </nav>
+    </dialog>
+    <aside class="sidebar note-library" data-library-panel="" aria-label="Note library">
+      <a href="/archive/" class="sidebar-link all-notes"><span aria-hidden="true" class="icon icon--material material-symbols-outlined">▤</span>
+        All notes <span class="library-count" id="all-notes-count"></span></a>
+      <nav class="sidebar__section" aria-labelledby="collections-label">
+        <h2 class="section-label" id="collections-label">Collections</h2>
+        <ul class="sidebar__category-list" id="sidebar-categories"></ul>
+      </nav>
+      <section class="sidebar__section sidebar__tags" aria-labelledby="popular-tags-label">
+        <h2 id="popular-tags-label" class="section-label">Popular tags</h2>
+        <div class="tag-cloud" id="popular-tags"></div>
+      </section>
+      <a id="last-opened-note" class="last-opened-note" hidden>
+        <span class="section-label">Last opened</span>
+        <strong></strong>
+      </a>
+    </aside>
+    <!-- Main Content Canvas -->
+    <main id="main" tabindex="-1" class="archive-main">
+      <p hidden class="archive-load-status" id="archive-load-status" role="status">Loading notes…</p>
+      <div class="archive-content-view" id="archive-list-view" hidden>
+        <header class="archive-hero">
+          <div class="archive-scope">
+            <a id="archive-scope-parent" hidden></a>
+            <div>
+              <h1 id="archive-scope-title" tabindex="-1">All notes</h1>
+              <span id="archive-scope-count" aria-live="polite" aria-atomic="true"></span>
+            </div>
+            <p id="archive-query" hidden></p>
+          </div>
+          <div class="archive-hero__controls">
+            <div class="archive-tag-filter">
+              <button id="archive-tag-filter" type="button" aria-label="Filter by tag" aria-expanded="false" aria-controls="archive-tag-panel" disabled>
+                <span id="archive-tag-label">Tags</span>
+                <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌄</span>
+              </button>
+              <div id="archive-tag-panel" class="tag-panel" role="group" aria-label="Tag filters" hidden>
+                <label class="tag-panel__search">
+                  <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌕</span>
+                  <input id="archive-tag-query" type="search" autocomplete="off" placeholder="Find a tag" aria-label="Find a tag">
+                </label>
+                <button type="button" class="tag-panel__action" data-clear-tag="" hidden>
+                  Clear tag
+                </button>
+                <p class="tag-panel__caption" id="archive-tag-caption" role="status"></p>
+                <div class="tag-panel__options" aria-labelledby="archive-tag-caption"></div>
+                <button type="button" class="tag-panel__action" data-show-tags="" hidden></button>
+              </div>
+            </div>
+            <div class="archive-page-size" id="archive-page-size-root">
+              <button id="archive-page-size-trigger" class="archive-page-size__trigger" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="archive-page-size-menu" aria-label="Notes per page">
+                <span><span id="archive-page-size-current">10</span> per page</span>
+                <span class="icon icon--material material-symbols-outlined archive-page-size__icon" aria-hidden="true">⌄</span>
+              </button>
+              <div id="archive-page-size-menu" class="archive-page-size__menu" role="menu" aria-label="Notes per page" hidden></div>
+            </div>
+            <div aria-label="Archive view mode" class="archive-view-toggle" role="group">
+              <button aria-label="List view" aria-pressed="true" class="archive-view-toggle__button archive-view-toggle__button--active" data-archive-view="list" title="List view" type="button">
+                <span aria-hidden="true" class="icon icon--material material-symbols-outlined">≡</span>
+              </button>
+              <button aria-label="Grid view" aria-pressed="false" class="archive-view-toggle__button" data-archive-view="grid" title="Grid view" type="button">
+                <span aria-hidden="true" class="icon icon--material material-symbols-outlined">▦</span>
+              </button>
+            </div>
+          </div>
+        </header>
+        <!-- Archive Note List -->
+        <section class="note-list" id="archive-note-list" aria-labelledby="archive-scope-title"></section>
+      </div>
+      <section data-prerendered="/archive/note/technology/spring/spring-dependency-injection-in-abstract-classes/" class="archive-content-view note-detail note-detail--inline" id="archive-detail-view">
+        <header class="note-detail__utility">
+          <a class="reader-back" href="/archive/" id="reader-back"><span class="icon icon--material material-symbols-outlined" aria-hidden="true">←</span><span>All notes</span></a>
+          <div class="note-detail__actions" aria-label="Note actions">
+            <button aria-label="Copy note" class="note-detail__action" data-note-action="copy" type="button">
+              <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⧉</span>
+            </button>
+          </div>
+        </header>
+        <article class="note-detail">
+          <header class="note-detail__header">
+            <nav aria-label="Breadcrumb" class="note-detail__breadcrumbs"><a href="/archive/note/technology/">Technology</a> › <a href="/archive/note/technology/spring/">Spring</a></nav>
+            <div class="note-detail__headline">
+              <h1 lang="en" class="note-detail__title" id="note-title" tabindex="-1">Dependency Injection in Abstract Classes</h1>
+              <p lang="ko" class="note-detail__summary" id="note-summary">의존성은 구체 빈의 생성자에서 부모 생성자로 넘기는 방식을 우선하고, 필요하면 상속한 setter로 주입함</p>
+            </div>
+          </header>
+          <div class="note-detail__layout">
+            <aside class="note-detail__rail" aria-label="Table of contents">
+              <details class="outline-disclosure" open>
+                <summary>
+                  Contents <span id="outline-count">4</span><span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌄</span>
+                </summary>
+                <div id="note-outline"><a data-note-outline-level="2" href="#%ED%95%84%EC%88%98-%EC%9D%98%EC%A1%B4%EC%84%B1%EC%9D%84-%EA%B5%AC%EC%B2%B4-%ED%81%B4%EB%9E%98%EC%8A%A4%EC%9D%98-%EC%83%9D%EC%84%B1%EC%9E%90%EB%A1%9C-%EC%A3%BC%EC%9E%85%ED%95%98%EA%B8%B0">필수 의존성을 구체 클래스의 생성자로 주입하기</a><a data-note-outline-level="2" href="#%EC%83%81%EC%86%8D%ED%95%9C-setter%EB%A1%9C-%EC%A3%BC%EC%9E%85%ED%95%98%EA%B8%B0">상속한 setter로 주입하기</a><a data-note-outline-level="2" href="#%EC%B6%94%EC%83%81-%ED%81%B4%EB%9E%98%EC%8A%A4%EC%9D%98-%ED%95%84%EB%93%9C-%EC%A3%BC%EC%9E%85%EC%97%90%EC%84%9C-%EC%88%A8%EB%8A%94-%EC%9D%98%EC%A1%B4%EC%84%B1">추상 클래스의 필드 주입에서 숨는 의존성</a><a data-note-outline-level="2" href="#references">References</a></div>
+              </details>
+            </aside>
+            <div class="note-detail__column">
+              <dl class="note-detail__facts">
+                <div>
+                  <dt>Published</dt>
+                  <dd id="note-published">2026-04-05</dd>
+                </div>
+                <div>
+                  <dt>Tags</dt>
+                  <dd class="note-detail__tag-list" id="note-tags"><a class="note-tag" href="/archive/note/?tag=java">java</a><a class="note-tag" href="/archive/note/?tag=spring">spring</a><a class="note-tag" href="/archive/note/?tag=dependency-injection">dependency-injection</a><a class="note-tag" href="/archive/note/?tag=abstract-class">abstract-class</a></dd>
+                </div>
+                <div>
+                  <dt>References</dt>
+                  <dd class="note-detail__references" id="note-references"><details><summary>5 sources</summary><a class="note-detail__reference-link" href="https://docs.spring.io/spring-framework/reference/core/beans/dependencies/factory-collaborators.html">docs.spring.io/spring-framework/reference</a> <a class="note-detail__reference-link" href="https://docs.spring.io/spring-framework/reference/core/beans/annotation-config/autowired.html">docs.spring.io/spring-framework/reference</a> <a class="note-detail__reference-link" href="https://www.baeldung.com/spring-autowired-abstract-class">baeldung.com/spring-autowired-abstract-class</a> <a class="note-detail__reference-link" href="https://medium.com/@citizenACLV/use-springs-dependency-injection-in-java-abstract-class-2573c1b4c0d1">medium.com/@citizenACLV/use-springs-dependency-injection-in-java-abstract-class-2573c1b4c0d1</a> <a class="note-detail__reference-link" href="https://github.com/spring-projects/spring-framework/blob/v7.0.11/spring-beans/src/test/java/org/springframework/beans/factory/annotation/AutowiredAnnotationBeanPostProcessorTests.java#L283-L298">github.com/spring-projects/spring-framework</a> </details></dd>
+                </div>
+              </dl>
+              <div lang="ko" class="note-detail__content" id="note-content"><section class="note-detail__section"><p><code class="note-detail__inline-code">EmailNotifier</code>와 다른 알림 구현이 모두 <code class="note-detail__inline-code">Clock</code>을 사용한다. Spring이 생성하는 대상은 구체 빈이다. 부모 클래스에서 시간을 읽는다면 구체 생성자가 받은 시계를 부모 생성자에 넘겨, 공통 상태는 부모에 두고 필수 의존성은 구체 타입을 만드는 곳에서 보이게 할 수 있다.</p></section><section class="note-detail__section"><h2 id="필수-의존성을-구체-클래스의-생성자로-주입하기">필수 의존성을 구체 클래스의 생성자로 주입하기</h2>
+    <figure class="note-detail__code-block">
+      <figcaption class="note-detail__code-header">
+        <span class="note-detail__code-label">JAVA</span>
+        <button type="button" class="code-copy" aria-label="Copy code" title="Copy code"><span class="icon icon--material material-symbols-outlined" aria-hidden="true">⧉</span></button>
+      </figcaption>
+      <pre class="note-detail__code"><code data-code-language="java">public abstract class AbstractNotifier {
+    protected final Clock clock;
+
+    protected AbstractNotifier(Clock clock) {
+        this.clock = clock;
+    }
+}
+
+@Component
+public class EmailNotifier extends AbstractNotifier {
+    public EmailNotifier(Clock clock) {
+        super(clock);
+    }
+}</code></pre>
+    </figure><p>부모 생성자는 구체 인스턴스를 만드는 과정에서 자바의 <code class="note-detail__inline-code">super(clock)</code> 호출로 실행된다. 부모 생성자 자체에 주입 어노테이션을 붙이는 것만으로 하위 클래스의 생성자 인자가 준비되지는 않는다.</p><p>두 공개 클래스는 각각 별도 파일에 둔다. <code class="note-detail__inline-code">EmailNotifier</code>에는 생성자가 하나뿐이므로 <code class="note-detail__inline-code">@Autowired</code>를 생략할 수 있다. 컨테이너에는 <code class="note-detail__inline-code">Clock</code> 타입 빈을 등록한다. 예를 들어 운영에서는 <code class="note-detail__inline-code">@Bean Clock clock() { return Clock.systemUTC(); }</code>를 쓰고, 단위 테스트에서는 <code class="note-detail__inline-code">new EmailNotifier(Clock.fixed(Instant.EPOCH, ZoneOffset.UTC))</code>처럼 시간을 고정할 수 있다. 두 경우 모두 <code class="note-detail__inline-code">super(clock)</code>이 끝난 뒤에는 부모의 <code class="note-detail__inline-code">final</code> 필드가 채워져 있다.</p></section><section class="note-detail__section"><h2 id="상속한-setter로-주입하기">상속한 setter로 주입하기</h2>
+    <figure class="note-detail__code-block">
+      <figcaption class="note-detail__code-header">
+        <span class="note-detail__code-label">JAVA</span>
+        <button type="button" class="code-copy" aria-label="Copy code" title="Copy code"><span class="icon icon--material material-symbols-outlined" aria-hidden="true">⧉</span></button>
+      </figcaption>
+      <pre class="note-detail__code"><code data-code-language="java">abstract class ClockAware {
+    protected Clock clock;
+
+    @Autowired
+    protected final void setClock(Clock clock) {
+        this.clock = clock;
+    }
+}
+
+@Component
+class ScheduledNotifier extends ClockAware {
+}</code></pre>
+    </figure><p>Spring은 <code class="note-detail__inline-code">ScheduledNotifier</code>를 만든 뒤 상속된 <code class="note-detail__inline-code">setClock</code>을 호출한다. <code class="note-detail__inline-code">final</code>은 하위 클래스가 주입 메서드를 재정의하지 못하게 한다. 이 경로에서는 생성자 안에서 아직 시계를 사용할 수 없다. 테스트에서 <code class="note-detail__inline-code">new ScheduledNotifier()</code>로 직접 만들면 setter를 호출하기 전까지 <code class="note-detail__inline-code">clock</code>은 null이다. 필요한 시계를 <code class="note-detail__inline-code">super(clock)</code>으로 넘기는 방식은 이 차이를 없앤다.</p></section><section class="note-detail__section"><h2 id="추상-클래스의-필드-주입에서-숨는-의존성">추상 클래스의 필드 주입에서 숨는 의존성</h2><p>부모 필드에 직접 <code class="note-detail__inline-code">@Autowired</code>를 붙여도 구체 빈을 만들 때 주입할 수 있다. 다만 구체 생성자의 시그니처에는 요구 사항이 없고, 컨테이너 밖에서 만든 객체에는 자동 주입이 일어나지 않는다. 필수 항목의 누락을 생성 시점에 드러내고 싶은지, 생성 후 설정을 지원해야 하는지가 두 방식의 선택 기준이다.</p><p>예를 들어 새 알림 구현을 직접 테스트할 때는 생성자 인자만 읽어도 필요한 시계를 알 수 있어야 한다. 필드 주입에서는 상속 계층을 열어 봐야 이 조건이 드러나고, 기본 생성에 성공해도 시간을 읽는 첫 동작에서 누락을 발견할 수 있다.</p></section><section class="note-detail__section"><h2 id="references">References</h2><ul class="note-detail__list"><li><a href="https://docs.spring.io/spring-framework/reference/core/beans/dependencies/factory-collaborators.html" target="_blank" rel="noreferrer">Spring의 생성자·setter 주입과 필수 의존성</a></li><li><a href="https://docs.spring.io/spring-framework/reference/core/beans/annotation-config/autowired.html" target="_blank" rel="noreferrer">단일 생성자와 @Autowired 적용 위치</a></li><li><a href="https://www.baeldung.com/spring-autowired-abstract-class" target="_blank" rel="noreferrer">추상 클래스의 상속된 주입 메서드 예제</a></li><li><a href="https://medium.com/@citizenACLV/use-springs-dependency-injection-in-java-abstract-class-2573c1b4c0d1" target="_blank" rel="noreferrer">추상 클래스의 의존성 주입 예제</a></li><li><a href="https://github.com/spring-projects/spring-framework/blob/v7.0.11/spring-beans/src/test/java/org/springframework/beans/factory/annotation/AutowiredAnnotationBeanPostProcessorTests.java#L283-L298" target="_blank" rel="noreferrer">Spring 7.0.11에서 상속된 필드와 메서드의 주입을 확인하는 테스트</a></li></ul></section></div>
+            </div>
+          </div>
+          <div class="note-detail__footer-layer">
+            <footer class="note-detail__footer" id="note-detail-nav"><a class="note-detail__nav note-detail__nav--previous" href="/archive/note/technology/spring/spring-jdbc-template-batch-writes/" data-note-nav="71"><span class="note-detail__nav-label">Previous</span><span class="note-detail__nav-title">Batch Writes with JdbcTemplate</span></a><a class="note-detail__nav note-detail__nav--next" href="/archive/note/technology/spring/spring-qualifier-and-primary/" data-note-nav="77"><span class="note-detail__nav-label">Next</span><span class="note-detail__nav-title">@Qualifier and @Primary</span></a></footer>
+          </div>
+        </article>
+      </section>
+      <footer class="archive-footer" hidden>
+        <div class="archive-footer__controls" id="archive-footer-panel"></div>
+      </footer>
+    </main>
+    <script defer src="/assets/js/shared/icons.js?v=reading-6"></script>
+    <script defer src="/assets/js/archive/route.js?v=note-folders-2"></script>
+    <script defer src="/assets/js/shell/sidebar.js?v=note-folders-1"></script>
+    <script defer src="/assets/js/shell/topbar.js?v=reading-5"></script>
+    <script defer src="/assets/js/shell/library.js?v=notes-navigation-1"></script>
+    <script defer src="/assets/js/shell/handoff.js?v=note-folders-2"></script>
+    <script defer src="/assets/js/note/detail-renderer.js?v=note-folders-1"></script>
+    <script defer src="/assets/js/note/detail-controller.js?v=permalinks-1"></script>
+    <script defer src="/assets/js/note/search.js?v=reading-8"></script>
+    <script defer src="/assets/js/note/view-controls.js?v=browse-8"></script>
+    <script defer src="/assets/js/note/list-renderer.js?v=note-folders-1"></script>
+    <script defer src="/assets/js/note/popular-tags.js?v=browse-7"></script>
+    <script defer src="/assets/js/note/archive-controller.js?v=note-folders-2"></script>
+  </body>
+</html>

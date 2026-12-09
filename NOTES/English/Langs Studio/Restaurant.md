@@ -1,5 +1,6 @@
 ---
 id: 3
+slug: restaurant
 title: Restaurant
 summary: Speaking prompts and vocabulary about eating out, ordering food, and memorable dining experiences.
 created: 2025-10-21

@@ -1,5 +1,6 @@
 ---
 id: 21
+slug: spring-async-thread-pools
 title: "Thread Pools for @Async"
 summary: "DB·외부 API·CPU 한도에 맞춰 스레드 풀을 구성하고, 풀과 대기열이 모두 찼을 때의 처리 방식을 정함"
 tags:

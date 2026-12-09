@@ -272,10 +272,25 @@ const scrollableBlocks = new ResizeObserver((entries) => {
   }
 });
 
+async function highlightCodeBlock(block) {
+  const language = block.dataset.codeLanguage;
+  const source = block.textContent;
+  if (!language || !source) return;
+  try {
+    const { highlightSource } = await import("./code-syntax.mjs");
+    const html = await highlightSource(source, language);
+    // Navigating to another note replaces the entire body while the grammar may still be loading.
+    if (html !== null && block.isConnected) block.innerHTML = html;
+  } catch (error) {
+    console.warn("Unable to highlight code", language, error);
+  }
+}
+
 function renderBody(html) {
   const content = detailContent();
   scrollableBlocks.disconnect();
   content.innerHTML = html;
+  content.querySelectorAll("code[data-code-language]").forEach(highlightCodeBlock);
   content
     .querySelectorAll(".note-detail__code, .note-detail__table-wrap, .note-detail__table")
     .forEach((block) => scrollableBlocks.observe(block));
@@ -314,22 +329,10 @@ ${renderIcon(ICONS.navigation.next)}
 
 function renderDetailFooterPanel(previousNote, nextNote, onNavigate) {
   archiveFooter().hidden = true;
-  const previousMarkup = previousNote
-    ? `<a class="note-detail__nav note-detail__nav--previous" href="${window.ArchiveRoutes.buildNoteDetailPath(previousNote.id)}" data-note-nav="${String(previousNote.id)}">
-<span class="note-detail__nav-label">Previous</span>
-<span class="note-detail__nav-title">${window.NoteDetailRenderer.escapeHtml(previousNote.title)}</span>
-</a>`
-    : '<div class="note-detail__nav note-detail__nav--previous note-detail__nav--disabled"><span class="note-detail__nav-label">Previous</span><span class="note-detail__nav-title">None</span></div>';
-  const nextMarkup = nextNote
-    ? `<a class="note-detail__nav note-detail__nav--next" href="${window.ArchiveRoutes.buildNoteDetailPath(nextNote.id)}" data-note-nav="${String(nextNote.id)}">
-<span class="note-detail__nav-label">Next</span>
-<span class="note-detail__nav-title">${window.NoteDetailRenderer.escapeHtml(nextNote.title)}</span>
-</a>`
-    : '<div class="note-detail__nav note-detail__nav--next note-detail__nav--disabled"><span class="note-detail__nav-label">Next</span><span class="note-detail__nav-title">None</span></div>';
-
-  detailNavMount().innerHTML = `
-${previousMarkup}
-${nextMarkup}`;
+  detailNavMount().innerHTML = window.NoteDetailRenderer.noteNavigationMarkup(
+    previousNote,
+    nextNote,
+  );
 
   archiveFooterPanel().innerHTML = "";
 

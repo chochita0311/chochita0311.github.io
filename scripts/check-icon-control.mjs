@@ -70,7 +70,12 @@ if (glyphs.size !== iconNames.length || [...glyphs].some((glyph) => [...glyph].l
 runtimeFiles.forEach((filePath) => {
   const source = readFileSync(path.join(repoRoot, filePath), "utf8");
 
-  if (!rawIconOwners.has(filePath)) {
+  // Generated Notes pages contain the approved shell and arbitrary quoted examples.
+  // Their actual glyphs and control labels are still checked below.
+  const generatedNote =
+    filePath.startsWith("archive/note/") &&
+    source.startsWith("<!doctype html>\n<!-- Generated from the Notes shell and Markdown.");
+  if (!rawIconOwners.has(filePath) && !generatedNote) {
     const rawIconMatches = iconNames.filter((iconName) => {
       const quotedPattern = new RegExp(`["'\`]${escapeRegExp(iconName)}["'\`]`, "g");
 

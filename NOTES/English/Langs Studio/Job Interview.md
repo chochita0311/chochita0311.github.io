@@ -1,5 +1,6 @@
 ---
 id: 2
+slug: job-interview
 title: Job Interview
 summary: Speaking prompts and vocabulary about personal strengths, work experience, and interview answers.
 created: 2025-10-28

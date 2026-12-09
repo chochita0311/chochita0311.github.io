@@ -1,0 +1,308 @@
+<!doctype html>
+<!-- Generated from the Notes shell and Markdown. Edit the source, then run scripts/generate-archives-index.mjs. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Bean Lifecycle and Shutdown Order | Chocheetah</title>
+    <meta content="워커의 phase를 커넥션 팩토리보다 높게 두고, 종료 제한 시간 안에 마지막 Redis 쓰기를 마친 뒤 완료 콜백을 보냄" name="description">
+    <meta content="Iihv-_r8hEfOZ_YFBbO7BxDTrLmGeOe9yaZqTDRqEAU" name="google-site-verification">
+    <meta content="Bean Lifecycle and Shutdown Order | Chocheetah" property="og:title">
+    <meta content="워커의 phase를 커넥션 팩토리보다 높게 두고, 종료 제한 시간 안에 마지막 Redis 쓰기를 마친 뒤 완료 콜백을 보냄" property="og:description">
+    <meta content="article" property="og:type">
+    <meta content="https://chochita0311.github.io/archive/note/technology/spring/spring-bean-lifecycle-and-shutdown-order/" property="og:url">
+    <meta content="https://chochita0311.github.io/assets/og-cheetah.jpg" property="og:image">
+    <meta content="1920" property="og:image:width">
+    <meta content="1280" property="og:image:height">
+    <meta content="summary_large_image" name="twitter:card">
+    <meta content="Bean Lifecycle and Shutdown Order | Chocheetah" name="twitter:title">
+    <meta content="워커의 phase를 커넥션 팩토리보다 높게 두고, 종료 제한 시간 안에 마지막 Redis 쓰기를 마친 뒤 완료 콜백을 보냄" name="twitter:description">
+    <meta content="https://chochita0311.github.io/assets/og-cheetah.jpg" name="twitter:image">
+    <link href="/assets/cheetah-mark.svg" rel="icon" type="image/svg+xml">
+    <meta name="color-scheme" content="light dark">
+    <script src="/assets/js/shell/bootstrap.js?v=reading-3"></script>
+    <link href="/assets/css/app.css?v=reading-6" rel="stylesheet">
+    <link href="/assets/css/note/detail.css?v=permalinks-1" rel="stylesheet">
+    <link href="/assets/css/code-one-dark.css" rel="stylesheet">
+  <link href="https://chochita0311.github.io/archive/note/technology/spring/spring-bean-lifecycle-and-shutdown-order/" rel="canonical"></head>
+  <body>
+    <a href="#main" class="skip-link">Skip to content</a>
+    <nav class="topbar" aria-label="Primary">
+      <a class="brand-title" href="/" aria-label="Chocheetah home"><img src="/assets/cheetah-mark.svg" alt="" width="25" height="25"><span>Chocheetah<span class="brand-dot">.</span></span></a>
+      <div class="topbar__nav">
+        <div class="nav-dropdown" id="topbar-categories">
+          <a class="nav-link" id="topbar-categories-trigger" aria-current="location" data-notes-route="/archive/note/" href="/archive/note/">Notes</a>
+          <button class="nav-dropdown__trigger" id="topbar-collections-toggle" aria-controls="topbar-categories-panel" aria-expanded="false" aria-label="Browse note collections" type="button">
+            <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌄</span>
+          </button>
+          <div id="topbar-categories-panel" class="nav-dropdown__panel" hidden></div>
+        </div>
+        <a class="nav-link" data-design-route="" href="/archive/design/">Design</a>
+      </div>
+      <div class="topbar__end">
+        <button class="icon-button library-trigger" type="button" aria-haspopup="dialog" aria-controls="library-dialog" aria-label="Open library">
+          <span aria-hidden="true" class="icon icon--material material-symbols-outlined">◧</span>
+        </button>
+        <button class="icon-button mobile-search" type="button" aria-controls="shell-search" aria-expanded="false" aria-label="Search notes">
+          <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌕</span>
+        </button>
+        <label class="search-field search-field--topbar" id="shell-search"><span aria-hidden="true" class="icon icon--material material-symbols-outlined search-field__icon">⌕</span><input id="archive-search-input" class="search-field__input" type="search" placeholder="Search notes" aria-label="Search notes"></label>
+        <div class="appearance" role="group" aria-label="Appearance">
+          <button data-appearance="light" type="button" aria-pressed="false" aria-label="Light mode" title="Light mode">
+            <span aria-hidden="true" class="icon icon--material material-symbols-outlined">☀</span>
+          </button>
+          <button data-appearance="dark" type="button" aria-pressed="false" aria-label="Dark mode" title="Dark mode">
+            <span aria-hidden="true" class="icon icon--material material-symbols-outlined">☾</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+    <dialog class="library-drawer" id="library-dialog" aria-labelledby="library-title">
+      <header class="drawer-head">
+        <h2 id="library-title">Library</h2>
+        <button class="icon-button" type="button" data-close-library="" aria-label="Close library">
+          <span aria-hidden="true" class="icon icon--material material-symbols-outlined">×</span>
+        </button>
+      </header>
+      <nav class="drawer-routes" aria-label="Sections">
+        <a href="/archive/note/" aria-current="location">Notes</a><a href="/archive/design/">Design</a>
+      </nav>
+    </dialog>
+    <aside class="sidebar note-library" data-library-panel="" aria-label="Note library">
+      <a href="/archive/" class="sidebar-link all-notes"><span aria-hidden="true" class="icon icon--material material-symbols-outlined">▤</span>
+        All notes <span class="library-count" id="all-notes-count"></span></a>
+      <nav class="sidebar__section" aria-labelledby="collections-label">
+        <h2 class="section-label" id="collections-label">Collections</h2>
+        <ul class="sidebar__category-list" id="sidebar-categories"></ul>
+      </nav>
+      <section class="sidebar__section sidebar__tags" aria-labelledby="popular-tags-label">
+        <h2 id="popular-tags-label" class="section-label">Popular tags</h2>
+        <div class="tag-cloud" id="popular-tags"></div>
+      </section>
+      <a id="last-opened-note" class="last-opened-note" hidden>
+        <span class="section-label">Last opened</span>
+        <strong></strong>
+      </a>
+    </aside>
+    <!-- Main Content Canvas -->
+    <main id="main" tabindex="-1" class="archive-main">
+      <p hidden class="archive-load-status" id="archive-load-status" role="status">Loading notes…</p>
+      <div class="archive-content-view" id="archive-list-view" hidden>
+        <header class="archive-hero">
+          <div class="archive-scope">
+            <a id="archive-scope-parent" hidden></a>
+            <div>
+              <h1 id="archive-scope-title" tabindex="-1">All notes</h1>
+              <span id="archive-scope-count" aria-live="polite" aria-atomic="true"></span>
+            </div>
+            <p id="archive-query" hidden></p>
+          </div>
+          <div class="archive-hero__controls">
+            <div class="archive-tag-filter">
+              <button id="archive-tag-filter" type="button" aria-label="Filter by tag" aria-expanded="false" aria-controls="archive-tag-panel" disabled>
+                <span id="archive-tag-label">Tags</span>
+                <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌄</span>
+              </button>
+              <div id="archive-tag-panel" class="tag-panel" role="group" aria-label="Tag filters" hidden>
+                <label class="tag-panel__search">
+                  <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌕</span>
+                  <input id="archive-tag-query" type="search" autocomplete="off" placeholder="Find a tag" aria-label="Find a tag">
+                </label>
+                <button type="button" class="tag-panel__action" data-clear-tag="" hidden>
+                  Clear tag
+                </button>
+                <p class="tag-panel__caption" id="archive-tag-caption" role="status"></p>
+                <div class="tag-panel__options" aria-labelledby="archive-tag-caption"></div>
+                <button type="button" class="tag-panel__action" data-show-tags="" hidden></button>
+              </div>
+            </div>
+            <div class="archive-page-size" id="archive-page-size-root">
+              <button id="archive-page-size-trigger" class="archive-page-size__trigger" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="archive-page-size-menu" aria-label="Notes per page">
+                <span><span id="archive-page-size-current">10</span> per page</span>
+                <span class="icon icon--material material-symbols-outlined archive-page-size__icon" aria-hidden="true">⌄</span>
+              </button>
+              <div id="archive-page-size-menu" class="archive-page-size__menu" role="menu" aria-label="Notes per page" hidden></div>
+            </div>
+            <div aria-label="Archive view mode" class="archive-view-toggle" role="group">
+              <button aria-label="List view" aria-pressed="true" class="archive-view-toggle__button archive-view-toggle__button--active" data-archive-view="list" title="List view" type="button">
+                <span aria-hidden="true" class="icon icon--material material-symbols-outlined">≡</span>
+              </button>
+              <button aria-label="Grid view" aria-pressed="false" class="archive-view-toggle__button" data-archive-view="grid" title="Grid view" type="button">
+                <span aria-hidden="true" class="icon icon--material material-symbols-outlined">▦</span>
+              </button>
+            </div>
+          </div>
+        </header>
+        <!-- Archive Note List -->
+        <section class="note-list" id="archive-note-list" aria-labelledby="archive-scope-title"></section>
+      </div>
+      <section data-prerendered="/archive/note/technology/spring/spring-bean-lifecycle-and-shutdown-order/" class="archive-content-view note-detail note-detail--inline" id="archive-detail-view">
+        <header class="note-detail__utility">
+          <a class="reader-back" href="/archive/" id="reader-back"><span class="icon icon--material material-symbols-outlined" aria-hidden="true">←</span><span>All notes</span></a>
+          <div class="note-detail__actions" aria-label="Note actions">
+            <button aria-label="Copy note" class="note-detail__action" data-note-action="copy" type="button">
+              <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⧉</span>
+            </button>
+          </div>
+        </header>
+        <article class="note-detail">
+          <header class="note-detail__header">
+            <nav aria-label="Breadcrumb" class="note-detail__breadcrumbs"><a href="/archive/note/technology/">Technology</a> › <a href="/archive/note/technology/spring/">Spring</a></nav>
+            <div class="note-detail__headline">
+              <h1 lang="en" class="note-detail__title" id="note-title" tabindex="-1">Bean Lifecycle and Shutdown Order</h1>
+              <p lang="ko" class="note-detail__summary" id="note-summary">워커의 phase를 커넥션 팩토리보다 높게 두고, 종료 제한 시간 안에 마지막 Redis 쓰기를 마친 뒤 완료 콜백을 보냄</p>
+            </div>
+          </header>
+          <div class="note-detail__layout">
+            <aside class="note-detail__rail" aria-label="Table of contents">
+              <details class="outline-disclosure" open>
+                <summary>
+                  Contents <span id="outline-count">12</span><span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌄</span>
+                </summary>
+                <div id="note-outline"><a data-note-outline-level="2" href="#1-%EA%B8%B0%EB%B3%B8-%EC%83%9D%EC%95%A0%EC%A3%BC%EA%B8%B0-%EC%A0%9C%EC%96%B4">1. 기본 생애주기 제어</a><a data-note-outline-level="2" href="#2-lettuceconnectionfactory-%EC%82%AC%EB%A1%80">2. `LettuceConnectionFactory` 사례</a><a data-note-outline-level="3" href="#%EB%B9%88%EC%9D%80-%EB%82%A8%EC%95%84-%EC%9E%88%EB%8A%94%EB%8D%B0-%EC%99%9C-redis-%EC%97%B0%EA%B2%B0%EC%9D%84-%EC%96%BB%EC%A7%80-%EB%AA%BB%ED%95%A0%EA%B9%8C">빈은 남아 있는데 왜 Redis 연결을 얻지 못할까?</a><a data-note-outline-level="3" href="#dependson%EC%9D%B4-%ED%95%B4%EA%B2%B0%ED%95%98%EB%8A%94-%EA%B2%83%EA%B3%BC-%EB%AA%BB-%ED%95%98%EB%8A%94-%EA%B2%83">`@DependsOn`이 해결하는 것과 못 하는 것</a><a data-note-outline-level="2" href="#3-smartlifecycle%EA%B3%BC-%EC%8B%9C%EC%9E%91%EC%A0%95%EC%A7%80-%EC%88%9C%EC%84%9C">3. `SmartLifecycle`과 시작·정지 순서</a><a data-note-outline-level="3" href="#%EB%A7%88%EC%A7%80%EB%A7%89-%EC%93%B0%EA%B8%B0%EB%A5%BC-%EC%9B%8C%EC%BB%A4%EC%9D%98-%EC%A0%95%EC%A7%80-%EB%8B%A8%EA%B3%84%EB%A1%9C-%EC%98%AE%EA%B8%B0%EA%B8%B0">마지막 쓰기를 워커의 정지 단계로 옮기기</a><a data-note-outline-level="3" href="#%EC%9B%8C%EC%BB%A4%EC%99%80-%ED%8C%A9%ED%86%A0%EB%A6%AC%EC%9D%98-phase%EB%A5%BC-%EB%B9%88%EC%97%90-%EB%93%B1%EB%A1%9D%ED%95%98%EA%B8%B0">워커와 팩토리의 phase를 빈에 등록하기</a><a data-note-outline-level="3" href="#%EC%BB%A8%ED%85%8D%EC%8A%A4%ED%8A%B8%EB%A5%BC-%EB%8B%AB%EC%95%84-%EC%A0%95%EC%A7%80-%EC%BD%9C%EB%B0%B1-%EC%8B%A4%ED%96%89%ED%95%98%EA%B8%B0">컨텍스트를 닫아 정지 콜백 실행하기</a><a data-note-outline-level="2" href="#4-%EC%A2%85%EB%A3%8C-%ED%9B%84%EC%97%90-%EB%AC%B4%EC%97%87%EC%9D%84-%ED%99%95%EC%9D%B8%ED%95%A0%EA%B9%8C">4. 종료 후에 무엇을 확인할까?</a><a data-note-outline-level="2" href="#5-%EC%9A%94%EC%B2%AD-%EC%88%98%EC%8B%A0%EB%B6%80%ED%84%B0-%EC%9B%8C%EC%BB%A4-%EC%A2%85%EB%A3%8C%EA%B9%8C%EC%A7%80%EC%9D%98-graceful-shutdown">5. 요청 수신부터 워커 종료까지의 graceful shutdown</a><a data-note-outline-level="3" href="#%EB%B9%84%EB%8F%99%EA%B8%B0-%EC%A0%95%EC%A7%80%EA%B0%80-phase-%EC%A0%9C%ED%95%9C-%EC%8B%9C%EA%B0%84%EC%9D%84-%EB%84%98%EA%B8%B0%EB%A9%B4">비동기 정지가 phase 제한 시간을 넘기면</a><a data-note-outline-level="2" href="#references">References</a></div>
+              </details>
+            </aside>
+            <div class="note-detail__column">
+              <dl class="note-detail__facts">
+                <div>
+                  <dt>Published</dt>
+                  <dd id="note-published">2026-04-20</dd>
+                </div>
+                <div>
+                  <dt>Tags</dt>
+                  <dd class="note-detail__tag-list" id="note-tags"><a class="note-tag" href="/archive/note/?tag=technology">technology</a><a class="note-tag" href="/archive/note/?tag=spring">spring</a><a class="note-tag" href="/archive/note/?tag=java">java</a></dd>
+                </div>
+                <div>
+                  <dt>References</dt>
+                  <dd class="note-detail__references" id="note-references"><details><summary>11 sources</summary><a class="note-detail__reference-link" href="https://github.com/spring-projects/spring-framework/blob/v7.0.11/spring-context/src/main/java/org/springframework/context/support/DefaultLifecycleProcessor.java#L656-L685">github.com/spring-projects/spring-framework</a> <a class="note-detail__reference-link" href="https://github.com/spring-projects/spring-data-redis/blob/4.1.2/pom.xml#L111-L116">github.com/spring-projects/spring-data-redis</a> <a class="note-detail__reference-link" href="https://docs.spring.io/spring-framework/reference/core/beans/dependencies/factory-dependson.html">docs.spring.io/spring-framework/reference</a> <a class="note-detail__reference-link" href="https://docs.spring.io/spring-framework/reference/core/beans/factory-nature.html#beans-factory-lifecycle-default-init-destroy-methods">docs.spring.io/spring-framework/reference</a> <a class="note-detail__reference-link" href="https://github.com/spring-projects/spring-data-redis/issues/2843">github.com/spring-projects/spring-data-redis</a> <a class="note-detail__reference-link" href="https://github.com/spring-projects/spring-data-redis/issues/2957">github.com/spring-projects/spring-data-redis</a> <a class="note-detail__reference-link" href="https://docs.spring.io/spring-data/redis/reference/4.1/api/java/org/springframework/data/redis/connection/lettuce/LettuceConnectionFactory.html">docs.spring.io/spring-data/redis</a> <a class="note-detail__reference-link" href="https://velog.io/@dev_hammy/Customizing-the-Nature-of-a-Bean">velog.io/@dev_hammy/Customizing-the-Nature-of-a-Bean</a> <a class="note-detail__reference-link" href="https://docs.spring.io/spring-boot/reference/web/graceful-shutdown.html">docs.spring.io/spring-boot/reference</a> <a class="note-detail__reference-link" href="https://www.baeldung.com/spring-depends-on">baeldung.com/spring-depends-on</a> <a class="note-detail__reference-link" href="https://docs.spring.io/spring-framework/docs/7.0.x/javadoc-api/org/springframework/context/SmartLifecycle.html">docs.spring.io/spring-framework/docs</a> </details></dd>
+                </div>
+              </dl>
+              <div lang="ko" class="note-detail__content" id="note-content"><section class="note-detail__section"><p>작업 42번까지 처리한 워커가 배포를 위해 종료된다. 다음 인스턴스가 43번부터 이어 가도록 마지막 번호를 Redis에 쓰려는데, <code class="note-detail__inline-code">@PreDestroy</code>에서 커넥션 팩토리가 이미 멈췄다는 예외가 난다. Spring Data Redis에 보고된 종료 문제를 <strong>워커 하나와 체크포인트 키 하나</strong>로 줄인 예다. 같은 워커에서 쓰기를 정지 콜백으로 옮겨 팩토리가 멈추기 전에 마치자, Redis에 마지막으로 처리한 번호 <code class="note-detail__inline-code">42</code>가 남았다.</p></section><section class="note-detail__section"><h2 id="1-기본-생애주기-제어">1. 기본 생애주기 제어</h2><p>빈이 생성되고 의존성을 주입받으면 Spring은 빈 자체의 초기화 콜백을 호출할 수 있다. 상태를 검증하거나 소유한 자원을 준비할 때 쓰는 지점이다. 실행 중인 리스너나 워커에는 작업을 받기 시작하는 시점과 마지막 작업을 끝내는 시점도 있다. 정상 종료에서는 실행 중인 컴포넌트를 정지시킨 뒤 싱글턴을 소멸시키므로, 정지와 소멸 가운데 어디서 자원이 필요한지 구분해야 한다.</p><div class="note-detail__table-wrap"><table class="note-detail__table"><thead><tr><th scope="col"><span class="note-detail__cell">다루는 시점</span></th><th scope="col"><span class="note-detail__cell note-detail__cell--prose">사용할 수 있는 수단</span></th><th scope="col"><span class="note-detail__cell note-detail__cell--compact">예</span></th></tr></thead><tbody><tr><th scope="row"><span class="note-detail__cell note-detail__cell--prose">의존성 주입 뒤 빈 초기화</span></th><td><span class="note-detail__cell note-detail__cell--prose"><code class="note-detail__inline-code">@Post<wbr>Construct</code>, <code class="note-detail__inline-code">Initializing<wbr>Bean.<wbr>after<wbr>Properties<wbr>Set()</code>, <code class="note-detail__inline-code">@Bean(init<wbr>Method = "…")</code></span></td><td><span class="note-detail__cell note-detail__cell--prose">주입된 설정을 확인하고 자원을 준비한다.</span></td></tr><tr><th scope="row"><span class="note-detail__cell note-detail__cell--prose">컨텍스트에서 작업 수신 시작·정지</span></th><td><span class="note-detail__cell note-detail__cell--prose"><code class="note-detail__inline-code">Lifecycle</code>, 자동 시작·단계 조율이 필요하면 <code class="note-detail__inline-code">Smart<wbr>Lifecycle</code></span></td><td><span class="note-detail__cell note-detail__cell--prose">메시지 수신을 멈추고 처리한 위치를 기록한다.</span></td></tr><tr><th scope="row"><span class="note-detail__cell">싱글턴 소멸</span></th><td><span class="note-detail__cell note-detail__cell--prose"><code class="note-detail__inline-code">@Pre<wbr>Destroy</code>, <code class="note-detail__inline-code">Disposable<wbr>Bean.<wbr>destroy()</code>, <code class="note-detail__inline-code">@Bean(destroy<wbr>Method = "…")</code></span></td><td><span class="note-detail__cell note-detail__cell--prose">빈이 소유한 외부 클라이언트를 닫는다.</span></td></tr></tbody></table></div><p>상태 없는 계산 빈이라면 별도 시작·정지 절차가 필요 없는 경우가 많다. 스케줄러·메시지 리스너·워커 풀에서는 호출자가 일을 넘길 수 있는 기간과 하위 자원이 그 일을 처리할 수 있는 기간을 맞춰야 한다.</p></section><section class="note-detail__section"><h2 id="2-lettuceconnectionfactory-사례">2. <span class="note-detail__heading-term"><code class="note-detail__inline-code">Lettuce<wbr>Connection<wbr>Factory</code></span> 사례</h2><p>Spring Data Redis 이슈 #2843에서는 <code class="note-detail__inline-code">@PreDestroy</code>가 Redis 값을 읽으려 할 때 팩토리가 이미 정지한 상황을 보고했다. 아래 예제는 같은 시점에 워커의 마지막 번호를 <strong>기록</strong>하도록 바꿔, 연결 획득 실패가 재기동 위치에 주는 영향을 확인한다.</p></section><section class="note-detail__section"><h3 id="빈은-남아-있는데-왜-redis-연결을-얻지-못할까">빈은 남아 있는데 왜 Redis 연결을 얻지 못할까?</h3><p>Spring 컨텍스트가 정상적으로 닫힐 때는 먼저 실행 중인 <code class="note-detail__inline-code">Lifecycle</code> 빈에 정지를 요청하고, 그 뒤에 싱글턴 빈을 소멸시킨다. <code class="note-detail__inline-code">LettuceConnectionFactory</code>도 <code class="note-detail__inline-code">SmartLifecycle</code>에 참여한다. 이미 멈춘 팩토리를 참조하는 객체가 메모리에 남아 있어도 그 팩토리에서 새 연결을 얻을 수는 없다.</p><p>아래 3절의 <code class="note-detail__inline-code">CheckpointWriter</code>에서 <strong><code class="note-detail__inline-code">stop()</code> 하나만 교체하고 소멸 콜백을 추가</strong>하면 실패 경로를 같은 구성으로 실행할 수 있다. <code class="note-detail__inline-code">completed(42)</code>, <code class="note-detail__inline-code">stop(Runnable)</code>, 빈 등록과 phase는 그대로 쓴다. <code class="note-detail__inline-code">jakarta.annotation-api</code>가 클래스패스에 있어야 Spring이 <code class="note-detail__inline-code">@PreDestroy</code>를 호출한다.</p>
+    <figure class="note-detail__code-block">
+      <figcaption class="note-detail__code-header">
+        <span class="note-detail__code-label">JAVA</span>
+        <button type="button" class="code-copy" aria-label="Copy code" title="Copy code"><span class="icon icon--material material-symbols-outlined" aria-hidden="true">⧉</span></button>
+      </figcaption>
+      <pre class="note-detail__code"><code data-code-language="java">@Override public synchronized void stop() {
+    running = false;
+}
+
+@jakarta.annotation.PreDestroy
+synchronized void saveOnDestroy() {
+    if (lastCompleted != null) {
+        redis.opsForValue().set("sample:checkpoint", lastCompleted.toString());
+    }
+}</code></pre>
+    </figure></section><section class="note-detail__section"><h3 id="dependson이-해결하는-것과-못-하는-것"><span class="note-detail__heading-term"><code class="note-detail__inline-code">@Depends<wbr>On</code>이</span> 해결하는 것과 못 하는 것</h3><p>워커에 <code class="note-detail__inline-code">@DependsOn("redisConnectionFactory")</code>를 선언하면 Spring은 워커를 초기화하기 전에 팩토리를 초기화한다. 두 빈이 싱글턴이면 소멸 시에는 워커가 먼저다. 이 순서는 빈 사이의 의존 관계를 표현한다. 팩토리가 별도로 시작한 비동기 연결이나 워커 준비가 끝났는지까지 기다려 주지는 않는다.</p><p><code class="note-detail__inline-code">@DependsOn</code>으로 워커가 팩토리보다 먼저 <strong>소멸</strong>하도록 지정해도, <code class="note-detail__inline-code">@PreDestroy</code>는 컨텍스트가 <code class="note-detail__inline-code">Lifecycle</code> 빈들을 <strong>정지</strong>시킨 뒤에 호출된다. 이미 멈춘 팩토리에서 연결을 얻지 못하므로 쓰기 요청은 Redis 서버에 도달하지 않는다. 서버 로그에 실패한 <code class="note-detail__inline-code">SET</code>이 없어도 애플리케이션 쪽 예외로 원인을 좁힐 수 있다.</p><p>정지 호출의 순서와 작업 완료 시점도 다르다. 워커와 팩토리가 같은 phase일 때 <code class="note-detail__inline-code">@DependsOn</code>은 워커의 <code class="note-detail__inline-code">stop(Runnable)</code>을 먼저 호출하게 한다. 워커가 쓰기를 예약하고 즉시 반환하면 Spring은 그 완료 콜백을 받기 전에 같은 phase의 팩토리에도 정지를 요청할 수 있다.</p></section><section class="note-detail__section"><h2 id="3-smartlifecycle과-시작정지-순서">3. <span class="note-detail__heading-term"><code class="note-detail__inline-code">Smart<wbr>Lifecycle</code>과</span> 시작·정지 순서</h2><p>컨텍스트가 갱신될 때 <code class="note-detail__inline-code">isAutoStartup()</code>이 참인 컴포넌트는 자동 시작 대상이 된다. <code class="note-detail__inline-code">getPhase()</code>로 서로 의존 관계가 없는 컴포넌트의 순서를 나누고, 실제로 작업이 끝났을 때 <code class="note-detail__inline-code">stop(Runnable)</code>에 받은 콜백을 호출한다. 같은 phase의 컴포넌트 사이에는 phase 값만으로 순서가 정해지지 않는다.</p></section><section class="note-detail__section"><h3 id="마지막-쓰기를-워커의-정지-단계로-옮기기">마지막 쓰기를 워커의 정지 단계로 옮기기</h3><p>이 워커는 작업을 한 건씩 순서대로 처리한다. 처리가 끝났을 때만 <code class="note-detail__inline-code">completed(번호)</code>를 호출한다. 아직 완료한 작업이 없으면 이전 체크포인트를 보존한다.</p>
+    <figure class="note-detail__code-block">
+      <figcaption class="note-detail__code-header">
+        <span class="note-detail__code-label">JAVA</span>
+        <button type="button" class="code-copy" aria-label="Copy code" title="Copy code"><span class="icon icon--material material-symbols-outlined" aria-hidden="true">⧉</span></button>
+      </figcaption>
+      <pre class="note-detail__code"><code data-code-language="java">final class CheckpointWriter implements SmartLifecycle {
+    private final StringRedisTemplate redis;
+    private Long lastCompleted;
+    private boolean running;
+
+    CheckpointWriter(StringRedisTemplate redis) {
+        this.redis = redis;
+    }
+
+    synchronized void completed(long offset) {
+        if (!running) throw new IllegalStateException("writer stopped");
+        lastCompleted = offset;
+    }
+
+    @Override public synchronized void start() {
+        if (running) return;
+        lastCompleted = null;
+        running = true;
+    }
+
+    @Override public synchronized boolean isRunning() { return running; }
+    @Override public int getPhase() { return 100; }
+
+    @Override public synchronized void stop() {
+        if (!running) return;
+        running = false;
+        if (lastCompleted != null) {
+            redis.opsForValue().set("sample:checkpoint", lastCompleted.toString());
+        }
+    }
+
+    @Override public void stop(Runnable stopped) {
+        try {
+            stop();
+        } finally {
+            stopped.run();
+        }
+    }
+}</code></pre>
+    </figure></section><section class="note-detail__section"><h3 id="워커와-팩토리의-phase를-빈에-등록하기">워커와 팩토리의 phase를 빈에 등록하기</h3><p>독립 실행 예제는 기본 포트의 로컬 Redis와 Lettuce 드라이버를 사용한다. Spring Data Redis 4.1.2에서 드라이버는 선택 의존성이다. 아래는 Gradle Kotlin DSL의 <code class="note-detail__inline-code">dependencies</code> 블록에 넣을 항목이다. 첫 줄은 Spring Framework 버전을 4절 실험과 같은 7.0.11로 맞춘다. 마지막 항목은 2절의 <code class="note-detail__inline-code">@PreDestroy</code> 비교에 사용한다.</p>
+    <figure class="note-detail__code-block">
+      <figcaption class="note-detail__code-header">
+        <span class="note-detail__code-label">KOTLIN</span>
+        <button type="button" class="code-copy" aria-label="Copy code" title="Copy code"><span class="icon icon--material material-symbols-outlined" aria-hidden="true">⧉</span></button>
+      </figcaption>
+      <pre class="note-detail__code"><code data-code-language="kotlin">implementation(platform("org.springframework:spring-framework-bom:7.0.11"))
+implementation("org.springframework.data:spring-data-redis:4.1.2")
+implementation("io.lettuce:lettuce-core:7.5.2.RELEASE")
+implementation("jakarta.annotation:jakarta.annotation-api:3.0.0")</code></pre>
+    </figure><p>Spring Boot에서 기본 Lettuce 구성을 쓰는 경우에는 <code class="note-detail__inline-code">spring-boot-starter-data-redis</code>가 드라이버를 함께 제공한다. Spring이 정지 순서를 관리하도록 <code class="note-detail__inline-code">@Configuration</code> 클래스 안에 다음 세 빈을 등록한다.</p>
+    <figure class="note-detail__code-block">
+      <figcaption class="note-detail__code-header">
+        <span class="note-detail__code-label">JAVA</span>
+        <button type="button" class="code-copy" aria-label="Copy code" title="Copy code"><span class="icon icon--material material-symbols-outlined" aria-hidden="true">⧉</span></button>
+      </figcaption>
+      <pre class="note-detail__code"><code data-code-language="java">@Bean
+LettuceConnectionFactory redisConnectionFactory() {
+    var factory = new LettuceConnectionFactory();
+    factory.setPhase(0);
+    return factory;
+}
+
+@Bean
+StringRedisTemplate redisTemplate(LettuceConnectionFactory factory) {
+    return new StringRedisTemplate(factory);
+}
+
+@Bean
+CheckpointWriter checkpointWriter(StringRedisTemplate redis) {
+    return new CheckpointWriter(redis);
+}</code></pre>
+    </figure></section><section class="note-detail__section"><h3 id="컨텍스트를-닫아-정지-콜백-실행하기">컨텍스트를 닫아 정지 콜백 실행하기</h3><p>로컬 Redis에 <code class="note-detail__inline-code">redis-cli SET sample:checkpoint 41</code>로 이전 위치를 넣는다. 이 워커는 <code class="note-detail__inline-code">SmartLifecycle.isAutoStartup()</code>의 기본값인 <code class="note-detail__inline-code">true</code>를 사용하므로 컨텍스트가 초기화를 마치면서 <code class="note-detail__inline-code">start()</code>를 호출한다. 세 빈을 담은 설정 클래스가 <code class="note-detail__inline-code">WorkerConfig</code>라면 다음 코드로 작업 한 건을 완료하고 컨텍스트를 닫을 수 있다.</p>
+    <figure class="note-detail__code-block">
+      <figcaption class="note-detail__code-header">
+        <span class="note-detail__code-label">JAVA</span>
+        <button type="button" class="code-copy" aria-label="Copy code" title="Copy code"><span class="icon icon--material material-symbols-outlined" aria-hidden="true">⧉</span></button>
+      </figcaption>
+      <pre class="note-detail__code"><code data-code-language="java">try (var context = new AnnotationConfigApplicationContext(WorkerConfig.class)) {
+    context.getBean(CheckpointWriter.class).completed(42);
+}</code></pre>
+    </figure><p><code class="note-detail__inline-code">try</code> 블록이 끝나면 높은 phase인 워커(100)가 마지막 값을 <strong>동기적으로</strong> 쓰고 완료 콜백을 보낸다. 낮은 phase인 팩토리(0)는 그 뒤에 멈춘다. 명시적인 빈 의존 관계는 phase보다 우선해 의존 대상을 먼저 시작하고 나중에 정지 호출한다. 의존 관계 없이 phase만 사용하는 두 컴포넌트는 시작할 때 낮은 값부터, 정지할 때 높은 값부터 호출된다.</p></section><section class="note-detail__section"><h2 id="4-종료-후에-무엇을-확인할까">4. 종료 후에 무엇을 확인할까?</h2><p>JDK 17, Spring Framework 7.0.11, Spring Data Redis 4.1.2, Redis 7.4.2에서 각 실행 전에 키를 <code class="note-detail__inline-code">41</code>로 되돌렸다. 첫 실행은 2절의 소멸 콜백으로, 두 번째는 3절의 원래 <code class="note-detail__inline-code">stop()</code>으로 <code class="note-detail__inline-code">completed(42)</code>를 실행한다. 세 번째는 원래 워커에서 <code class="note-detail__inline-code">completed</code> 호출만 생략한다. 컨텍스트를 닫은 뒤 별도 연결에서 <code class="note-detail__inline-code">redis-cli GET sample:checkpoint</code>로 읽은 결과다.</p><div class="note-detail__table-wrap"><table class="note-detail__table"><thead><tr><th scope="col"><span class="note-detail__cell">쓰기를 맡은 콜백</span></th><th scope="col"><span class="note-detail__cell">Redis 쓰기 시점</span></th><th scope="col"><span class="note-detail__cell">종료 뒤 값</span></th></tr></thead><tbody><tr><th scope="row"><span class="note-detail__cell"><code class="note-detail__inline-code">@Pre<wbr>Destroy</code></span></th><td><span class="note-detail__cell note-detail__cell--prose">팩토리가 이미 정지해 연결 요청에서 <code class="note-detail__inline-code">Illegal<wbr>State<wbr>Exception</code> 발생</span></td><td><span class="note-detail__cell note-detail__cell--compact"><code class="note-detail__inline-code">41</code></span></td></tr><tr><th scope="row"><span class="note-detail__cell">워커의 <code class="note-detail__inline-code">stop(Runnable)</code></span></th><td><span class="note-detail__cell note-detail__cell--prose">팩토리가 실행 중일 때 <code class="note-detail__inline-code">SET</code> 완료</span></td><td><span class="note-detail__cell note-detail__cell--compact"><code class="note-detail__inline-code">42</code></span></td></tr><tr><th scope="row"><span class="note-detail__cell note-detail__cell--prose">같은 워커가 완료한 작업 없이 정지</span></th><td><span class="note-detail__cell note-detail__cell--prose"><code class="note-detail__inline-code">last<wbr>Completed</code>가 비어 있어 쓰기를 건너뜀</span></td><td><span class="note-detail__cell note-detail__cell--compact"><code class="note-detail__inline-code">41</code></span></td></tr></tbody></table></div><p>다음 인스턴스가 저장된 번호 다음부터 읽으면, 첫 번째 경로에서는 이미 끝난 42번을 다시 처리하고 두 번째 경로에서는 43번부터 이어 간다. <code class="note-detail__inline-code">LettuceConnectionFactory</code>에서 연결을 얻으려면 팩토리가 초기화된 뒤 시작 상태여야 한다. Spring Data Redis 4.1의 기본 설정에서는 팩토리가 초기화 중 일찍 시작할 수 있고, 이 동작을 끄면 자동 시작 설정에 따라 컨텍스트 갱신 때 시작할 수 있다. 같은 빈 참조로도 어느 단계에 호출했는지에 따라 결과가 달라진다.</p></section><section class="note-detail__section"><h2 id="5-요청-수신부터-워커-종료까지의-graceful-shutdown">5. 요청 수신부터 워커 종료까지의 graceful shutdown</h2><p>Spring Boot의 웹 서버가 graceful shutdown을 시작하면 새 요청의 유입을 막고 이미 받은 요청에는 완료할 시간을 준다. HTTP 요청을 처리한 뒤에도 워커에 위임한 작업이 남아 있다면 웹 요청 완료만으로는 마지막 쓰기까지 끝났다고 볼 수 없다. 요청·메시지의 유입, 이미 받은 작업, 워커가 쓰는 외부 연결을 차례로 살핀다.</p><p>실제 리스너나 워커 풀에서는 새 작업을 먼저 막고, 이미 받은 작업이 끝난 위치까지 기록한 뒤 완료 콜백을 보낸다. 콜백은 정지 처리가 끝났다는 신호다. 쓰기 실패는 예외나 실패 지표로 별도로 남긴다.</p></section><section class="note-detail__section"><h3 id="비동기-정지가-phase-제한-시간을-넘기면">비동기 정지가 phase 제한 시간을 넘기면</h3><p>Spring은 한 phase의 빈들에 정지를 요청한 뒤 그 단계의 완료 신호를 기다린다. 워커가 비동기 쓰기를 예약하고 즉시 반환한다고 하자. 워커 빈에 <code class="note-detail__inline-code">@DependsOn("redisConnectionFactory")</code>를 직접 선언하고 phase별 대기 한도를 500ms로 둔 경우다.</p><div class="note-detail__table-wrap"><table class="note-detail__table"><thead><tr><th scope="col" id="note-table:3:c0"><span class="note-detail__cell"><span class="note-detail__table-term">워커 /</span> <span class="note-detail__table-term">팩토리 phase</span></span></th><th scope="col" id="note-table:3:c1"><span class="note-detail__cell note-detail__cell--prose">마지막 쓰기와 완료 콜백</span></th><th scope="col" id="note-table:3:c2"><span class="note-detail__cell note-detail__cell--prose">팩토리는 언제 멈출 수 있나?</span></th></tr></thead><tbody><tr><th scope="row" id="note-table:3:c0:r0" headers="note-table:3:c0"><span class="note-detail__cell"><span class="note-detail__table-term">0 /</span> <span class="note-detail__table-term">0</span></span></th><th scope="row" id="note-table:3:c1:r0" headers="note-table:3:c1"><span class="note-detail__cell note-detail__cell--prose">워커가 반환한 뒤 100ms에 쓰기 시도</span></th><td headers="note-table:3:c2 note-table:3:c0:r0 note-table:3:c1:r0"><span class="note-detail__cell note-detail__cell--prose">두 빈이 같은 단계다. 워커가 먼저 호출돼도 팩토리는 쓰기 전에 멈출 수 있다.</span></td></tr><tr><th scope="row" id="note-table:3:c0:r1" headers="note-table:3:c0"><span class="note-detail__cell"><span class="note-detail__table-term">100 /</span> <span class="note-detail__table-term">0</span></span></th><th scope="row" id="note-table:3:c1:r1" headers="note-table:3:c1"><span class="note-detail__cell note-detail__cell--prose">100ms에 쓰기를 마치고 콜백 호출</span></th><td headers="note-table:3:c2 note-table:3:c0:r1 note-table:3:c1:r1"><span class="note-detail__cell note-detail__cell--prose">워커 단계가 끝나야 팩토리 단계로 넘어가므로 쓰는 동안 연결을 사용할 수 있다.</span></td></tr><tr><th scope="row" id="note-table:3:c0:r2" headers="note-table:3:c0"><span class="note-detail__cell"><span class="note-detail__table-term">100 /</span> <span class="note-detail__table-term">0</span></span></th><th scope="row" id="note-table:3:c1:r2" headers="note-table:3:c1"><span class="note-detail__cell note-detail__cell--prose">쓰기가 800ms 뒤에야 끝날 예정</span></th><td headers="note-table:3:c2 note-table:3:c0:r2 note-table:3:c1:r2"><span class="note-detail__cell note-detail__cell--prose">Spring은 500ms에 미완료 빈을 로그에 남기고 다음 단계로 넘어갈 수 있다. 늦은 쓰기는 팩토리가 이미 멈춘 뒤에 시도될 수 있다.</span></td></tr></tbody></table></div><p>3절의 동기 코드는 Redis 호출 자체가 반환해야 Spring이 phase의 콜백 대기에 도달한다. 따라서 Redis 클라이언트의 타임아웃도 필요하다. 외부 쓰기 제한과 Boot의 phase별 대기 시간(<code class="note-detail__inline-code">spring.lifecycle.timeout-per-shutdown-phase</code>), 배포 환경의 강제 종료 기한을 함께 맞춘다. 프로세스가 강제로 죽으면 종료 콜백 자체가 생략될 수 있으므로, 반드시 복구해야 하는 진행 위치는 처리 도중에도 저장한다.</p></section><section class="note-detail__section"><h2 id="references">References</h2><ul class="note-detail__list"><li><a href="https://github.com/spring-projects/spring-framework/blob/v7.0.11/spring-context/src/main/java/org/springframework/context/support/DefaultLifecycleProcessor.java#L656-L685" target="_blank" rel="noreferrer">Spring Framework 7.0.11 · phase별 대기와 타임아웃 처리</a></li><li><a href="https://github.com/spring-projects/spring-data-redis/blob/4.1.2/pom.xml#L111-L116" target="_blank" rel="noreferrer">Spring Data Redis 4.1.2 · Lettuce 드라이버 의존성</a></li><li><a href="https://docs.spring.io/spring-framework/reference/core/beans/dependencies/factory-dependson.html" target="_blank" rel="noreferrer">빈 초기화·소멸 의존 순서</a></li><li><a href="https://docs.spring.io/spring-framework/reference/core/beans/factory-nature.html#beans-factory-lifecycle-default-init-destroy-methods" target="_blank" rel="noreferrer">Spring Framework Reference: Customizing the Nature of a Bean</a></li><li><a href="https://github.com/spring-projects/spring-data-redis/issues/2843" target="_blank" rel="noreferrer">spring-data-redis issue #2843</a></li><li><a href="https://github.com/spring-projects/spring-data-redis/issues/2957" target="_blank" rel="noreferrer">spring-data-redis issue #2957</a></li><li><a href="https://docs.spring.io/spring-data/redis/reference/4.1/api/java/org/springframework/data/redis/connection/lettuce/LettuceConnectionFactory.html" target="_blank" rel="noreferrer">Spring Data Redis 4.1 · LettuceConnectionFactory</a></li><li><a href="https://velog.io/@dev_hammy/Customizing-the-Nature-of-a-Bean" target="_blank" rel="noreferrer">Customizing the Nature of a Bean</a></li><li><a href="https://docs.spring.io/spring-boot/reference/web/graceful-shutdown.html" target="_blank" rel="noreferrer">Spring Boot Graceful Shutdown</a></li><li><a href="https://www.baeldung.com/spring-depends-on" target="_blank" rel="noreferrer">Baeldung: @DependsOn</a></li><li><a href="https://docs.spring.io/spring-framework/docs/7.0.x/javadoc-api/org/springframework/context/SmartLifecycle.html" target="_blank" rel="noreferrer">Spring Framework 7.0 · SmartLifecycle</a></li></ul></section></div>
+            </div>
+          </div>
+          <div class="note-detail__footer-layer">
+            <footer class="note-detail__footer" id="note-detail-nav"><a class="note-detail__nav note-detail__nav--previous" href="/archive/note/technology/spring/spring-request-mapping-conditions/" data-note-nav="80"><span class="note-detail__nav-label">Previous</span><span class="note-detail__nav-title">@RequestMapping Conditions</span></a><a class="note-detail__nav note-detail__nav--next" href="/archive/note/technology/spring/bean-validation-valid-and-validated/" data-note-nav="60"><span class="note-detail__nav-label">Next</span><span class="note-detail__nav-title">Bean Validation with @Valid and @Validated</span></a></footer>
+          </div>
+        </article>
+      </section>
+      <footer class="archive-footer" hidden>
+        <div class="archive-footer__controls" id="archive-footer-panel"></div>
+      </footer>
+    </main>
+    <script defer src="/assets/js/shared/icons.js?v=reading-6"></script>
+    <script defer src="/assets/js/archive/route.js?v=note-folders-2"></script>
+    <script defer src="/assets/js/shell/sidebar.js?v=note-folders-1"></script>
+    <script defer src="/assets/js/shell/topbar.js?v=reading-5"></script>
+    <script defer src="/assets/js/shell/library.js?v=notes-navigation-1"></script>
+    <script defer src="/assets/js/shell/handoff.js?v=note-folders-2"></script>
+    <script defer src="/assets/js/note/detail-renderer.js?v=note-folders-1"></script>
+    <script defer src="/assets/js/note/detail-controller.js?v=permalinks-1"></script>
+    <script defer src="/assets/js/note/search.js?v=reading-8"></script>
+    <script defer src="/assets/js/note/view-controls.js?v=browse-8"></script>
+    <script defer src="/assets/js/note/list-renderer.js?v=note-folders-1"></script>
+    <script defer src="/assets/js/note/popular-tags.js?v=browse-7"></script>
+    <script defer src="/assets/js/note/archive-controller.js?v=note-folders-2"></script>
+  </body>
+</html>

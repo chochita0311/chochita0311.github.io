@@ -1,8 +1,55 @@
 (() => {
+  function noteCardMarkup(note, state) {
+    const routes = window.ArchiveRoutes;
+    const detailRenderer = window.NoteDetailRenderer;
+    const { escapeHtml } = detailRenderer;
+    const prettifyTag = window.ArchiveTaxonomy.displayName;
+    const grid = state.viewMode === "grid";
+    const collection = prettifyTag(note.collection);
+    const location =
+      !state.category && state.ambiguousCollections.has(collection)
+        ? prettifyTag(note.category) + " / " + collection
+        : collection;
+    const showLocation = !state.collection && Boolean(location);
+    let context = "";
+    if (showLocation) {
+      const href = routes.buildPathForState({
+        category: note.category,
+        collection: note.collection,
+        query: state.searchQuery,
+        tag: state.activeTag,
+        viewMode: state.viewMode,
+      });
+      context = `<a class="note-card__context" id="note-context-${note.id}" data-notes-route href="${escapeHtml(href)}"><span class="sr-only">Collection: </span>${escapeHtml(location)}</a>`;
+    }
+    const summary = note.summary
+      ? `<p class="note-card__summary" lang="${/[가-힣]/.test(note.summary) ? "ko" : "en"}">${detailRenderer.summaryMarkup(note.summary)}</p>`
+      : "";
+    let title = detailRenderer.titleMarkup(note.title);
+    if (state.searchQuery) {
+      // Only the indexed letters and digits are used as the highlight pattern.
+      const tokens = state.searchTokens?.filter((term) => /^[a-z0-9가-힣]+$/u.test(term));
+      const match = tokens?.length && new RegExp(tokens.join("|"), "iu").exec(note.title);
+      if (match) {
+        title =
+          detailRenderer.titleMarkup(note.title.slice(0, match.index)) +
+          "<mark>" +
+          detailRenderer.titleMarkup(match[0]) +
+          "</mark>" +
+          detailRenderer.titleMarkup(note.title.slice(match.index + match[0].length));
+      }
+    }
+    const links = `<a class="note-card__link" href="${routes.buildNoteDetailPath(note)}" data-note-link="true" aria-labelledby="note-row-${note.id}"${showLocation ? ` aria-describedby="note-context-${note.id}"` : ""}>
+        <h2 id="note-row-${note.id}" class="note-card__title" lang="${/[가-힣]/.test(note.title) ? "ko" : "en"}">${title}</h2>
+        ${summary}
+      </a>${context}`;
+    return `<article class="note-card note-card--${grid ? "grid" : "list"}" data-note-id="${note.id}">
+      ${grid ? `<div class="note-card__surface">${links}</div>` : links}</article>`;
+  }
+
   function createRenderer({
     beginRenderRequest,
     controls,
-    defaultDocumentTitle,
     detailRenderer,
     elements,
     routes,
@@ -23,49 +70,6 @@
       input.focus();
       if (state.searchTokens?.length) input.select();
     });
-    function noteCardMarkup(note) {
-      const grid = state.viewMode === "grid";
-      const collection = prettifyTag(note.collection);
-      const location =
-        !state.category && state.ambiguousCollections.has(collection)
-          ? prettifyTag(note.category) + " / " + collection
-          : collection;
-      const showLocation = !state.collection && Boolean(location);
-      let context = "";
-      if (showLocation) {
-        const href = routes.buildPathForState({
-          category: note.category,
-          collection: note.collection,
-          query: state.searchQuery,
-          tag: state.activeTag,
-          viewMode: state.viewMode,
-        });
-        context = `<a class="note-card__context" id="note-context-${note.id}" data-notes-route href="${escapeHtml(href)}"><span class="sr-only">Collection: </span>${escapeHtml(location)}</a>`;
-      }
-      const summary = note.summary
-        ? `<p class="note-card__summary" lang="${/[가-힣]/.test(note.summary) ? "ko" : "en"}">${detailRenderer.summaryMarkup(note.summary)}</p>`
-        : "";
-      let title = detailRenderer.titleMarkup(note.title);
-      if (state.searchQuery) {
-        // Only the indexed letters and digits are used as the highlight pattern.
-        const tokens = state.searchTokens?.filter((term) => /^[a-z0-9가-힣]+$/u.test(term));
-        const match = tokens?.length && new RegExp(tokens.join("|"), "iu").exec(note.title);
-        if (match) {
-          title =
-            detailRenderer.titleMarkup(note.title.slice(0, match.index)) +
-            "<mark>" +
-            detailRenderer.titleMarkup(match[0]) +
-            "</mark>" +
-            detailRenderer.titleMarkup(note.title.slice(match.index + match[0].length));
-        }
-      }
-      const links = `<a class="note-card__link" href="${routes.buildNoteDetailPath(note.id)}" data-note-link="true" aria-labelledby="note-row-${note.id}"${showLocation ? ` aria-describedby="note-context-${note.id}"` : ""}>
-          <h2 id="note-row-${note.id}" class="note-card__title" lang="${/[가-힣]/.test(note.title) ? "ko" : "en"}">${title}</h2>
-          ${summary}
-        </a>${context}`;
-      return `<article class="note-card note-card--${grid ? "grid" : "list"}" data-note-id="${note.id}">
-        ${grid ? `<div class="note-card__surface">${links}</div>` : links}</article>`;
-    }
 
     function showScope(count, announcement = "") {
       const heading = document.getElementById("archive-scope-title");
@@ -97,7 +101,10 @@
 
     function prepareListShell() {
       state.viewMode = controls.normalizeArchiveViewMode(state.viewMode);
-      document.title = defaultDocumentTitle;
+      document.title = detailRenderer.noteListTitle(
+        prettifyTag(state.collection || state.category),
+      );
+      elements.listView().removeAttribute("data-prerendered");
       window.IndexNoteDetail.setArchiveMode("list");
       window.IndexNoteDetail.renderListFooterPanel();
       controls.bindPaginationControls();
@@ -118,7 +125,7 @@
       elements.listView().hidden = false;
       elements.pageLabel().textContent = `Page ${state.page} of ${totalPages}`;
       controls.applyViewModeToList();
-      list.innerHTML = visibleNotes.map(noteCardMarkup).join("");
+      list.innerHTML = visibleNotes.map((note) => noteCardMarkup(note, state)).join("");
       controls.syncPageSizeControl();
       controls.syncViewToggleButtons();
       controls.setPaginationButtonState(elements.prevButton(), state.page > 1);
@@ -195,5 +202,6 @@
 
   window.NoteArchiveListRenderer = {
     createRenderer,
+    noteCardMarkup,
   };
 })();

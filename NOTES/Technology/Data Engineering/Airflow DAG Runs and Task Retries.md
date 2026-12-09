@@ -1,5 +1,6 @@
 ---
 id: 95
+slug: airflow-dag-runs-and-task-retries
 title: "Airflow DAG Runs and Task Retries"
 summary: "하루 구간을 주는 timetable로 집계하고 시작 날짜를 키로 삼아, 재시도나 backfill에서도 같은 날짜의 행을 갱신함"
 tags:

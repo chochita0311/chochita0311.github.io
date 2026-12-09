@@ -52,7 +52,7 @@
     for (const note of notes) {
       const item = document.createElement("li");
       const link = document.createElement("a");
-      link.href = window.ArchiveRoutes.buildNoteDetailPath(note.id);
+      link.href = window.ArchiveRoutes.buildNoteDetailPath(note);
       const title = document.createElement("span");
       title.lang = /[가-힣]/.test(note.title) ? "ko" : "en";
       title.textContent = note.title;

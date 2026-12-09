@@ -1,5 +1,6 @@
 ---
 id: 94
+slug: message-acknowledgments-and-redelivery
 title: "Message Acknowledgments and Redelivery"
 summary: "처리 ID와 재고 변경을 함께 커밋한 뒤 RabbitMQ ack·Kafka 오프셋 커밋·SQS 삭제로 완료를 알림"
 tags:

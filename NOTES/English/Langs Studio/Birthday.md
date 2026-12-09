@@ -1,5 +1,6 @@
 ---
 id: 12
+slug: birthday
 title: Birthday
 summary: Speaking prompts and vocabulary about birthday celebrations, gifts, and memorable moments.
 created: 2025-08-14

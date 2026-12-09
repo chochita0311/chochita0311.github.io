@@ -1,5 +1,6 @@
 ---
 id: 33
+slug: streaming-large-excel-files-with-apache-poi
 title: "Streaming Large Excel Files with Apache POI"
 summary: "새 행을 순차 추가하고 행 창 안에서 고칠 때는 SXSSF, 메모리에 들어가는 파일의 기존 셀 편집은 XSSF, 대용량 순차 읽기는 SAX를 사용함"
 tags:

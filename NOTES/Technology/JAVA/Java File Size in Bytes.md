@@ -1,5 +1,6 @@
 ---
 id: 42
+slug: file-size-in-bytes
 title: "File Size in Bytes"
 summary: "새 코드에서는 `Files.size(path)`로 바이트 수를 구하고, 빈 파일과 없는 경로를 구분할 필요가 없으면 기존 `File`의 `length()`도 쓸 수 있음"
 tags:

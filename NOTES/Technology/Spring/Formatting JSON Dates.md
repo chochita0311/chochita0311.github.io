@@ -1,5 +1,6 @@
 ---
 id: 66
+slug: jackson-json-date-formatting
 title: "Formatting JSON Dates"
 summary: "날짜 형식은 필드별로 `@JsonFormat`에, 공통 규칙은 Boot가 쓰는 매퍼의 타입별 설정에 두며, 오프셋을 보낼 때는 이를 담는 시간 타입을 선택함"
 tags:

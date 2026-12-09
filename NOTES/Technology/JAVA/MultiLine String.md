@@ -1,5 +1,6 @@
 ---
 id: 48
+slug: multiline-strings-with-text-blocks
 title: "Multiline Strings with Text Blocks"
 summary: "여러 줄 SQL·JSON은 Java 15부터 텍스트 블록으로 쓰고, 들여쓰기와 마지막 줄바꿈을 확인함"
 tags:

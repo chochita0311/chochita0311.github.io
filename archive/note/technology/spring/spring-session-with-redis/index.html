@@ -1,0 +1,223 @@
+<!doctype html>
+<!-- Generated from the Notes shell and Markdown. Edit the source, then run scripts/generate-archives-index.mjs. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Spring Session with Redis | Chocheetah</title>
+    <meta content="여러 인스턴스가 같은 Redis 저장소·DB·네임스페이스와 호환되는 속성 형식을 쓰면 같은 세션 ID로 `HttpSession`을 복원함" name="description">
+    <meta content="Iihv-_r8hEfOZ_YFBbO7BxDTrLmGeOe9yaZqTDRqEAU" name="google-site-verification">
+    <meta content="Spring Session with Redis | Chocheetah" property="og:title">
+    <meta content="여러 인스턴스가 같은 Redis 저장소·DB·네임스페이스와 호환되는 속성 형식을 쓰면 같은 세션 ID로 `HttpSession`을 복원함" property="og:description">
+    <meta content="article" property="og:type">
+    <meta content="https://chochita0311.github.io/archive/note/technology/spring/spring-session-with-redis/" property="og:url">
+    <meta content="https://chochita0311.github.io/assets/og-cheetah.jpg" property="og:image">
+    <meta content="1920" property="og:image:width">
+    <meta content="1280" property="og:image:height">
+    <meta content="summary_large_image" name="twitter:card">
+    <meta content="Spring Session with Redis | Chocheetah" name="twitter:title">
+    <meta content="여러 인스턴스가 같은 Redis 저장소·DB·네임스페이스와 호환되는 속성 형식을 쓰면 같은 세션 ID로 `HttpSession`을 복원함" name="twitter:description">
+    <meta content="https://chochita0311.github.io/assets/og-cheetah.jpg" name="twitter:image">
+    <link href="/assets/cheetah-mark.svg" rel="icon" type="image/svg+xml">
+    <meta name="color-scheme" content="light dark">
+    <script src="/assets/js/shell/bootstrap.js?v=reading-3"></script>
+    <link href="/assets/css/app.css?v=reading-6" rel="stylesheet">
+    <link href="/assets/css/note/detail.css?v=permalinks-1" rel="stylesheet">
+    <link href="/assets/css/code-one-dark.css" rel="stylesheet">
+  <link href="https://chochita0311.github.io/archive/note/technology/spring/spring-session-with-redis/" rel="canonical"></head>
+  <body>
+    <a href="#main" class="skip-link">Skip to content</a>
+    <nav class="topbar" aria-label="Primary">
+      <a class="brand-title" href="/" aria-label="Chocheetah home"><img src="/assets/cheetah-mark.svg" alt="" width="25" height="25"><span>Chocheetah<span class="brand-dot">.</span></span></a>
+      <div class="topbar__nav">
+        <div class="nav-dropdown" id="topbar-categories">
+          <a class="nav-link" id="topbar-categories-trigger" aria-current="location" data-notes-route="/archive/note/" href="/archive/note/">Notes</a>
+          <button class="nav-dropdown__trigger" id="topbar-collections-toggle" aria-controls="topbar-categories-panel" aria-expanded="false" aria-label="Browse note collections" type="button">
+            <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌄</span>
+          </button>
+          <div id="topbar-categories-panel" class="nav-dropdown__panel" hidden></div>
+        </div>
+        <a class="nav-link" data-design-route="" href="/archive/design/">Design</a>
+      </div>
+      <div class="topbar__end">
+        <button class="icon-button library-trigger" type="button" aria-haspopup="dialog" aria-controls="library-dialog" aria-label="Open library">
+          <span aria-hidden="true" class="icon icon--material material-symbols-outlined">◧</span>
+        </button>
+        <button class="icon-button mobile-search" type="button" aria-controls="shell-search" aria-expanded="false" aria-label="Search notes">
+          <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌕</span>
+        </button>
+        <label class="search-field search-field--topbar" id="shell-search"><span aria-hidden="true" class="icon icon--material material-symbols-outlined search-field__icon">⌕</span><input id="archive-search-input" class="search-field__input" type="search" placeholder="Search notes" aria-label="Search notes"></label>
+        <div class="appearance" role="group" aria-label="Appearance">
+          <button data-appearance="light" type="button" aria-pressed="false" aria-label="Light mode" title="Light mode">
+            <span aria-hidden="true" class="icon icon--material material-symbols-outlined">☀</span>
+          </button>
+          <button data-appearance="dark" type="button" aria-pressed="false" aria-label="Dark mode" title="Dark mode">
+            <span aria-hidden="true" class="icon icon--material material-symbols-outlined">☾</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+    <dialog class="library-drawer" id="library-dialog" aria-labelledby="library-title">
+      <header class="drawer-head">
+        <h2 id="library-title">Library</h2>
+        <button class="icon-button" type="button" data-close-library="" aria-label="Close library">
+          <span aria-hidden="true" class="icon icon--material material-symbols-outlined">×</span>
+        </button>
+      </header>
+      <nav class="drawer-routes" aria-label="Sections">
+        <a href="/archive/note/" aria-current="location">Notes</a><a href="/archive/design/">Design</a>
+      </nav>
+    </dialog>
+    <aside class="sidebar note-library" data-library-panel="" aria-label="Note library">
+      <a href="/archive/" class="sidebar-link all-notes"><span aria-hidden="true" class="icon icon--material material-symbols-outlined">▤</span>
+        All notes <span class="library-count" id="all-notes-count"></span></a>
+      <nav class="sidebar__section" aria-labelledby="collections-label">
+        <h2 class="section-label" id="collections-label">Collections</h2>
+        <ul class="sidebar__category-list" id="sidebar-categories"></ul>
+      </nav>
+      <section class="sidebar__section sidebar__tags" aria-labelledby="popular-tags-label">
+        <h2 id="popular-tags-label" class="section-label">Popular tags</h2>
+        <div class="tag-cloud" id="popular-tags"></div>
+      </section>
+      <a id="last-opened-note" class="last-opened-note" hidden>
+        <span class="section-label">Last opened</span>
+        <strong></strong>
+      </a>
+    </aside>
+    <!-- Main Content Canvas -->
+    <main id="main" tabindex="-1" class="archive-main">
+      <p hidden class="archive-load-status" id="archive-load-status" role="status">Loading notes…</p>
+      <div class="archive-content-view" id="archive-list-view" hidden>
+        <header class="archive-hero">
+          <div class="archive-scope">
+            <a id="archive-scope-parent" hidden></a>
+            <div>
+              <h1 id="archive-scope-title" tabindex="-1">All notes</h1>
+              <span id="archive-scope-count" aria-live="polite" aria-atomic="true"></span>
+            </div>
+            <p id="archive-query" hidden></p>
+          </div>
+          <div class="archive-hero__controls">
+            <div class="archive-tag-filter">
+              <button id="archive-tag-filter" type="button" aria-label="Filter by tag" aria-expanded="false" aria-controls="archive-tag-panel" disabled>
+                <span id="archive-tag-label">Tags</span>
+                <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌄</span>
+              </button>
+              <div id="archive-tag-panel" class="tag-panel" role="group" aria-label="Tag filters" hidden>
+                <label class="tag-panel__search">
+                  <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌕</span>
+                  <input id="archive-tag-query" type="search" autocomplete="off" placeholder="Find a tag" aria-label="Find a tag">
+                </label>
+                <button type="button" class="tag-panel__action" data-clear-tag="" hidden>
+                  Clear tag
+                </button>
+                <p class="tag-panel__caption" id="archive-tag-caption" role="status"></p>
+                <div class="tag-panel__options" aria-labelledby="archive-tag-caption"></div>
+                <button type="button" class="tag-panel__action" data-show-tags="" hidden></button>
+              </div>
+            </div>
+            <div class="archive-page-size" id="archive-page-size-root">
+              <button id="archive-page-size-trigger" class="archive-page-size__trigger" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="archive-page-size-menu" aria-label="Notes per page">
+                <span><span id="archive-page-size-current">10</span> per page</span>
+                <span class="icon icon--material material-symbols-outlined archive-page-size__icon" aria-hidden="true">⌄</span>
+              </button>
+              <div id="archive-page-size-menu" class="archive-page-size__menu" role="menu" aria-label="Notes per page" hidden></div>
+            </div>
+            <div aria-label="Archive view mode" class="archive-view-toggle" role="group">
+              <button aria-label="List view" aria-pressed="true" class="archive-view-toggle__button archive-view-toggle__button--active" data-archive-view="list" title="List view" type="button">
+                <span aria-hidden="true" class="icon icon--material material-symbols-outlined">≡</span>
+              </button>
+              <button aria-label="Grid view" aria-pressed="false" class="archive-view-toggle__button" data-archive-view="grid" title="Grid view" type="button">
+                <span aria-hidden="true" class="icon icon--material material-symbols-outlined">▦</span>
+              </button>
+            </div>
+          </div>
+        </header>
+        <!-- Archive Note List -->
+        <section class="note-list" id="archive-note-list" aria-labelledby="archive-scope-title"></section>
+      </div>
+      <section data-prerendered="/archive/note/technology/spring/spring-session-with-redis/" class="archive-content-view note-detail note-detail--inline" id="archive-detail-view">
+        <header class="note-detail__utility">
+          <a class="reader-back" href="/archive/" id="reader-back"><span class="icon icon--material material-symbols-outlined" aria-hidden="true">←</span><span>All notes</span></a>
+          <div class="note-detail__actions" aria-label="Note actions">
+            <button aria-label="Copy note" class="note-detail__action" data-note-action="copy" type="button">
+              <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⧉</span>
+            </button>
+          </div>
+        </header>
+        <article class="note-detail">
+          <header class="note-detail__header">
+            <nav aria-label="Breadcrumb" class="note-detail__breadcrumbs"><a href="/archive/note/technology/">Technology</a> › <a href="/archive/note/technology/spring/">Spring</a></nav>
+            <div class="note-detail__headline">
+              <h1 lang="en" class="note-detail__title" id="note-title" tabindex="-1">Spring Session with Redis</h1>
+              <p lang="ko" class="note-detail__summary" id="note-summary">여러 인스턴스가 같은 Redis 저장소·DB·네임스페이스와 호환되는 속성 형식을 쓰면 같은 세션 ID로 <code>HttpSession</code>을 복원함</p>
+            </div>
+          </header>
+          <div class="note-detail__layout">
+            <aside class="note-detail__rail" aria-label="Table of contents">
+              <details class="outline-disclosure" open>
+                <summary>
+                  Contents <span id="outline-count">7</span><span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌄</span>
+                </summary>
+                <div id="note-outline"><a data-note-outline-level="2" href="#1-%EC%BB%A8%ED%85%8C%EC%9D%B4%EB%84%88-%EB%A9%94%EB%AA%A8%EB%A6%AC-%EC%84%B8%EC%85%98%EC%9D%84-redis%EB%A1%9C-%EC%98%AE%EA%B8%B0%EB%8A%94-%EC%9D%B4%EC%9C%A0">1. 컨테이너 메모리 세션을 Redis로 옮기는 이유</a><a data-note-outline-level="2" href="#2-%EB%A1%9C%EA%B7%B8%EC%9D%B8-%EC%9D%91%EB%8B%B5%EC%97%90%EC%84%9C-%EB%8B%A4%EC%9D%8C-%EC%9A%94%EC%B2%AD%EA%B9%8C%EC%A7%80-%EC%84%B8%EC%85%98-id-%EC%A0%84%ED%8C%8C">2. 로그인 응답에서 다음 요청까지 세션 ID 전파</a><a data-note-outline-level="3" href="#spring-security%EC%9D%98-%EB%A1%9C%EA%B7%B8%EC%9D%B8%EB%A1%9C%EA%B7%B8%EC%95%84%EC%9B%83%EA%B3%BC-%EC%84%B8%EC%85%98-%EC%88%98%EB%AA%85">Spring Security의 로그인·로그아웃과 세션 수명</a><a data-note-outline-level="2" href="#3-%EA%B0%99%EC%9D%80-%EC%BF%A0%ED%82%A4%EC%9D%B8%EB%8D%B0-%EC%9D%B8%EC%8A%A4%ED%84%B4%EC%8A%A4-b%EC%97%90%EC%84%9C%EB%A7%8C-%EC%83%88-%EB%A1%9C%EA%B7%B8%EC%9D%B8%EC%9C%BC%EB%A1%9C-%EB%B3%B4%EC%9D%B8%EB%8B%A4%EB%A9%B4">3. 같은 쿠키인데 인스턴스 B에서만 새 로그인으로 보인다면</a><a data-note-outline-level="3" href="#%EC%BF%A0%ED%82%A4-%EA%B0%92%EC%97%90%EC%84%9C-%EC%8B%A4%EC%A0%9C-redis-%ED%82%A4%EA%B9%8C%EC%A7%80-%EB%8C%80%EC%A1%B0%ED%95%98%EA%B8%B0">쿠키 값에서 실제 Redis 키까지 대조하기</a><a data-note-outline-level="2" href="#4-%EC%BB%A8%ED%8A%B8%EB%A1%A4%EB%9F%AC%EC%97%90%EC%84%9C-httpsession%EA%B3%BC-sessionattribute-%EC%84%A0%ED%83%9D">4. 컨트롤러에서 HttpSession과 @SessionAttribute 선택</a><a data-note-outline-level="2" href="#references">References</a></div>
+              </details>
+            </aside>
+            <div class="note-detail__column">
+              <dl class="note-detail__facts">
+                <div>
+                  <dt>Published</dt>
+                  <dd id="note-published">2026-04-20</dd>
+                </div>
+                <div>
+                  <dt>Tags</dt>
+                  <dd class="note-detail__tag-list" id="note-tags"><a class="note-tag" href="/archive/note/?tag=technology">technology</a><a class="note-tag" href="/archive/note/?tag=spring">spring</a><a class="note-tag" href="/archive/note/?tag=java">java</a></dd>
+                </div>
+                <div>
+                  <dt>References</dt>
+                  <dd class="note-detail__references" id="note-references"><details><summary>16 sources</summary><a class="note-detail__reference-link" href="https://github.com/spring-projects/spring-session/blob/4.1.0/spring-session-core/src/main/java/org/springframework/session/web/http/DefaultCookieSerializer.java">github.com/spring-projects/spring-session</a> <a class="note-detail__reference-link" href="https://github.com/spring-projects/spring-session/blob/4.1.0/spring-session-data-redis/src/main/java/org/springframework/session/data/redis/RedisSessionRepository.java">github.com/spring-projects/spring-session</a> <a class="note-detail__reference-link" href="https://docs.spring.io/spring-boot/3.5/appendix/application-properties/index.html#application-properties.web.spring.session.redis.namespace">docs.spring.io/spring-boot/3.5</a> <a class="note-detail__reference-link" href="https://docs.spring.io/spring-boot/4.0/appendix/application-properties/index.html#application-properties.web.spring.session.data.redis.namespace">docs.spring.io/spring-boot/4.0</a> <a class="note-detail__reference-link" href="https://docs.spring.io/spring-session/reference/guides/java-redis.html">docs.spring.io/spring-session/reference</a> <a class="note-detail__reference-link" href="https://docs.spring.io/spring-session/reference/guides/boot-redis.html">docs.spring.io/spring-session/reference</a> <a class="note-detail__reference-link" href="https://docs.spring.io/spring-session/reference/configuration/redis.html">docs.spring.io/spring-session/reference</a> <a class="note-detail__reference-link" href="https://zuminternet.github.io/spring-session/">zuminternet.github.io/spring-session</a> <a class="note-detail__reference-link" href="https://velog.io/@hyun6ik/Servlet-Http-Session">velog.io/@hyun6ik/Servlet-Http-Session</a> <a class="note-detail__reference-link" href="https://github.com/spring-projects/spring-session/blob/main/spring-session-samples/spring-session-sample-boot-redis/src/main/java/sample/config/SecurityConfig.java">github.com/spring-projects/spring-session</a> <a class="note-detail__reference-link" href="https://velog.io/@kmw89891/%EC%84%9C%EB%B8%94%EB%A6%BF-HTTP-%EC%84%B8%EC%85%98%EC%9D%98-%EC%84%B8%EC%85%98-ID-%EB%93%B1%EB%A1%9D-%EC%9B%90%EB%A6%AC">velog.io/@kmw89891/%EC%84%9C%EB%B8%94%EB%A6%BF-HTTP-%EC%84%B8%EC%85%98%EC%9D%98-%EC%84%B8%EC%85%98-ID-%EB%93%B1%EB%A1%9D-%EC%9B%90%EB%A6%AC</a> <a class="note-detail__reference-link" href="https://velog.io/@woply/spring-%EC%84%9C%EB%B8%94%EB%A6%BF%EC%9D%B4-%EC%A0%9C%EA%B3%B5%ED%95%98%EB%8A%94-HttpSession-%EC%8A%A4%ED%94%84%EB%A7%81%EC%9D%B4-%EC%A0%9C%EA%B3%B5%ED%95%98%EB%8A%94-SessionAttribute">velog.io/@woply/spring-%EC%84%9C%EB%B8%94%EB%A6%BF%EC%9D%B4-%EC%A0%9C%EA%B3%B5%ED%95%98%EB%8A%94-HttpSession-%EC%8A%A4%ED%94%84%EB%A7%81%EC%9D%B4-%EC%A0%9C%EA%B3%B5%ED%95%98%EB%8A%94-SessionAttribute</a> <a class="note-detail__reference-link" href="https://kimfk567.tistory.com/19">kimfk567.tistory.com/19</a> <a class="note-detail__reference-link" href="https://docs.spring.io/spring-session/reference/api.html">docs.spring.io/spring-session/reference</a> <a class="note-detail__reference-link" href="https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller/ann-methods/sessionattribute.html">docs.spring.io/spring-framework/reference</a> <a class="note-detail__reference-link" href="https://docs.spring.io/spring-security/reference/servlet/authentication/session-management.html">docs.spring.io/spring-security/reference</a> </details></dd>
+                </div>
+              </dl>
+              <div lang="ko" class="note-detail__content" id="note-content"><section class="note-detail__section"><p>인스턴스 A에서 로그인한 사용자가 다음 요청을 B로 보내도 로그인이 이어지려면, 같은 세션 ID가 전달되고 B가 같은 저장소에서 그 세션을 복원할 수 있어야 한다. 쿠키와 Redis 키를 차례로 보면 세션이 끊긴 지점을 구분할 수 있다.</p></section><section class="note-detail__section"><h2 id="1-컨테이너-메모리-세션을-redis로-옮기는-이유">1. 컨테이너 메모리 세션을 Redis로 옮기는 이유</h2><p>인스턴스 A에서 로그인한 뒤 브라우저의 다음 요청이 B에 도착한다고 하자. 세션을 각 서블릿 컨테이너의 메모리에 두면 B는 A의 기록을 읽을 수 없고 A의 재시작 때 기록을 잃을 수 있다. Spring Session의 <code class="note-detail__inline-code">SessionRepositoryFilter</code>는 서블릿 요청의 <code class="note-detail__inline-code">HttpSession</code> 구현을 바꿔 여러 인스턴스가 외부 세션 저장소에서 같은 기록을 읽게 한다.</p><p>컨테이너 하나라면 메모리 세션은 단순하다. 인스턴스를 늘리거나 번갈아 재배포하면 로컬 세션의 수명과 로그인 상태가 특정 인스턴스에 묶인다. Redis를 공유하면 무상태 토큰으로 전환하지 않고도 기존 <code class="note-detail__inline-code">HttpSession</code> 기반 로그인을 여러 인스턴스로 확장할 수 있다. 저장소와 만료 정책도 애플리케이션 수준에서 일관되게 정할 수 있다.</p></section><section class="note-detail__section"><h2 id="2-로그인-응답에서-다음-요청까지-세션-id-전파">2. 로그인 응답에서 다음 요청까지 세션 ID 전파</h2><ol class="note-detail__list note-detail__list--ordered"><li>세션에 인증 상태를 보관하는 구성에서 A가 로그인을 처리하고 세션을 저장한다. 쿠키에는 그 세션을 찾을 ID가 담긴다. Spring Session의 기본 쿠키 이름은 <code class="note-detail__inline-code">SESSION</code>이고, 서블릿 컨테이너가 단독으로 흔히 쓰는 이름은 <code class="note-detail__inline-code">JSESSIONID</code>다. Spring Session에서는 <code class="note-detail__inline-code">DefaultCookieSerializer</code>로 바꿀 수 있다.</li><li>브라우저가 B로 보내는 요청은 세션 쿠키의 도메인·경로와 만료 조건을 만족해야 한다. <code class="note-detail__inline-code">Secure</code> 쿠키는 보통 HTTPS가 필요하고, 다른 사이트에서 시작된 요청은 <code class="note-detail__inline-code">SameSite</code> 정책과 요청의 자격 증명 설정에 따라서도 쿠키가 빠질 수 있다. B의 Spring Session 필터가 ID로 세션을 찾는다. 인스턴스들이 같은 Redis DB·네임스페이스를 쓰고 속성 형식이 호환돼야 같은 상태를 읽을 수 있다.</li><li>세션에 보관한 인증 컨텍스트를 사용하는 Spring Security 구성이면 B는 복원된 세션을 통해 사용자의 인증을 이어간다. 이후 컨트롤러는 같은 요청의 세션 속성에 접근한다.</li></ol></section><section class="note-detail__section"><h3 id="spring-security의-로그인로그아웃과-세션-수명">Spring Security의 로그인·로그아웃과 세션 수명</h3><p>세션을 Redis에 저장해도 사용자를 인증하고 인증 상태를 저장할 정책은 Spring Security 설정이 정한다. 로그인 때 세션 고정 방지를 위해 ID를 교체했다면 이후 요청은 로그인 응답이 발급한 ID를 사용해야 한다. 로그아웃에서 세션을 무효화하는지, 만료 시간(TTL)과 로그인·로그아웃 이벤트 처리 방식이 의도한 정책인지도 확인한다. 속성이 크면 저장과 복원 때 Redis로 전송할 데이터가 늘고, 배포 사이 형식이 달라지면 키가 있어도 속성을 읽지 못할 수 있다.</p></section><section class="note-detail__section"><h2 id="3-같은-쿠키인데-인스턴스-b에서만-새-로그인으로-보인다면">3. 같은 쿠키인데 인스턴스 B에서만 새 로그인으로 보인다면</h2><p>서블릿 애플리케이션에서 Redis 세션을 직접 구성한다면, 각 인스턴스에 같은 Redis DB를 가리키는 <code class="note-detail__inline-code">RedisConnectionFactory</code> 빈이 필요하다. 아래 설정은 <code class="note-detail__inline-code">springSessionRepositoryFilter</code> 빈을 만든다. 일반 서블릿 컨테이너에서는 <code class="note-detail__inline-code">AbstractHttpSessionApplicationInitializer</code> 등으로 이 필터를 요청 체인에 등록하고 Spring Security보다 먼저 실행한다. Spring Boot가 세션 저장소와 필터를 자동 구성한 앱에서는 그 구성을 사용하고, 다음 비교에 필요한 네임스페이스만 맞춘다.</p>
+    <figure class="note-detail__code-block">
+      <figcaption class="note-detail__code-header">
+        <span class="note-detail__code-label">JAVA</span>
+        <button type="button" class="code-copy" aria-label="Copy code" title="Copy code"><span class="icon icon--material material-symbols-outlined" aria-hidden="true">⧉</span></button>
+      </figcaption>
+      <pre class="note-detail__code"><code data-code-language="java">@Configuration
+@EnableRedisHttpSession(redisNamespace = "sample:sessions")
+class SharedSessionConfig {}</code></pre>
+    </figure><p>두 인스턴스에 같은 쿠키가 도착하고 세션은 만료되지 않았으며, 다른 네임스페이스에는 그 ID가 없다고 가정한다.</p><div class="note-detail__table-wrap"><table class="note-detail__table"><thead><tr><th scope="col" id="note-table:1:c0"><span class="note-detail__cell">A가 저장한 위치</span></th><th scope="col" id="note-table:1:c1"><span class="note-detail__cell">B가 조회한 위치</span></th><th scope="col" id="note-table:1:c2"><span class="note-detail__cell">B의 <code class="note-detail__inline-code">request.<wbr>get<wbr>Session(false)</code></span></th></tr></thead><tbody><tr><td headers="note-table:1:c0 note-table:1:c1:r0"><span class="note-detail__cell">같은 DB의 <code class="note-detail__inline-code">sample:sessions</code></span></td><th scope="row" id="note-table:1:c1:r0" headers="note-table:1:c1"><span class="note-detail__cell"><code class="note-detail__inline-code">sample:sessions</code></span></th><td headers="note-table:1:c2 note-table:1:c1:r0"><span class="note-detail__cell note-detail__cell--prose">A가 저장한 세션과 속성을 읽음</span></td></tr><tr><td headers="note-table:1:c0 note-table:1:c1:r1"><span class="note-detail__cell">같은 DB의 <code class="note-detail__inline-code">sample:sessions</code></span></td><th scope="row" id="note-table:1:c1:r1" headers="note-table:1:c1"><span class="note-detail__cell"><code class="note-detail__inline-code">sample:other</code></span></th><td headers="note-table:1:c2 note-table:1:c1:r1"><span class="note-detail__cell note-detail__cell--prose">해당 ID를 찾지 못해 <code class="note-detail__inline-code">null</code></span></td></tr></tbody></table></div><p>먼저 B까지 실제 쿠키가 전달됐는지, 다음으로 Redis DB·네임스페이스·만료 시간을 확인한다. 키를 찾았는데 역직렬화 오류가 나면 배포 전후 속성 형식을 비교한다. <code class="note-detail__inline-code">getSession()</code>은 기존 세션을 찾지 못하면 새 세션을 만들 수 있다. 이 차이를 관찰하려면 <code class="note-detail__inline-code">getSession(false)</code>로 기존 세션만 요청한다.</p></section><section class="note-detail__section"><h3 id="쿠키-값에서-실제-redis-키까지-대조하기">쿠키 값에서 실제 Redis 키까지 대조하기</h3><p>기본 <code class="note-detail__inline-code">DefaultCookieSerializer</code>는 세션 ID를 Base64로 인코딩해 쿠키에 담는다. 따라서 쿠키 헤더에 보인 문자열을 Redis 키 뒤에 그대로 붙이면 정상 세션도 찾지 못할 수 있다. Spring Session 4.1의 기본 <code class="note-detail__inline-code">RedisSessionRepository</code>에서 세션 키는 <code class="note-detail__inline-code">&lt;네임스페이스&gt;:sessions:&lt;복원된 ID&gt;</code>다. 예를 들어 테스트 세션의 복원된 ID가 <code class="note-detail__inline-code">lesson-7</code>이라면 같은 Redis 서버의 같은 논리 DB에서 다음 두 위치를 비교한다.</p>
+    <figure class="note-detail__code-block">
+      <figcaption class="note-detail__code-header">
+        <span class="note-detail__code-label">TEXT</span>
+        <button type="button" class="code-copy" aria-label="Copy code" title="Copy code"><span class="icon icon--material material-symbols-outlined" aria-hidden="true">⧉</span></button>
+      </figcaption>
+      <pre class="note-detail__code"><code data-code-language="text">TTL sample:sessions:sessions:lesson-7
+TTL sample:other:sessions:lesson-7</code></pre>
+    </figure><p>첫 키에 남은 초가 나오고 둘째에 <code class="note-detail__inline-code">-2</code>가 나오면 조회할 때 둘째 키가 없었다는 뜻이다. A와 B의 네임스페이스 설정이 각각 어느 키를 가리키는지 맞춰 본다. 자동 구성에서는 Boot 3.5의 <code class="note-detail__inline-code">spring.session.redis.namespace</code>가 Boot 4.0에서 <code class="note-detail__inline-code">spring.session.data.redis.namespace</code>로 바뀌었다. 배포한 버전에서 설정이 바인딩됐는지도 확인한다.</p></section><section class="note-detail__section"><h2 id="4-컨트롤러에서-httpsession과-sessionattribute-선택">4. 컨트롤러에서 HttpSession과 @SessionAttribute 선택</h2><p>필터나 앞선 요청이 저장한 속성 하나만 읽으려면 컨트롤러 파라미터에 <code class="note-detail__inline-code">@SessionAttribute("cartId")</code>처럼 이름을 지정한다. 세션에 값을 추가·삭제하거나 세션 자체를 무효화해야 한다면 <code class="note-detail__inline-code">HttpSession</code>의 <code class="note-detail__inline-code">setAttribute</code>·<code class="note-detail__inline-code">removeAttribute</code>·<code class="note-detail__inline-code">invalidate</code>를 사용한다. 어느 API를 사용하든 실제 저장소는 필터와 세션 저장소 구성이 정한다.</p></section><section class="note-detail__section"><h2 id="references">References</h2><ul class="note-detail__list"><li><a href="https://github.com/spring-projects/spring-session/blob/4.1.0/spring-session-core/src/main/java/org/springframework/session/web/http/DefaultCookieSerializer.java" target="_blank" rel="noreferrer">Spring Session 4.1 · 쿠키 직렬화</a></li><li><a href="https://github.com/spring-projects/spring-session/blob/4.1.0/spring-session-data-redis/src/main/java/org/springframework/session/data/redis/RedisSessionRepository.java" target="_blank" rel="noreferrer">Spring Session 4.1 · Redis 세션 키</a></li><li><a href="https://docs.spring.io/spring-boot/3.5/appendix/application-properties/index.html#application-properties.web.spring.session.redis.namespace" target="_blank" rel="noreferrer">Boot 3.5 설정</a> · <a href="https://docs.spring.io/spring-boot/4.0/appendix/application-properties/index.html#application-properties.web.spring.session.data.redis.namespace" target="_blank" rel="noreferrer">Boot 4.0 설정</a></li><li><a href="https://docs.spring.io/spring-session/reference/guides/java-redis.html" target="_blank" rel="noreferrer">Spring Session · Redis 연결 팩토리와 서블릿 필터 등록</a></li></ul><ul class="note-detail__list"><li><a href="https://docs.spring.io/spring-session/reference/guides/boot-redis.html" target="_blank" rel="noreferrer">Spring Session · 서블릿 필터와 Redis 세션</a></li><li><a href="https://docs.spring.io/spring-session/reference/configuration/redis.html" target="_blank" rel="noreferrer">Spring Session · Redis 네임스페이스 설정</a></li><li><a href="https://zuminternet.github.io/spring-session/" target="_blank" rel="noreferrer">Spring Session 도입기</a></li><li><a href="https://velog.io/@hyun6ik/Servlet-Http-Session" target="_blank" rel="noreferrer">Servlet Http Session</a></li><li><a href="https://github.com/spring-projects/spring-session/blob/main/spring-session-samples/spring-session-sample-boot-redis/src/main/java/sample/config/SecurityConfig.java" target="_blank" rel="noreferrer">Spring Session sample SecurityConfig</a></li><li><a href="https://velog.io/@kmw89891/%EC%84%9C%EB%B8%94%EB%A6%BF-HTTP-%EC%84%B8%EC%85%98%EC%9D%98-%EC%84%B8%EC%85%98-ID-%EB%93%B1%EB%A1%9D-%EC%9B%90%EB%A6%AC" target="_blank" rel="noreferrer">서블릿 HTTP 세션의 세션 ID 등록 원리</a></li><li><a href="https://velog.io/@woply/spring-%EC%84%9C%EB%B8%94%EB%A6%BF%EC%9D%B4-%EC%A0%9C%EA%B3%B5%ED%95%98%EB%8A%94-HttpSession-%EC%8A%A4%ED%94%84%EB%A7%81%EC%9D%B4-%EC%A0%9C%EA%B3%B5%ED%95%98%EB%8A%94-SessionAttribute" target="_blank" rel="noreferrer">HttpSession과 <code class="note-detail__inline-code">@SessionAttribute</code></a></li><li><a href="https://kimfk567.tistory.com/19" target="_blank" rel="noreferrer">HttpServletRequest와 HttpSession, 세션과 로그인 로그아웃</a></li><li><a href="https://docs.spring.io/spring-session/reference/api.html" target="_blank" rel="noreferrer">Spring Session cookie configuration</a></li><li><a href="https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller/ann-methods/sessionattribute.html" target="_blank" rel="noreferrer">Spring MVC · 기존 세션 속성 읽기</a></li><li><a href="https://docs.spring.io/spring-security/reference/servlet/authentication/session-management.html" target="_blank" rel="noreferrer">Spring Security · 인증 후 세션 ID와 세션 관리</a></li></ul></section></div>
+            </div>
+          </div>
+          <div class="note-detail__footer-layer">
+            <footer class="note-detail__footer" id="note-detail-nav"><a class="note-detail__nav note-detail__nav--previous" href="/archive/note/technology/spring/spring-data-jpa-query-methods/" data-note-nav="68"><span class="note-detail__nav-label">Previous</span><span class="note-detail__nav-title">Spring Data JPA Query Methods</span></a><a class="note-detail__nav note-detail__nav--next" href="/archive/note/technology/spring/storing-json-with-jpa-and-hibernate/" data-note-nav="75"><span class="note-detail__nav-label">Next</span><span class="note-detail__nav-title">Storing JSON with JPA and Hibernate</span></a></footer>
+          </div>
+        </article>
+      </section>
+      <footer class="archive-footer" hidden>
+        <div class="archive-footer__controls" id="archive-footer-panel"></div>
+      </footer>
+    </main>
+    <script defer src="/assets/js/shared/icons.js?v=reading-6"></script>
+    <script defer src="/assets/js/archive/route.js?v=note-folders-2"></script>
+    <script defer src="/assets/js/shell/sidebar.js?v=note-folders-1"></script>
+    <script defer src="/assets/js/shell/topbar.js?v=reading-5"></script>
+    <script defer src="/assets/js/shell/library.js?v=notes-navigation-1"></script>
+    <script defer src="/assets/js/shell/handoff.js?v=note-folders-2"></script>
+    <script defer src="/assets/js/note/detail-renderer.js?v=note-folders-1"></script>
+    <script defer src="/assets/js/note/detail-controller.js?v=permalinks-1"></script>
+    <script defer src="/assets/js/note/search.js?v=reading-8"></script>
+    <script defer src="/assets/js/note/view-controls.js?v=browse-8"></script>
+    <script defer src="/assets/js/note/list-renderer.js?v=note-folders-1"></script>
+    <script defer src="/assets/js/note/popular-tags.js?v=browse-7"></script>
+    <script defer src="/assets/js/note/archive-controller.js?v=note-folders-2"></script>
+  </body>
+</html>

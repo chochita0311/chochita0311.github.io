@@ -1,5 +1,6 @@
 ---
 id: 5
+slug: bucket-list
 title: Bucket List
 summary: Speaking prompts and vocabulary about life goals, travel dreams, and long-term ambitions.
 created: 2025-10-14

@@ -1,5 +1,6 @@
 ---
 id: 18
+slug: accommodation
 title: Accommodation
 summary: Travel speaking prompts and useful expressions about hotels, guesthouses, and booking stays.
 created: 2025-07-22

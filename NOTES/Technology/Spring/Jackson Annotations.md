@@ -1,5 +1,6 @@
 ---
 id: 70
+slug: jackson-annotations
 title: "Jackson Annotations"
 summary: "DTO의 필드명·null 생략은 `@JsonProperty`·`@JsonInclude`로 정하고, 공통 규칙은 `ObjectMapper`에 둠"
 tags:

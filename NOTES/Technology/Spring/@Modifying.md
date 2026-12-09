@@ -1,5 +1,6 @@
 ---
 id: 24
+slug: spring-data-jpa-modifying-queries
 title: "@Modifying"
 summary: "`@Modifying`을 붙인 `@Query`로 일괄 변경하면 DB와 이미 읽어 둔 엔티티의 상태가 어긋날 수 있음"
 tags:

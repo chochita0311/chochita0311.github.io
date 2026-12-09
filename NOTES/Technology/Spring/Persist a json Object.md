@@ -1,5 +1,6 @@
 ---
 id: 75
+slug: storing-json-with-jpa-and-hibernate
 title: "Storing JSON with JPA and Hibernate"
 summary: "저장·복원만 하면 `AttributeConverter`로 문자열에 매핑하고, DB의 JSON 기능이 필요하면 Hibernate 6 이상의 JSON 매핑을 검토함"
 tags:

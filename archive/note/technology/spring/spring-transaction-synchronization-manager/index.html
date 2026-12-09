@@ -1,0 +1,220 @@
+<!doctype html>
+<!-- Generated from the Notes shell and Markdown. Edit the source, then run scripts/generate-archives-index.mjs. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>TransactionSynchronizationManager | Chocheetah</title>
+    <meta content="명령형 트랜잭션 자원과 콜백은 현재 스레드에 묶여 `@Async`가 별도 스레드에서 실행되면 호출자의 트랜잭션이 자동 전파되지 않음" name="description">
+    <meta content="Iihv-_r8hEfOZ_YFBbO7BxDTrLmGeOe9yaZqTDRqEAU" name="google-site-verification">
+    <meta content="TransactionSynchronizationManager | Chocheetah" property="og:title">
+    <meta content="명령형 트랜잭션 자원과 콜백은 현재 스레드에 묶여 `@Async`가 별도 스레드에서 실행되면 호출자의 트랜잭션이 자동 전파되지 않음" property="og:description">
+    <meta content="article" property="og:type">
+    <meta content="https://chochita0311.github.io/archive/note/technology/spring/spring-transaction-synchronization-manager/" property="og:url">
+    <meta content="https://chochita0311.github.io/assets/og-cheetah.jpg" property="og:image">
+    <meta content="1920" property="og:image:width">
+    <meta content="1280" property="og:image:height">
+    <meta content="summary_large_image" name="twitter:card">
+    <meta content="TransactionSynchronizationManager | Chocheetah" name="twitter:title">
+    <meta content="명령형 트랜잭션 자원과 콜백은 현재 스레드에 묶여 `@Async`가 별도 스레드에서 실행되면 호출자의 트랜잭션이 자동 전파되지 않음" name="twitter:description">
+    <meta content="https://chochita0311.github.io/assets/og-cheetah.jpg" name="twitter:image">
+    <link href="/assets/cheetah-mark.svg" rel="icon" type="image/svg+xml">
+    <meta name="color-scheme" content="light dark">
+    <script src="/assets/js/shell/bootstrap.js?v=reading-3"></script>
+    <link href="/assets/css/app.css?v=reading-6" rel="stylesheet">
+    <link href="/assets/css/note/detail.css?v=permalinks-1" rel="stylesheet">
+    <link href="/assets/css/code-one-dark.css" rel="stylesheet">
+  <link href="https://chochita0311.github.io/archive/note/technology/spring/spring-transaction-synchronization-manager/" rel="canonical"></head>
+  <body>
+    <a href="#main" class="skip-link">Skip to content</a>
+    <nav class="topbar" aria-label="Primary">
+      <a class="brand-title" href="/" aria-label="Chocheetah home"><img src="/assets/cheetah-mark.svg" alt="" width="25" height="25"><span>Chocheetah<span class="brand-dot">.</span></span></a>
+      <div class="topbar__nav">
+        <div class="nav-dropdown" id="topbar-categories">
+          <a class="nav-link" id="topbar-categories-trigger" aria-current="location" data-notes-route="/archive/note/" href="/archive/note/">Notes</a>
+          <button class="nav-dropdown__trigger" id="topbar-collections-toggle" aria-controls="topbar-categories-panel" aria-expanded="false" aria-label="Browse note collections" type="button">
+            <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌄</span>
+          </button>
+          <div id="topbar-categories-panel" class="nav-dropdown__panel" hidden></div>
+        </div>
+        <a class="nav-link" data-design-route="" href="/archive/design/">Design</a>
+      </div>
+      <div class="topbar__end">
+        <button class="icon-button library-trigger" type="button" aria-haspopup="dialog" aria-controls="library-dialog" aria-label="Open library">
+          <span aria-hidden="true" class="icon icon--material material-symbols-outlined">◧</span>
+        </button>
+        <button class="icon-button mobile-search" type="button" aria-controls="shell-search" aria-expanded="false" aria-label="Search notes">
+          <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌕</span>
+        </button>
+        <label class="search-field search-field--topbar" id="shell-search"><span aria-hidden="true" class="icon icon--material material-symbols-outlined search-field__icon">⌕</span><input id="archive-search-input" class="search-field__input" type="search" placeholder="Search notes" aria-label="Search notes"></label>
+        <div class="appearance" role="group" aria-label="Appearance">
+          <button data-appearance="light" type="button" aria-pressed="false" aria-label="Light mode" title="Light mode">
+            <span aria-hidden="true" class="icon icon--material material-symbols-outlined">☀</span>
+          </button>
+          <button data-appearance="dark" type="button" aria-pressed="false" aria-label="Dark mode" title="Dark mode">
+            <span aria-hidden="true" class="icon icon--material material-symbols-outlined">☾</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+    <dialog class="library-drawer" id="library-dialog" aria-labelledby="library-title">
+      <header class="drawer-head">
+        <h2 id="library-title">Library</h2>
+        <button class="icon-button" type="button" data-close-library="" aria-label="Close library">
+          <span aria-hidden="true" class="icon icon--material material-symbols-outlined">×</span>
+        </button>
+      </header>
+      <nav class="drawer-routes" aria-label="Sections">
+        <a href="/archive/note/" aria-current="location">Notes</a><a href="/archive/design/">Design</a>
+      </nav>
+    </dialog>
+    <aside class="sidebar note-library" data-library-panel="" aria-label="Note library">
+      <a href="/archive/" class="sidebar-link all-notes"><span aria-hidden="true" class="icon icon--material material-symbols-outlined">▤</span>
+        All notes <span class="library-count" id="all-notes-count"></span></a>
+      <nav class="sidebar__section" aria-labelledby="collections-label">
+        <h2 class="section-label" id="collections-label">Collections</h2>
+        <ul class="sidebar__category-list" id="sidebar-categories"></ul>
+      </nav>
+      <section class="sidebar__section sidebar__tags" aria-labelledby="popular-tags-label">
+        <h2 id="popular-tags-label" class="section-label">Popular tags</h2>
+        <div class="tag-cloud" id="popular-tags"></div>
+      </section>
+      <a id="last-opened-note" class="last-opened-note" hidden>
+        <span class="section-label">Last opened</span>
+        <strong></strong>
+      </a>
+    </aside>
+    <!-- Main Content Canvas -->
+    <main id="main" tabindex="-1" class="archive-main">
+      <p hidden class="archive-load-status" id="archive-load-status" role="status">Loading notes…</p>
+      <div class="archive-content-view" id="archive-list-view" hidden>
+        <header class="archive-hero">
+          <div class="archive-scope">
+            <a id="archive-scope-parent" hidden></a>
+            <div>
+              <h1 id="archive-scope-title" tabindex="-1">All notes</h1>
+              <span id="archive-scope-count" aria-live="polite" aria-atomic="true"></span>
+            </div>
+            <p id="archive-query" hidden></p>
+          </div>
+          <div class="archive-hero__controls">
+            <div class="archive-tag-filter">
+              <button id="archive-tag-filter" type="button" aria-label="Filter by tag" aria-expanded="false" aria-controls="archive-tag-panel" disabled>
+                <span id="archive-tag-label">Tags</span>
+                <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌄</span>
+              </button>
+              <div id="archive-tag-panel" class="tag-panel" role="group" aria-label="Tag filters" hidden>
+                <label class="tag-panel__search">
+                  <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌕</span>
+                  <input id="archive-tag-query" type="search" autocomplete="off" placeholder="Find a tag" aria-label="Find a tag">
+                </label>
+                <button type="button" class="tag-panel__action" data-clear-tag="" hidden>
+                  Clear tag
+                </button>
+                <p class="tag-panel__caption" id="archive-tag-caption" role="status"></p>
+                <div class="tag-panel__options" aria-labelledby="archive-tag-caption"></div>
+                <button type="button" class="tag-panel__action" data-show-tags="" hidden></button>
+              </div>
+            </div>
+            <div class="archive-page-size" id="archive-page-size-root">
+              <button id="archive-page-size-trigger" class="archive-page-size__trigger" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="archive-page-size-menu" aria-label="Notes per page">
+                <span><span id="archive-page-size-current">10</span> per page</span>
+                <span class="icon icon--material material-symbols-outlined archive-page-size__icon" aria-hidden="true">⌄</span>
+              </button>
+              <div id="archive-page-size-menu" class="archive-page-size__menu" role="menu" aria-label="Notes per page" hidden></div>
+            </div>
+            <div aria-label="Archive view mode" class="archive-view-toggle" role="group">
+              <button aria-label="List view" aria-pressed="true" class="archive-view-toggle__button archive-view-toggle__button--active" data-archive-view="list" title="List view" type="button">
+                <span aria-hidden="true" class="icon icon--material material-symbols-outlined">≡</span>
+              </button>
+              <button aria-label="Grid view" aria-pressed="false" class="archive-view-toggle__button" data-archive-view="grid" title="Grid view" type="button">
+                <span aria-hidden="true" class="icon icon--material material-symbols-outlined">▦</span>
+              </button>
+            </div>
+          </div>
+        </header>
+        <!-- Archive Note List -->
+        <section class="note-list" id="archive-note-list" aria-labelledby="archive-scope-title"></section>
+      </div>
+      <section data-prerendered="/archive/note/technology/spring/spring-transaction-synchronization-manager/" class="archive-content-view note-detail note-detail--inline" id="archive-detail-view">
+        <header class="note-detail__utility">
+          <a class="reader-back" href="/archive/" id="reader-back"><span class="icon icon--material material-symbols-outlined" aria-hidden="true">←</span><span>All notes</span></a>
+          <div class="note-detail__actions" aria-label="Note actions">
+            <button aria-label="Copy note" class="note-detail__action" data-note-action="copy" type="button">
+              <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⧉</span>
+            </button>
+          </div>
+        </header>
+        <article class="note-detail">
+          <header class="note-detail__header">
+            <nav aria-label="Breadcrumb" class="note-detail__breadcrumbs"><a href="/archive/note/technology/">Technology</a> › <a href="/archive/note/technology/spring/">Spring</a></nav>
+            <div class="note-detail__headline">
+              <h1 lang="en" class="note-detail__title" id="note-title" tabindex="-1">Transaction<wbr>Synchronization<wbr>Manager</h1>
+              <p lang="ko" class="note-detail__summary" id="note-summary">명령형 트랜잭션 자원과 콜백은 현재 스레드에 묶여 <code>@Async</code>가 별도 스레드에서 실행되면 호출자의 트랜잭션이 자동 전파되지 않음</p>
+            </div>
+          </header>
+          <div class="note-detail__layout">
+            <aside class="note-detail__rail" aria-label="Table of contents">
+              <details class="outline-disclosure" open>
+                <summary>
+                  Contents <span id="outline-count">7</span><span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌄</span>
+                </summary>
+                <div id="note-outline"><a data-note-outline-level="2" href="#platformtransactionmanager%EC%99%80-%EC%8A%A4%EB%A0%88%EB%93%9C%EC%97%90-%EB%AC%B6%EC%9D%B8-%EC%9E%90%EC%9B%90">PlatformTransactionManager와 스레드에 묶인 자원</a><a data-note-outline-level="3" href="#%ED%98%84%EC%9E%AC-%EB%AC%B8%EB%A7%A5%EC%97%90-%EB%AC%B4%EC%97%87%EC%9D%84-%EB%B3%B4%EA%B4%80%ED%95%98%EB%8A%94%EA%B0%80">현재 문맥에 무엇을 보관하는가</a><a data-note-outline-level="2" href="#async%EB%82%98-%EB%A9%94%EC%8B%9C%EC%A7%80-%EC%B2%98%EB%A6%AC%EB%A1%9C-%EC%8A%A4%EB%A0%88%EB%93%9C%EA%B0%80-%EB%B0%94%EB%80%94-%EB%95%8C">@Async나 메시지 처리로 스레드가 바뀔 때</a><a data-note-outline-level="3" href="#%EB%A6%AC%EC%95%A1%ED%8B%B0%EB%B8%8C-%ED%8A%B8%EB%9E%9C%EC%9E%AD%EC%85%98%EC%9D%98-reactor-context">리액티브 트랜잭션의 Reactor Context</a><a data-note-outline-level="2" href="#%EC%83%81%ED%83%9C-%ED%99%95%EC%9D%B8%EA%B3%BC-%EB%8F%99%EA%B8%B0%ED%99%94-%EC%BD%9C%EB%B0%B1-%EB%93%B1%EB%A1%9D">상태 확인과 동기화 콜백 등록</a><a data-note-outline-level="3" href="#%EC%BB%A4%EB%B0%8B-%EC%A0%84%ED%9B%84%EC%99%80-%EB%A1%A4%EB%B0%B1%EC%9D%84-%EA%B5%AC%EB%B6%84%ED%95%98%EB%8A%94-%EC%BD%9C%EB%B0%B1">커밋 전·후와 롤백을 구분하는 콜백</a><a data-note-outline-level="2" href="#references">References</a></div>
+              </details>
+            </aside>
+            <div class="note-detail__column">
+              <dl class="note-detail__facts">
+                <div>
+                  <dt>Published</dt>
+                  <dd id="note-published">2026-04-20</dd>
+                </div>
+                <div>
+                  <dt>Tags</dt>
+                  <dd class="note-detail__tag-list" id="note-tags"><a class="note-tag" href="/archive/note/?tag=technology">technology</a><a class="note-tag" href="/archive/note/?tag=spring">spring</a><a class="note-tag" href="/archive/note/?tag=java">java</a></dd>
+                </div>
+                <div>
+                  <dt>References</dt>
+                  <dd class="note-detail__references" id="note-references"><details><summary>9 sources</summary><a class="note-detail__reference-link" href="https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/transaction/annotation/Transactional.html">docs.spring.io/spring-framework/docs</a> <a class="note-detail__reference-link" href="https://www.baeldung.com/spring-transaction-active">baeldung.com/spring-transaction-active</a> <a class="note-detail__reference-link" href="https://github.com/spring-projects/spring-framework/blob/v7.0.11/spring-tx/src/main/java/org/springframework/transaction/support/AbstractPlatformTransactionManager.java">github.com/spring-projects/spring-framework</a> <a class="note-detail__reference-link" href="https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/transaction/support/TransactionSynchronizationManager.html">docs.spring.io/spring-framework/docs</a> <a class="note-detail__reference-link" href="https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/transaction/PlatformTransactionManager.html">docs.spring.io/spring-framework/docs</a> <a class="note-detail__reference-link" href="https://wannaqueen.gitbook.io/spring5/spring-boot/undefined-1/39.-jta-by-ys">wannaqueen.gitbook.io/spring5/spring-boot</a> <a class="note-detail__reference-link" href="https://steadyjay.tistory.com/37">steadyjay.tistory.com/37</a> <a class="note-detail__reference-link" href="https://docs.spring.io/spring-framework/reference/7.0/data-access/transaction/event.html">docs.spring.io/spring-framework/reference</a> <a class="note-detail__reference-link" href="https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/transaction/support/TransactionSynchronization.html">docs.spring.io/spring-framework/docs</a> </details></dd>
+                </div>
+              </dl>
+              <div lang="ko" class="note-detail__content" id="note-content"><section class="note-detail__section"><p>트랜잭션 안에서 조회한 커넥션을 <code class="note-detail__inline-code">@Async</code> 작업도 쓸 수 있을까? 명령형 트랜잭션의 자원과 동기화 콜백은 현재 스레드에 연결된다. 작업이 다른 스레드로 넘어가면 그곳에서 사용할 트랜잭션 경계를 정해야 한다.</p></section><section class="note-detail__section"><h2 id="platformtransactionmanager와-스레드에-묶인-자원">PlatformTransactionManager와 스레드에 묶인 자원</h2><p>서비스가 트랜잭션 안에서 작업을 시작하고 다른 스레드에 나머지를 맡겼다고 하자. 명령형 <code class="note-detail__inline-code">PlatformTransactionManager</code>는 실행 스레드에 데이터 소스의 커넥션이나 JPA <code class="note-detail__inline-code">EntityManager</code>를 연결한다. 같은 스레드에서 Spring의 자원 접근 경로를 쓰는 코드는 이를 재사용한다. <code class="note-detail__inline-code">org.springframework.transaction.support.TransactionSynchronizationManager</code>로 그 연결 상태와 동기화 콜백을 조회할 수 있다.</p><p>트랜잭션 시작·커밋·롤백은 <code class="note-detail__inline-code">PlatformTransactionManager</code>의 역할이다. 그 실행 중 어느 자원이 현재 스레드에 연결됐는지를 <code class="note-detail__inline-code">TransactionSynchronizationManager</code>가 보관하므로, 하위 저장소마다 트랜잭션 객체를 인자로 전달할 필요가 없다. 트랜잭션 매니저와 자원 관리 코드가 연결을 바인딩하고 종료 과정에서 해제한다. 애플리케이션의 트랜잭션 경계는 <code class="note-detail__inline-code">@Transactional</code>이나 매니저를 통해 설정한다.</p></section><section class="note-detail__section"><h3 id="현재-문맥에-무엇을-보관하는가">현재 문맥에 무엇을 보관하는가</h3><div class="note-detail__table-wrap"><table class="note-detail__table"><thead><tr><th scope="col"><span class="note-detail__cell">알고 싶은 것</span></th><th scope="col"><span class="note-detail__cell">읽을 정보</span></th></tr></thead><tbody><tr><th scope="row"><span class="note-detail__cell note-detail__cell--prose">Spring이 현재 스레드에 실제 트랜잭션을 활성 상태로 표시했는가</span></th><td><span class="note-detail__cell"><code class="note-detail__inline-code">is<wbr>Actual<wbr>Transaction<wbr>Active()</code></span></td></tr><tr><th scope="row"><span class="note-detail__cell note-detail__cell--prose">어떤 트랜잭션 설정이 노출됐는가</span></th><td><span class="note-detail__cell note-detail__cell--prose">이름, 읽기 전용 여부, 격리 수준. 이름과 격리 수준은 명시되지 않을 수도 있다.</span></td></tr><tr><th scope="row"><span class="note-detail__cell note-detail__cell--prose">같은 JDBC 연결·JPA EntityManager를 쓸 수 있는가</span></th><td><span class="note-detail__cell note-detail__cell--prose">데이터 소스나 EntityManagerFactory 같은 키에 바인딩된 자원. 해당 키의 자원을 Spring 경로로 얻을 때 재사용할 수 있다.</span></td></tr><tr><th scope="row"><span class="note-detail__cell note-detail__cell--prose">완료 전후에 무엇을 실행하는가</span></th><td><span class="note-detail__cell note-detail__cell--prose">동기화 활성 여부와 현재 등록된 <code class="note-detail__inline-code">Transaction<wbr>Synchronization</code> 콜백</span></td></tr></tbody></table></div></section><section class="note-detail__section"><h2 id="async나-메시지-처리로-스레드가-바뀔-때">@Async나 메시지 처리로 스레드가 바뀔 때</h2><p>다음은 데이터 소스 트랜잭션 매니저가 기본 동기화 설정을 쓰는 경우다.</p><div class="note-detail__table-wrap"><table class="note-detail__table"><thead><tr><th scope="col"><span class="note-detail__cell">상태를 확인한 위치</span></th><th scope="col"><span class="note-detail__cell"><code class="note-detail__inline-code">is<wbr>Actual<wbr>Transaction<wbr>Active()</code>의 예상값</span></th></tr></thead><tbody><tr><th scope="row"><span class="note-detail__cell note-detail__cell--prose">데이터 소스 트랜잭션 매니저가 실제 트랜잭션을 시작한 호출 스레드</span></th><td><span class="note-detail__cell note-detail__cell--compact"><code class="note-detail__inline-code">true</code></span></td></tr><tr><th scope="row"><span class="note-detail__cell note-detail__cell--prose"><code class="note-detail__inline-code">@Async</code>가 작업을 넘긴 별도 스레드, 그곳에서 트랜잭션을 시작하지 않음</span></th><td><span class="note-detail__cell note-detail__cell--compact"><code class="note-detail__inline-code">false</code></span></td></tr><tr><th scope="row"><span class="note-detail__cell note-detail__cell--prose">작업 스레드가 자체 트랜잭션을 시작한 뒤 그 안에서 확인</span></th><td><span class="note-detail__cell note-detail__cell--prose"><code class="note-detail__inline-code">true</code>. 호출자의 트랜잭션과 별개다.</span></td></tr></tbody></table></div><p><code class="note-detail__inline-code">@Async</code>나 메시지 처리 메서드의 선언만 보지 말고 실제로 어느 스레드에서 어떤 트랜잭션이 시작됐는지 확인한다. 별도 executor나 메시지 소비 스레드에는 호출자의 스레드 로컬 자원이 자동 전파되지 않는다. 그곳에서 독립 트랜잭션이 필요하면 트랜잭션 매니저를 통해 시작한다.</p></section><section class="note-detail__section"><h3 id="리액티브-트랜잭션의-reactor-context">리액티브 트랜잭션의 Reactor Context</h3><p>리액티브 트랜잭션은 별도의 <code class="note-detail__inline-code">org.springframework.transaction.reactive.TransactionSynchronizationManager</code>와 Reactor Context를 사용한다. 리액티브 파이프라인에서 실행 스레드가 같거나 달라졌다는 사실만으로 트랜잭션 참여 여부를 판단할 수 없다. 위의 명령형 상태 조회는 그 문맥을 관찰하지 않는다.</p></section><section class="note-detail__section"><h2 id="상태-확인과-동기화-콜백-등록">상태 확인과 동기화 콜백 등록</h2><p><code class="note-detail__inline-code">isActualTransactionActive()</code>는 Spring이 스레드에 기록한 트랜잭션 표시를 읽는다. <code class="note-detail__inline-code">isSynchronizationActive()</code>는 현재 이 스레드에 완료 콜백을 등록할 수 있는지 알려 준다. <code class="note-detail__inline-code">SUPPORTS</code>에서는 실제 트랜잭션 없이도 동기화가 켜질 수 있다. 반대로 매니저에서 동기화를 끄면 실제 JDBC 트랜잭션이 있어도 활성 표시를 읽지 못할 수 있다. 동기화가 꺼진 상태에서 <code class="note-detail__inline-code">registerSynchronization(...)</code>을 호출하면 <code class="note-detail__inline-code">IllegalStateException</code>이 난다.</p></section><section class="note-detail__section"><h3 id="커밋-전후와-롤백을-구분하는-콜백">커밋 전·후와 롤백을 구분하는 콜백</h3><p>실제 트랜잭션에서는 <code class="note-detail__inline-code">beforeCommit</code> 이후에도 커밋이 실패할 수 있다. 성공하면 <code class="note-detail__inline-code">afterCommit()</code>, 이어서 <code class="note-detail__inline-code">afterCompletion(STATUS_COMMITTED)</code>가 호출된다. 롤백이면 <code class="note-detail__inline-code">afterCommit()</code>을 건너뛰고 <code class="note-detail__inline-code">afterCompletion</code>에서 롤백 상태를 받는다. 이미 커밋한 뒤 콜백에서 별도의 DB 변경까지 확정하려면 <code class="note-detail__inline-code">REQUIRES_NEW</code>로 새 트랜잭션을 시작한다.</p><p>그런데 동기화만 활성화한 범위에서도 같은 완료 신호가 올 수 있다. 다음 코드를 외부 트랜잭션 없이 실행한 뒤 전파 설정만 <code class="note-detail__inline-code">REQUIRED</code>로 바꿔 보자. <code class="note-detail__inline-code">jdbcManager</code>는 기본 동기화 설정을 쓰는 <code class="note-detail__inline-code">JdbcTransactionManager</code>다.</p>
+    <figure class="note-detail__code-block">
+      <figcaption class="note-detail__code-header">
+        <span class="note-detail__code-label">JAVA</span>
+        <button type="button" class="code-copy" aria-label="Copy code" title="Copy code"><span class="icon icon--material material-symbols-outlined" aria-hidden="true">⧉</span></button>
+      </figcaption>
+      <pre class="note-detail__code"><code data-code-language="java">var tx = new TransactionTemplate(jdbcManager);
+tx.setPropagationBehavior(TransactionDefinition.PROPAGATION_SUPPORTS);
+tx.executeWithoutResult(status -&gt; {
+    System.out.println(TransactionSynchronizationManager.isActualTransactionActive());
+    TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
+        @Override public void afterCommit() { System.out.println("afterCommit"); }
+    });
+});</code></pre>
+    </figure><div class="note-detail__table-wrap"><table class="note-detail__table"><thead><tr><th scope="col"><span class="note-detail__cell">전파 설정</span></th><th scope="col"><span class="note-detail__cell"><code class="note-detail__inline-code">is<wbr>Actual<wbr>Transaction<wbr>Active()</code></span></th><th scope="col"><span class="note-detail__cell"><code class="note-detail__inline-code">after<wbr>Commit()</code> 호출</span></th><th scope="col"><span class="note-detail__cell">JDBC 커밋</span></th></tr></thead><tbody><tr><th scope="row"><span class="note-detail__cell note-detail__cell--compact"><code class="note-detail__inline-code">SUPPORTS</code></span></th><td><span class="note-detail__cell note-detail__cell--compact"><code class="note-detail__inline-code">false</code></span></td><td><span class="note-detail__cell note-detail__cell--compact">1회</span></td><td><span class="note-detail__cell note-detail__cell--compact">0회</span></td></tr><tr><th scope="row"><span class="note-detail__cell note-detail__cell--compact"><code class="note-detail__inline-code">REQUIRED</code></span></th><td><span class="note-detail__cell note-detail__cell--compact"><code class="note-detail__inline-code">true</code></span></td><td><span class="note-detail__cell note-detail__cell--compact">1회</span></td><td><span class="note-detail__cell note-detail__cell--compact">1회</span></td></tr></tbody></table></div><p>Spring 7.0.11에서 매니저의 <code class="note-detail__inline-code">doCommit</code> 호출을 별도로 센 결과다. 콜백 로그만 보면 두 실행은 같아 보인다. 반대로 새 <code class="note-detail__inline-code">JdbcTransactionManager</code>의 동기화 설정을 <code class="note-detail__inline-code">SYNCHRONIZATION_NEVER</code>로 바꾸고 외부 트랜잭션 없이 <code class="note-detail__inline-code">REQUIRED</code>를 실행하면 두 상태 조회가 모두 <code class="note-detail__inline-code">false</code>다. 동기화 콜백을 등록하지 않고 정상 종료했을 때 실제 JDBC 연결의 <code class="note-detail__inline-code">commit()</code>은 한 번 호출됐다.</p><p><code class="note-detail__inline-code">@TransactionalEventListener</code>의 기본 단계는 <code class="note-detail__inline-code">AFTER_COMMIT</code>이다. 명령형 이벤트에서 완료 콜백을 등록하려면 동기화와 실제 트랜잭션 표시가 모두 켜져야 한다. 기본 매니저의 <code class="note-detail__inline-code">REQUIRED</code>에서는 커밋 후 리스너가 실행된다. 동기화만 켜진 <code class="note-detail__inline-code">SUPPORTS</code>나 동기화를 끈 <code class="note-detail__inline-code">REQUIRED</code>에서는 기본 리스너가 건너뛰어진다. 같은 조건에서 <code class="note-detail__inline-code">fallbackExecution=true</code>를 쓰면 동기식 이벤트 발행 중 바로 실행되므로 커밋을 기다리는 효과는 없다.</p></section><section class="note-detail__section"><h2 id="references">References</h2><ul class="note-detail__list"><li><a href="https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/transaction/annotation/Transactional.html" target="_blank" rel="noreferrer">Spring Framework · 스레드 기반 트랜잭션과 Reactor Context</a></li><li><a href="https://www.baeldung.com/spring-transaction-active" target="_blank" rel="noreferrer">Baeldung: Detecting If a Spring Transaction Is Active</a></li><li><a href="https://github.com/spring-projects/spring-framework/blob/v7.0.11/spring-tx/src/main/java/org/springframework/transaction/support/AbstractPlatformTransactionManager.java" target="_blank" rel="noreferrer">Spring 7.0.11 · 실제 커밋과 동기화 콜백의 호출 경로</a></li><li><a href="https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/transaction/support/TransactionSynchronizationManager.html" target="_blank" rel="noreferrer">Spring Javadoc: TransactionSynchronizationManager</a></li><li><a href="https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/transaction/PlatformTransactionManager.html" target="_blank" rel="noreferrer">Spring Javadoc: PlatformTransactionManager</a></li><li><a href="https://wannaqueen.gitbook.io/spring5/spring-boot/undefined-1/39.-jta-by-ys" target="_blank" rel="noreferrer">JTA를 이용한 분산 트랜잭션</a></li><li><a href="https://steadyjay.tistory.com/37" target="_blank" rel="noreferrer">[Spring] Transaction 추상화, 동기화</a></li><li><a href="https://docs.spring.io/spring-framework/reference/7.0/data-access/transaction/event.html" target="_blank" rel="noreferrer">Spring transaction contexts</a></li><li><a href="https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/transaction/support/TransactionSynchronization.html" target="_blank" rel="noreferrer">Spring Framework · TransactionSynchronization 콜백의 실행 시점</a></li></ul></section></div>
+            </div>
+          </div>
+          <div class="note-detail__footer-layer">
+            <footer class="note-detail__footer" id="note-detail-nav"><a class="note-detail__nav note-detail__nav--previous" href="/archive/note/technology/spring/spring-transactional-event-listener-phases/" data-note-nav="65"><span class="note-detail__nav-label">Previous</span><span class="note-detail__nav-title">Transaction Phases with @TransactionalEventListener</span></a><a class="note-detail__nav note-detail__nav--next" href="/archive/note/technology/spring/unit-tests-vs-spring-context-tests/" data-note-nav="86"><span class="note-detail__nav-label">Next</span><span class="note-detail__nav-title">Unit Tests vs. Spring Context Tests</span></a></footer>
+          </div>
+        </article>
+      </section>
+      <footer class="archive-footer" hidden>
+        <div class="archive-footer__controls" id="archive-footer-panel"></div>
+      </footer>
+    </main>
+    <script defer src="/assets/js/shared/icons.js?v=reading-6"></script>
+    <script defer src="/assets/js/archive/route.js?v=note-folders-2"></script>
+    <script defer src="/assets/js/shell/sidebar.js?v=note-folders-1"></script>
+    <script defer src="/assets/js/shell/topbar.js?v=reading-5"></script>
+    <script defer src="/assets/js/shell/library.js?v=notes-navigation-1"></script>
+    <script defer src="/assets/js/shell/handoff.js?v=note-folders-2"></script>
+    <script defer src="/assets/js/note/detail-renderer.js?v=note-folders-1"></script>
+    <script defer src="/assets/js/note/detail-controller.js?v=permalinks-1"></script>
+    <script defer src="/assets/js/note/search.js?v=reading-8"></script>
+    <script defer src="/assets/js/note/view-controls.js?v=browse-8"></script>
+    <script defer src="/assets/js/note/list-renderer.js?v=note-folders-1"></script>
+    <script defer src="/assets/js/note/popular-tags.js?v=browse-7"></script>
+    <script defer src="/assets/js/note/archive-controller.js?v=note-folders-2"></script>
+  </body>
+</html>

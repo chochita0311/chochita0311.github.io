@@ -1,5 +1,6 @@
 ---
 id: 69
+slug: hibernate-sql-logging-in-spring-boot
 title: "Hibernate SQL Logging in Spring Boot"
 summary: "SQL은 `org.hibernate.SQL`의 DEBUG로 수집하고, 바인딩 값은 필요할 때만 버전에 맞는 로거의 TRACE로 확인함"
 tags:

@@ -1,0 +1,348 @@
+<!doctype html>
+<!-- Generated from the Notes shell and Markdown. Edit the source, then run scripts/generate-archives-index.mjs. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>MySQL Index and Query Planning | Chocheetah</title>
+    <meta content="비교값의 타입을 컬럼에 맞추고, `EXPLAIN`으로 인덱스 접근 경로와 추가 정렬 여부를 확인함" name="description">
+    <meta content="Iihv-_r8hEfOZ_YFBbO7BxDTrLmGeOe9yaZqTDRqEAU" name="google-site-verification">
+    <meta content="MySQL Index and Query Planning | Chocheetah" property="og:title">
+    <meta content="비교값의 타입을 컬럼에 맞추고, `EXPLAIN`으로 인덱스 접근 경로와 추가 정렬 여부를 확인함" property="og:description">
+    <meta content="article" property="og:type">
+    <meta content="https://chochita0311.github.io/archive/note/technology/database/mysql-index-and-query-planning/" property="og:url">
+    <meta content="https://chochita0311.github.io/assets/og-cheetah.jpg" property="og:image">
+    <meta content="1920" property="og:image:width">
+    <meta content="1280" property="og:image:height">
+    <meta content="summary_large_image" name="twitter:card">
+    <meta content="MySQL Index and Query Planning | Chocheetah" name="twitter:title">
+    <meta content="비교값의 타입을 컬럼에 맞추고, `EXPLAIN`으로 인덱스 접근 경로와 추가 정렬 여부를 확인함" name="twitter:description">
+    <meta content="https://chochita0311.github.io/assets/og-cheetah.jpg" name="twitter:image">
+    <link href="/assets/cheetah-mark.svg" rel="icon" type="image/svg+xml">
+    <meta name="color-scheme" content="light dark">
+    <script src="/assets/js/shell/bootstrap.js?v=reading-3"></script>
+    <link href="/assets/css/app.css?v=reading-6" rel="stylesheet">
+    <link href="/assets/css/note/detail.css?v=permalinks-1" rel="stylesheet">
+    <link href="/assets/css/code-one-dark.css" rel="stylesheet">
+  <link href="https://chochita0311.github.io/archive/note/technology/database/mysql-index-and-query-planning/" rel="canonical"></head>
+  <body>
+    <a href="#main" class="skip-link">Skip to content</a>
+    <nav class="topbar" aria-label="Primary">
+      <a class="brand-title" href="/" aria-label="Chocheetah home"><img src="/assets/cheetah-mark.svg" alt="" width="25" height="25"><span>Chocheetah<span class="brand-dot">.</span></span></a>
+      <div class="topbar__nav">
+        <div class="nav-dropdown" id="topbar-categories">
+          <a class="nav-link" id="topbar-categories-trigger" aria-current="location" data-notes-route="/archive/note/" href="/archive/note/">Notes</a>
+          <button class="nav-dropdown__trigger" id="topbar-collections-toggle" aria-controls="topbar-categories-panel" aria-expanded="false" aria-label="Browse note collections" type="button">
+            <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌄</span>
+          </button>
+          <div id="topbar-categories-panel" class="nav-dropdown__panel" hidden></div>
+        </div>
+        <a class="nav-link" data-design-route="" href="/archive/design/">Design</a>
+      </div>
+      <div class="topbar__end">
+        <button class="icon-button library-trigger" type="button" aria-haspopup="dialog" aria-controls="library-dialog" aria-label="Open library">
+          <span aria-hidden="true" class="icon icon--material material-symbols-outlined">◧</span>
+        </button>
+        <button class="icon-button mobile-search" type="button" aria-controls="shell-search" aria-expanded="false" aria-label="Search notes">
+          <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌕</span>
+        </button>
+        <label class="search-field search-field--topbar" id="shell-search"><span aria-hidden="true" class="icon icon--material material-symbols-outlined search-field__icon">⌕</span><input id="archive-search-input" class="search-field__input" type="search" placeholder="Search notes" aria-label="Search notes"></label>
+        <div class="appearance" role="group" aria-label="Appearance">
+          <button data-appearance="light" type="button" aria-pressed="false" aria-label="Light mode" title="Light mode">
+            <span aria-hidden="true" class="icon icon--material material-symbols-outlined">☀</span>
+          </button>
+          <button data-appearance="dark" type="button" aria-pressed="false" aria-label="Dark mode" title="Dark mode">
+            <span aria-hidden="true" class="icon icon--material material-symbols-outlined">☾</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+    <dialog class="library-drawer" id="library-dialog" aria-labelledby="library-title">
+      <header class="drawer-head">
+        <h2 id="library-title">Library</h2>
+        <button class="icon-button" type="button" data-close-library="" aria-label="Close library">
+          <span aria-hidden="true" class="icon icon--material material-symbols-outlined">×</span>
+        </button>
+      </header>
+      <nav class="drawer-routes" aria-label="Sections">
+        <a href="/archive/note/" aria-current="location">Notes</a><a href="/archive/design/">Design</a>
+      </nav>
+    </dialog>
+    <aside class="sidebar note-library" data-library-panel="" aria-label="Note library">
+      <a href="/archive/" class="sidebar-link all-notes"><span aria-hidden="true" class="icon icon--material material-symbols-outlined">▤</span>
+        All notes <span class="library-count" id="all-notes-count"></span></a>
+      <nav class="sidebar__section" aria-labelledby="collections-label">
+        <h2 class="section-label" id="collections-label">Collections</h2>
+        <ul class="sidebar__category-list" id="sidebar-categories"></ul>
+      </nav>
+      <section class="sidebar__section sidebar__tags" aria-labelledby="popular-tags-label">
+        <h2 id="popular-tags-label" class="section-label">Popular tags</h2>
+        <div class="tag-cloud" id="popular-tags"></div>
+      </section>
+      <a id="last-opened-note" class="last-opened-note" hidden>
+        <span class="section-label">Last opened</span>
+        <strong></strong>
+      </a>
+    </aside>
+    <!-- Main Content Canvas -->
+    <main id="main" tabindex="-1" class="archive-main">
+      <p hidden class="archive-load-status" id="archive-load-status" role="status">Loading notes…</p>
+      <div class="archive-content-view" id="archive-list-view" hidden>
+        <header class="archive-hero">
+          <div class="archive-scope">
+            <a id="archive-scope-parent" hidden></a>
+            <div>
+              <h1 id="archive-scope-title" tabindex="-1">All notes</h1>
+              <span id="archive-scope-count" aria-live="polite" aria-atomic="true"></span>
+            </div>
+            <p id="archive-query" hidden></p>
+          </div>
+          <div class="archive-hero__controls">
+            <div class="archive-tag-filter">
+              <button id="archive-tag-filter" type="button" aria-label="Filter by tag" aria-expanded="false" aria-controls="archive-tag-panel" disabled>
+                <span id="archive-tag-label">Tags</span>
+                <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌄</span>
+              </button>
+              <div id="archive-tag-panel" class="tag-panel" role="group" aria-label="Tag filters" hidden>
+                <label class="tag-panel__search">
+                  <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌕</span>
+                  <input id="archive-tag-query" type="search" autocomplete="off" placeholder="Find a tag" aria-label="Find a tag">
+                </label>
+                <button type="button" class="tag-panel__action" data-clear-tag="" hidden>
+                  Clear tag
+                </button>
+                <p class="tag-panel__caption" id="archive-tag-caption" role="status"></p>
+                <div class="tag-panel__options" aria-labelledby="archive-tag-caption"></div>
+                <button type="button" class="tag-panel__action" data-show-tags="" hidden></button>
+              </div>
+            </div>
+            <div class="archive-page-size" id="archive-page-size-root">
+              <button id="archive-page-size-trigger" class="archive-page-size__trigger" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="archive-page-size-menu" aria-label="Notes per page">
+                <span><span id="archive-page-size-current">10</span> per page</span>
+                <span class="icon icon--material material-symbols-outlined archive-page-size__icon" aria-hidden="true">⌄</span>
+              </button>
+              <div id="archive-page-size-menu" class="archive-page-size__menu" role="menu" aria-label="Notes per page" hidden></div>
+            </div>
+            <div aria-label="Archive view mode" class="archive-view-toggle" role="group">
+              <button aria-label="List view" aria-pressed="true" class="archive-view-toggle__button archive-view-toggle__button--active" data-archive-view="list" title="List view" type="button">
+                <span aria-hidden="true" class="icon icon--material material-symbols-outlined">≡</span>
+              </button>
+              <button aria-label="Grid view" aria-pressed="false" class="archive-view-toggle__button" data-archive-view="grid" title="Grid view" type="button">
+                <span aria-hidden="true" class="icon icon--material material-symbols-outlined">▦</span>
+              </button>
+            </div>
+          </div>
+        </header>
+        <!-- Archive Note List -->
+        <section class="note-list" id="archive-note-list" aria-labelledby="archive-scope-title"></section>
+      </div>
+      <section data-prerendered="/archive/note/technology/database/mysql-index-and-query-planning/" class="archive-content-view note-detail note-detail--inline" id="archive-detail-view">
+        <header class="note-detail__utility">
+          <a class="reader-back" href="/archive/" id="reader-back"><span class="icon icon--material material-symbols-outlined" aria-hidden="true">←</span><span>All notes</span></a>
+          <div class="note-detail__actions" aria-label="Note actions">
+            <button aria-label="Copy note" class="note-detail__action" data-note-action="copy" type="button">
+              <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⧉</span>
+            </button>
+          </div>
+        </header>
+        <article class="note-detail">
+          <header class="note-detail__header">
+            <nav aria-label="Breadcrumb" class="note-detail__breadcrumbs"><a href="/archive/note/technology/">Technology</a> › <a href="/archive/note/technology/database/">DATABASE</a></nav>
+            <div class="note-detail__headline">
+              <h1 lang="en" class="note-detail__title" id="note-title" tabindex="-1">MySQL Index and Query Planning</h1>
+              <p lang="ko" class="note-detail__summary" id="note-summary">비교값의 타입을 컬럼에 맞추고, <code>EXPLAIN</code>으로 인덱스 접근 경로와 추가 정렬 여부를 확인함</p>
+            </div>
+          </header>
+          <div class="note-detail__layout">
+            <aside class="note-detail__rail" aria-label="Table of contents">
+              <details class="outline-disclosure" open>
+                <summary>
+                  Contents <span id="outline-count">16</span><span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌄</span>
+                </summary>
+                <div id="note-outline"><a data-note-outline-level="2" href="#1-%EC%9D%B8%EB%8D%B1%EC%8A%A4%EC%99%80-mul%EC%9D%98-%EC%9D%98%EB%AF%B8">1. 인덱스와 `MUL`의 의미</a><a data-note-outline-level="3" href="#pri-uni-mul%EC%9D%84-%EC%9D%BD%EB%8A%94-%EB%B2%95">PRI, UNI, MUL을 읽는 법</a><a data-note-outline-level="3" href="#categoryid-%EC%A1%B0%ED%9A%8C%EC%99%80-%EC%9D%B8%EB%8D%B1%EC%8A%A4-%EC%9C%A0%EC%A7%80-%EB%B9%84%EC%9A%A9">category_id 조회와 인덱스 유지 비용</a><a data-note-outline-level="2" href="#2-%EC%9D%B8%EB%8D%B1%EC%8A%A4%EB%A5%BC-%EB%AA%BB-%ED%83%80%EB%8A%94-%EB%8C%80%ED%91%9C-%EC%82%AC%EB%A1%80">2. 인덱스를 못 타는 대표 사례</a><a data-note-outline-level="3" href="#%EB%B9%84%EA%B5%90-%ED%83%80%EC%9E%85%EC%9D%B4-%EC%BB%AC%EB%9F%BC-%ED%83%80%EC%9E%85%EA%B3%BC-%EC%96%B4%EA%B8%8B%EB%82%98%EB%8A%94-%EA%B2%BD%EC%9A%B0">비교 타입이 컬럼 타입과 어긋나는 경우</a><a data-note-outline-level="3" href="#explain%EC%9C%BC%EB%A1%9C-%ED%82%A4-%EC%A1%B0%ED%9A%8C%EC%99%80-%EC%A0%84%EC%B2%B4-%EC%9D%B8%EB%8D%B1%EC%8A%A4-%EC%8A%A4%EC%BA%94-%EA%B5%AC%EB%B6%84%ED%95%98%EA%B8%B0">EXPLAIN으로 키 조회와 전체 인덱스 스캔 구분하기</a><a data-note-outline-level="3" href="#%EC%9D%B8%EB%8D%B1%EC%8A%A4-%EC%BB%AC%EB%9F%BC%EC%97%90-%ED%95%A8%EC%88%98%EB%A5%BC-%EC%A0%81%EC%9A%A9%ED%95%98%EB%8A%94-%EA%B2%BD%EC%9A%B0">인덱스 컬럼에 함수를 적용하는 경우</a><a data-note-outline-level="2" href="#3-group-by%EC%99%80-filesort">3. `GROUP BY`와 filesort</a><a data-note-outline-level="3" href="#%EA%B7%B8%EB%A3%B9%ED%99%94%EB%A7%8C-%ED%95%84%EC%9A%94%ED%95%9C-%EA%B2%BD%EC%9A%B0%EC%99%80-%EA%B2%B0%EA%B3%BC-%EC%88%9C%EC%84%9C%EA%B0%80-%ED%95%84%EC%9A%94%ED%95%9C-%EA%B2%BD%EC%9A%B0">그룹화만 필요한 경우와 결과 순서가 필요한 경우</a><a data-note-outline-level="3" href="#%EC%98%88%EC%A0%84-order-by-null%EC%9D%98-%ED%9A%A8%EA%B3%BC%EC%99%80-mysql-80">예전 ORDER BY NULL의 효과와 MySQL 8.0</a><a data-note-outline-level="2" href="#4-%EB%B6%80%EB%B6%84-%EB%AC%B8%EC%9E%90%EC%97%B4-%EA%B2%80%EC%83%89%EA%B3%BC-trigram-%EC%83%89%EC%9D%B8">4. 부분 문자열 검색과 trigram 색인</a><a data-note-outline-level="3" href="#%EC%A0%91%EB%91%90-%EA%B2%80%EC%83%89%EA%B3%BC-%EB%B6%80%EB%B6%84-%EA%B2%80%EC%83%89%EC%9D%80-%EB%8B%A4%EB%A5%B4%EB%8B%A4">접두 검색과 부분 검색은 다르다</a><a data-note-outline-level="3" href="#trigram%EC%9C%BC%EB%A1%9C-%ED%9B%84%EB%B3%B4%EB%A5%BC-%EC%B0%BE%EA%B3%A0-%EC%9B%90%EB%AC%B8%EC%9C%BC%EB%A1%9C-%EA%B2%80%EC%A6%9D%ED%95%98%EA%B8%B0">trigram으로 후보를 찾고 원문으로 검증하기</a><a data-note-outline-level="3" href="#%EA%B2%80%EC%83%89-%EB%B0%A9%EC%8B%9D%EC%9D%80-%EC%96%B4%EB%96%A4-%EC%A7%88%EB%AC%B8%EC%97%90-%EB%A7%9E%EB%8A%94%EA%B0%80">검색 방식은 어떤 질문에 맞는가?</a><a data-note-outline-level="2" href="#5-%EC%8B%A4%ED%96%89-%EA%B3%84%ED%9A%8D%EC%9C%BC%EB%A1%9C-%EB%B3%91%EB%AA%A9%EC%9D%84-%EC%A2%81%ED%9E%88%EB%8A%94-%EC%88%9C%EC%84%9C">5. 실행 계획으로 병목을 좁히는 순서</a><a data-note-outline-level="2" href="#references">References</a></div>
+              </details>
+            </aside>
+            <div class="note-detail__column">
+              <dl class="note-detail__facts">
+                <div>
+                  <dt>Published</dt>
+                  <dd id="note-published">2026-04-20</dd>
+                </div>
+                <div>
+                  <dt>Tags</dt>
+                  <dd class="note-detail__tag-list" id="note-tags"><a class="note-tag" href="/archive/note/?tag=technology">technology</a><a class="note-tag" href="/archive/note/?tag=database">database</a><a class="note-tag" href="/archive/note/?tag=mysql">mysql</a><a class="note-tag" href="/archive/note/?tag=indexing">indexing</a><a class="note-tag" href="/archive/note/?tag=query-optimization">query-optimization</a></dd>
+                </div>
+                <div>
+                  <dt>References</dt>
+                  <dd class="note-detail__references" id="note-references"><details><summary>12 sources</summary><a class="note-detail__reference-link" href="https://dev.mysql.com/doc/refman/8.0/en/show-columns.html">dev.mysql.com/doc/refman</a> <a class="note-detail__reference-link" href="https://dev.mysql.com/doc/refman/8.0/en/explain-output.html">dev.mysql.com/doc/refman</a> <a class="note-detail__reference-link" href="https://dev.mysql.com/doc/refman/8.0/en/explain.html">dev.mysql.com/doc/refman</a> <a class="note-detail__reference-link" href="https://dev.mysql.com/doc/refman/8.0/en/type-conversion.html">dev.mysql.com/doc/refman</a> <a class="note-detail__reference-link" href="https://idea-sketch.tistory.com/51">idea-sketch.tistory.com/51</a> <a class="note-detail__reference-link" href="https://dev.mysql.com/doc/refman/8.4/en/create-index.html">dev.mysql.com/doc/refman</a> <a class="note-detail__reference-link" href="https://dev.mysql.com/doc/refman/8.0/en/group-by-handling.html">dev.mysql.com/doc/refman</a> <a class="note-detail__reference-link" href="https://dev.mysql.com/doc/refman/8.0/en/order-by-optimization.html">dev.mysql.com/doc/refman</a> <a class="note-detail__reference-link" href="https://intomysql.blogspot.com/2010/12/group-by-filesort.html">intomysql.blogspot.com/2010/12</a> <a class="note-detail__reference-link" href="https://dev.mysql.com/doc/relnotes/mysql/8.0/en/news-8-0-1.html">dev.mysql.com/doc/relnotes</a> <a class="note-detail__reference-link" href="https://dev.mysql.com/doc/refman/8.4/en/range-optimization.html">dev.mysql.com/doc/refman</a> <a class="note-detail__reference-link" href="https://blog.dan.drown.org/database-substring-indexes/">blog.dan.drown.org/database-substring-indexes</a> </details></dd>
+                </div>
+              </dl>
+              <div lang="ko" class="note-detail__content" id="note-content"><section class="note-detail__section"><p>인덱스를 만든 문자열 열에 <code class="note-detail__inline-code">WHERE code = 10000001</code>을 쓰면, 실행 계획에 인덱스 이름이 나와도 처음부터 끝까지 훑을 수 있다. MySQL이 관계형 테이블에서 SQL로 필요한 행을 찾는 비용은 <strong>조건식으로 읽을 범위를 좁힐 수 있는지</strong>, 그리고 <strong>찾은 뒤 그룹화나 정렬이 얼마나 더 필요한지</strong>에 달려 있다.</p></section><section class="note-detail__section"><h2 id="1-인덱스와-mul의-의미">1. 인덱스와 <span class="note-detail__heading-term"><code class="note-detail__inline-code">MUL</code>의</span> 의미</h2></section><section class="note-detail__section"><h3 id="pri-uni-mul을-읽는-법">PRI, UNI, MUL을 읽는 법</h3><p><code class="note-detail__inline-code">SHOW COLUMNS</code>의 <code class="note-detail__inline-code">Key</code>는 열에 걸린 키의 성격을 보여 준다. 한 열에 여러 표시가 적용되면 <code class="note-detail__inline-code">PRI</code>, <code class="note-detail__inline-code">UNI</code>, <code class="note-detail__inline-code">MUL</code> 순서로 하나만 표시한다.</p><div class="note-detail__table-wrap"><table class="note-detail__table"><thead><tr><th scope="col"><span class="note-detail__cell note-detail__cell--compact">표시</span></th><th scope="col"><span class="note-detail__cell note-detail__cell--compact">의미</span></th><th scope="col"><span class="note-detail__cell note-detail__cell--prose">해석할 때 볼 조건</span></th></tr></thead><tbody><tr><th scope="row"><span class="note-detail__cell note-detail__cell--compact"><code class="note-detail__inline-code">PRI</code></span></th><td><span class="note-detail__cell note-detail__cell--prose">기본 키 또는 복합 기본 키의 구성 열</span></td><td><span class="note-detail__cell note-detail__cell--prose">기본 키가 없는 테이블에서는 <code class="note-detail__inline-code">NULL</code>을 허용하지 않는 고유 인덱스가 <code class="note-detail__inline-code">PRI</code>로 보일 수도 있다.</span></td></tr><tr><th scope="row"><span class="note-detail__cell note-detail__cell--compact"><code class="note-detail__inline-code">UNI</code></span></th><td><span class="note-detail__cell note-detail__cell--prose">고유 인덱스의 선두 열. 보통 단일 열 키의 값이 고유함을 나타낸다.</span></td><td><span class="note-detail__cell note-detail__cell--prose"><code class="note-detail__inline-code">NULL</code>을 허용하면 여러 행의 값이 <code class="note-detail__inline-code">NULL</code>일 수 있다.</span></td></tr><tr><th scope="row"><span class="note-detail__cell note-detail__cell--compact"><code class="note-detail__inline-code">MUL</code></span></th><td><span class="note-detail__cell note-detail__cell--prose">같은 값이 여러 행에 나올 수 있는 인덱스의 선두 열</span></td><td><span class="note-detail__cell note-detail__cell--prose">일반 인덱스나 외래 키를 지원하는 인덱스에서 흔히 본다. <code class="note-detail__inline-code">UNIQUE(category_<wbr>id, code)</code>도 두 값의 <strong>조합</strong>이 고유하므로 <code class="note-detail__inline-code">category_<wbr>id</code>는 <code class="note-detail__inline-code">MUL</code>일 수 있다.</span></td></tr></tbody></table></div><p>빈칸도 주의해서 읽는다. 인덱스가 없는 열일 수 있고, 복합 비고유 인덱스의 두 번째 이후 열일 수도 있다. 인덱스 전체의 구성은 <code class="note-detail__inline-code">SHOW INDEX</code>의 <code class="note-detail__inline-code">Key_name</code>, <code class="note-detail__inline-code">Seq_in_index</code>, <code class="note-detail__inline-code">Column_name</code>, <code class="note-detail__inline-code">Non_unique</code>를 함께 본다.</p></section><section class="note-detail__section"><h3 id="categoryid-조회와-인덱스-유지-비용">category_id 조회와 인덱스 유지 비용</h3><p>아래 스키마에서 같은 분류를 가진 사용자는 여러 명일 수 있다. 조회에 쓰는 <code class="note-detail__inline-code">category_idx</code>는 중복을 허용하고 <code class="note-detail__inline-code">email_uq</code>는 이메일의 고유성을 검사한다.</p>
+    <figure class="note-detail__code-block">
+      <figcaption class="note-detail__code-header">
+        <span class="note-detail__code-label">SQL</span>
+        <button type="button" class="code-copy" aria-label="Copy code" title="Copy code"><span class="icon icon--material material-symbols-outlined" aria-hidden="true">⧉</span></button>
+      </figcaption>
+      <pre class="note-detail__code"><code data-code-language="sql">CREATE TABLE users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    category_id INT NOT NULL,
+    email VARCHAR(255),
+    INDEX category_idx (category_id),
+    INDEX name_idx (name),
+    UNIQUE INDEX email_uq (email)
+) ENGINE=InnoDB;
+
+INSERT INTO users (name, category_id, email) VALUES
+    ('Foo', 7, 'foo@example.org'),
+    ('foo', 7, NULL),
+    ('Kim', 9, NULL);
+
+SHOW COLUMNS FROM users;
+SHOW INDEX FROM users;
+EXPLAIN SELECT id, name FROM users WHERE category_id = 7;</code></pre>
+    </figure><p>이 스키마에서 <code class="note-detail__inline-code">id</code>는 <code class="note-detail__inline-code">PRI</code>, <code class="note-detail__inline-code">email</code>은 <code class="note-detail__inline-code">UNI</code>, <code class="note-detail__inline-code">category_id</code>는 <code class="note-detail__inline-code">MUL</code>이다. <code class="note-detail__inline-code">category_idx</code> 덕분에 7이 있는 구간으로 접근할 수 있지만, 거의 모든 행이 분류 7이라면 다른 계획이 더 저렴할 수 있다. 삽입·삭제와 인덱스 열 변경 때는 인덱스 엔트리도 유지해야 하고 저장 공간도 든다. 어떤 필터를 얼마나 자주 실행하며 몇 행으로 줄일 수 있는지가 인덱스를 추가할 기준이다.</p></section><section class="note-detail__section"><h2 id="2-인덱스를-못-타는-대표-사례">2. 인덱스를 못 타는 대표 사례</h2></section><section class="note-detail__section"><h3 id="비교-타입이-컬럼-타입과-어긋나는-경우">비교 타입이 컬럼 타입과 어긋나는 경우</h3><p>우편번호 코드는 외형이 숫자여도 앞자리 0을 구분해야 할 수 있다. 다음 테이블의 <code class="note-detail__inline-code">code</code>는 그 문자열을, <code class="note-detail__inline-code">code_serial_num</code>은 별도로 부여한 정수 번호를 담는다.</p>
+    <figure class="note-detail__code-block">
+      <figcaption class="note-detail__code-header">
+        <span class="note-detail__code-label">SQL</span>
+        <button type="button" class="code-copy" aria-label="Copy code" title="Copy code"><span class="icon icon--material material-symbols-outlined" aria-hidden="true">⧉</span></button>
+      </figcaption>
+      <pre class="note-detail__code"><code data-code-language="sql">CREATE TABLE zipcode (
+    id INT PRIMARY KEY,
+    code VARCHAR(16) NOT NULL,
+    code_serial_num INT NOT NULL,
+    INDEX idx_code (code),
+    INDEX idx_serial (code_serial_num)
+) ENGINE=InnoDB;
+
+INSERT INTO zipcode (id, code, code_serial_num) VALUES
+    (1, '10000001', 10000001),
+    (2, '010000001', 10000002);
+
+SELECT id, code FROM zipcode WHERE code = '10000001';
+SELECT id, code FROM zipcode WHERE code = 10000001;
+SELECT id, code FROM zipcode WHERE code_serial_num = '10000001';</code></pre>
+    </figure><p>첫 쿼리는 정확한 문자열을 가진 ID 1만 찾는다. 둘째 쿼리에서는 두 문자열 모두 숫자 10000001이 되어 ID 1과 2가 함께 일치한다. 서로 다른 문자열이 같은 숫자로 해석될 수 있으므로, <code class="note-detail__inline-code">idx_code</code>에서 문자열 한 값만 찾아서는 이 비교를 끝낼 수 없다. 셋째처럼 정수 열에 숫자로 해석 가능한 문자열 상수를 비교하면 정수 키로 찾을 수 있다. 이 예에서는 <code class="note-detail__inline-code">code_serial_num</code>이 10000001인 ID 1이다. 애플리케이션의 <code class="note-detail__inline-code">WHERE code = ?</code>에는 문자열을, <code class="note-detail__inline-code">WHERE code_serial_num = ?</code>에는 정수를 바인딩하면 의도한 비교 의미도 드러난다.</p></section><section class="note-detail__section"><h3 id="explain으로-키-조회와-전체-인덱스-스캔-구분하기">EXPLAIN으로 키 조회와 전체 인덱스 스캔 구분하기</h3>
+    <figure class="note-detail__code-block">
+      <figcaption class="note-detail__code-header">
+        <span class="note-detail__code-label">SQL</span>
+        <button type="button" class="code-copy" aria-label="Copy code" title="Copy code"><span class="icon icon--material material-symbols-outlined" aria-hidden="true">⧉</span></button>
+      </figcaption>
+      <pre class="note-detail__code"><code data-code-language="sql">EXPLAIN SELECT id, code FROM zipcode WHERE code = '10000001';
+EXPLAIN SELECT id, code FROM zipcode WHERE code = 10000001;</code></pre>
+    </figure><p>다음은 같은 스키마에 데이터가 더 많이 쌓였을 때 가능한 <strong>실행 계획을 읽는 예시</strong>다. <code class="note-detail__inline-code">rows</code>는 옵티마이저의 추정치로, 위 두 행을 넣고 측정한 값과는 다르다. InnoDB의 보조 인덱스에는 기본 키가 함께 있으므로 <code class="note-detail__inline-code">idx_code</code> 안에서 <code class="note-detail__inline-code">id</code>와 <code class="note-detail__inline-code">code</code>를 모두 얻을 수 있다.</p><div class="note-detail__table-wrap"><table class="note-detail__table"><thead><tr><th scope="col"><span class="note-detail__cell">비교할 값</span></th><th scope="col"><span class="note-detail__cell note-detail__cell--compact">type</span></th><th scope="col"><span class="note-detail__cell note-detail__cell--compact">key</span></th><th scope="col" data-align="end"><span class="note-detail__cell note-detail__cell--compact">rows(추정)</span></th><th scope="col"><span class="note-detail__cell">엔진이 하려는 일</span></th></tr></thead><tbody><tr><th scope="row"><span class="note-detail__cell">문자열 <code class="note-detail__inline-code">'10000001'</code></span></th><td><span class="note-detail__cell note-detail__cell--compact"><code class="note-detail__inline-code">ref</code></span></td><td><span class="note-detail__cell note-detail__cell--compact"><code class="note-detail__inline-code">idx_<wbr>code</code></span></td><td data-align="end"><span class="note-detail__cell note-detail__cell--compact">2</span></td><td><span class="note-detail__cell note-detail__cell--prose">해당 키 범위를 찾아 같은 값을 가진 엔트리만 읽음</span></td></tr><tr><th scope="row"><span class="note-detail__cell">숫자 <code class="note-detail__inline-code">10000001</code></span></th><td><span class="note-detail__cell note-detail__cell--compact"><code class="note-detail__inline-code">index</code></span></td><td><span class="note-detail__cell note-detail__cell--compact"><code class="note-detail__inline-code">idx_<wbr>code</code></span></td><td data-align="end"><span class="note-detail__cell note-detail__cell--compact">10000</span></td><td><span class="note-detail__cell note-detail__cell--prose">필요한 열을 포함한 인덱스를 처음부터 훑으며 값을 변환해 검사</span></td></tr></tbody></table></div><p><code class="note-detail__inline-code">key</code>는 <strong>어느 인덱스를 읽는지</strong>, <code class="note-detail__inline-code">type</code>은 <strong>어떻게 접근하는지</strong> 알려 준다. 위 두 행은 인덱스 이름이 같아도 읽을 범위가 다르다. 다음처럼 조건은 그대로 두고 조회 열만 늘리면 <code class="note-detail__inline-code">idx_code</code>에 없는 <code class="note-detail__inline-code">code_serial_num</code>도 가져와야 한다.</p>
+    <figure class="note-detail__code-block">
+      <figcaption class="note-detail__code-header">
+        <span class="note-detail__code-label">SQL</span>
+        <button type="button" class="code-copy" aria-label="Copy code" title="Copy code"><span class="icon icon--material material-symbols-outlined" aria-hidden="true">⧉</span></button>
+      </figcaption>
+      <pre class="note-detail__code"><code data-code-language="sql">EXPLAIN SELECT * FROM zipcode WHERE code = '10000001';
+EXPLAIN SELECT * FROM zipcode WHERE code = 10000001;</code></pre>
+    </figure><p>데이터 분포·통계·필요한 열에 따라 옵티마이저는 <code class="note-detail__inline-code">ALL</code>(테이블 스캔)을 선택할 수도 있다. 우편번호 예시의 출처에서도 <code class="note-detail__inline-code">SELECT *</code>로 문자열 열을 숫자와 비교한 쿼리에 테이블 스캔이 관찰됐다. MySQL 8.0.18 이상에서 직접 실행해도 되는 읽기 쿼리는 <code class="note-detail__inline-code">EXPLAIN ANALYZE</code>로 연산별 실제 행 수와 시간도 확인할 수 있다.</p></section><section class="note-detail__section"><h3 id="인덱스-컬럼에-함수를-적용하는-경우">인덱스 컬럼에 함수를 적용하는 경우</h3>
+    <figure class="note-detail__code-block">
+      <figcaption class="note-detail__code-header">
+        <span class="note-detail__code-label">SQL</span>
+        <button type="button" class="code-copy" aria-label="Copy code" title="Copy code"><span class="icon icon--material material-symbols-outlined" aria-hidden="true">⧉</span></button>
+      </figcaption>
+      <pre class="note-detail__code"><code data-code-language="sql">EXPLAIN SELECT id FROM users WHERE name = 'foo';
+EXPLAIN SELECT id FROM users WHERE LOWER(name) = 'foo';</code></pre>
+    </figure><p><code class="note-detail__inline-code">name_idx</code>가 정렬한 것은 원래 <code class="note-detail__inline-code">name</code> 값이다. 둘째 쿼리는 각 값을 소문자로 바꾼 결과를 찾으므로 원본 인덱스에서 바로 해당 값의 범위를 찾기 어렵다. 먼저 열의 문자 비교 규칙(collation)과 요구사항을 맞춰 본다. 열의 동등 비교가 이미 원하는 대소문자 무시 규칙을 제공한다면 첫 조건을 쓸 수 있다. 열이 대소문자를 구분하는데 <code class="note-detail__inline-code">Foo</code>와 <code class="note-detail__inline-code">foo</code>를 모두 찾으려는 경우라면, <code class="note-detail__inline-code">LOWER</code>를 빼면 <code class="note-detail__inline-code">Foo</code>가 결과에서 빠진다.</p><p>가공한 값 자체를 반복해서 찾는 경우에는 MySQL 8.0.13 이상에서 일치하는 표현식에 함수 인덱스를 만들 수 있다. 아래 인덱스를 선택한 환경에서는 두 번째 <code class="note-detail__inline-code">EXPLAIN</code>을 다시 실행해 선택된 키와 추정 행 수를 비교한다.</p>
+    <figure class="note-detail__code-block">
+      <figcaption class="note-detail__code-header">
+        <span class="note-detail__code-label">SQL</span>
+        <button type="button" class="code-copy" aria-label="Copy code" title="Copy code"><span class="icon icon--material material-symbols-outlined" aria-hidden="true">⧉</span></button>
+      </figcaption>
+      <pre class="note-detail__code"><code data-code-language="sql">CREATE INDEX name_lower_idx ON users ((LOWER(name)));</code></pre>
+    </figure></section><section class="note-detail__section"><h2 id="3-group-by와-filesort">3. <span class="note-detail__heading-term"><code class="note-detail__inline-code">GROUP BY</code>와</span> filesort</h2></section><section class="note-detail__section"><h3 id="그룹화만-필요한-경우와-결과-순서가-필요한-경우">그룹화만 필요한 경우와 결과 순서가 필요한 경우</h3><p>이름별 사용자 수를 계산하는 일과 이를 이름순으로 반환하는 일은 별도 요구사항이다. 아래처럼 그룹 키와 집계값만 선택하면 <code class="note-detail__inline-code">ONLY_FULL_GROUP_BY</code>에서도 어느 값을 돌려주는지가 명확하다.</p>
+    <figure class="note-detail__code-block">
+      <figcaption class="note-detail__code-header">
+        <span class="note-detail__code-label">SQL</span>
+        <button type="button" class="code-copy" aria-label="Copy code" title="Copy code"><span class="icon icon--material material-symbols-outlined" aria-hidden="true">⧉</span></button>
+      </figcaption>
+      <pre class="note-detail__code"><code data-code-language="sql">SELECT name, COUNT(*) AS users_per_name
+FROM users
+GROUP BY name;
+
+SELECT name, COUNT(*) AS users_per_name
+FROM users
+GROUP BY name
+ORDER BY name;</code></pre>
+    </figure><p>순서가 필요할 때는 <code class="note-detail__inline-code">ORDER BY</code>를 명시한다. <code class="note-detail__inline-code">EXPLAIN</code>의 <code class="note-detail__inline-code">Extra</code>에서 <code class="note-detail__inline-code">Using temporary</code>는 중간 결과를 담을 임시 테이블을, <code class="note-detail__inline-code">Using filesort</code>는 별도 정렬 단계를 뜻한다. 두 표시가 함께 나올 수도 있다. <code class="note-detail__inline-code">filesort</code>는 정렬할 값이 메모리에 들어가면 디스크 파일 없이도 수행될 수 있다.</p></section><section class="note-detail__section"><h3 id="예전-order-by-null의-효과와-mysql-80">예전 ORDER BY NULL의 효과와 MySQL 8.0</h3><p>MySQL 5.7 이하에서는 일부 조건에서 <code class="note-detail__inline-code">GROUP BY</code>가 그룹 키를 암묵적으로 정렬했다. <strong>2010년에 공개된 사례</strong>에서 <code class="note-detail__inline-code">name</code> 인덱스가 없는 <code class="note-detail__inline-code">user</code> 테이블의 <code class="note-detail__inline-code">SELECT * FROM user GROUP BY name</code> 계획에는 <code class="note-detail__inline-code">Using temporary; Using filesort</code>가 나왔다. <code class="note-detail__inline-code">ORDER BY NULL</code>을 덧붙인 뒤에는 <code class="note-detail__inline-code">Using temporary</code>만 남았다. 글에 정확한 서버 버전은 적혀 있지 않다.</p><p>아래 두 문장은 이 차이를 비교하기 위한 집계 예제다. 원 사례의 <code class="note-detail__inline-code">SELECT *</code>로 비집계 열까지 선택하면 그룹 키에 종속되지 않은 열 때문에 <code class="note-detail__inline-code">ONLY_FULL_GROUP_BY</code>에서 거부될 수 있다.</p>
+    <figure class="note-detail__code-block">
+      <figcaption class="note-detail__code-header">
+        <span class="note-detail__code-label">SQL</span>
+        <button type="button" class="code-copy" aria-label="Copy code" title="Copy code"><span class="icon icon--material material-symbols-outlined" aria-hidden="true">⧉</span></button>
+      </figcaption>
+      <pre class="note-detail__code"><code data-code-language="sql">EXPLAIN SELECT name, COUNT(*) FROM users GROUP BY name;
+EXPLAIN SELECT name, COUNT(*) FROM users GROUP BY name ORDER BY NULL;</code></pre>
+    </figure><p>MySQL 8.0 계열에서는 암묵적 결과 정렬을 끄려고 <code class="note-detail__inline-code">ORDER BY NULL</code>을 붙일 필요가 없다. 그룹을 만드는 데 임시 테이블이나 별도 정렬을 쓰는지는 여전히 실제 계획에서 확인한다. 순서가 요구사항이라면 그 절을 유지한 상태에서 인덱스 순서를 이용할 수 있는지 본다.</p></section><section class="note-detail__section"><h2 id="4-부분-문자열-검색과-trigram-색인">4. 부분 문자열 검색과 trigram 색인</h2></section><section class="note-detail__section"><h3 id="접두-검색과-부분-검색은-다르다">접두 검색과 부분 검색은 다르다</h3><p><code class="note-detail__inline-code">name LIKE 'blue%'</code>는 시작 문자열이 정해져 B-tree의 정렬 순서로 범위를 좁힐 수 있다. <code class="note-detail__inline-code">name LIKE '%blue%'</code>는 어디서 일치할지 몰라 이 패턴만으로 시작 범위를 정하기 어렵다. 도메인 이름에서도 같은 차이를 볼 수 있다.</p>
+    <figure class="note-detail__code-block">
+      <figcaption class="note-detail__code-header">
+        <span class="note-detail__code-label">SQL</span>
+        <button type="button" class="code-copy" aria-label="Copy code" title="Copy code"><span class="icon icon--material material-symbols-outlined" aria-hidden="true">⧉</span></button>
+      </figcaption>
+      <pre class="note-detail__code"><code data-code-language="sql">CREATE TABLE domains (
+    id INT PRIMARY KEY,
+    fqdn VARCHAR(253) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    INDEX fqdn_idx (fqdn)
+) ENGINE=InnoDB;
+
+INSERT INTO domains (id, fqdn) VALUES
+    (1, 'rs.drown.example'),
+    (2, 'dro.row.own.example');
+
+EXPLAIN SELECT fqdn FROM domains WHERE fqdn LIKE 'rs.drown%';
+EXPLAIN SELECT fqdn FROM domains WHERE fqdn LIKE '%drown%';</code></pre>
+    </figure><p>Dan Drown의 2021년 사례에서는 두 계획 모두 같은 도메인 인덱스 이름이 나왔다. 접두 조건은 <code class="note-detail__inline-code">type=range</code>에 추정 1행, 중간 조건은 <code class="note-detail__inline-code">type=index</code>에 추정 2,000,866행이었다. 이는 해당 데이터에서의 계획이다. 위의 작은 테이블에서는 옵티마이저의 선택이 달라질 수 있다.</p></section><section class="note-detail__section"><h3 id="trigram으로-후보를-찾고-원문으로-검증하기">trigram으로 후보를 찾고 원문으로 검증하기</h3><p>중간 문자열 검색이 빈번하면 원본을 세 글자씩 한 칸 옮겨 자른 <strong>trigram</strong>을 별도 테이블에 색인할 수 있다. <code class="note-detail__inline-code">drown</code>에서 나오는 검색 조각은 <code class="note-detail__inline-code">dro</code>, <code class="note-detail__inline-code">row</code>, <code class="note-detail__inline-code">own</code>이다. 아래 예제는 앞의 두 도메인에서 이 검색어와 관련된 여섯 색인 행만 채운다.</p>
+    <figure class="note-detail__code-block">
+      <figcaption class="note-detail__code-header">
+        <span class="note-detail__code-label">SQL</span>
+        <button type="button" class="code-copy" aria-label="Copy code" title="Copy code"><span class="icon icon--material material-symbols-outlined" aria-hidden="true">⧉</span></button>
+      </figcaption>
+      <pre class="note-detail__code"><code data-code-language="sql">CREATE TABLE domain_trigram (
+    gram CHAR(3) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    domain_id INT NOT NULL,
+    PRIMARY KEY (gram, domain_id)
+) ENGINE=InnoDB;
+
+INSERT INTO domain_trigram (gram, domain_id) VALUES
+    ('dro', 1), ('row', 1), ('own', 1),
+    ('dro', 2), ('row', 2), ('own', 2);
+
+SELECT d.id, d.fqdn
+FROM domains AS d
+JOIN (
+    SELECT domain_id
+    FROM domain_trigram
+    WHERE gram IN ('dro', 'row', 'own')
+    GROUP BY domain_id
+    HAVING COUNT(*) = 3
+) AS candidate ON candidate.domain_id = d.id
+WHERE d.fqdn LIKE '%drown%';</code></pre>
+    </figure><ol class="note-detail__list note-detail__list--ordered"><li>안쪽 쿼리는 세 조각을 <strong>모두</strong> 가진 후보 ID 1과 2를 고른다. 기본 키가 <code class="note-detail__inline-code">(gram, domain_id)</code>라서 같은 조각이 같은 ID에서 두 번 세어지지 않는다. 다른 검색어로 바꿀 때는 중복을 뺀 서로 다른 조각의 개수에 <code class="note-detail__inline-code">HAVING</code> 조건을 맞춘다.</li><li>후보 ID를 원본 도메인에 조인한다. <code class="note-detail__inline-code">dro.row.own.example</code>에도 세 조각이 모두 있지만 점으로 떨어져 있다. 조각의 존재만으로는 원래 순서와 연속성을 확정할 수 없다.</li><li>마지막 <code class="note-detail__inline-code">LIKE '%drown%'</code>이 원문을 검사하므로 ID 1의 <code class="note-detail__inline-code">rs.drown.example</code>만 남는다. 후보가 충분히 적을 때 검사해야 할 원본 행이 줄어든다.</li></ol><p>사용자가 입력한 <code class="note-detail__inline-code">%</code>와 <code class="note-detail__inline-code">_</code> 자체를 찾는 검색이라면 마지막 검사에서도 두 문자를 문자 그대로 비교해야 한다. 예를 들어 <code class="note-detail__inline-code">LIKE ? ESCAPE '!'</code>에는 입력의 <code class="note-detail__inline-code">!</code>, <code class="note-detail__inline-code">%</code>, <code class="note-detail__inline-code">_</code>를 각각 <code class="note-detail__inline-code">!!</code>, <code class="note-detail__inline-code">!%</code>, <code class="note-detail__inline-code">!_</code>로 바꾼 뒤 양끝에 <code class="note-detail__inline-code">%</code>를 붙인 패턴을 바인딩한다. 검색어 <code class="note-detail__inline-code">a_b</code>라면 <code class="note-detail__inline-code">%a!_b%</code>가 <code class="note-detail__inline-code">a_b</code>를 찾고 <code class="note-detail__inline-code">axb</code>는 제외한다.</p><p>임의 검색어를 받는 서비스는 각 문자열의 <strong>모든</strong> 서로 다른 3글자 조각을 같은 문자 비교 규칙으로 색인하고, 원본을 수정·삭제할 때도 반영한다. 색인이 누락되면 마지막 검증 단계로 보내야 할 후보 자체를 놓친다. 세 글자보다 짧은 검색어에는 trigram이 없으므로 짧은 입력을 허용한다면 직접 검사 등 별도 경로가 필요하다.</p></section><section class="note-detail__section"><h3 id="검색-방식은-어떤-질문에-맞는가">검색 방식은 어떤 질문에 맞는가?</h3><div class="note-detail__table-wrap"><table class="note-detail__table"><thead><tr><th scope="col"><span class="note-detail__cell">찾는 대상</span></th><th scope="col"><span class="note-detail__cell">먼저 검토할 방식</span></th><th scope="col"><span class="note-detail__cell">확인할 비용이나 경계</span></th></tr></thead><tbody><tr><th scope="row"><span class="note-detail__cell">이름이나 코드의 접두사</span></th><td><span class="note-detail__cell note-detail__cell--prose">기본 B-tree 인덱스와 <code class="note-detail__inline-code">LIKE 'prefix%'</code></span></td><td><span class="note-detail__cell note-detail__cell--prose">선행 와일드카드가 생기면 같은 범위 조회를 기대하기 어렵다.</span></td></tr><tr><th scope="row"><span class="note-detail__cell note-detail__cell--prose">단어를 기준으로 찾는 자연어 문서</span></th><td><span class="note-detail__cell note-detail__cell--prose">전문 검색(FULLTEXT) 또는 검색 엔진</span></td><td><span class="note-detail__cell note-detail__cell--prose">토큰 단위 검색이 원하는 언어와 단어 경계에 맞는지 확인한다.</span></td></tr><tr><th scope="row"><span class="note-detail__cell note-detail__cell--prose">도메인·식별자·코드 조각의 임의 부분 문자열</span></th><td><span class="note-detail__cell note-detail__cell--prose">자주 쓰이는 기능이면 n-gram/trigram 보조 색인</span></td><td><span class="note-detail__cell note-detail__cell--prose">후보 수와 원문 검사량을 측정하고, 색인 행 추가와 갱신·저장 비용을 함께 본다.</span></td></tr></tbody></table></div></section><section class="note-detail__section"><h2 id="5-실행-계획으로-병목을-좁히는-순서">5. 실행 계획으로 병목을 좁히는 순서</h2><ol class="note-detail__list note-detail__list--ordered"><li>대표 입력과 기대 결과를 정하고 <code class="note-detail__inline-code">EXPLAIN</code>에서 <code class="note-detail__inline-code">type</code>, <code class="note-detail__inline-code">key</code>, 추정 <code class="note-detail__inline-code">rows</code>, <code class="note-detail__inline-code">Extra</code>를 함께 본다. 키를 찾아 소수 엔트리를 읽는지, 전체 인덱스나 테이블을 스캔하는지 구분한다.</li><li>조건에 쓰인 열의 타입과 실제 바인딩 타입을 대조한다. 우편번호처럼 앞자리 0이 의미 있는 값은 <strong>결과 집합</strong>도 함께 비교한다.</li><li>열에 함수나 변환을 적용했는지 본다. 원래 값으로 동등한 의미를 표현할 수 있는지, 가공값에 별도 인덱스가 필요한지 확인한다.</li><li>집계 결과에 정렬이 필요한지 결정한다. 필요한 <code class="note-detail__inline-code">ORDER BY</code>는 유지하고, 임시 테이블과 정렬 비용은 각 계획에서 따로 읽는다.</li><li>접두·단어·임의 부분 검색 중 실제 요구사항에 맞는 방식을 정한다. trigram이면 후보 수와 원문 검증 후 결과 수를 구분한다.</li><li>한 조건을 바꾼 뒤 같은 데이터와 입력으로 결과와 계획을 다시 비교한다. 실행해도 되는 쿼리라면 <code class="note-detail__inline-code">EXPLAIN ANALYZE</code>로 추정과 실제 행 수·시간을 대조하고, 읽기에서 줄인 비용이 쓰기와 저장 공간에 추가되는 비용을 정당화하는지 본다.</li></ol></section><section class="note-detail__section"><h2 id="references">References</h2><ul class="note-detail__list"><li><a href="https://dev.mysql.com/doc/refman/8.0/en/show-columns.html" target="_blank" rel="noreferrer">MySQL · SHOW COLUMNS의 PRI, UNI, MUL 판정</a></li><li><a href="https://dev.mysql.com/doc/refman/8.0/en/explain-output.html" target="_blank" rel="noreferrer">MySQL · EXPLAIN 출력과 접근 방식</a> · <a href="https://dev.mysql.com/doc/refman/8.0/en/explain.html" target="_blank" rel="noreferrer">EXPLAIN ANALYZE의 실행 통계</a></li><li><a href="https://dev.mysql.com/doc/refman/8.0/en/type-conversion.html" target="_blank" rel="noreferrer">MySQL · 비교식의 타입 변환</a> · <a href="https://idea-sketch.tistory.com/51" target="_blank" rel="noreferrer">우편번호의 문자열·정수 비교 사례</a></li><li><a href="https://dev.mysql.com/doc/refman/8.4/en/create-index.html" target="_blank" rel="noreferrer">MySQL · 표현식에 대한 함수 인덱스</a></li><li><a href="https://dev.mysql.com/doc/refman/8.0/en/group-by-handling.html" target="_blank" rel="noreferrer">MySQL · GROUP BY와 비집계 열</a> · <a href="https://dev.mysql.com/doc/refman/8.0/en/order-by-optimization.html" target="_blank" rel="noreferrer">ORDER BY 최적화와 filesort</a></li><li><a href="https://intomysql.blogspot.com/2010/12/group-by-filesort.html" target="_blank" rel="noreferrer">2010년 GROUP BY의 filesort 관찰 사례</a> · <a href="https://dev.mysql.com/doc/relnotes/mysql/8.0/en/news-8-0-1.html" target="_blank" rel="noreferrer">MySQL 8.0.1의 암묵적 그룹 정렬 변경</a></li><li><a href="https://dev.mysql.com/doc/refman/8.4/en/range-optimization.html" target="_blank" rel="noreferrer">MySQL · 접두 조건과 인덱스 범위</a> · <a href="https://blog.dan.drown.org/database-substring-indexes/" target="_blank" rel="noreferrer">Dan Drown · 도메인 부분 문자열 색인</a></li></ul></section></div>
+            </div>
+          </div>
+          <div class="note-detail__footer-layer">
+            <footer class="note-detail__footer" id="note-detail-nav"><a class="note-detail__nav note-detail__nav--previous" href="/archive/note/technology/database/redis-data-types-and-persistence/" data-note-nav="92"><span class="note-detail__nav-label">Previous</span><span class="note-detail__nav-title">Redis Data Types and Persistence</span></a><div class="note-detail__nav note-detail__nav--next note-detail__nav--disabled"><span class="note-detail__nav-label">Next</span><span class="note-detail__nav-title">None</span></div></footer>
+          </div>
+        </article>
+      </section>
+      <footer class="archive-footer" hidden>
+        <div class="archive-footer__controls" id="archive-footer-panel"></div>
+      </footer>
+    </main>
+    <script defer src="/assets/js/shared/icons.js?v=reading-6"></script>
+    <script defer src="/assets/js/archive/route.js?v=note-folders-2"></script>
+    <script defer src="/assets/js/shell/sidebar.js?v=note-folders-1"></script>
+    <script defer src="/assets/js/shell/topbar.js?v=reading-5"></script>
+    <script defer src="/assets/js/shell/library.js?v=notes-navigation-1"></script>
+    <script defer src="/assets/js/shell/handoff.js?v=note-folders-2"></script>
+    <script defer src="/assets/js/note/detail-renderer.js?v=note-folders-1"></script>
+    <script defer src="/assets/js/note/detail-controller.js?v=permalinks-1"></script>
+    <script defer src="/assets/js/note/search.js?v=reading-8"></script>
+    <script defer src="/assets/js/note/view-controls.js?v=browse-8"></script>
+    <script defer src="/assets/js/note/list-renderer.js?v=note-folders-1"></script>
+    <script defer src="/assets/js/note/popular-tags.js?v=browse-7"></script>
+    <script defer src="/assets/js/note/archive-controller.js?v=note-folders-2"></script>
+  </body>
+</html>

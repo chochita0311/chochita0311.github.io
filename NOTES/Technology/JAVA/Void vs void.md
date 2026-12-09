@@ -1,5 +1,6 @@
 ---
 id: 58
+slug: primitive-void-and-boxed-void
 title: "Void vs void"
 summary: "반환값 없는 메서드는 `void`로, 결과 없이 완료만 알리는 비동기 작업은 `CompletableFuture<Void>`로 표현함"
 tags:

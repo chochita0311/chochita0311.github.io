@@ -1,5 +1,6 @@
 ---
 id: 90
+slug: ctes-and-window-functions-in-mysql
 title: "CTEs and Window Functions in MySQL"
 summary: "중간 결과는 CTE로 재사용하고, 행을 유지한 채 그룹별 순위·누계를 구할 때 윈도우 함수를 씀"
 tags:

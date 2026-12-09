@@ -1,5 +1,6 @@
 ---
 id: 59
+slug: jpa-attribute-converters
 title: "JPA AttributeConverter"
 summary: "DB에 남길 값이 enum 이름·순번과 다르면 명시적 코드값 매핑을 쓰고, 레거시 값 복원이나 오류 처리가 필요하면 `AttributeConverter`로 양방향 규칙을 정의함"
 tags:

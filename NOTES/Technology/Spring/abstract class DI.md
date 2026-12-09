@@ -1,5 +1,6 @@
 ---
 id: 31
+slug: spring-dependency-injection-in-abstract-classes
 title: "Dependency Injection in Abstract Classes"
 summary: "의존성은 구체 빈의 생성자에서 부모 생성자로 넘기는 방식을 우선하고, 필요하면 상속한 setter로 주입함"
 tags:

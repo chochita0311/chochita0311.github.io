@@ -1,5 +1,6 @@
 ---
 id: 47
+slug: final-variables-methods-and-classes
 title: "What final Restricts"
 summary: "`final`은 변수 재할당·메서드 재정의·클래스 확장을 막으며, 참조한 객체의 상태는 바뀔 수 있음"
 tags:

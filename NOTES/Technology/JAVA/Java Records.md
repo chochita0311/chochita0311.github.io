@@ -1,5 +1,6 @@
 ---
 id: 51
+slug: records-as-data-carriers
 title: "Records as Data Carriers"
 summary: "응답 DTO·조회 모델에는 `record`를 우선 검토하고, 같은 객체 안에서 상태를 계속 바꿔야 하면 일반 클래스를 씀"
 tags:

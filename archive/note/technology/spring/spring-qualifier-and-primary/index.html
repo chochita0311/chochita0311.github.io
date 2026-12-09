@@ -1,0 +1,234 @@
+<!doctype html>
+<!-- Generated from the Notes shell and Markdown. Edit the source, then run scripts/generate-archives-index.mjs. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>@Qualifier and @Primary | Chocheetah</title>
+    <meta content="같은 타입의 빈이 여럿이면 `@Primary`로 기본 후보를 정하고, `@Qualifier`로 주입 후보를 좁힘" name="description">
+    <meta content="Iihv-_r8hEfOZ_YFBbO7BxDTrLmGeOe9yaZqTDRqEAU" name="google-site-verification">
+    <meta content="@Qualifier and @Primary | Chocheetah" property="og:title">
+    <meta content="같은 타입의 빈이 여럿이면 `@Primary`로 기본 후보를 정하고, `@Qualifier`로 주입 후보를 좁힘" property="og:description">
+    <meta content="article" property="og:type">
+    <meta content="https://chochita0311.github.io/archive/note/technology/spring/spring-qualifier-and-primary/" property="og:url">
+    <meta content="https://chochita0311.github.io/assets/og-cheetah.jpg" property="og:image">
+    <meta content="1920" property="og:image:width">
+    <meta content="1280" property="og:image:height">
+    <meta content="summary_large_image" name="twitter:card">
+    <meta content="@Qualifier and @Primary | Chocheetah" name="twitter:title">
+    <meta content="같은 타입의 빈이 여럿이면 `@Primary`로 기본 후보를 정하고, `@Qualifier`로 주입 후보를 좁힘" name="twitter:description">
+    <meta content="https://chochita0311.github.io/assets/og-cheetah.jpg" name="twitter:image">
+    <link href="/assets/cheetah-mark.svg" rel="icon" type="image/svg+xml">
+    <meta name="color-scheme" content="light dark">
+    <script src="/assets/js/shell/bootstrap.js?v=reading-3"></script>
+    <link href="/assets/css/app.css?v=reading-6" rel="stylesheet">
+    <link href="/assets/css/note/detail.css?v=permalinks-1" rel="stylesheet">
+    <link href="/assets/css/code-one-dark.css" rel="stylesheet">
+  <link href="https://chochita0311.github.io/archive/note/technology/spring/spring-qualifier-and-primary/" rel="canonical"></head>
+  <body>
+    <a href="#main" class="skip-link">Skip to content</a>
+    <nav class="topbar" aria-label="Primary">
+      <a class="brand-title" href="/" aria-label="Chocheetah home"><img src="/assets/cheetah-mark.svg" alt="" width="25" height="25"><span>Chocheetah<span class="brand-dot">.</span></span></a>
+      <div class="topbar__nav">
+        <div class="nav-dropdown" id="topbar-categories">
+          <a class="nav-link" id="topbar-categories-trigger" aria-current="location" data-notes-route="/archive/note/" href="/archive/note/">Notes</a>
+          <button class="nav-dropdown__trigger" id="topbar-collections-toggle" aria-controls="topbar-categories-panel" aria-expanded="false" aria-label="Browse note collections" type="button">
+            <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌄</span>
+          </button>
+          <div id="topbar-categories-panel" class="nav-dropdown__panel" hidden></div>
+        </div>
+        <a class="nav-link" data-design-route="" href="/archive/design/">Design</a>
+      </div>
+      <div class="topbar__end">
+        <button class="icon-button library-trigger" type="button" aria-haspopup="dialog" aria-controls="library-dialog" aria-label="Open library">
+          <span aria-hidden="true" class="icon icon--material material-symbols-outlined">◧</span>
+        </button>
+        <button class="icon-button mobile-search" type="button" aria-controls="shell-search" aria-expanded="false" aria-label="Search notes">
+          <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌕</span>
+        </button>
+        <label class="search-field search-field--topbar" id="shell-search"><span aria-hidden="true" class="icon icon--material material-symbols-outlined search-field__icon">⌕</span><input id="archive-search-input" class="search-field__input" type="search" placeholder="Search notes" aria-label="Search notes"></label>
+        <div class="appearance" role="group" aria-label="Appearance">
+          <button data-appearance="light" type="button" aria-pressed="false" aria-label="Light mode" title="Light mode">
+            <span aria-hidden="true" class="icon icon--material material-symbols-outlined">☀</span>
+          </button>
+          <button data-appearance="dark" type="button" aria-pressed="false" aria-label="Dark mode" title="Dark mode">
+            <span aria-hidden="true" class="icon icon--material material-symbols-outlined">☾</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+    <dialog class="library-drawer" id="library-dialog" aria-labelledby="library-title">
+      <header class="drawer-head">
+        <h2 id="library-title">Library</h2>
+        <button class="icon-button" type="button" data-close-library="" aria-label="Close library">
+          <span aria-hidden="true" class="icon icon--material material-symbols-outlined">×</span>
+        </button>
+      </header>
+      <nav class="drawer-routes" aria-label="Sections">
+        <a href="/archive/note/" aria-current="location">Notes</a><a href="/archive/design/">Design</a>
+      </nav>
+    </dialog>
+    <aside class="sidebar note-library" data-library-panel="" aria-label="Note library">
+      <a href="/archive/" class="sidebar-link all-notes"><span aria-hidden="true" class="icon icon--material material-symbols-outlined">▤</span>
+        All notes <span class="library-count" id="all-notes-count"></span></a>
+      <nav class="sidebar__section" aria-labelledby="collections-label">
+        <h2 class="section-label" id="collections-label">Collections</h2>
+        <ul class="sidebar__category-list" id="sidebar-categories"></ul>
+      </nav>
+      <section class="sidebar__section sidebar__tags" aria-labelledby="popular-tags-label">
+        <h2 id="popular-tags-label" class="section-label">Popular tags</h2>
+        <div class="tag-cloud" id="popular-tags"></div>
+      </section>
+      <a id="last-opened-note" class="last-opened-note" hidden>
+        <span class="section-label">Last opened</span>
+        <strong></strong>
+      </a>
+    </aside>
+    <!-- Main Content Canvas -->
+    <main id="main" tabindex="-1" class="archive-main">
+      <p hidden class="archive-load-status" id="archive-load-status" role="status">Loading notes…</p>
+      <div class="archive-content-view" id="archive-list-view" hidden>
+        <header class="archive-hero">
+          <div class="archive-scope">
+            <a id="archive-scope-parent" hidden></a>
+            <div>
+              <h1 id="archive-scope-title" tabindex="-1">All notes</h1>
+              <span id="archive-scope-count" aria-live="polite" aria-atomic="true"></span>
+            </div>
+            <p id="archive-query" hidden></p>
+          </div>
+          <div class="archive-hero__controls">
+            <div class="archive-tag-filter">
+              <button id="archive-tag-filter" type="button" aria-label="Filter by tag" aria-expanded="false" aria-controls="archive-tag-panel" disabled>
+                <span id="archive-tag-label">Tags</span>
+                <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌄</span>
+              </button>
+              <div id="archive-tag-panel" class="tag-panel" role="group" aria-label="Tag filters" hidden>
+                <label class="tag-panel__search">
+                  <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌕</span>
+                  <input id="archive-tag-query" type="search" autocomplete="off" placeholder="Find a tag" aria-label="Find a tag">
+                </label>
+                <button type="button" class="tag-panel__action" data-clear-tag="" hidden>
+                  Clear tag
+                </button>
+                <p class="tag-panel__caption" id="archive-tag-caption" role="status"></p>
+                <div class="tag-panel__options" aria-labelledby="archive-tag-caption"></div>
+                <button type="button" class="tag-panel__action" data-show-tags="" hidden></button>
+              </div>
+            </div>
+            <div class="archive-page-size" id="archive-page-size-root">
+              <button id="archive-page-size-trigger" class="archive-page-size__trigger" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="archive-page-size-menu" aria-label="Notes per page">
+                <span><span id="archive-page-size-current">10</span> per page</span>
+                <span class="icon icon--material material-symbols-outlined archive-page-size__icon" aria-hidden="true">⌄</span>
+              </button>
+              <div id="archive-page-size-menu" class="archive-page-size__menu" role="menu" aria-label="Notes per page" hidden></div>
+            </div>
+            <div aria-label="Archive view mode" class="archive-view-toggle" role="group">
+              <button aria-label="List view" aria-pressed="true" class="archive-view-toggle__button archive-view-toggle__button--active" data-archive-view="list" title="List view" type="button">
+                <span aria-hidden="true" class="icon icon--material material-symbols-outlined">≡</span>
+              </button>
+              <button aria-label="Grid view" aria-pressed="false" class="archive-view-toggle__button" data-archive-view="grid" title="Grid view" type="button">
+                <span aria-hidden="true" class="icon icon--material material-symbols-outlined">▦</span>
+              </button>
+            </div>
+          </div>
+        </header>
+        <!-- Archive Note List -->
+        <section class="note-list" id="archive-note-list" aria-labelledby="archive-scope-title"></section>
+      </div>
+      <section data-prerendered="/archive/note/technology/spring/spring-qualifier-and-primary/" class="archive-content-view note-detail note-detail--inline" id="archive-detail-view">
+        <header class="note-detail__utility">
+          <a class="reader-back" href="/archive/" id="reader-back"><span class="icon icon--material material-symbols-outlined" aria-hidden="true">←</span><span>All notes</span></a>
+          <div class="note-detail__actions" aria-label="Note actions">
+            <button aria-label="Copy note" class="note-detail__action" data-note-action="copy" type="button">
+              <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⧉</span>
+            </button>
+          </div>
+        </header>
+        <article class="note-detail">
+          <header class="note-detail__header">
+            <nav aria-label="Breadcrumb" class="note-detail__breadcrumbs"><a href="/archive/note/technology/">Technology</a> › <a href="/archive/note/technology/spring/">Spring</a></nav>
+            <div class="note-detail__headline">
+              <h1 lang="en" class="note-detail__title" id="note-title" tabindex="-1">@Qualifier and @Primary</h1>
+              <p lang="ko" class="note-detail__summary" id="note-summary">같은 타입의 빈이 여럿이면 <code>@Primary</code>로 기본 후보를 정하고, <code>@Qualifier</code>로 주입 후보를 좁힘</p>
+            </div>
+          </header>
+          <div class="note-detail__layout">
+            <aside class="note-detail__rail" aria-label="Table of contents">
+              <details class="outline-disclosure" open>
+                <summary>
+                  Contents <span id="outline-count">4</span><span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌄</span>
+                </summary>
+                <div id="note-outline"><a data-note-outline-level="2" href="#%EA%B0%99%EC%9D%80-%ED%83%80%EC%9E%85%EC%9D%98-%EB%B9%88%EC%97%90%EC%84%9C-%EA%B8%B0%EB%B3%B8-%ED%9B%84%EB%B3%B4%EB%A5%BC-%EC%A0%95%ED%95%98%EB%8A%94-primary">같은 타입의 빈에서 기본 후보를 정하는 @Primary</a><a data-note-outline-level="2" href="#qualifier%EB%A1%9C-%EC%A3%BC%EC%9E%85-%EC%A7%80%EC%A0%90%EC%9D%98-%EC%97%AD%ED%95%A0-%EC%A7%80%EC%A0%95%ED%95%98%EA%B8%B0">@Qualifier로 주입 지점의 역할 지정하기</a><a data-note-outline-level="2" href="#%EB%AA%A8%EB%93%A0-%EC%A0%84%EB%9E%B5%EC%9D%84-%EC%A3%BC%EC%9E%85%ED%95%B4-%EC%9A%94%EC%B2%AD%EB%A7%88%EB%8B%A4-%EA%B3%A0%EB%A5%B4%EB%8A%94-%EA%B2%BD%EC%9A%B0">모든 전략을 주입해 요청마다 고르는 경우</a><a data-note-outline-level="2" href="#references">References</a></div>
+              </details>
+            </aside>
+            <div class="note-detail__column">
+              <dl class="note-detail__facts">
+                <div>
+                  <dt>Published</dt>
+                  <dd id="note-published">2026-04-20</dd>
+                </div>
+                <div>
+                  <dt>Tags</dt>
+                  <dd class="note-detail__tag-list" id="note-tags"><a class="note-tag" href="/archive/note/?tag=technology">technology</a><a class="note-tag" href="/archive/note/?tag=spring">spring</a><a class="note-tag" href="/archive/note/?tag=java">java</a><a class="note-tag" href="/archive/note/?tag=bean">bean</a><a class="note-tag" href="/archive/note/?tag=di">di</a></dd>
+                </div>
+                <div>
+                  <dt>References</dt>
+                  <dd class="note-detail__references" id="note-references"><details><summary>3 sources</summary><a class="note-detail__reference-link" href="https://docs.spring.io/spring-framework/reference/core/beans/annotation-config/autowired-qualifiers.html">docs.spring.io/spring-framework/reference</a> <a class="note-detail__reference-link" href="https://docs.spring.io/spring-framework/reference/core/beans/annotation-config/autowired-primary.html">docs.spring.io/spring-framework/reference</a> <a class="note-detail__reference-link" href="https://mungto.tistory.com/458">mungto.tistory.com/458</a> </details></dd>
+                </div>
+              </dl>
+              <div lang="ko" class="note-detail__content" id="note-content"><section class="note-detail__section"><p>결제 구현이 둘일 때 대부분의 호출이 쓸 기본 빈, 정산 작업이 쓸 특정 빈, 요청마다 선택할 전략 목록은 주입 방식이 다르다. <code class="note-detail__inline-code">@Primary</code>와 <code class="note-detail__inline-code">@Qualifier</code>는 애플리케이션이 빈을 조립할 때 후보를 고르는 기준이다.</p></section><section class="note-detail__section"><h2 id="같은-타입의-빈에서-기본-후보를-정하는-primary">같은 타입의 빈에서 기본 후보를 정하는 @Primary</h2><p><code class="note-detail__inline-code">PayClient</code> 구현이 두 개이고 대부분의 결제는 카드로 처리하지만 정산 작업만 계좌이체를 사용한다고 하자. 기본 후보는 빈을 등록할 때, 특정 결제 방식이 필요한 곳에는 주입 지점에 표시할 수 있다.</p>
+    <figure class="note-detail__code-block">
+      <figcaption class="note-detail__code-header">
+        <span class="note-detail__code-label">JAVA</span>
+        <button type="button" class="code-copy" aria-label="Copy code" title="Copy code"><span class="icon icon--material material-symbols-outlined" aria-hidden="true">⧉</span></button>
+      </figcaption>
+      <pre class="note-detail__code"><code data-code-language="java">@Configuration
+class PaymentConfig {
+    @Bean @Primary
+    PayClient cardClient() { return new CardClient(); }
+
+    @Bean @Qualifier("transfer")
+    PayClient transferClient() { return new TransferClient(); }
+}</code></pre>
+    </figure><p><code class="note-detail__inline-code">@Primary</code>는 한 주입 지점에서 하나의 빈을 받을 때 쓸 기본 후보를 정한다. 위 등록에서 한정자 없는 <code class="note-detail__inline-code">CheckoutService(PayClient client)</code>는 <code class="note-detail__inline-code">cardClient</code>를 받는다. 구현체 둘에 <code class="note-detail__inline-code">@Primary</code>가 없고 이름 매칭 등 다른 선택 근거도 없으면 Spring은 필수 <code class="note-detail__inline-code">PayClient</code> 한 개를 결정할 수 없어 컨텍스트 생성이 실패한다.</p></section><section class="note-detail__section"><h2 id="qualifier로-주입-지점의-역할-지정하기">@Qualifier로 주입 지점의 역할 지정하기</h2>
+    <figure class="note-detail__code-block">
+      <figcaption class="note-detail__code-header">
+        <span class="note-detail__code-label">JAVA</span>
+        <button type="button" class="code-copy" aria-label="Copy code" title="Copy code"><span class="icon icon--material material-symbols-outlined" aria-hidden="true">⧉</span></button>
+      </figcaption>
+      <pre class="note-detail__code"><code data-code-language="java">@Service
+class SettlementService {
+    private final PayClient client;
+
+    SettlementService(@Qualifier("transfer") PayClient client) {
+        this.client = client;
+    }
+}</code></pre>
+    </figure><p>정산 서비스가 요구하는 <code class="note-detail__inline-code">transfer</code>는 <code class="note-detail__inline-code">PayClient</code> 타입에 맞는 후보를 먼저 좁힌다. 카드 빈이 기본 후보여도 이 생성자에는 <code class="note-detail__inline-code">transferClient</code>가 들어간다. 빈 이름을 한정자로 사용할 수도 있다. <code class="note-detail__inline-code">transfer</code>처럼 별도의 역할 이름을 쓰면 구현 클래스나 빈 등록 이름이 바뀌어도 선택 기준을 유지할 수 있다. 프로젝트 안에서 같은 역할의 이름을 일관되게 쓴다.</p><div class="note-detail__table-wrap"><table class="note-detail__table"><thead><tr><th scope="col"><span class="note-detail__cell">생성자에 요청한 의존성</span></th><th scope="col"><span class="note-detail__cell">주입 결과</span></th></tr></thead><tbody><tr><th scope="row"><span class="note-detail__cell"><code class="note-detail__inline-code">Pay<wbr>Client client</code></span></th><td><span class="note-detail__cell note-detail__cell--prose">단일 값의 후보 중 유일한 <code class="note-detail__inline-code">@Primary</code>인 <code class="note-detail__inline-code">card<wbr>Client</code></span></td></tr><tr><th scope="row"><span class="note-detail__cell"><code class="note-detail__inline-code">@Qualifier("transfer") Pay<wbr>Client client</code></span></th><td><span class="note-detail__cell">한정자를 통과한 <code class="note-detail__inline-code">transfer<wbr>Client</code></span></td></tr><tr><th scope="row"><span class="note-detail__cell"><code class="note-detail__inline-code">List&lt;Pay<wbr>Client&gt; clients</code></span></th><td><span class="note-detail__cell">두 구현체 모두</span></td></tr></tbody></table></div></section><section class="note-detail__section"><h2 id="모든-전략을-주입해-요청마다-고르는-경우">모든 전략을 주입해 요청마다 고르는 경우</h2><p>요청의 결제 수단을 받은 뒤에야 구현체가 결정된다면 생성자에서 한 빈을 고정할 수 없다. 이때는 <code class="note-detail__inline-code">List&lt;PayClient&gt;</code> 등으로 후보를 받아 각 수단을 담당할 전략을 찾는 로직을 한곳에 둔다. 주입 지점마다 같은 분기가 반복되면 전략 등록부나 팩토리가 그 선택을 맡을 수 있다. <code class="note-detail__inline-code">@Primary</code>는 컬렉션에서 나머지 빈을 빼지 않으며, 한정자가 같은 빈도 여럿 있을 수 있다.</p></section><section class="note-detail__section"><h2 id="references">References</h2><ul class="note-detail__list"><li><a href="https://docs.spring.io/spring-framework/reference/core/beans/annotation-config/autowired-qualifiers.html" target="_blank" rel="noreferrer">Spring Framework · 한정자로 후보 좁히기</a></li><li><a href="https://docs.spring.io/spring-framework/reference/core/beans/annotation-config/autowired-primary.html" target="_blank" rel="noreferrer">Spring Framework · 단일 값에서 @Primary 선택</a></li><li><a href="https://mungto.tistory.com/458" target="_blank" rel="noreferrer">https://mungto.tistory.com/458</a></li></ul></section></div>
+            </div>
+          </div>
+          <div class="note-detail__footer-layer">
+            <footer class="note-detail__footer" id="note-detail-nav"><a class="note-detail__nav note-detail__nav--previous" href="/archive/note/technology/spring/spring-dependency-injection-in-abstract-classes/" data-note-nav="31"><span class="note-detail__nav-label">Previous</span><span class="note-detail__nav-title">Dependency Injection in Abstract Classes</span></a><a class="note-detail__nav note-detail__nav--next" href="/archive/note/technology/spring/spring-request-mapping-conditions/" data-note-nav="80"><span class="note-detail__nav-label">Next</span><span class="note-detail__nav-title">@RequestMapping Conditions</span></a></footer>
+          </div>
+        </article>
+      </section>
+      <footer class="archive-footer" hidden>
+        <div class="archive-footer__controls" id="archive-footer-panel"></div>
+      </footer>
+    </main>
+    <script defer src="/assets/js/shared/icons.js?v=reading-6"></script>
+    <script defer src="/assets/js/archive/route.js?v=note-folders-2"></script>
+    <script defer src="/assets/js/shell/sidebar.js?v=note-folders-1"></script>
+    <script defer src="/assets/js/shell/topbar.js?v=reading-5"></script>
+    <script defer src="/assets/js/shell/library.js?v=notes-navigation-1"></script>
+    <script defer src="/assets/js/shell/handoff.js?v=note-folders-2"></script>
+    <script defer src="/assets/js/note/detail-renderer.js?v=note-folders-1"></script>
+    <script defer src="/assets/js/note/detail-controller.js?v=permalinks-1"></script>
+    <script defer src="/assets/js/note/search.js?v=reading-8"></script>
+    <script defer src="/assets/js/note/view-controls.js?v=browse-8"></script>
+    <script defer src="/assets/js/note/list-renderer.js?v=note-folders-1"></script>
+    <script defer src="/assets/js/note/popular-tags.js?v=browse-7"></script>
+    <script defer src="/assets/js/note/archive-controller.js?v=note-folders-2"></script>
+  </body>
+</html>

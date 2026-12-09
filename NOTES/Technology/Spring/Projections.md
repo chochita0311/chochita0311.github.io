@@ -1,5 +1,6 @@
 ---
 id: 76
+slug: interface-vs-dto-projections-in-spring-data-jpa
 title: "Interface vs. DTO Projections in Spring Data JPA"
 summary: "닫힌 인터페이스는 속성 getter로, DTO는 생성자로 결과를 받으며 중첩 연관이나 열린 projection에서는 실제 조회 범위를 확인함"
 tags:

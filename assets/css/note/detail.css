@@ -338,13 +338,11 @@
   margin: 0;
 }
 .note-detail__code-block {
-  --focus-color: var(--syntax-keyword);
   max-width: 100%;
   margin: var(--space-3) 0 var(--space-4);
-  border: var(--edge) solid var(--code-edge);
+  border: var(--edge) solid var(--code-rule);
   border-radius: var(--radius-control);
   overflow: hidden;
-  background: var(--code-surface);
 }
 .note-detail__code-header {
   display: flex;
@@ -367,7 +365,7 @@
 }
 .code-copy:is(:hover, :focus-visible),
 .code-copy[data-copy-state="copied"] {
-  color: var(--syntax-keyword);
+  color: var(--code-function);
 }
 .note-detail__code {
   overflow-x: auto;
@@ -383,26 +381,6 @@
 }
 .note-detail__code:focus-visible {
   outline-offset: calc(-1 * var(--focus-size));
-}
-:is(.note-detail__code-keyword, .note-detail__code-attr, .note-detail__code-method) {
-  color: var(--syntax-keyword);
-}
-:is(
-  .note-detail__code-number,
-  .note-detail__code-variable,
-  .note-detail__code-annotation,
-  .note-detail__code-type
-) {
-  color: var(--syntax-value);
-}
-:is(.note-detail__code-string, .note-detail__code-diff-add) {
-  color: var(--syntax-string);
-}
-.note-detail__code-diff-remove {
-  color: var(--syntax-remove);
-}
-:is(.note-detail__code-comment, .note-detail__code-diff-meta) {
-  color: var(--code-muted);
 }
 .note-detail__table-wrap {
   --cell-inset: var(--space-3);
@@ -471,13 +449,6 @@
   background: var(--surface-rail);
 }
 :root[data-theme="light"] .note-detail {
-  .note-detail__code-header {
-    margin-inline: var(--space-4);
-    padding-inline: 0;
-  }
-  .note-detail__code {
-    padding: var(--space-4);
-  }
   .note-detail__table :is(th, td) {
     border-color: color-mix(in srgb, var(--ink) 11%, var(--page-background));
   }
@@ -526,7 +497,7 @@
   overscroll-behavior: contain;
   padding-bottom: var(--space-2);
 }
-#note-outline button {
+#note-outline :is(a, button) {
   position: relative;
   min-inline-size: 0;
   max-inline-size: 100%;
@@ -539,7 +510,7 @@
   word-break: keep-all;
   overflow-wrap: anywhere;
 }
-#note-outline button::before {
+#note-outline :is(a, button)::before {
   content: "";
   position: absolute;
   inset: 0 auto 0 0;
@@ -557,7 +528,7 @@
   padding-inline-start: var(--space-6);
 }
 @media (hover: hover) {
-  #note-outline button:hover {
+  #note-outline :is(a, button):hover {
     color: var(--page-text);
   }
 }
@@ -666,7 +637,7 @@
   .note-detail__table-wrap {
     --cell-inset: var(--space-2);
   }
-  #note-outline button {
+  #note-outline :is(a, button) {
     min-height: var(--control-md);
   }
 }

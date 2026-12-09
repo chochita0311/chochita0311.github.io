@@ -1,5 +1,6 @@
 ---
 id: 44
+slug: hashmap-vs-map-of
 title: "HashMap vs. Map.of"
 summary: "수정할 맵은 `HashMap`을 쓰고, Java 9 이상에서 null 없는 고정 맵은 10쌍까지 `Map.of`, 그 이상은 `Map.ofEntries`로 생성함"
 tags:

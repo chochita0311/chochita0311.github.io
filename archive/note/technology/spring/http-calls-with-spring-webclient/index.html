@@ -1,0 +1,270 @@
+<!doctype html>
+<!-- Generated from the Notes shell and Markdown. Edit the source, then run scripts/generate-archives-index.mjs. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>HTTP Calls with WebClient | Chocheetah</title>
+    <meta content="상품 조회 예시에서 404와 계약이 허용한 204만 빈 결과로 받고, 본문 없는 200은 계약 오류로 처리하며 동시 호출 수·대기 시간·재시도를 제한함" name="description">
+    <meta content="Iihv-_r8hEfOZ_YFBbO7BxDTrLmGeOe9yaZqTDRqEAU" name="google-site-verification">
+    <meta content="HTTP Calls with WebClient | Chocheetah" property="og:title">
+    <meta content="상품 조회 예시에서 404와 계약이 허용한 204만 빈 결과로 받고, 본문 없는 200은 계약 오류로 처리하며 동시 호출 수·대기 시간·재시도를 제한함" property="og:description">
+    <meta content="article" property="og:type">
+    <meta content="https://chochita0311.github.io/archive/note/technology/spring/http-calls-with-spring-webclient/" property="og:url">
+    <meta content="https://chochita0311.github.io/assets/og-cheetah.jpg" property="og:image">
+    <meta content="1920" property="og:image:width">
+    <meta content="1280" property="og:image:height">
+    <meta content="summary_large_image" name="twitter:card">
+    <meta content="HTTP Calls with WebClient | Chocheetah" name="twitter:title">
+    <meta content="상품 조회 예시에서 404와 계약이 허용한 204만 빈 결과로 받고, 본문 없는 200은 계약 오류로 처리하며 동시 호출 수·대기 시간·재시도를 제한함" name="twitter:description">
+    <meta content="https://chochita0311.github.io/assets/og-cheetah.jpg" name="twitter:image">
+    <link href="/assets/cheetah-mark.svg" rel="icon" type="image/svg+xml">
+    <meta name="color-scheme" content="light dark">
+    <script src="/assets/js/shell/bootstrap.js?v=reading-3"></script>
+    <link href="/assets/css/app.css?v=reading-6" rel="stylesheet">
+    <link href="/assets/css/note/detail.css?v=permalinks-1" rel="stylesheet">
+    <link href="/assets/css/code-one-dark.css" rel="stylesheet">
+  <link href="https://chochita0311.github.io/archive/note/technology/spring/http-calls-with-spring-webclient/" rel="canonical"></head>
+  <body>
+    <a href="#main" class="skip-link">Skip to content</a>
+    <nav class="topbar" aria-label="Primary">
+      <a class="brand-title" href="/" aria-label="Chocheetah home"><img src="/assets/cheetah-mark.svg" alt="" width="25" height="25"><span>Chocheetah<span class="brand-dot">.</span></span></a>
+      <div class="topbar__nav">
+        <div class="nav-dropdown" id="topbar-categories">
+          <a class="nav-link" id="topbar-categories-trigger" aria-current="location" data-notes-route="/archive/note/" href="/archive/note/">Notes</a>
+          <button class="nav-dropdown__trigger" id="topbar-collections-toggle" aria-controls="topbar-categories-panel" aria-expanded="false" aria-label="Browse note collections" type="button">
+            <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌄</span>
+          </button>
+          <div id="topbar-categories-panel" class="nav-dropdown__panel" hidden></div>
+        </div>
+        <a class="nav-link" data-design-route="" href="/archive/design/">Design</a>
+      </div>
+      <div class="topbar__end">
+        <button class="icon-button library-trigger" type="button" aria-haspopup="dialog" aria-controls="library-dialog" aria-label="Open library">
+          <span aria-hidden="true" class="icon icon--material material-symbols-outlined">◧</span>
+        </button>
+        <button class="icon-button mobile-search" type="button" aria-controls="shell-search" aria-expanded="false" aria-label="Search notes">
+          <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌕</span>
+        </button>
+        <label class="search-field search-field--topbar" id="shell-search"><span aria-hidden="true" class="icon icon--material material-symbols-outlined search-field__icon">⌕</span><input id="archive-search-input" class="search-field__input" type="search" placeholder="Search notes" aria-label="Search notes"></label>
+        <div class="appearance" role="group" aria-label="Appearance">
+          <button data-appearance="light" type="button" aria-pressed="false" aria-label="Light mode" title="Light mode">
+            <span aria-hidden="true" class="icon icon--material material-symbols-outlined">☀</span>
+          </button>
+          <button data-appearance="dark" type="button" aria-pressed="false" aria-label="Dark mode" title="Dark mode">
+            <span aria-hidden="true" class="icon icon--material material-symbols-outlined">☾</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+    <dialog class="library-drawer" id="library-dialog" aria-labelledby="library-title">
+      <header class="drawer-head">
+        <h2 id="library-title">Library</h2>
+        <button class="icon-button" type="button" data-close-library="" aria-label="Close library">
+          <span aria-hidden="true" class="icon icon--material material-symbols-outlined">×</span>
+        </button>
+      </header>
+      <nav class="drawer-routes" aria-label="Sections">
+        <a href="/archive/note/" aria-current="location">Notes</a><a href="/archive/design/">Design</a>
+      </nav>
+    </dialog>
+    <aside class="sidebar note-library" data-library-panel="" aria-label="Note library">
+      <a href="/archive/" class="sidebar-link all-notes"><span aria-hidden="true" class="icon icon--material material-symbols-outlined">▤</span>
+        All notes <span class="library-count" id="all-notes-count"></span></a>
+      <nav class="sidebar__section" aria-labelledby="collections-label">
+        <h2 class="section-label" id="collections-label">Collections</h2>
+        <ul class="sidebar__category-list" id="sidebar-categories"></ul>
+      </nav>
+      <section class="sidebar__section sidebar__tags" aria-labelledby="popular-tags-label">
+        <h2 id="popular-tags-label" class="section-label">Popular tags</h2>
+        <div class="tag-cloud" id="popular-tags"></div>
+      </section>
+      <a id="last-opened-note" class="last-opened-note" hidden>
+        <span class="section-label">Last opened</span>
+        <strong></strong>
+      </a>
+    </aside>
+    <!-- Main Content Canvas -->
+    <main id="main" tabindex="-1" class="archive-main">
+      <p hidden class="archive-load-status" id="archive-load-status" role="status">Loading notes…</p>
+      <div class="archive-content-view" id="archive-list-view" hidden>
+        <header class="archive-hero">
+          <div class="archive-scope">
+            <a id="archive-scope-parent" hidden></a>
+            <div>
+              <h1 id="archive-scope-title" tabindex="-1">All notes</h1>
+              <span id="archive-scope-count" aria-live="polite" aria-atomic="true"></span>
+            </div>
+            <p id="archive-query" hidden></p>
+          </div>
+          <div class="archive-hero__controls">
+            <div class="archive-tag-filter">
+              <button id="archive-tag-filter" type="button" aria-label="Filter by tag" aria-expanded="false" aria-controls="archive-tag-panel" disabled>
+                <span id="archive-tag-label">Tags</span>
+                <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌄</span>
+              </button>
+              <div id="archive-tag-panel" class="tag-panel" role="group" aria-label="Tag filters" hidden>
+                <label class="tag-panel__search">
+                  <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌕</span>
+                  <input id="archive-tag-query" type="search" autocomplete="off" placeholder="Find a tag" aria-label="Find a tag">
+                </label>
+                <button type="button" class="tag-panel__action" data-clear-tag="" hidden>
+                  Clear tag
+                </button>
+                <p class="tag-panel__caption" id="archive-tag-caption" role="status"></p>
+                <div class="tag-panel__options" aria-labelledby="archive-tag-caption"></div>
+                <button type="button" class="tag-panel__action" data-show-tags="" hidden></button>
+              </div>
+            </div>
+            <div class="archive-page-size" id="archive-page-size-root">
+              <button id="archive-page-size-trigger" class="archive-page-size__trigger" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="archive-page-size-menu" aria-label="Notes per page">
+                <span><span id="archive-page-size-current">10</span> per page</span>
+                <span class="icon icon--material material-symbols-outlined archive-page-size__icon" aria-hidden="true">⌄</span>
+              </button>
+              <div id="archive-page-size-menu" class="archive-page-size__menu" role="menu" aria-label="Notes per page" hidden></div>
+            </div>
+            <div aria-label="Archive view mode" class="archive-view-toggle" role="group">
+              <button aria-label="List view" aria-pressed="true" class="archive-view-toggle__button archive-view-toggle__button--active" data-archive-view="list" title="List view" type="button">
+                <span aria-hidden="true" class="icon icon--material material-symbols-outlined">≡</span>
+              </button>
+              <button aria-label="Grid view" aria-pressed="false" class="archive-view-toggle__button" data-archive-view="grid" title="Grid view" type="button">
+                <span aria-hidden="true" class="icon icon--material material-symbols-outlined">▦</span>
+              </button>
+            </div>
+          </div>
+        </header>
+        <!-- Archive Note List -->
+        <section class="note-list" id="archive-note-list" aria-labelledby="archive-scope-title"></section>
+      </div>
+      <section data-prerendered="/archive/note/technology/spring/http-calls-with-spring-webclient/" class="archive-content-view note-detail note-detail--inline" id="archive-detail-view">
+        <header class="note-detail__utility">
+          <a class="reader-back" href="/archive/" id="reader-back"><span class="icon icon--material material-symbols-outlined" aria-hidden="true">←</span><span>All notes</span></a>
+          <div class="note-detail__actions" aria-label="Note actions">
+            <button aria-label="Copy note" class="note-detail__action" data-note-action="copy" type="button">
+              <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⧉</span>
+            </button>
+          </div>
+        </header>
+        <article class="note-detail">
+          <header class="note-detail__header">
+            <nav aria-label="Breadcrumb" class="note-detail__breadcrumbs"><a href="/archive/note/technology/">Technology</a> › <a href="/archive/note/technology/spring/">Spring</a></nav>
+            <div class="note-detail__headline">
+              <h1 lang="en" class="note-detail__title" id="note-title" tabindex="-1">HTTP Calls with Web<wbr>Client</h1>
+              <p lang="ko" class="note-detail__summary" id="note-summary">상품 조회 예시에서 404와 계약이 허용한 204만 빈 결과로 받고, 본문 없는 200은 계약 오류로 처리하며 동시 호출 수·대기 시간·재시도를 제한함</p>
+            </div>
+          </header>
+          <div class="note-detail__layout">
+            <aside class="note-detail__rail" aria-label="Table of contents">
+              <details class="outline-disclosure" open>
+                <summary>
+                  Contents <span id="outline-count">8</span><span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌄</span>
+                </summary>
+                <div id="note-outline"><a data-note-outline-level="2" href="#404%EC%99%80-%EB%B9%88-%EC%84%B1%EA%B3%B5-%EC%9D%91%EB%8B%B5%EC%9D%84-%EA%B5%AC%EB%B6%84%ED%95%98%EA%B8%B0">404와 빈 성공 응답을 구분하기</a><a data-note-outline-level="2" href="#monoflux%EB%A5%BC-%EA%B5%AC%EB%8F%85%ED%95%A0-%EB%95%8C-%EC%8B%A4%ED%96%89%EB%90%98%EB%8A%94-http-%EC%9A%94%EC%B2%AD">Mono·Flux를 구독할 때 실행되는 HTTP 요청</a><a data-note-outline-level="2" href="#%ED%92%80-%EB%8C%80%EA%B8%B0%EC%99%80-%EC%9E%AC%EC%8B%9C%EB%8F%84">풀 대기와 재시도</a><a data-note-outline-level="3" href="#%EC%97%B0%EA%B2%B0%EC%9D%84-%EB%B9%8C%EB%A6%AC%EB%8A%94-%EC%8B%9C%EA%B0%84%EA%B3%BC-%EC%9A%94%EC%B2%AD-%EB%8F%99%EC%8B%9C%EC%84%B1">연결을 빌리는 시간과 요청 동시성</a><a data-note-outline-level="3" href="#%EC%9E%AC%EA%B5%AC%EB%8F%85%ED%95%A0-%EC%98%A4%EB%A5%98%EC%99%80-%EC%93%B0%EA%B8%B0-%EC%9A%94%EC%B2%AD%EC%9D%98-%EC%A4%91%EB%B3%B5">재구독할 오류와 쓰기 요청의 중복</a><a data-note-outline-level="3" href="#circuit-breaker%EA%B0%80-%ED%98%B8%EC%B6%9C%EC%9D%84-%EB%8B%A4%EC%8B%9C-%ED%97%88%EC%9A%A9%ED%95%A0-%EB%95%8C">Circuit Breaker가 호출을 다시 허용할 때</a><a data-note-outline-level="2" href="#%EC%9A%94%EC%B2%AD-%EB%B3%B8%EB%AC%B8%EA%B3%BC-%ED%81%B0-%EC%9D%91%EB%8B%B5">요청 본문과 큰 응답</a><a data-note-outline-level="2" href="#references">References</a></div>
+              </details>
+            </aside>
+            <div class="note-detail__column">
+              <dl class="note-detail__facts">
+                <div>
+                  <dt>Published</dt>
+                  <dd id="note-published">2026-12-07</dd>
+                </div>
+                <div>
+                  <dt>Tags</dt>
+                  <dd class="note-detail__tag-list" id="note-tags"><a class="note-tag" href="/archive/note/?tag=spring">spring</a><a class="note-tag" href="/archive/note/?tag=webclient">webclient</a><a class="note-tag" href="/archive/note/?tag=reactor">reactor</a><a class="note-tag" href="/archive/note/?tag=http">http</a><a class="note-tag" href="/archive/note/?tag=retry">retry</a></dd>
+                </div>
+                <div>
+                  <dt>References</dt>
+                  <dd class="note-detail__references" id="note-references"><details><summary>7 sources</summary><a class="note-detail__reference-link" href="https://docs.spring.io/spring-framework/reference/web/webflux-webclient/client-exchange.html">docs.spring.io/spring-framework/reference</a> <a class="note-detail__reference-link" href="https://projectreactor.io/docs/core/release/reference/coreFeatures/schedulers.html">projectreactor.io/docs/core</a> <a class="note-detail__reference-link" href="https://docs.spring.io/spring-framework/reference/web/webflux-webclient.html">docs.spring.io/spring-framework/reference</a> <a class="note-detail__reference-link" href="https://docs.spring.io/spring-framework/reference/web/webflux-webclient/client-retrieve.html">docs.spring.io/spring-framework/reference</a> <a class="note-detail__reference-link" href="https://docs.spring.io/spring-framework/reference/web/webflux-webclient/client-body.html">docs.spring.io/spring-framework/reference</a> <a class="note-detail__reference-link" href="https://projectreactor.io/docs/netty/release/reference/http-client.html">projectreactor.io/docs/netty</a> <a class="note-detail__reference-link" href="https://resilience4j.readme.io/docs/circuitbreaker">resilience4j.readme.io/docs/circuitbreaker</a> </details></dd>
+                </div>
+              </dl>
+              <div lang="ko" class="note-detail__content" id="note-content"><section class="note-detail__section"><p>상품 조회의 404를 ‘상품 없음’으로 바꿀 때, 본문이 비어 있는 성공 응답까지 같은 결과로 받아들이면 서버의 계약 위반을 놓친다. <code class="note-detail__inline-code">WebClient</code>에서 이 두 응답을 분리하면 무엇을 호출자에게 돌려주고 어떤 실패를 재시도할지도 분명해진다.</p></section><section class="note-detail__section"><h2 id="404와-빈-성공-응답을-구분하기">404와 빈 성공 응답을 구분하기</h2><p>상품 조회 API가 “200이면 JSON 한 건, 찾을 수 없으면 404”를 약속했다고 하자. 성공 응답의 <code class="note-detail__inline-code">Content-Type</code>은 <code class="note-detail__inline-code">application/json</code>이고 <code class="note-detail__inline-code">Item</code>에 맞는 JSON 디코더가 등록돼 있다. 리다이렉트를 따라가지 않는 클라이언트에서 <code class="note-detail__inline-code">retrieve()</code>의 기본 오류 처리는 4xx·5xx에 적용된다. 302에 우연히 상품 모양의 JSON이 들어 있어도 성공으로 읽지 않도록 상태를 먼저 검사한다. 본문 없는 200과 204는 빈 성공이라는 계약 오류로 구분한다.</p>
+    <figure class="note-detail__code-block">
+      <figcaption class="note-detail__code-header">
+        <span class="note-detail__code-label">JAVA</span>
+        <button type="button" class="code-copy" aria-label="Copy code" title="Copy code"><span class="icon icon--material material-symbols-outlined" aria-hidden="true">⧉</span></button>
+      </figcaption>
+      <pre class="note-detail__code"><code data-code-language="java">Mono&lt;Item&gt; findItem(WebClient client, String id) {
+    return client.get()
+        .uri("/items/{id}", id)
+        .retrieve()
+        .onStatus(status -&gt; status.value() != 200 &amp;&amp; status.value() != 204,
+            ClientResponse::createException)
+        .bodyToMono(Item.class)
+        .switchIfEmpty(Mono.error(new IllegalStateException("item body required")))
+        .onErrorResume(WebClientResponseException.NotFound.class,
+            error -&gt; Mono.empty());
+}</code></pre>
+    </figure><div class="note-detail__table-wrap"><table class="note-detail__table"><thead><tr><th scope="col"><span class="note-detail__cell note-detail__cell--compact">응답</span></th><th scope="col"><span class="note-detail__cell">호출자가 받는 신호</span></th></tr></thead><tbody><tr><th scope="row"><span class="note-detail__cell note-detail__cell--prose">200과 유효한 JSON 한 건</span></th><td><span class="note-detail__cell"><code class="note-detail__inline-code">Item</code> 한 건</span></td></tr><tr><th scope="row"><span class="note-detail__cell note-detail__cell--prose">204 또는 본문 없는 200</span></th><td><span class="note-detail__cell"><code class="note-detail__inline-code">Illegal<wbr>State<wbr>Exception</code></span></td></tr><tr><th scope="row"><span class="note-detail__cell note-detail__cell--compact">404</span></th><td><span class="note-detail__cell note-detail__cell--prose">값 없이 정상 완료</span></td></tr><tr><th scope="row"><span class="note-detail__cell note-detail__cell--prose">302와 유효한 상품 JSON, 리다이렉트 추적 꺼짐</span></th><td><span class="note-detail__cell note-detail__cell--prose">HTTP 상태 오류. 상품 본문을 성공값으로 읽지 않음</span></td></tr><tr><th scope="row"><span class="note-detail__cell note-detail__cell--compact">500</span></th><td><span class="note-detail__cell"><code class="note-detail__inline-code">Web<wbr>Client<wbr>Response<wbr>Exception</code> 계열 오류</span></td></tr></tbody></table></div><p><code class="note-detail__inline-code">switchIfEmpty</code>를 404 복구 뒤에 두면 방금 복구한 ‘항목 없음’까지 계약 오류로 바뀐다. 서버가 <strong>204와 404를 모두 ‘없음’</strong>으로 약속하되 200에는 여전히 상품 한 건이 필요하다면, 본문을 읽기 전에 상태부터 구분한다.</p>
+    <figure class="note-detail__code-block">
+      <figcaption class="note-detail__code-header">
+        <span class="note-detail__code-label">JAVA</span>
+        <button type="button" class="code-copy" aria-label="Copy code" title="Copy code"><span class="icon icon--material material-symbols-outlined" aria-hidden="true">⧉</span></button>
+      </figcaption>
+      <pre class="note-detail__code"><code data-code-language="java">Mono&lt;Item&gt; findItemAllowingNoContent(WebClient client, String id) {
+    return client.get().uri("/items/{id}", id).exchangeToMono(response -&gt; {
+        int status = response.statusCode().value();
+        if (status == 204 || status == 404) return Mono.empty();
+        if (status == 200) {
+            return response.bodyToMono(Item.class)
+                .switchIfEmpty(Mono.error(new IllegalStateException("item body required")));
+        }
+        return response.createError();
+    });
+}</code></pre>
+    </figure><p>두 계약 모두 빈 200은 오류이고 유효한 200은 상품을 돌려준다. 표에 나온 응답 중에서 처리가 달라지는 경우는 204다. 두 번째 계약에서는 404와 같은 빈 결과를 돌려주며, 500은 계속 HTTP 오류로 전달한다.</p></section><section class="note-detail__section"><h2 id="monoflux를-구독할-때-실행되는-http-요청">Mono·Flux를 구독할 때 실행되는 HTTP 요청</h2><p><code class="note-detail__inline-code">Item</code>은 응답 JSON에 대응하는 DTO다. 값 하나 또는 빈 결과는 <code class="note-detail__inline-code">Mono</code>, 연속된 값은 <code class="note-detail__inline-code">Flux</code>로 표현한다. WebClient가 만든 파이프라인은 구독할 때 요청을 실행한다. WebFlux 핸들러에서는 파이프라인을 반환해 프레임워크가 구독하게 한다. 같은 파이프라인을 따로 두 번 구독하면 조회도 두 번 실행될 수 있다.</p><p>Reactor가 비블로킹 전용으로 표시한 스레드에서 값을 기다리는 <code class="note-detail__inline-code">block()</code>은 <code class="note-detail__inline-code">IllegalStateException</code>을 일으킨다. 일반 스레드에서는 응답이 올 때까지 호출 스레드를 점유한다. 이벤트 루프의 다른 작업까지 지연시키지 않도록 WebFlux 처리 경로에서는 연산을 연결해 반환하고, 호출 흐름 전체가 동기라면 <code class="note-detail__inline-code">RestClient</code>를 선택할 수 있다.</p></section><section class="note-detail__section"><h2 id="풀-대기와-재시도">풀 대기와 재시도</h2><p>상품 40개를 한꺼번에 조회하는 동안 상대가 느려진다면 아직 연결을 얻지 못한 조회와 이미 보낸 조회가 함께 대기할 수 있다. 실패한 조회를 재구독하면 연결을 빌리는 단계부터 다시 거치므로, 동시 요청 수와 한 작업에 허용할 시도 횟수를 함께 정한다.</p></section><section class="note-detail__section"><h3 id="연결을-빌리는-시간과-요청-동시성">연결을 빌리는 시간과 요청 동시성</h3><p>Reactor Netty 커넥터에서는 풀에서 연결을 빌리는 대기, TCP 연결 수립, 응답 읽기 제한을 따로 설정할 수 있다. 이 구간의 타임아웃 하나가 전체 호출의 마감 시간을 보장하지는 않는다. 여러 항목을 병렬 조회한다면 <code class="note-detail__inline-code">flatMap(id -&gt; findItem(itemClient, id), 8)</code>처럼 구독 동시성을 제한하고 풀 크기와 상대 서버의 한도도 함께 확인한다.</p><p>풀을 공유하는 두 빈을 등록하는 예다. <code class="note-detail__inline-code">items.base-url</code>은 상품 서비스 주소다. 숫자는 HTTP/1.1에서 대기 구간을 구분하기 위한 예시다.</p>
+    <figure class="note-detail__code-block">
+      <figcaption class="note-detail__code-header">
+        <span class="note-detail__code-label">JAVA</span>
+        <button type="button" class="code-copy" aria-label="Copy code" title="Copy code"><span class="icon icon--material material-symbols-outlined" aria-hidden="true">⧉</span></button>
+      </figcaption>
+      <pre class="note-detail__code"><code data-code-language="java">@Bean(destroyMethod = "dispose")
+ConnectionProvider itemPool() {
+    return ConnectionProvider.builder("items").maxConnections(8)
+        .pendingAcquireTimeout(Duration.ofMillis(150)).build();
+}
+
+@Bean
+WebClient itemClient(ConnectionProvider itemPool, @Value("${items.base-url}") String baseUrl) {
+    HttpClient http = HttpClient.create(itemPool)
+        .option(ChannelOption.CONNECT_TIMEOUT_MILLIS, 500)
+        .responseTimeout(Duration.ofSeconds(1));
+    return WebClient.builder().baseUrl(baseUrl)
+        .clientConnector(new ReactorClientHttpConnector(http)).build();
+}</code></pre>
+    </figure><p>같은 서버로 보낸 여덟 요청이 연결을 전부 점유하면 아홉 번째 요청은 풀에서 기다린다. 150ms 동안 연결이 반환되지 않으면 아홉 번째 요청은 서버에 도달하기 전에 실패한다. 500ms는 새 TCP 연결의 수립 한도이고, 1초는 요청을 보낸 뒤 응답을 읽을 때 네트워크 읽기 사이에 허용할 최대 간격이다. 응답이 조금씩 계속 오면 전체 호출은 1초를 넘을 수 있다.</p><p>풀 연결을 기다리는 동안에는 상대 서버가 아직 그 요청을 받지 않았다. 연결을 확보한 뒤 응답이 멎었다면 응답 읽기 제한을 확인한다. <code class="note-detail__inline-code">flatMap</code>의 동시성은 해당 스트림의 동시 구독 수다. 동시에 들어온 여러 웹 요청이 같은 풀을 공유한다면 스트림 하나의 숫자만으로 전체 동시 호출 수가 정해지지는 않는다.</p></section><section class="note-detail__section"><h3 id="재구독할-오류와-쓰기-요청의-중복">재구독할 오류와 쓰기 요청의 중복</h3><p>재시도는 파이프라인을 다시 구독해 HTTP 요청을 다시 보낸다. 일시 장애에 한해 횟수와 백오프를 제한한다. POST 처리 후 응답만 유실된 경우도 있으므로 서버가 동일 작업 키로 중복을 막는 계약이 있을 때만 그런 쓰기를 재시도한다. 대체 캐시값을 반환한다면 데이터가 오래됐을 수 있음을 호출자가 구분할 수 있게 한다.</p><p>위의 <code class="note-detail__inline-code">findItem</code>에 구독자가 적용할 정책을 붙일 수 있다.</p>
+    <figure class="note-detail__code-block">
+      <figcaption class="note-detail__code-header">
+        <span class="note-detail__code-label">JAVA</span>
+        <button type="button" class="code-copy" aria-label="Copy code" title="Copy code"><span class="icon icon--material material-symbols-outlined" aria-hidden="true">⧉</span></button>
+      </figcaption>
+      <pre class="note-detail__code"><code data-code-language="java">Mono&lt;Item&gt; result = findItem(itemClient, "42").retryWhen(
+    Retry.backoff(1, Duration.ofMillis(50))
+        .filter(WebClientResponseException.ServiceUnavailable.class::isInstance)
+        .onRetryExhaustedThrow((spec, signal) -&gt; signal.failure()));</code></pre>
+    </figure><p>같은 GET에 서버가 503, 이어서 JSON을 담은 200을 반환하면 두 번째 시도에서 상품 한 건을 받는다. 첫 응답이 404이면 요청 한 번으로 빈 완료이고, 500이면 재시도 없이 오류가 전달된다. 두 번 모두 503이면 마지막 503 오류를 전달한다. 전체 마감 시간이 있다면 각 시도의 대기와 시도 사이의 백오프를 포함해 제한한다.</p><p>첫 구독부터 상품을 받기까지 2초만 허용한다면 위 <code class="note-detail__inline-code">result</code>에 <code class="note-detail__inline-code">result.timeout(Duration.ofSeconds(2))</code>를 적용해 구독한다. 이 위치에서는 첫 시도와 백오프, 다음 시도가 같은 시간을 나눠 쓴다. <code class="note-detail__inline-code">timeout</code>을 <code class="note-detail__inline-code">retryWhen</code> 앞에 두면 매번 재구독할 때 새로운 제한 시간이 시작된다. 어느 오류를 재시도할지는 여전히 필터가 정한다.</p></section><section class="note-detail__section"><h3 id="circuit-breaker가-호출을-다시-허용할-때">Circuit Breaker가 호출을 다시 허용할 때</h3><p>상대 서비스의 실패가 이어지면 circuit breaker로 새 요청을 잠시 차단할 수 있다. Resilience4j의 <code class="note-detail__inline-code">OPEN</code> 상태에서는 보통 호출이 거절된다. 설정한 대기 시간이 지난 뒤 <code class="note-detail__inline-code">HALF_OPEN</code>으로 전환하면 제한된 호출로 회복 여부를 판단한다. 기본 구성에서는 대기 시간이 지난 후 들어오는 호출이 이 전환을 촉발한다. 차단기가 닫혀 정상 호출을 허용하는 동안의 동시성은 연결 풀 등에서, 개별 호출의 대기는 타임아웃에서 별도로 제한한다.</p></section><section class="note-detail__section"><h2 id="요청-본문과-큰-응답">요청 본문과 큰 응답</h2><p>JSON POST는 <code class="note-detail__inline-code">bodyValue(dto)</code>, multipart 요청은 <code class="note-detail__inline-code">MultipartBodyBuilder</code>로 파트를 조립한다. 인증 헤더는 대상 서비스 전용 클라이언트나 필터에서 설정한다. 호출 대상과 본문 표현을 구분해 두면 파일 업로드에 필요한 파트가 일반 JSON 요청으로 전달되는 실수를 피할 수 있다.</p><p>큰 응답을 하나의 byte 배열이나 목록으로 모으면 메모리 사용량이 커진다. 서버가 스트리밍 형식을 제공하면 <code class="note-detail__inline-code">bodyToFlux(Item.class)</code>로 해석한 항목을 도착하는 대로 소비한다. 마지막에 <code class="note-detail__inline-code">collectList()</code>를 붙이면 결국 전체 목록이 쌓이므로 응답 전체가 필요할 때는 허용할 크기도 정한다.</p></section><section class="note-detail__section"><h2 id="references">References</h2><ul class="note-detail__list"><li><a href="https://docs.spring.io/spring-framework/reference/web/webflux-webclient/client-exchange.html" target="_blank" rel="noreferrer">Spring WebFlux · exchangeToMono에서 상태별 본문 처리</a></li></ul><ul class="note-detail__list"><li><a href="https://projectreactor.io/docs/core/release/reference/coreFeatures/schedulers.html" target="_blank" rel="noreferrer">Reactor Core · 비블로킹 스레드에서의 block 제한</a></li><li><a href="https://docs.spring.io/spring-framework/reference/web/webflux-webclient.html" target="_blank" rel="noreferrer">Spring Framework · WebClient</a></li><li><a href="https://docs.spring.io/spring-framework/reference/web/webflux-webclient/client-retrieve.html" target="_blank" rel="noreferrer">Spring Framework · retrieve와 응답 오류</a></li><li><a href="https://docs.spring.io/spring-framework/reference/web/webflux-webclient/client-body.html" target="_blank" rel="noreferrer">Spring Framework · 요청 본문과 multipart</a></li><li><a href="https://projectreactor.io/docs/netty/release/reference/http-client.html" target="_blank" rel="noreferrer">Reactor Netty · HTTP 풀과 타임아웃</a></li><li><a href="https://resilience4j.readme.io/docs/circuitbreaker" target="_blank" rel="noreferrer">Resilience4j · CircuitBreaker 상태 전이</a></li></ul></section></div>
+            </div>
+          </div>
+          <div class="note-detail__footer-layer">
+            <footer class="note-detail__footer" id="note-detail-nav"><div class="note-detail__nav note-detail__nav--previous note-detail__nav--disabled"><span class="note-detail__nav-label">Previous</span><span class="note-detail__nav-title">None</span></div><a class="note-detail__nav note-detail__nav--next" href="/archive/note/technology/spring/spring-jdbc-template-batch-writes/" data-note-nav="71"><span class="note-detail__nav-label">Next</span><span class="note-detail__nav-title">Batch Writes with JdbcTemplate</span></a></footer>
+          </div>
+        </article>
+      </section>
+      <footer class="archive-footer" hidden>
+        <div class="archive-footer__controls" id="archive-footer-panel"></div>
+      </footer>
+    </main>
+    <script defer src="/assets/js/shared/icons.js?v=reading-6"></script>
+    <script defer src="/assets/js/archive/route.js?v=note-folders-2"></script>
+    <script defer src="/assets/js/shell/sidebar.js?v=note-folders-1"></script>
+    <script defer src="/assets/js/shell/topbar.js?v=reading-5"></script>
+    <script defer src="/assets/js/shell/library.js?v=notes-navigation-1"></script>
+    <script defer src="/assets/js/shell/handoff.js?v=note-folders-2"></script>
+    <script defer src="/assets/js/note/detail-renderer.js?v=note-folders-1"></script>
+    <script defer src="/assets/js/note/detail-controller.js?v=permalinks-1"></script>
+    <script defer src="/assets/js/note/search.js?v=reading-8"></script>
+    <script defer src="/assets/js/note/view-controls.js?v=browse-8"></script>
+    <script defer src="/assets/js/note/list-renderer.js?v=note-folders-1"></script>
+    <script defer src="/assets/js/note/popular-tags.js?v=browse-7"></script>
+    <script defer src="/assets/js/note/archive-controller.js?v=note-folders-2"></script>
+  </body>
+</html>

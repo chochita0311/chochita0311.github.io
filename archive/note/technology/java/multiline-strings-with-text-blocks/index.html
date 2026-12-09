@@ -1,0 +1,234 @@
+<!doctype html>
+<!-- Generated from the Notes shell and Markdown. Edit the source, then run scripts/generate-archives-index.mjs. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Multiline Strings with Text Blocks | Chocheetah</title>
+    <meta content="여러 줄 SQL·JSON은 Java 15부터 텍스트 블록으로 쓰고, 들여쓰기와 마지막 줄바꿈을 확인함" name="description">
+    <meta content="Iihv-_r8hEfOZ_YFBbO7BxDTrLmGeOe9yaZqTDRqEAU" name="google-site-verification">
+    <meta content="Multiline Strings with Text Blocks | Chocheetah" property="og:title">
+    <meta content="여러 줄 SQL·JSON은 Java 15부터 텍스트 블록으로 쓰고, 들여쓰기와 마지막 줄바꿈을 확인함" property="og:description">
+    <meta content="article" property="og:type">
+    <meta content="https://chochita0311.github.io/archive/note/technology/java/multiline-strings-with-text-blocks/" property="og:url">
+    <meta content="https://chochita0311.github.io/assets/og-cheetah.jpg" property="og:image">
+    <meta content="1920" property="og:image:width">
+    <meta content="1280" property="og:image:height">
+    <meta content="summary_large_image" name="twitter:card">
+    <meta content="Multiline Strings with Text Blocks | Chocheetah" name="twitter:title">
+    <meta content="여러 줄 SQL·JSON은 Java 15부터 텍스트 블록으로 쓰고, 들여쓰기와 마지막 줄바꿈을 확인함" name="twitter:description">
+    <meta content="https://chochita0311.github.io/assets/og-cheetah.jpg" name="twitter:image">
+    <link href="/assets/cheetah-mark.svg" rel="icon" type="image/svg+xml">
+    <meta name="color-scheme" content="light dark">
+    <script src="/assets/js/shell/bootstrap.js?v=reading-3"></script>
+    <link href="/assets/css/app.css?v=reading-6" rel="stylesheet">
+    <link href="/assets/css/note/detail.css?v=permalinks-1" rel="stylesheet">
+    <link href="/assets/css/code-one-dark.css" rel="stylesheet">
+  <link href="https://chochita0311.github.io/archive/note/technology/java/multiline-strings-with-text-blocks/" rel="canonical"></head>
+  <body>
+    <a href="#main" class="skip-link">Skip to content</a>
+    <nav class="topbar" aria-label="Primary">
+      <a class="brand-title" href="/" aria-label="Chocheetah home"><img src="/assets/cheetah-mark.svg" alt="" width="25" height="25"><span>Chocheetah<span class="brand-dot">.</span></span></a>
+      <div class="topbar__nav">
+        <div class="nav-dropdown" id="topbar-categories">
+          <a class="nav-link" id="topbar-categories-trigger" aria-current="location" data-notes-route="/archive/note/" href="/archive/note/">Notes</a>
+          <button class="nav-dropdown__trigger" id="topbar-collections-toggle" aria-controls="topbar-categories-panel" aria-expanded="false" aria-label="Browse note collections" type="button">
+            <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌄</span>
+          </button>
+          <div id="topbar-categories-panel" class="nav-dropdown__panel" hidden></div>
+        </div>
+        <a class="nav-link" data-design-route="" href="/archive/design/">Design</a>
+      </div>
+      <div class="topbar__end">
+        <button class="icon-button library-trigger" type="button" aria-haspopup="dialog" aria-controls="library-dialog" aria-label="Open library">
+          <span aria-hidden="true" class="icon icon--material material-symbols-outlined">◧</span>
+        </button>
+        <button class="icon-button mobile-search" type="button" aria-controls="shell-search" aria-expanded="false" aria-label="Search notes">
+          <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌕</span>
+        </button>
+        <label class="search-field search-field--topbar" id="shell-search"><span aria-hidden="true" class="icon icon--material material-symbols-outlined search-field__icon">⌕</span><input id="archive-search-input" class="search-field__input" type="search" placeholder="Search notes" aria-label="Search notes"></label>
+        <div class="appearance" role="group" aria-label="Appearance">
+          <button data-appearance="light" type="button" aria-pressed="false" aria-label="Light mode" title="Light mode">
+            <span aria-hidden="true" class="icon icon--material material-symbols-outlined">☀</span>
+          </button>
+          <button data-appearance="dark" type="button" aria-pressed="false" aria-label="Dark mode" title="Dark mode">
+            <span aria-hidden="true" class="icon icon--material material-symbols-outlined">☾</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+    <dialog class="library-drawer" id="library-dialog" aria-labelledby="library-title">
+      <header class="drawer-head">
+        <h2 id="library-title">Library</h2>
+        <button class="icon-button" type="button" data-close-library="" aria-label="Close library">
+          <span aria-hidden="true" class="icon icon--material material-symbols-outlined">×</span>
+        </button>
+      </header>
+      <nav class="drawer-routes" aria-label="Sections">
+        <a href="/archive/note/" aria-current="location">Notes</a><a href="/archive/design/">Design</a>
+      </nav>
+    </dialog>
+    <aside class="sidebar note-library" data-library-panel="" aria-label="Note library">
+      <a href="/archive/" class="sidebar-link all-notes"><span aria-hidden="true" class="icon icon--material material-symbols-outlined">▤</span>
+        All notes <span class="library-count" id="all-notes-count"></span></a>
+      <nav class="sidebar__section" aria-labelledby="collections-label">
+        <h2 class="section-label" id="collections-label">Collections</h2>
+        <ul class="sidebar__category-list" id="sidebar-categories"></ul>
+      </nav>
+      <section class="sidebar__section sidebar__tags" aria-labelledby="popular-tags-label">
+        <h2 id="popular-tags-label" class="section-label">Popular tags</h2>
+        <div class="tag-cloud" id="popular-tags"></div>
+      </section>
+      <a id="last-opened-note" class="last-opened-note" hidden>
+        <span class="section-label">Last opened</span>
+        <strong></strong>
+      </a>
+    </aside>
+    <!-- Main Content Canvas -->
+    <main id="main" tabindex="-1" class="archive-main">
+      <p hidden class="archive-load-status" id="archive-load-status" role="status">Loading notes…</p>
+      <div class="archive-content-view" id="archive-list-view" hidden>
+        <header class="archive-hero">
+          <div class="archive-scope">
+            <a id="archive-scope-parent" hidden></a>
+            <div>
+              <h1 id="archive-scope-title" tabindex="-1">All notes</h1>
+              <span id="archive-scope-count" aria-live="polite" aria-atomic="true"></span>
+            </div>
+            <p id="archive-query" hidden></p>
+          </div>
+          <div class="archive-hero__controls">
+            <div class="archive-tag-filter">
+              <button id="archive-tag-filter" type="button" aria-label="Filter by tag" aria-expanded="false" aria-controls="archive-tag-panel" disabled>
+                <span id="archive-tag-label">Tags</span>
+                <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌄</span>
+              </button>
+              <div id="archive-tag-panel" class="tag-panel" role="group" aria-label="Tag filters" hidden>
+                <label class="tag-panel__search">
+                  <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌕</span>
+                  <input id="archive-tag-query" type="search" autocomplete="off" placeholder="Find a tag" aria-label="Find a tag">
+                </label>
+                <button type="button" class="tag-panel__action" data-clear-tag="" hidden>
+                  Clear tag
+                </button>
+                <p class="tag-panel__caption" id="archive-tag-caption" role="status"></p>
+                <div class="tag-panel__options" aria-labelledby="archive-tag-caption"></div>
+                <button type="button" class="tag-panel__action" data-show-tags="" hidden></button>
+              </div>
+            </div>
+            <div class="archive-page-size" id="archive-page-size-root">
+              <button id="archive-page-size-trigger" class="archive-page-size__trigger" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="archive-page-size-menu" aria-label="Notes per page">
+                <span><span id="archive-page-size-current">10</span> per page</span>
+                <span class="icon icon--material material-symbols-outlined archive-page-size__icon" aria-hidden="true">⌄</span>
+              </button>
+              <div id="archive-page-size-menu" class="archive-page-size__menu" role="menu" aria-label="Notes per page" hidden></div>
+            </div>
+            <div aria-label="Archive view mode" class="archive-view-toggle" role="group">
+              <button aria-label="List view" aria-pressed="true" class="archive-view-toggle__button archive-view-toggle__button--active" data-archive-view="list" title="List view" type="button">
+                <span aria-hidden="true" class="icon icon--material material-symbols-outlined">≡</span>
+              </button>
+              <button aria-label="Grid view" aria-pressed="false" class="archive-view-toggle__button" data-archive-view="grid" title="Grid view" type="button">
+                <span aria-hidden="true" class="icon icon--material material-symbols-outlined">▦</span>
+              </button>
+            </div>
+          </div>
+        </header>
+        <!-- Archive Note List -->
+        <section class="note-list" id="archive-note-list" aria-labelledby="archive-scope-title"></section>
+      </div>
+      <section data-prerendered="/archive/note/technology/java/multiline-strings-with-text-blocks/" class="archive-content-view note-detail note-detail--inline" id="archive-detail-view">
+        <header class="note-detail__utility">
+          <a class="reader-back" href="/archive/" id="reader-back"><span class="icon icon--material material-symbols-outlined" aria-hidden="true">←</span><span>All notes</span></a>
+          <div class="note-detail__actions" aria-label="Note actions">
+            <button aria-label="Copy note" class="note-detail__action" data-note-action="copy" type="button">
+              <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⧉</span>
+            </button>
+          </div>
+        </header>
+        <article class="note-detail">
+          <header class="note-detail__header">
+            <nav aria-label="Breadcrumb" class="note-detail__breadcrumbs"><a href="/archive/note/technology/">Technology</a> › <a href="/archive/note/technology/java/">JAVA</a></nav>
+            <div class="note-detail__headline">
+              <h1 lang="en" class="note-detail__title" id="note-title" tabindex="-1">Multiline Strings with Text Blocks</h1>
+              <p lang="ko" class="note-detail__summary" id="note-summary">여러 줄 SQL·JSON은 Java 15부터 텍스트 블록으로 쓰고, 들여쓰기와 마지막 줄바꿈을 확인함</p>
+            </div>
+          </header>
+          <div class="note-detail__layout">
+            <aside class="note-detail__rail" aria-label="Table of contents">
+              <details class="outline-disclosure" open>
+                <summary>
+                  Contents <span id="outline-count">6</span><span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌄</span>
+                </summary>
+                <div id="note-outline"><a data-note-outline-level="2" href="#%EA%B8%B0%EC%A1%B4-%EB%B0%A9%EC%8B%9D%EC%9D%B4-%EC%99%9C-%EB%B6%88%ED%8E%B8%ED%96%88%EB%82%98">기존 방식이 왜 불편했나</a><a data-note-outline-level="2" href="#java-15%EB%B6%80%ED%84%B0-%ED%91%9C%EC%A4%80%EC%9D%B8-%ED%85%8D%EC%8A%A4%ED%8A%B8-%EB%B8%94%EB%A1%9D">Java 15부터 표준인 텍스트 블록</a><a data-note-outline-level="3" href="#%EB%8B%AB%EB%8A%94-%EA%B5%AC%EB%B6%84%EC%9E%90%EC%9D%98-%EC%97%B4%EB%8F%84-%EB%93%A4%EC%97%AC%EC%93%B0%EA%B8%B0%EC%97%90-%ED%8F%AC%ED%95%A8%EB%90%9C%EB%8B%A4">닫는 구분자의 열도 들여쓰기에 포함된다</a><a data-note-outline-level="2" href="#sqljsonhtml%EA%B3%BC-%ED%85%8C%EC%8A%A4%ED%8A%B8-%EC%98%88%EC%83%81%EA%B0%92%EC%97%90-%EC%93%B0%EA%B8%B0">SQL·JSON·HTML과 테스트 예상값에 쓰기</a><a data-note-outline-level="3" href="#%ED%85%8C%EC%8A%A4%ED%8A%B8%EC%97%90%EC%84%9C-%EC%98%88%EC%83%81-%EB%AC%B8%EC%9E%90%EC%97%B4%EC%9D%84-%EB%B9%84%EA%B5%90%ED%95%A0-%EB%95%8C">테스트에서 예상 문자열을 비교할 때</a><a data-note-outline-level="2" href="#references">References</a></div>
+              </details>
+            </aside>
+            <div class="note-detail__column">
+              <dl class="note-detail__facts">
+                <div>
+                  <dt>Published</dt>
+                  <dd id="note-published">2026-04-20</dd>
+                </div>
+                <div>
+                  <dt>Tags</dt>
+                  <dd class="note-detail__tag-list" id="note-tags"><a class="note-tag" href="/archive/note/?tag=technology">technology</a><a class="note-tag" href="/archive/note/?tag=java">java</a></dd>
+                </div>
+                <div>
+                  <dt>References</dt>
+                  <dd class="note-detail__references" id="note-references"><details><summary>3 sources</summary><a class="note-detail__reference-link" href="https://docs.oracle.com/en/java/javase/21/text-blocks/index.html">docs.oracle.com/en/java</a> <a class="note-detail__reference-link" href="https://www.baeldung.com/java-multiline-string">baeldung.com/java-multiline-string</a> <a class="note-detail__reference-link" href="https://docs.oracle.com/en/java/javase/21/language/java-language-changes-summary.html">docs.oracle.com/en/java</a> </details></dd>
+                </div>
+              </dl>
+              <div lang="ko" class="note-detail__content" id="note-content"><section class="note-detail__section"><p>여러 줄 JSON이 기대값과 같은지 테스트할 때는 닫는 <code class="note-detail__inline-code">}</code> 뒤의 줄바꿈 한 글자도 결과에 영향을 준다. 먼저 같은 내용을 기존 문자열 리터럴과 텍스트 블록으로 각각 써 보자.</p></section><section class="note-detail__section"><h2 id="기존-방식이-왜-불편했나">기존 방식이 왜 불편했나</h2><p>일반 문자열 리터럴에서는 줄 사이에 넣을 <code class="note-detail__inline-code">\n</code>을 적고, JSON의 따옴표를 <code class="note-detail__inline-code">\"</code>로 이스케이프한 다음 <code class="note-detail__inline-code">+</code>로 줄을 이어 붙인다. <code class="note-detail__inline-code">String.join</code>으로 줄 사이에 구분자를 넣거나 <code class="note-detail__inline-code">StringBuilder</code>에 한 줄씩 붙일 수도 있다. SQL이나 JSON이 길어지면 실제 데이터에서 바뀐 부분과 Java 문법상 필요한 기호를 따로 읽어야 한다.</p></section><section class="note-detail__section"><h2 id="java-15부터-표준인-텍스트-블록">Java 15부터 표준인 텍스트 블록</h2>
+    <figure class="note-detail__code-block">
+      <figcaption class="note-detail__code-header">
+        <span class="note-detail__code-label">JAVA</span>
+        <button type="button" class="code-copy" aria-label="Copy code" title="Copy code"><span class="icon icon--material material-symbols-outlined" aria-hidden="true">⧉</span></button>
+      </figcaption>
+      <pre class="note-detail__code"><code data-code-language="java">String escaped = "{\n" +
+    "  \"name\": \"kim\",\n" +
+    "  \"age\": 30\n" +
+    "}";
+
+String block = """
+    {
+      "name": "kim",
+      "age": 30
+    }""";
+
+System.out.println(escaped.equals(block)); // true</code></pre>
+    </figure><p>텍스트 블록에서는 JSON의 따옴표와 줄바꿈을 눈에 보이는 대로 적는다. 공통으로 들여쓴 왼쪽 네 칸은 제거되고 <code class="note-detail__inline-code">"name"</code>과 <code class="note-detail__inline-code">"age"</code> 앞에 추가한 두 칸은 남는다. 닫는 <code class="note-detail__inline-code">"""</code>를 마지막 <code class="note-detail__inline-code">}</code> 바로 뒤에 두었으므로 두 문자열 모두 <code class="note-detail__inline-code">}</code>로 끝난다. 구분자를 다음 줄의 <code class="note-detail__inline-code">}</code>와 같은 열로 옮기면 블록은 <code class="note-detail__inline-code">}\n</code>으로 끝나고 위의 <code class="note-detail__inline-code">equals</code>는 <code class="note-detail__inline-code">false</code>가 된다.</p></section><section class="note-detail__section"><h3 id="닫는-구분자의-열도-들여쓰기에-포함된다">닫는 구분자의 열도 들여쓰기에 포함된다</h3>
+    <figure class="note-detail__code-block">
+      <figcaption class="note-detail__code-header">
+        <span class="note-detail__code-label">JAVA</span>
+        <button type="button" class="code-copy" aria-label="Copy code" title="Copy code"><span class="icon icon--material material-symbols-outlined" aria-hidden="true">⧉</span></button>
+      </figcaption>
+      <pre class="note-detail__code"><code data-code-language="java">String sql = """
+    SELECT 1
+""";
+System.out.println(sql.equals("    SELECT 1\n")); // true</code></pre>
+    </figure><p>닫는 구분자가 첫 열에 있으므로 공통으로 제거할 들여쓰기가 0칸이다. 구분자를 <code class="note-detail__inline-code">SELECT</code>와 같은 열로 옮기면 값은 <code class="note-detail__inline-code">"SELECT 1\n"</code>이 된다. 두 경우 모두 마지막 줄바꿈은 남는다. 일정한 들여쓰기와 마지막 줄바꿈은 각각 별도로 확인해야 한다.</p></section><section class="note-detail__section"><h2 id="sqljsonhtml과-테스트-예상값에-쓰기">SQL·JSON·HTML과 테스트 예상값에 쓰기</h2><p>정해진 SQL 쿼리, JSON 예제, HTML 템플릿 조각은 줄 단위 구조가 데이터의 일부다. 여러 줄을 소스 안에 그대로 유지하면 컬럼 하나, 속성 하나를 고쳤을 때 변경한 줄이 바로 보인다. 한 줄짜리 짧은 값에는 일반 문자열 리터럴로 충분하다.</p></section><section class="note-detail__section"><h3 id="테스트에서-예상-문자열을-비교할-때">테스트에서 예상 문자열을 비교할 때</h3><p>테스트에서는 응답 JSON, SQL fixture, 예상 로그처럼 저장하려는 모양을 먼저 정한다. 로그 한 줄의 끝에 줄바꿈까지 있어야 한다면 닫는 구분자를 다음 줄에 두고, 바이트나 문자를 그대로 비교하는 응답에서는 끝문자와 들여쓰기를 실제 계약에 맞춘다. 구조가 보이는 덕분에 테스트 실패가 값의 차이인지 공백의 차이인지 추적하기도 쉽다.</p></section><section class="note-detail__section"><h2 id="references">References</h2><ul class="note-detail__list"><li><a href="https://docs.oracle.com/en/java/javase/21/text-blocks/index.html" target="_blank" rel="noreferrer">JDK · 텍스트 블록의 줄바꿈과 들여쓰기</a></li><li><a href="https://www.baeldung.com/java-multiline-string" target="_blank" rel="noreferrer">Baeldung: Java Multi-line String</a></li><li><a href="https://docs.oracle.com/en/java/javase/21/language/java-language-changes-summary.html" target="_blank" rel="noreferrer">Java language changes</a></li></ul></section></div>
+            </div>
+          </div>
+          <div class="note-detail__footer-layer">
+            <footer class="note-detail__footer" id="note-detail-nav"><a class="note-detail__nav note-detail__nav--previous" href="/archive/note/technology/java/jvm-dns-cache-ttl/" data-note-nav="38"><span class="note-detail__nav-label">Previous</span><span class="note-detail__nav-title">JVM DNS Cache TTL</span></a><a class="note-detail__nav note-detail__nav--next" href="/archive/note/technology/java/nested-interfaces/" data-note-nav="45"><span class="note-detail__nav-label">Next</span><span class="note-detail__nav-title">Nested Interfaces</span></a></footer>
+          </div>
+        </article>
+      </section>
+      <footer class="archive-footer" hidden>
+        <div class="archive-footer__controls" id="archive-footer-panel"></div>
+      </footer>
+    </main>
+    <script defer src="/assets/js/shared/icons.js?v=reading-6"></script>
+    <script defer src="/assets/js/archive/route.js?v=note-folders-2"></script>
+    <script defer src="/assets/js/shell/sidebar.js?v=note-folders-1"></script>
+    <script defer src="/assets/js/shell/topbar.js?v=reading-5"></script>
+    <script defer src="/assets/js/shell/library.js?v=notes-navigation-1"></script>
+    <script defer src="/assets/js/shell/handoff.js?v=note-folders-2"></script>
+    <script defer src="/assets/js/note/detail-renderer.js?v=note-folders-1"></script>
+    <script defer src="/assets/js/note/detail-controller.js?v=permalinks-1"></script>
+    <script defer src="/assets/js/note/search.js?v=reading-8"></script>
+    <script defer src="/assets/js/note/view-controls.js?v=browse-8"></script>
+    <script defer src="/assets/js/note/list-renderer.js?v=note-folders-1"></script>
+    <script defer src="/assets/js/note/popular-tags.js?v=browse-7"></script>
+    <script defer src="/assets/js/note/archive-controller.js?v=note-folders-2"></script>
+  </body>
+</html>

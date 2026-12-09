@@ -2,7 +2,7 @@
   const { ICONS, renderIcon } = window.AppIcons;
 
   function notesIndexPath() {
-    return "/assets/generated/archives-index.json";
+    return "/assets/generated/archives-index.json?v=note-folders-1";
   }
 
   function sortNotes(notes) {
@@ -37,15 +37,6 @@
         });
     return noteIndexRequest;
   }
-  function categorySelectionFromLocation() {
-    const route = window.ArchiveRoutes.parseCurrentLocation();
-
-    return {
-      category: route.category,
-      collection: route.collection,
-    };
-  }
-
   function buildCategoryArchive(notes) {
     const categories = new Map();
 
@@ -120,7 +111,7 @@
   };
   const mount = document.getElementById("sidebar-categories");
   if (!mount) return;
-  let selection = categorySelectionFromLocation();
+  let selection = { category: null, collection: null };
   const manualExpansion = new Map();
   let hovered = null;
   let focused = null;
@@ -315,6 +306,10 @@
 
     try {
       const notes = sortNotes(await loadNoteIndex());
+      selection = window.ArchiveRoutes.resolveScope(
+        window.ArchiveRoutes.parseCurrentLocation(),
+        notes,
+      );
       document.getElementById("all-notes-count").textContent = String(notes.length);
       renderSidebarCategories(buildCategoryArchive(notes));
     } catch {

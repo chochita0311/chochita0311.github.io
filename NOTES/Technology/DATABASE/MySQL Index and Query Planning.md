@@ -1,5 +1,6 @@
 ---
 id: 36
+slug: mysql-index-and-query-planning
 title: "MySQL Index and Query Planning"
 summary: "비교값의 타입을 컬럼에 맞추고, `EXPLAIN`으로 인덱스 접근 경로와 추가 정렬 여부를 확인함"
 tags:

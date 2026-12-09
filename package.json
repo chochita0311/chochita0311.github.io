@@ -4,16 +4,19 @@
   "version": "1.0.0",
   "description": "Lightweight static Markdown archive site for GitHub Pages.",
   "scripts": {
+    "generate:notes": "node scripts/generate-archives-index.mjs && node scripts/generate-sitemap.mjs",
     "generate:sitemap": "node scripts/generate-sitemap.mjs",
-    "format": "prettier \"index.html\" \"assets/**/*.{html,css,js,json}\" \"scripts/**/*.mjs\" --config configs/lint/prettier.config.json --ignore-path configs/lint/prettier.ignore --write",
-    "format:check": "prettier \"index.html\" \"assets/**/*.{html,css,js,json}\" \"scripts/**/*.mjs\" --config configs/lint/prettier.config.json --ignore-path configs/lint/prettier.ignore --check",
-    "lint:js": "eslint --config configs/lint/eslint.config.js \"assets/js/**/*.js\" \"scripts/**/*.mjs\"",
+    "format": "prettier \"index.html\" \"assets/**/*.{html,css,js,mjs,json}\" \"scripts/**/*.mjs\" --config configs/lint/prettier.config.json --ignore-path configs/lint/prettier.ignore --write",
+    "format:check": "prettier \"index.html\" \"assets/**/*.{html,css,js,mjs,json}\" \"scripts/**/*.mjs\" --config configs/lint/prettier.config.json --ignore-path configs/lint/prettier.ignore --check",
+    "lint:js": "eslint --config configs/lint/eslint.config.js \"assets/js/**/*.{js,mjs}\" \"scripts/**/*.mjs\"",
     "lint": "npm run format:check && npm run lint:js"
   },
   "devDependencies": {
     "@eslint/js": "^9.0.0",
+    "@highlightjs/cdn-assets": "11.12.0",
     "eslint": "^9.0.0",
     "globals": "^15.0.0",
+    "linkedom": "0.18.15",
     "prettier": "^3.0.0"
   }
 }

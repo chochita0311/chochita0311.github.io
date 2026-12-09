@@ -1,0 +1,255 @@
+<!doctype html>
+<!-- Generated from the Notes shell and Markdown. Edit the source, then run scripts/generate-archives-index.mjs. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>No-Arg Constructors in JPA Entities | Chocheetah</title>
+    <meta content="JPA용 기본 생성자는 보통 `protected`로 두고, 도메인 규칙은 공개 생성자나 정적 팩토리에서 검사함" name="description">
+    <meta content="Iihv-_r8hEfOZ_YFBbO7BxDTrLmGeOe9yaZqTDRqEAU" name="google-site-verification">
+    <meta content="No-Arg Constructors in JPA Entities | Chocheetah" property="og:title">
+    <meta content="JPA용 기본 생성자는 보통 `protected`로 두고, 도메인 규칙은 공개 생성자나 정적 팩토리에서 검사함" property="og:description">
+    <meta content="article" property="og:type">
+    <meta content="https://chochita0311.github.io/archive/note/technology/java/no-arg-constructors-in-jpa-entities/" property="og:url">
+    <meta content="https://chochita0311.github.io/assets/og-cheetah.jpg" property="og:image">
+    <meta content="1920" property="og:image:width">
+    <meta content="1280" property="og:image:height">
+    <meta content="summary_large_image" name="twitter:card">
+    <meta content="No-Arg Constructors in JPA Entities | Chocheetah" name="twitter:title">
+    <meta content="JPA용 기본 생성자는 보통 `protected`로 두고, 도메인 규칙은 공개 생성자나 정적 팩토리에서 검사함" name="twitter:description">
+    <meta content="https://chochita0311.github.io/assets/og-cheetah.jpg" name="twitter:image">
+    <link href="/assets/cheetah-mark.svg" rel="icon" type="image/svg+xml">
+    <meta name="color-scheme" content="light dark">
+    <script src="/assets/js/shell/bootstrap.js?v=reading-3"></script>
+    <link href="/assets/css/app.css?v=reading-6" rel="stylesheet">
+    <link href="/assets/css/note/detail.css?v=permalinks-1" rel="stylesheet">
+    <link href="/assets/css/code-one-dark.css" rel="stylesheet">
+  <link href="https://chochita0311.github.io/archive/note/technology/java/no-arg-constructors-in-jpa-entities/" rel="canonical"></head>
+  <body>
+    <a href="#main" class="skip-link">Skip to content</a>
+    <nav class="topbar" aria-label="Primary">
+      <a class="brand-title" href="/" aria-label="Chocheetah home"><img src="/assets/cheetah-mark.svg" alt="" width="25" height="25"><span>Chocheetah<span class="brand-dot">.</span></span></a>
+      <div class="topbar__nav">
+        <div class="nav-dropdown" id="topbar-categories">
+          <a class="nav-link" id="topbar-categories-trigger" aria-current="location" data-notes-route="/archive/note/" href="/archive/note/">Notes</a>
+          <button class="nav-dropdown__trigger" id="topbar-collections-toggle" aria-controls="topbar-categories-panel" aria-expanded="false" aria-label="Browse note collections" type="button">
+            <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌄</span>
+          </button>
+          <div id="topbar-categories-panel" class="nav-dropdown__panel" hidden></div>
+        </div>
+        <a class="nav-link" data-design-route="" href="/archive/design/">Design</a>
+      </div>
+      <div class="topbar__end">
+        <button class="icon-button library-trigger" type="button" aria-haspopup="dialog" aria-controls="library-dialog" aria-label="Open library">
+          <span aria-hidden="true" class="icon icon--material material-symbols-outlined">◧</span>
+        </button>
+        <button class="icon-button mobile-search" type="button" aria-controls="shell-search" aria-expanded="false" aria-label="Search notes">
+          <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌕</span>
+        </button>
+        <label class="search-field search-field--topbar" id="shell-search"><span aria-hidden="true" class="icon icon--material material-symbols-outlined search-field__icon">⌕</span><input id="archive-search-input" class="search-field__input" type="search" placeholder="Search notes" aria-label="Search notes"></label>
+        <div class="appearance" role="group" aria-label="Appearance">
+          <button data-appearance="light" type="button" aria-pressed="false" aria-label="Light mode" title="Light mode">
+            <span aria-hidden="true" class="icon icon--material material-symbols-outlined">☀</span>
+          </button>
+          <button data-appearance="dark" type="button" aria-pressed="false" aria-label="Dark mode" title="Dark mode">
+            <span aria-hidden="true" class="icon icon--material material-symbols-outlined">☾</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+    <dialog class="library-drawer" id="library-dialog" aria-labelledby="library-title">
+      <header class="drawer-head">
+        <h2 id="library-title">Library</h2>
+        <button class="icon-button" type="button" data-close-library="" aria-label="Close library">
+          <span aria-hidden="true" class="icon icon--material material-symbols-outlined">×</span>
+        </button>
+      </header>
+      <nav class="drawer-routes" aria-label="Sections">
+        <a href="/archive/note/" aria-current="location">Notes</a><a href="/archive/design/">Design</a>
+      </nav>
+    </dialog>
+    <aside class="sidebar note-library" data-library-panel="" aria-label="Note library">
+      <a href="/archive/" class="sidebar-link all-notes"><span aria-hidden="true" class="icon icon--material material-symbols-outlined">▤</span>
+        All notes <span class="library-count" id="all-notes-count"></span></a>
+      <nav class="sidebar__section" aria-labelledby="collections-label">
+        <h2 class="section-label" id="collections-label">Collections</h2>
+        <ul class="sidebar__category-list" id="sidebar-categories"></ul>
+      </nav>
+      <section class="sidebar__section sidebar__tags" aria-labelledby="popular-tags-label">
+        <h2 id="popular-tags-label" class="section-label">Popular tags</h2>
+        <div class="tag-cloud" id="popular-tags"></div>
+      </section>
+      <a id="last-opened-note" class="last-opened-note" hidden>
+        <span class="section-label">Last opened</span>
+        <strong></strong>
+      </a>
+    </aside>
+    <!-- Main Content Canvas -->
+    <main id="main" tabindex="-1" class="archive-main">
+      <p hidden class="archive-load-status" id="archive-load-status" role="status">Loading notes…</p>
+      <div class="archive-content-view" id="archive-list-view" hidden>
+        <header class="archive-hero">
+          <div class="archive-scope">
+            <a id="archive-scope-parent" hidden></a>
+            <div>
+              <h1 id="archive-scope-title" tabindex="-1">All notes</h1>
+              <span id="archive-scope-count" aria-live="polite" aria-atomic="true"></span>
+            </div>
+            <p id="archive-query" hidden></p>
+          </div>
+          <div class="archive-hero__controls">
+            <div class="archive-tag-filter">
+              <button id="archive-tag-filter" type="button" aria-label="Filter by tag" aria-expanded="false" aria-controls="archive-tag-panel" disabled>
+                <span id="archive-tag-label">Tags</span>
+                <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌄</span>
+              </button>
+              <div id="archive-tag-panel" class="tag-panel" role="group" aria-label="Tag filters" hidden>
+                <label class="tag-panel__search">
+                  <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌕</span>
+                  <input id="archive-tag-query" type="search" autocomplete="off" placeholder="Find a tag" aria-label="Find a tag">
+                </label>
+                <button type="button" class="tag-panel__action" data-clear-tag="" hidden>
+                  Clear tag
+                </button>
+                <p class="tag-panel__caption" id="archive-tag-caption" role="status"></p>
+                <div class="tag-panel__options" aria-labelledby="archive-tag-caption"></div>
+                <button type="button" class="tag-panel__action" data-show-tags="" hidden></button>
+              </div>
+            </div>
+            <div class="archive-page-size" id="archive-page-size-root">
+              <button id="archive-page-size-trigger" class="archive-page-size__trigger" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="archive-page-size-menu" aria-label="Notes per page">
+                <span><span id="archive-page-size-current">10</span> per page</span>
+                <span class="icon icon--material material-symbols-outlined archive-page-size__icon" aria-hidden="true">⌄</span>
+              </button>
+              <div id="archive-page-size-menu" class="archive-page-size__menu" role="menu" aria-label="Notes per page" hidden></div>
+            </div>
+            <div aria-label="Archive view mode" class="archive-view-toggle" role="group">
+              <button aria-label="List view" aria-pressed="true" class="archive-view-toggle__button archive-view-toggle__button--active" data-archive-view="list" title="List view" type="button">
+                <span aria-hidden="true" class="icon icon--material material-symbols-outlined">≡</span>
+              </button>
+              <button aria-label="Grid view" aria-pressed="false" class="archive-view-toggle__button" data-archive-view="grid" title="Grid view" type="button">
+                <span aria-hidden="true" class="icon icon--material material-symbols-outlined">▦</span>
+              </button>
+            </div>
+          </div>
+        </header>
+        <!-- Archive Note List -->
+        <section class="note-list" id="archive-note-list" aria-labelledby="archive-scope-title"></section>
+      </div>
+      <section data-prerendered="/archive/note/technology/java/no-arg-constructors-in-jpa-entities/" class="archive-content-view note-detail note-detail--inline" id="archive-detail-view">
+        <header class="note-detail__utility">
+          <a class="reader-back" href="/archive/" id="reader-back"><span class="icon icon--material material-symbols-outlined" aria-hidden="true">←</span><span>All notes</span></a>
+          <div class="note-detail__actions" aria-label="Note actions">
+            <button aria-label="Copy note" class="note-detail__action" data-note-action="copy" type="button">
+              <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⧉</span>
+            </button>
+          </div>
+        </header>
+        <article class="note-detail">
+          <header class="note-detail__header">
+            <nav aria-label="Breadcrumb" class="note-detail__breadcrumbs"><a href="/archive/note/technology/">Technology</a> › <a href="/archive/note/technology/java/">JAVA</a></nav>
+            <div class="note-detail__headline">
+              <h1 lang="en" class="note-detail__title" id="note-title" tabindex="-1">No-Arg Constructors in JPA Entities</h1>
+              <p lang="ko" class="note-detail__summary" id="note-summary">JPA용 기본 생성자는 보통 <code>protected</code>로 두고, 도메인 규칙은 공개 생성자나 정적 팩토리에서 검사함</p>
+            </div>
+          </header>
+          <div class="note-detail__layout">
+            <aside class="note-detail__rail" aria-label="Table of contents">
+              <details class="outline-disclosure" open>
+                <summary>
+                  Contents <span id="outline-count">6</span><span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌄</span>
+                </summary>
+                <div id="note-outline"><a data-note-outline-level="2" href="#jpa%EA%B0%80-%EC%9D%B8%EC%9E%90-%EC%97%86%EB%8A%94-%EC%83%9D%EC%84%B1%EC%9E%90%EB%A5%BC-%EC%9A%94%EA%B5%AC%ED%95%98%EB%8A%94-%EC%9D%B4%EC%9C%A0">JPA가 인자 없는 생성자를 요구하는 이유</a><a data-note-outline-level="2" href="#protected-%EC%83%9D%EC%84%B1%EC%9E%90%EC%99%80-%EA%B3%B5%EA%B0%9C-%EC%83%9D%EC%84%B1%EC%9E%90%EC%9D%98-%EC%97%AD%ED%95%A0">`protected` 생성자와 공개 생성자의 역할</a><a data-note-outline-level="3" href="#%EC%9D%B8%EC%9E%90-%EC%97%86%EB%8A%94-%EC%83%9D%EC%84%B1%EC%9E%90%EB%A5%BC-%EC%A7%80%EC%9A%B0%EA%B1%B0%EB%82%98-private%EC%9C%BC%EB%A1%9C-%EB%B0%94%EA%BE%B8%EB%A9%B4">인자 없는 생성자를 지우거나 private으로 바꾸면?</a><a data-note-outline-level="3" href="#%EB%A9%94%EB%AA%A8%EB%A6%AC-db%EC%97%90%EC%84%9C-%EC%9E%AC%EC%A1%B0%ED%9A%8C-%EA%B2%BD%EB%A1%9C-%EC%8B%A4%ED%96%89%ED%95%98%EA%B8%B0">메모리 DB에서 재조회 경로 실행하기</a><a data-note-outline-level="2" href="#lombok%EC%9D%84-%EC%93%B8-%EB%95%8C%EC%9D%98-%EC%A0%91%EA%B7%BC-%EC%88%98%EC%A4%80">Lombok을 쓸 때의 접근 수준</a><a data-note-outline-level="2" href="#references">References</a></div>
+              </details>
+            </aside>
+            <div class="note-detail__column">
+              <dl class="note-detail__facts">
+                <div>
+                  <dt>Published</dt>
+                  <dd id="note-published">2026-04-20</dd>
+                </div>
+                <div>
+                  <dt>Tags</dt>
+                  <dd class="note-detail__tag-list" id="note-tags"><a class="note-tag" href="/archive/note/?tag=technology">technology</a><a class="note-tag" href="/archive/note/?tag=java">java</a></dd>
+                </div>
+                <div>
+                  <dt>References</dt>
+                  <dd class="note-detail__references" id="note-references"><details><summary>8 sources</summary><a class="note-detail__reference-link" href="https://jakarta.ee/specifications/persistence/3.2/apidocs/jakarta.persistence/jakarta/persistence/PersistenceConfiguration.html">jakarta.ee/specifications/persistence</a> <a class="note-detail__reference-link" href="https://docs.hibernate.org/orm/7.4/userguide/html_single/Hibernate_User_Guide.html#entity-pojo-constructor">docs.hibernate.org/orm/7.4</a> <a class="note-detail__reference-link" href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html#jls-8.8.9">docs.oracle.com/javase/specs</a> <a class="note-detail__reference-link" href="https://projectlombok.org/features/constructor">projectlombok.org/features/constructor</a> <a class="note-detail__reference-link" href="https://jakarta.ee/specifications/persistence/3.2/jakarta-persistence-spec-3.2#a18">jakarta.ee/specifications/persistence</a> <a class="note-detail__reference-link" href="https://github.com/spring-guides/gs-accessing-data-jpa">github.com/spring-guides/gs-accessing-data-jpa</a> <a class="note-detail__reference-link" href="https://velog.io/@yebali/Spring-JPA%EC%97%90-%EA%B8%B0%EB%B3%B8-%EC%83%9D%EC%84%B1%EC%9E%90%EA%B0%80-%ED%95%84%EC%9A%94%ED%95%9C-%EC%9D%B4%EC%9C%A0">velog.io/@yebali/Spring-JPA%EC%97%90-%EA%B8%B0%EB%B3%B8-%EC%83%9D%EC%84%B1%EC%9E%90%EA%B0%80-%ED%95%84%EC%9A%94%ED%95%9C-%EC%9D%B4%EC%9C%A0</a> <a class="note-detail__reference-link" href="https://www.inflearn.com/community/questions/482663/no-args-constructor%EB%A5%BC-%EA%B0%9C%EB%B0%9C%EC%9E%90%EC%97%90%EA%B2%8C-%EA%B0%95%EC%A0%9C%ED%95%98%EB%8A%94-%EC%9D%B4%EC%9C%A0">inflearn.com/community/questions</a> </details></dd>
+                </div>
+              </dl>
+              <div lang="ko" class="note-detail__content" id="note-content"><section class="note-detail__section"><p><code class="note-detail__inline-code">new Member("kim")</code>으로 새 회원을 만드는 경로와 데이터베이스에서 기존 회원을 복원하는 경로는 시작할 때 가진 정보가 다르다. 전자는 이름을 검증해야 하고, 후자는 이미 저장된 값을 엔티티에 채워야 한다.</p></section><section class="note-detail__section"><h2 id="jpa가-인자-없는-생성자를-요구하는-이유">JPA가 인자 없는 생성자를 요구하는 이유</h2><p>Jakarta Persistence 3.2는 엔티티에 <code class="note-detail__inline-code">public</code> 또는 <code class="note-detail__inline-code">protected</code>인 인자 없는 생성자를 요구한다. 구현체는 그 생성자를 호출해 엔티티를 만든 뒤 매핑된 상태를 복원할 수 있다. 이렇게 하면 구현체가 엔티티마다 어떤 업무용 생성자에 어떤 열을 넘겨야 하는지 알 필요가 없다.</p><p>리플렉션으로 생성자를 호출하거나 엔티티를 상속하는 프록시가 상위 생성자를 호출하는 것은 구현에서 볼 수 있는 경로다. 스펙이 공유하는 것은 생성자 계약이고, 특정 <code class="note-detail__inline-code">find</code>가 언제나 프록시 서브클래스를 만든다는 뜻은 아니다. Spring의 JPA 입문 예제도 프레임워크가 쓸 인자 없는 생성자와 애플리케이션용 생성자를 함께 둔다.</p></section><section class="note-detail__section"><h2 id="protected-생성자와-공개-생성자의-역할"><span class="note-detail__heading-term"><code class="note-detail__inline-code">protected</code></span> 생성자와 공개 생성자의 역할</h2>
+    <figure class="note-detail__code-block">
+      <figcaption class="note-detail__code-header">
+        <span class="note-detail__code-label">JAVA</span>
+        <button type="button" class="code-copy" aria-label="Copy code" title="Copy code"><span class="icon icon--material material-symbols-outlined" aria-hidden="true">⧉</span></button>
+      </figcaption>
+      <pre class="note-detail__code"><code data-code-language="java">@Entity
+public class Member {
+    @Id
+    @GeneratedValue
+    private Long id;
+    private String name;
+
+    protected Member() {
+    }
+
+    public Member(String name) {
+        if (name == null || name.isBlank()) {
+            throw new IllegalArgumentException("name is required");
+        }
+        this.name = name;
+    }
+
+    public String getName() { return name; }
+}</code></pre>
+    </figure><p><code class="note-detail__inline-code">new Member(" ")</code>는 공개 생성자에서 실패한다. 다른 패키지의 일반 호출자는 <code class="note-detail__inline-code">new Member()</code>를 쓸 수 없으므로 이름을 받는 생성자나 같은 검사를 수행하는 정적 팩토리를 거친다. 프레임워크는 <code class="note-detail__inline-code">protected Member()</code>를 사용할 수 있다.</p><p>이 예제는 <code class="note-detail__inline-code">@Id</code>를 필드에 두어 필드 접근을 사용한다. 기존 행을 조회할 때는 구현체가 공개 생성자의 이름 검사를 거치지 않고 생성한 객체의 필드에 매핑 값을 채운다. 이 경로까지 유효한 이름을 요구하려면 기존 데이터와 데이터베이스 제약을 별도로 살펴야 한다.</p></section><section class="note-detail__section"><h3 id="인자-없는-생성자를-지우거나-private으로-바꾸면">인자 없는 생성자를 지우거나 private으로 바꾸면?</h3><p>Java는 생성자를 하나도 선언하지 않은 클래스에만 기본 생성자를 자동으로 만든다. <code class="note-detail__inline-code">Member(String)</code>만 남기면 <code class="note-detail__inline-code">Member()</code>는 자동으로 생기지 않는다. <code class="note-detail__inline-code">private</code>으로 바꾸면 특정 구현체에서 조회할 수 있어도 Jakarta Persistence가 요구하는 접근 수준을 충족하지 못한다.</p><p>Hibernate ORM 7.4.15.Final과 H2 2.4.240에서 생성자 호출 횟수를 기록하고 회원을 저장한 뒤 <code class="note-detail__inline-code">EntityManager.clear()</code>로 1차 캐시를 비웠다. 다음 <code class="note-detail__inline-code">find</code>에서 <code class="note-detail__inline-code">protected</code> 생성자가 한 번 호출되고 저장한 이름이 복원됐다. <code class="note-detail__inline-code">private</code>으로 바꾼 실험도 이 구현체의 같은 조회 경로에서는 성공했다. Hibernate 7.4 가이드에서는 런타임 프록시를 생성하려면 생성자에 적어도 패키지 접근 권한이 있어야 한다고 설명한다. 이 <code class="note-detail__inline-code">find</code> 실험은 그 프록시 경로나 다른 JPA 구현체에서의 호환성까지 확인하지 않는다.</p><p>같은 조회를 재현하려면 활성 트랜잭션에서 <code class="note-detail__inline-code">persist(member) → flush() → clear() → find(Member.class, id)</code> 순서로 실행한다. <code class="note-detail__inline-code">id</code>는 flush를 마친 회원의 식별자다. <code class="note-detail__inline-code">flush()</code>로 INSERT를 DB에 보낸 뒤 <code class="note-detail__inline-code">clear()</code>로 1차 캐시를 비운다. 실제 SELECT까지 관찰하려면 2차 캐시를 끄거나 이 조회에서 캐시 읽기를 우회하고 SQL 로그를 확인한다. 두 생성자의 호출을 구분하려면 공개 생성자로 새 회원을 만드는 단계가 끝난 후 조회 전후의 호출 횟수를 비교한다.</p></section><section class="note-detail__section"><h3 id="메모리-db에서-재조회-경로-실행하기">메모리 DB에서 재조회 경로 실행하기</h3><p>Jakarta Persistence 3.2, Hibernate ORM 7.4.15.Final, H2 2.4.240이 클래스패스에 있으면 다음과 같이 예제 엔티티만 등록할 수 있다. 빈 메모리 DB에 스키마를 만들고, 2차 캐시를 끈다.</p>
+    <figure class="note-detail__code-block">
+      <figcaption class="note-detail__code-header">
+        <span class="note-detail__code-label">JAVA</span>
+        <button type="button" class="code-copy" aria-label="Copy code" title="Copy code"><span class="icon icon--material material-symbols-outlined" aria-hidden="true">⧉</span></button>
+      </figcaption>
+      <pre class="note-detail__code"><code data-code-language="java">var config = new PersistenceConfiguration("constructor-demo")
+    .managedClass(Member.class)
+    .property(PersistenceConfiguration.JDBC_URL, "jdbc:h2:mem:constructor_demo")
+    .property(PersistenceConfiguration.SCHEMAGEN_DATABASE_ACTION, "create")
+    .property("hibernate.cache.use_second_level_cache", false)
+    .property("hibernate.show_sql", true);
+
+try (var factory = config.createEntityManagerFactory()) {
+    factory.runInTransaction(em -&gt; {
+        Member original = new Member("Kim");
+        em.persist(original);
+        em.flush();
+        Object id = factory.getPersistenceUnitUtil().getIdentifier(original);
+        em.clear();
+        Member loaded = em.find(Member.class, id);
+        System.out.println(loaded.getName());
+    });
+}</code></pre>
+    </figure><p><code class="note-detail__inline-code">em.clear()</code> 뒤의 SELECT와 출력 <code class="note-detail__inline-code">Kim</code>을 함께 확인한다. 조회 직전에 인자 없는 생성자에 중단점을 두면 DB 행으로 객체를 다시 만드는 경로를 따라갈 수 있다. 비교할 때는 그 생성자의 접근 수준만 바꾸고 DB와 호출 순서는 그대로 둔다.</p></section><section class="note-detail__section"><h2 id="lombok을-쓸-때의-접근-수준">Lombok을 쓸 때의 접근 수준</h2><p><code class="note-detail__inline-code">@NoArgsConstructor(access = AccessLevel.PROTECTED)</code>는 예제의 인자 없는 생성자를 생성한다. 이름 검증은 여전히 공개 생성자나 정적 팩토리가 맡는다. 엔티티에 어떤 생성자가 실제로 공개되는지를 보면 손으로 작성한 경우와 같은 기준을 적용할 수 있다.</p></section><section class="note-detail__section"><h2 id="references">References</h2><ul class="note-detail__list"><li><a href="https://jakarta.ee/specifications/persistence/3.2/apidocs/jakarta.persistence/jakarta/persistence/PersistenceConfiguration.html" target="_blank" rel="noreferrer">Jakarta Persistence 3.2 · 코드로 영속성 단위 구성하기</a></li><li><a href="https://docs.hibernate.org/orm/7.4/userguide/html_single/Hibernate_User_Guide.html#entity-pojo-constructor" target="_blank" rel="noreferrer">Hibernate ORM 7.4 · 인자 없는 생성자와 런타임 프록시</a></li><li><a href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html#jls-8.8.9" target="_blank" rel="noreferrer">JLS §8.8.9 · 기본 생성자가 생기는 조건</a></li><li><a href="https://projectlombok.org/features/constructor" target="_blank" rel="noreferrer">Project Lombok · 생성자 생성</a></li><li><a href="https://jakarta.ee/specifications/persistence/3.2/jakarta-persistence-spec-3.2#a18" target="_blank" rel="noreferrer">Jakarta Persistence 3.2 · 엔티티 생성자 계약</a></li><li><a href="https://github.com/spring-guides/gs-accessing-data-jpa" target="_blank" rel="noreferrer">Spring Guide: Accessing Data with JPA</a></li><li><a href="https://velog.io/@yebali/Spring-JPA%EC%97%90-%EA%B8%B0%EB%B3%B8-%EC%83%9D%EC%84%B1%EC%9E%90%EA%B0%80-%ED%95%84%EC%9A%94%ED%95%9C-%EC%9D%B4%EC%9C%A0" target="_blank" rel="noreferrer">Spring, JPA에 기본 생성자가 필요한 이유</a></li><li><a href="https://www.inflearn.com/community/questions/482663/no-args-constructor%EB%A5%BC-%EA%B0%9C%EB%B0%9C%EC%9E%90%EC%97%90%EA%B2%8C-%EA%B0%95%EC%A0%9C%ED%95%98%EB%8A%94-%EC%9D%B4%EC%9C%A0" target="_blank" rel="noreferrer">인프런: no args constructor를 개발자에게 강제하는 이유</a></li></ul></section></div>
+            </div>
+          </div>
+          <div class="note-detail__footer-layer">
+            <footer class="note-detail__footer" id="note-detail-nav"><a class="note-detail__nav note-detail__nav--previous" href="/archive/note/technology/java/nested-interfaces/" data-note-nav="45"><span class="note-detail__nav-label">Previous</span><span class="note-detail__nav-title">Nested Interfaces</span></a><a class="note-detail__nav note-detail__nav--next" href="/archive/note/technology/java/optional-orelse-vs-orelseget/" data-note-nav="50"><span class="note-detail__nav-label">Next</span><span class="note-detail__nav-title">Optional.orElse() vs. orElseGet()</span></a></footer>
+          </div>
+        </article>
+      </section>
+      <footer class="archive-footer" hidden>
+        <div class="archive-footer__controls" id="archive-footer-panel"></div>
+      </footer>
+    </main>
+    <script defer src="/assets/js/shared/icons.js?v=reading-6"></script>
+    <script defer src="/assets/js/archive/route.js?v=note-folders-2"></script>
+    <script defer src="/assets/js/shell/sidebar.js?v=note-folders-1"></script>
+    <script defer src="/assets/js/shell/topbar.js?v=reading-5"></script>
+    <script defer src="/assets/js/shell/library.js?v=notes-navigation-1"></script>
+    <script defer src="/assets/js/shell/handoff.js?v=note-folders-2"></script>
+    <script defer src="/assets/js/note/detail-renderer.js?v=note-folders-1"></script>
+    <script defer src="/assets/js/note/detail-controller.js?v=permalinks-1"></script>
+    <script defer src="/assets/js/note/search.js?v=reading-8"></script>
+    <script defer src="/assets/js/note/view-controls.js?v=browse-8"></script>
+    <script defer src="/assets/js/note/list-renderer.js?v=note-folders-1"></script>
+    <script defer src="/assets/js/note/popular-tags.js?v=browse-7"></script>
+    <script defer src="/assets/js/note/archive-controller.js?v=note-folders-2"></script>
+  </body>
+</html>

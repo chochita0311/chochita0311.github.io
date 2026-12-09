@@ -1,5 +1,6 @@
 ---
 id: 92
+slug: redis-data-types-and-persistence
 title: "Redis Data Types and Persistence"
 summary: "키에 수행할 연산으로 자료구조를 고르고, 허용할 데이터 손실 범위로 RDB와 AOF 정책을 정함"
 tags:

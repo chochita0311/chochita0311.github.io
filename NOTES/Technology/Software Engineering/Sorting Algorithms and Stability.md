@@ -1,5 +1,6 @@
 ---
 id: 96
+slug: sorting-algorithms-and-stability
 title: "Sorting Algorithms and Stability"
 summary: "안정 정렬은 동점자의 입력 순서를 보존하며, 입력이 바뀌어도 순서를 고정하려면 동점자를 끝까지 구분하는 키를 추가함"
 tags:

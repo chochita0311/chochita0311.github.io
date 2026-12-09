@@ -1,5 +1,6 @@
 ---
 id: 19
+slug: money-management
 title: Money Management
 summary: Speaking prompts and vocabulary notes about budgeting, spending habits, and financial choices.
 created: 2025-07-16

@@ -1,5 +1,6 @@
 ---
 id: 7
+slug: morality
 title: Morality
 summary: Speaking prompts and vocabulary about honesty, ethics, and modern moral dilemmas.
 created: 2025-09-25
