@@ -133,6 +133,9 @@ for (const [path, articles] of scopes) {
   );
 }
 
+const home = parseHTML(await read("index.html")).document;
+const noteEntrance = home.querySelector(`.home-sections a[href="${routes.buildNoteListPath()}"]`);
+assert.ok(noteEntrance && !noteEntrance.closest("[hidden], [inert]"), "Notes link on Home");
 const shared = parseHTML(await read("archive/note/index.html")).document;
 const directory = shared.querySelector('main nav[aria-label="Note categories"]');
 assert.ok(directory && !directory.closest("[hidden], [inert]"), "Visible static category links");
