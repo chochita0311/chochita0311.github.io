@@ -59,3 +59,9 @@
 자바스크립트를 끈 모바일·데스크톱 Chrome에서 홈 본문의 **Notes → Technology → Elasticsearch 글**을 직접 눌러 본문을 읽었다. [GitHub Pages 배포 결과](https://github.com/chochita0311/chochita0311.github.io/actions/runs/48229756015) · [공개 Notes 입구](https://chochita0311.github.io/archive/note/)
 
 이 결과는 사이트 내부 링크로 글을 발견할 수 있음을 확인한 것이다. Google이 다시 방문했는지, 사이트맵을 처리했는지, 개별 글을 색인했는지는 다음 Search Console 점검에서 확인한다. [로드맵의 재확인 항목](../../plans/project/roadmap.md#near-term-priorities)
+
+## 2026년 12월 9일 About 배포 검증
+
+20:28 KST에 `86e9db59` 배포본을 확인했다. 공개 Home, About, 대표 Spring 글, About 스타일시트, FLO 아이콘, 사이트맵과 `robots.txt`가 리디렉션 없이 HTTP 200으로 응답했다. 각 응답의 내용은 배포 커밋의 파일과 바이트 단위로 일치했다. GitHub Pages 배포는 성공했고, 관리형 작업에서 `actions/upload-artifact@v4`에 대한 Node.js 20 지원 종료 안내가 표시됐다. [배포 결과](https://github.com/chochita0311/chochita0311.github.io/actions/runs/48291210728) · [공개 About](https://chochita0311.github.io/about/) · [대표 Spring 글](https://chochita0311.github.io/archive/note/technology/spring/spring-jdbc-template-batch-writes/)
+
+공개 사이트맵에는 URL 112개와 개별 글의 `lastmod` 98개가 있다. 추가된 `/about/` 항목에는 수정일이 없다. `robots.txt`는 같은 사이트맵을 가리킨다. Search Console의 사이트맵 재처리와 About 색인 여부는 별도 점검 항목으로 남아 있다. [공개 사이트맵](https://chochita0311.github.io/sitemap.xml) · [공개 robots.txt](https://chochita0311.github.io/robots.txt)
