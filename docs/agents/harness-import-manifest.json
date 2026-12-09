@@ -3,7 +3,7 @@
   "source": {
     "repository": "ai-assets",
     "package_root": ".",
-    "revision": "b0d42dc12496ddba38a035daebe624b3b476f979"
+    "revision": "62d74a2b7eeefdc99f0db70529289ef84a0aa21e"
   },
   "selection": {
     "repository_surfaces": [
@@ -319,19 +319,19 @@
       "source": "policies/review/design-evaluation.md",
       "target": "docs/policies/design/design-evaluation.md",
       "ownership": "managed",
-      "baseline_source_revision": "b0d42dc12496ddba38a035daebe624b3b476f979",
+      "baseline_source_revision": "62d74a2b7eeefdc99f0db70529289ef84a0aa21e",
       "baseline_mapping_version": 10,
-      "source_sha256": "dbe73dbd1bcf357c563d1785d7d49be3bb3e9628d95f18f9ebdb1a5cad585749",
-      "rendered_sha256": "6f4f5601c79d8b3776adc713a2e74b6fd7587f8c535e5dac2a395eb008e821b5"
+      "source_sha256": "907e6cb062eb5bb0472c58ca1f5fefdff8f53898aa035bdbdc9f959858045b64",
+      "rendered_sha256": "cdca365b348b6f1840d203cbd1dd16c4dd9ba3d85ca35cc348f821e70771d8a4"
     },
     {
       "source": "policies/review/interaction-evaluation.md",
       "target": "docs/policies/experience/interaction-evaluation.md",
       "ownership": "managed",
-      "baseline_source_revision": "b0d42dc12496ddba38a035daebe624b3b476f979",
+      "baseline_source_revision": "62d74a2b7eeefdc99f0db70529289ef84a0aa21e",
       "baseline_mapping_version": 10,
-      "source_sha256": "d8daca9468712b74dc00f5525eae17634148862dd99805056b19945d396735d2",
-      "rendered_sha256": "d8daca9468712b74dc00f5525eae17634148862dd99805056b19945d396735d2"
+      "source_sha256": "61b13d6b3fc2d79b01c305a40925b3f7132f33f55de11448f448590e7d100ea9",
+      "rendered_sha256": "61b13d6b3fc2d79b01c305a40925b3f7132f33f55de11448f448590e7d100ea9"
     },
     {
       "source": "policies/competence-first-delegation.md",
