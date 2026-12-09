@@ -23,8 +23,9 @@ This directory holds the repository's durable policy docs and active planning ar
 - `docs/agents/templates/`: reusable operator and private-experience scaffolds
 - `docs/agents/schemas/`: Improvement Record metadata schema
 - `docs/policies/project/`: project/runtime policy, architecture, and workflow rules
-- `docs/policies/project/architecture.md`: runtime file ownership including generated crawl-discovery assets such as `sitemap.xml` and `robots.txt`
+- `docs/policies/project/architecture.md`: runtime file ownership, including the generated `sitemap.xml` and the separately maintained `robots.txt`
 - For project-wide development and verification, see the [developer guide](policies/project/developer-guide.md).
+- For sitemap submission, Google indexing checks and dated findings, see [Sitemap operations](policies/project/sitemap-operations.md).
 - `docs/policies/archive/`: archive-domain workflow, contracts, search rules, and rendering rules
 - Use the [note maintenance workflow](policies/archive/note/note-maintenance-workflow.md) to add, revise, import or move a note and verify the generated files.
 - For Korean and English Technology notes, the writing standard covers chapter scope and length, titles and summaries, engineering depth, and how to preserve original sections in Contents during revision. [Technical Note Writing Standard](policies/archive/note/technical-note-writing-standard.md)
