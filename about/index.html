@@ -212,10 +212,11 @@
                 asynchronous workflows for bulk imports and exports.
               </p>
               <p>
-                When a problem keeps coming back, I revisit the design behind it. Repeated database
-                lookups were slowing a high-volume statistics job, so I redesigned how it read and
-                grouped catalog data. The job ran faster, and I later moved it to Go. I aim for
-                designs that can hold up for at least five years as workloads grow.
+                At FLO, I looked at data flow, volume, and run frequency across catalog services and
+                scheduled batch jobs. I timed key stages to find bottlenecks, then changed how jobs
+                read data or divided the work to address their causes. One recurring batch ran
+                faster after I redesigned how it read and grouped catalog data. I aim for designs
+                that can hold up for at least five years as workloads grow.
               </p>
               <p>
                 In early 2026, I used AI to trace dependencies and break a legacy music-pipeline
@@ -243,9 +244,10 @@
             </header>
             <div class="about-entry-body about-prose">
               <p>
-                I got my start building backend APIs for a collaboration product, including uploads,
-                previews, and large downloads. Fixing an out-of-memory failure during repeated
-                uploads taught me to trace a request all the way through resource cleanup.
+                I started my engineering career on WAPL, a collaboration product. I built file APIs
+                and shared components and worked on room and membership features. Working with
+                application servers and testing Docker deployments taught me how backend code
+                becomes a running service.
               </p>
             </div>
           </article>
