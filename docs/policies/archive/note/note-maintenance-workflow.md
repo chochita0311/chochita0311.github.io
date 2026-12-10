@@ -43,7 +43,7 @@
    - `updated`
 4. Keep the Markdown body as the durable reading source. For a revision, preserve the ID and slug and set `updated` to the date of the meaningful change. For a Technology note, check the title, summary and technical sources against what the reader came to do. A short lookup can give the fact and its scope. When a claim depends on an example, check that the example shows the result. For a revised chapter, follow the original topics through Contents to their explanations, examples and qualifications. [Technical Note Writing Standard](./technical-note-writing-standard.md)
 5. If the note has source links, move them into a final `## References` section instead of leaving them scattered through the draft body.
-6. Install the development dependencies with `npm ci` on a fresh checkout. Rebuild the static articles and both indexes, then generate the sitemap. The same command refreshes the article HTML after a Notes shell or Markdown renderer change.
+6. Install the development dependencies with `npm ci` on a fresh checkout. Rebuild the static articles and both indexes, then generate the sitemap. The same command refreshes article HTML after a Notes template or Markdown renderer change. [Shell-only changes](../../project/developer-guide.md#verification)
 
    ```bash
    npm run generate:notes

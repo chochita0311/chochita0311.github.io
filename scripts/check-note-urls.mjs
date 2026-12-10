@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { DOMParser, parseHTML } from "linkedom";
 import routes from "../assets/js/archive/route.js";
+import { noteIndex } from "../assets/js/note/index-data.mjs";
 
 const root = new URL("../", import.meta.url);
 const read = (path) => readFile(new URL(path, root), "utf8");
@@ -36,6 +37,20 @@ assert.ok(
   "Query URL in the Notes sitemap",
 );
 const scopes = new Map();
+const collections = new Map();
+for (const note of notes) {
+  const key = routes.buildCollectionPath(note.category, note.collection);
+  if (!collections.has(key)) collections.set(key, []);
+  collections.get(key).push(note);
+}
+const directNeighbors = new Map();
+for (const collection of collections.values()) {
+  // A direct article opens against the browser's collection order.
+  const ordered = noteIndex.sortNotes(collection);
+  for (const [index, note] of ordered.entries()) {
+    directNeighbors.set(note.id, { previous: ordered[index - 1], next: ordered[index + 1] });
+  }
+}
 
 for (const base of ["/archive/note", "/archive/note/"]) {
   const list = new URL(base, routes.canonicalUrl("/"));
@@ -91,8 +106,13 @@ for (const note of notes) {
       path,
     );
   }
-  for (const link of document.querySelectorAll("[data-note-nav]")) {
-    assert.ok(noteUrls.has(new URL(link.getAttribute("href"), canonical).href), path);
+  for (const [direction, neighbor] of Object.entries(directNeighbors.get(note.id))) {
+    const link = document.querySelector(`a.note-detail__nav--${direction}`);
+    assert.equal(
+      link?.getAttribute("href") ?? null,
+      neighbor ? routes.buildNoteDetailPath(neighbor) : null,
+      `${path} ${direction} follows the browser collection order`,
+    );
   }
 }
 

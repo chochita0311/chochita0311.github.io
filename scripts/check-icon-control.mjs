@@ -3,13 +3,20 @@ import path from "node:path";
 import vm from "node:vm";
 
 const repoRoot = process.cwd();
-const runtimeRoots = ["index.html", "about", "archive", "assets/js"];
+const runtimeRoots = [
+  "index.html",
+  "about",
+  "archive",
+  "assets/js",
+  "scripts/templates/notes.html",
+];
 const rawIconOwners = new Set([
   "assets/js/shared/icons.js",
   "index.html",
   "about/index.html",
   "archive/index.html",
   "archive/note/index.html",
+  "scripts/templates/notes.html",
   "archive/design/index.html",
   "archive/design/elements/index.html",
 ]);
@@ -42,7 +49,7 @@ function escapeRegExp(value) {
 function collectRuntimeFiles() {
   return runtimeRoots
     .flatMap((targetPath) => walk(targetPath))
-    .filter((filePath) => /\.(html|js)$/.test(filePath))
+    .filter((filePath) => /\.(html|m?js)$/.test(filePath))
     .sort();
 }
 

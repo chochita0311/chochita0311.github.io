@@ -22,7 +22,7 @@ Follow the shared icon workflow from registry update and font subset regeneratio
 - Use the [note data contract](../archive/note/note-data-contract.md) when adding or normalizing frontmatter.
 - Use the [Markdown rendering rules](../archive/note/markdown-rendering.md) for supported body syntax. For editorial changes under `NOTES/Technology/`, follow the [technical note writing standard](../archive/note/technical-note-writing-standard.md).
 - Keep folders and filenames searchable and understandable.
-- After a note URL, article template or Markdown rendering change, run `npm run generate:notes` and `node scripts/check-note-urls.mjs` to check the generated category and collection lists, articles, canonical URLs and sitemap.
+- After a change to a note URL, the article template, Markdown rendering or a shared rule that affects Notes HTML or index data, use the [full Notes rebuild and URL check](../archive/note/note-maintenance-workflow.md#core-workflow).
 - Update the visible archive shell and owner docs when the category structure changes.
 
 ## Sitemap and Search Console
@@ -35,6 +35,8 @@ Use the project’s sitemap procedure to deploy and submit the file, diagnose fe
 - For reader rendering changes, use the code, link and heading/table checks in the [Markdown rendering rules](../archive/note/markdown-rendering.md#renderer-checks). Exercise the affected [reading tasks](../archive/note/markdown-rendering.md#note-reading-tasks) in the local preview.
 - For navigation changes, test entry from a list or direct link, browser history and superseded requests. Delay a Back or Forward request to a note in another collection. Choose Next on the article still on screen, then use its return link. It should restore the list and focused row from which you opened that article, even if the new navigation replaced the list’s entry in browser history. [Interaction checks](../experience/interaction-evaluation.md#transition-stability-and-continuity)
 - After icon, HTML shell, or icon-related JS changes, run `node scripts/check-icon-control.mjs` if the script matches the current runtime structure; otherwise use a targeted manual icon audit and record the fallback clearly.
+- Run `npm run generate:note-shell` for changes such as Home film controls or Notes rail presentation that leave generated Notes HTML and indexes unchanged. It replaces any of the three classic scripts whose generated contents differ. [Shell ownership and publication order](architecture.md#generated-runtime-data)
+- Run `npm run lint` to check source and generated JavaScript, shell freshness, script URLs, order and execution attributes in published Notes HTML, and the destinations of redirects declared in indexed notes' frontmatter. Isolated probes also exercise the Home launcher and shared index cache.
 - If required validation cannot run in the current environment, state that clearly.
 - Do not claim full validation when key commands could not be executed.
 

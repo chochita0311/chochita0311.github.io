@@ -21,6 +21,9 @@
 ## Generated Runtime Data
 
 - `scripts/generate-archives-index.mjs` builds the browse and search indexes and invokes `scripts/generate-note-pages.mjs` to render each Markdown article using the Notes shell and reader renderer. LinkeDOM is used at build time.
+- The Notes generator and browser share the comparison functions in `assets/js/note/index-data.mjs`. The [note data contract](../archive/note/note-data-contract.md#generated-data-contract) defines the browse index, article navigation and list orders. Generation and shell validation share `scripts/note-metadata.mjs` for frontmatter and the former article URLs declared in `aliases`.
+- `scripts/generate-note-shell.mjs` writes the classic `assets/js/note/index-bootstrap.js` for Home, About and Design, joins the index and rail in `assets/js/shell/sidebar.js` for Archive and generated Notes, and writes `assets/js/landing/main.js` for cached Home HTML. The Sidebar and legacy Home scripts keep the public URLs used by older HTML.
+- Full Notes generation publishes the shell replacements before writing Notes HTML or either index. A shell replacement failure stops the sitemap command and can leave earlier shell replacements in place. Rerunning the generator skips shell files whose contents already match. [Generation and verification commands](developer-guide.md#verification)
 - `assets/generated/archives-index.json` is the generated runtime archive index derived from `NOTES/`.
 - `assets/generated/archives-search-index.json` is the generated reverse search index derived from Markdown title, tags, and body content.
 - `sitemap.xml` is the generated crawl-discovery file. [URL and modification date rules](../archive/note/note-maintenance-workflow.md#generated-outputs)
@@ -33,13 +36,15 @@
   - `assets/js/archive/route.js` owns canonical archive path parsing and URL generation for the browser, generated articles and sitemap.
 - Shell:
   - `assets/js/shell/bootstrap.js` chooses the active appearance before paint, synchronizes explicit choices across tabs.
-  - `assets/js/shell/sidebar.js` renders the Notes rail from the generated index, opens the current category, and coordinates category previews with the disclosure buttons. Visiting a new scope or successfully opening a different note reveals its category. Exploring another branch preserves the current selection.
+  - `assets/js/shell/notes-rail.mjs` renders the Notes rail from the generated index, opens the current category, and coordinates category previews with the disclosure buttons. Visiting a new scope or successfully opening a different note reveals its category. Exploring another branch preserves the current selection.
   - `assets/js/shell/topbar.js` builds the header’s Notes menu from the generated note index. It also fills the Notes collection links in the Home, About and Design drawers.
   - `assets/js/shell/library.js` places the current section’s directory in the mobile Library dialog and manages the compact search control.
   - `assets/js/shell/handoff.js` routes Notes links through the mounted archive, resets the Design index when reselected and leaves cross-document navigation to the browser.
 - Landing:
-  - `assets/js/landing/main.js` populates recent notes on the root home and manages muted film playback, visibility, reduced motion and the pause control. The home serves `assets/home-nebula.mp4`, a 1280 × 720 web encode of `assets/landing-entry-main.mp4`, with `assets/home-nebula.jpg` as its poster. The home search submits a GET request to Notes with the query in the URL.
+  - Home imports `assets/js/landing/recent-notes.mjs` from `DOMContentLoaded` so a late or failed recent writing import leaves Library, appearance and menu initialization independent. The module reads the same Notes index cache as the menu, including a successful retry that finished before recent writing loads.
+  - `assets/js/landing/film.js` starts the independent film controls and manages muted playback, visibility, reduced motion and the pause control. The home serves `assets/home-nebula.mp4`, a 1280 × 720 web encode of `assets/landing-entry-main.mp4`, with `assets/home-nebula.jpg` as its poster. The home search submits a GET request to Notes with the query in the URL.
 - Notes:
+  - `assets/js/note/index-data.mjs` owns the indexed records' normalization, sorting, grouping, labels and page-local request cache. The classic entry scripts expose an instance as `window.ArchiveTaxonomy` before the dependent Notes menu and archive controller scripts run. Home's recent writing module and menu share an in-flight or successful request. A failed attempt can be retried through the same cache.
   - `assets/js/note/archive-controller.js` owns note archive state, data boot, location synchronization, sidebar handoff, Last opened storage and lookup, and list/detail orchestration. It tracks the mounted history entry while another note loads so a superseded request cannot change the view or its return destination.
   - `assets/js/note/list-renderer.js` owns note list card markup, empty-state markup, and list page rendering.
   - `assets/js/note/view-controls.js` owns note archive view-mode, page-size, responsive list fallback, and pagination controls.
@@ -105,7 +110,9 @@
 - JavaScript:
   - `assets/js/archive/route.js`
   - `assets/js/design/archive-controller.js`
-  - `assets/js/landing/main.js`
+  - `assets/js/landing/film.js`
+  - `assets/js/landing/recent-notes.mjs`
+  - `assets/js/note/index-data.mjs`
   - `assets/js/note/archive-controller.js`
   - `assets/js/note/list-renderer.js`
   - `assets/js/note/view-controls.js`
@@ -115,7 +122,7 @@
   - `assets/js/note/detail-controller.js`
   - `assets/js/shared/icons.js`
   - `assets/js/shell/bootstrap.js`
-  - `assets/js/shell/sidebar.js`
+  - `assets/js/shell/notes-rail.mjs`
   - `assets/js/shell/topbar.js`
   - `assets/js/shell/library.js`
   - `assets/js/shell/handoff.js`

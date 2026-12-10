@@ -90,6 +90,7 @@ updated: 2026-12-07
     - accepted alias when older notes have not been normalized yet
   - `date`
     - accepted alias when older notes have not been normalized yet
+- The generator fills the browse index's `created` value with `created || published || date || ""` from Markdown frontmatter. The browser uses `created || date || ""` when loading each browse-index record, including older records with `date`.
 - Avoid for now:
   - deep nested metadata that the current UI does not use
   - duplicate category or collection fields unless the generator needs overrides later
@@ -113,7 +114,8 @@ updated: 2026-12-07
   - reverse search index: `assets/generated/archives-search-index.json`
 - Generator script:
   - `scripts/generate-archives-index.mjs`
-- `archives-index.json` owns archive browse metadata derived from the frontmatter and path-based taxonomy. New and normalized notes supply a summary. For legacy notes without one, the generator derives it from the body.
+- `archives-index.json` owns archive browse metadata derived from the frontmatter and path-based taxonomy. New and normalized notes supply a summary. For legacy notes without one, the generator derives it from the body. Alias declarations stay in Markdown and supply standalone redirect pages rather than entries in the browse index.
+- The browse index groups notes by category and collection, then orders each group by descending `updated`, descending `created` and title. That within-collection order sets the previous and next links for static articles and direct-entry browser reading. Static category and collection lists and ordinary browser browse lists put the same date comparison first, followed by category, collection and title.
 - `archives-search-index.json` owns generated search lookup data derived from note source content.
 - Search index behavior, filtering, and token rules are defined in [archive-search-contract.md](./archive-search-contract.md).
 

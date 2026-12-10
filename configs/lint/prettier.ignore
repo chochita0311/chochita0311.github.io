@@ -4,4 +4,7 @@
 **/tmp/
 **/assets/generated/**
 **/assets/vendor/highlight/**
+**/assets/js/note/index-bootstrap.js
+**/assets/js/shell/sidebar.js
+**/assets/js/landing/main.js
 favicon.ico

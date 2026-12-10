@@ -13,34 +13,32 @@ module.exports = [
   },
   js.configs.recommended,
   {
-    files: ["**/*.js"],
-    languageOptions: {
-      ecmaVersion: "latest",
-      sourceType: "script",
-      globals: {
-        ...globals.browser,
-        ...globals.node,
-      },
-    },
+    files: ["**/*.{js,mjs}"],
+    languageOptions: { ecmaVersion: "latest" },
     rules: {
       "no-unused-vars": ["warn", { argsIgnorePattern: "^_" }],
     },
   },
   {
-    files: ["**/*.mjs"],
+    files: ["assets/js/**/*.js"],
     languageOptions: {
-      ecmaVersion: "latest",
-      sourceType: "module",
-      globals: {
-        ...globals.node,
-      },
+      sourceType: "script",
+      globals: globals.browser,
     },
-    rules: {
-      "no-unused-vars": ["warn", { argsIgnorePattern: "^_" }],
-    },
+  },
+  {
+    files: ["assets/js/archive/route.js"],
+    languageOptions: { globals: { module: "readonly" } },
   },
   {
     files: ["assets/js/**/*.mjs"],
-    languageOptions: { globals: globals.browser },
+    languageOptions: {
+      sourceType: "module",
+      globals: globals.browser,
+    },
+  },
+  {
+    files: ["scripts/**/*.mjs"],
+    languageOptions: { sourceType: "module", globals: globals.node },
   },
 ];

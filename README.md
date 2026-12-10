@@ -46,6 +46,7 @@ This repo uses lightweight frontend tooling for the site source:
 
 - `Prettier` formats the frontend source files and utility scripts
 - `ESLint` checks the site JavaScript and local `.mjs` scripts for common mistakes
+- The default check also validates generated Notes HTML and classic shell scripts. [Verification guide](docs/policies/project/developer-guide.md#verification)
 - Lint and format config is stored under `configs/lint/`
 
 Install local dev dependencies:
@@ -70,8 +71,7 @@ Notes:
 
 - This setup is local development tooling only and does not affect GitHub Pages runtime output
 - `node_modules/` is ignored and should not be committed
-- Generated archive data under `assets/generated/` is excluded from lint and format checks
-- Archive note content under `NOTES/` is intentionally outside this lint scope
+- Generated index files and note Markdown are outside the formatting and JavaScript lint scopes. The shell check reads the browse index and note frontmatter to verify published pages and redirects.
 - Because config lives under `configs/lint/`, npm scripts pass explicit config paths instead of relying on root autodiscovery
 
 ## Note Maintenance

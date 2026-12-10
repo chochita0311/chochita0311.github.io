@@ -1,7 +1,10 @@
 import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import routes from "../assets/js/archive/route.js";
+import { noteIndex } from "../assets/js/note/index-data.mjs";
 import { writeNotePages } from "./generate-note-pages.mjs";
+import { stageNoteShellScripts } from "./generate-note-shell.mjs";
+import { noteAliases, parseFrontmatter } from "./note-metadata.mjs";
 
 const ROOT_DIR = process.cwd();
 const NOTES_DIR = path.join(ROOT_DIR, "NOTES");
@@ -35,54 +38,6 @@ const ENGLISH_STOPWORDS = new Set([
 
 function toPosixPath(value) {
   return value.split(path.sep).join("/");
-}
-
-function parseFrontmatter(markdown) {
-  if (!markdown.startsWith("---\n")) {
-    return { attributes: {}, body: markdown };
-  }
-
-  const endIndex = markdown.indexOf("\n---\n", 4);
-
-  if (endIndex === -1) {
-    return { attributes: {}, body: markdown };
-  }
-
-  const rawFrontmatter = markdown.slice(4, endIndex).split("\n");
-  const body = markdown.slice(endIndex + 5);
-  const attributes = {};
-  let currentKey = null;
-
-  rawFrontmatter.forEach((line) => {
-    if (line.startsWith("  - ") && currentKey) {
-      if (!Array.isArray(attributes[currentKey])) {
-        attributes[currentKey] = [];
-      }
-
-      attributes[currentKey].push(line.replace("  - ", "").trim());
-      return;
-    }
-
-    const separatorIndex = line.indexOf(":");
-
-    if (separatorIndex === -1) {
-      return;
-    }
-
-    const key = line.slice(0, separatorIndex).trim();
-    const value = line.slice(separatorIndex + 1).trim();
-
-    currentKey = key;
-
-    if (!value) {
-      attributes[key] = [];
-      return;
-    }
-
-    attributes[key] = value.replace(/^"(.*)"$/, "$1");
-  });
-
-  return { attributes, body };
 }
 
 function titleFromPath(notePath) {
@@ -260,40 +215,6 @@ async function collectMarkdownFiles(directory) {
   return filePaths;
 }
 
-function compareDatesDesc(left, right) {
-  return (right || "").localeCompare(left || "");
-}
-
-function sortNotes(notes) {
-  return [...notes].sort((left, right) => {
-    const categoryCompare = left.category.localeCompare(right.category);
-
-    if (categoryCompare !== 0) {
-      return categoryCompare;
-    }
-
-    const collectionCompare = left.collection.localeCompare(right.collection);
-
-    if (collectionCompare !== 0) {
-      return collectionCompare;
-    }
-
-    const updatedCompare = compareDatesDesc(left.updated, right.updated);
-
-    if (updatedCompare !== 0) {
-      return updatedCompare;
-    }
-
-    const createdCompare = compareDatesDesc(left.created, right.created);
-
-    if (createdCompare !== 0) {
-      return createdCompare;
-    }
-
-    return left.title.localeCompare(right.title);
-  });
-}
-
 async function buildNotesIndex() {
   const markdownFiles = await collectMarkdownFiles(NOTES_DIR);
   const notes = [];
@@ -328,14 +249,10 @@ async function buildNotesIndex() {
     }
     ids.add(id);
     articlePaths.add(articlePath);
-    if (attributes.aliases !== undefined && !Array.isArray(attributes.aliases)) {
-      throw new Error("Expected aliases to be a list of previous article paths in " + relativePath);
-    }
-
     notes.push({
       id,
       slug,
-      aliases: attributes.aliases || [],
+      aliases: noteAliases(attributes, relativePath),
       title: attributes.title || fallbackTitle,
       summary: attributes.summary || extractSummary(body, fallbackTitle),
       tags: Array.isArray(attributes.tags) ? attributes.tags : [],
@@ -348,7 +265,7 @@ async function buildNotesIndex() {
     });
   }
 
-  return sortNotes(notes);
+  return noteIndex.sortNotesByCollection(notes);
 }
 
 async function main() {
@@ -356,8 +273,14 @@ async function main() {
   const searchIndex = buildSearchIndex(notesIndex);
   const runtimeNotesIndex = notesIndex.map(({ body: _body, aliases: _aliases, ...note }) => note);
 
-  await writeNotePages(notesIndex, ROOT_DIR);
   await mkdir(path.dirname(OUTPUT_PATH), { recursive: true });
+  const shell = await stageNoteShellScripts(ROOT_DIR);
+  try {
+    await shell.publish();
+  } finally {
+    await shell.discard();
+  }
+  await writeNotePages(notesIndex, ROOT_DIR);
   await writeFile(OUTPUT_PATH, `${JSON.stringify(runtimeNotesIndex, null, 2)}\n`, "utf8");
   await writeFile(SEARCH_INDEX_OUTPUT_PATH, `${JSON.stringify(searchIndex, null, 2)}\n`, "utf8");
 

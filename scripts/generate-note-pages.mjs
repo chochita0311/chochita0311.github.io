@@ -1,23 +1,24 @@
-import { randomUUID } from "node:crypto";
-import { mkdir, readFile, readdir, rename, rmdir, unlink, writeFile } from "node:fs/promises";
+import { mkdir, readFile, readdir, rmdir, unlink } from "node:fs/promises";
 import path from "node:path";
 import vm from "node:vm";
 import { parseHTML } from "linkedom";
 import routes from "../assets/js/archive/route.js";
+import { noteIndex } from "../assets/js/note/index-data.mjs";
+import { previousArticlePath } from "./note-metadata.mjs";
+import { writeGeneratedFile } from "./write-generated-file.mjs";
 
-const generatedHeader =
+export const generatedHeader =
   "<!doctype html>\n<!-- Generated from the Notes shell and Markdown. Edit the source, then run scripts/generate-archives-index.mjs. -->\n";
 
 async function loadRenderers() {
-  // The browser modules register their renderers without mounting a UI in an empty document.
+  // Reuse the classic renderers in an empty document with their data dependencies.
   const context = vm.createContext({
-    window: { ArchiveRoutes: routes },
+    window: { ArchiveRoutes: routes, ArchiveTaxonomy: noteIndex },
     document: parseHTML("<html></html>").document,
     URL,
   });
   for (const file of [
     "../assets/js/shared/icons.js",
-    "../assets/js/shell/sidebar.js",
     "../assets/js/note/detail-renderer.js",
     "../assets/js/note/list-renderer.js",
   ]) {
@@ -113,7 +114,7 @@ function renderListing(template, runtime, url, { category, collection, notes }) 
     const nav = document.createElement("nav");
     nav.className = "note-category-links";
     nav.setAttribute("aria-label", "Note categories");
-    for (const { name } of runtime.ArchiveTaxonomy.buildCategoryArchive(notes)) {
+    for (const { name } of noteIndex.buildCategoryArchive(notes)) {
       const link = document.createElement("a");
       link.className = "browse-notes";
       link.setAttribute("href", routes.buildCategoryPath(name));
@@ -124,16 +125,17 @@ function renderListing(template, runtime, url, { category, collection, notes }) 
     return serialize(document, runtime.NoteDetailRenderer);
   }
 
-  const label = runtime.ArchiveTaxonomy.displayName(collection || category);
+  const label = noteIndex.displayName(collection || category);
   get("archive-scope-title").textContent = label;
   if (collection) {
     const parent = get("archive-scope-parent");
-    parent.textContent = runtime.ArchiveTaxonomy.displayName(category);
+    parent.textContent = noteIndex.displayName(category);
     parent.setAttribute("href", routes.buildCategoryPath(category));
     parent.hidden = false;
   }
   const state = { category, collection, viewMode: "list" };
-  get("archive-note-list").innerHTML = runtime.ArchiveTaxonomy.sortNotes(notes)
+  get("archive-note-list").innerHTML = noteIndex
+    .sortNotes(notes)
     .map((note) => runtime.NoteArchiveListRenderer.noteCardMarkup(note, state))
     .join("");
   runtime.NoteDetailRenderer.setPageMetadata(document, routes.canonicalUrl(url), null, label);
@@ -150,18 +152,6 @@ function serialize(document, renderer) {
     }
   }
   return generatedHeader + document.documentElement.outerHTML + "\n";
-}
-
-function previousArticlePath(alias, notePath) {
-  const base = routes.buildNoteListPath();
-  if (alias.startsWith(base) && alias.endsWith("/")) {
-    const segments = alias.slice(base.length, -1).split("/").map(decodeURIComponent);
-    if (segments.length === 3 && segments.every(routes.isUrlSlug)) {
-      const [category, collection, slug] = segments;
-      return routes.buildNoteDetailPath({ category, collection, slug });
-    }
-  }
-  throw new Error("Invalid previous article path in " + notePath + ": " + alias);
 }
 
 function renderRedirect(note, renderer) {
@@ -265,15 +255,7 @@ async function syncPages(directory, pages) {
   for (const [url, html] of pages) {
     const folder = path.join(directory, decodeURIComponent(url.slice(base.length)));
     await mkdir(folder, { recursive: true });
-    const temp = path.join(folder, ".index-" + randomUUID() + ".tmp");
-    try {
-      await writeFile(temp, html, { flag: "wx" });
-      await rename(temp, path.join(folder, "index.html"));
-    } finally {
-      await unlink(temp).catch((error) => {
-        if (error.code !== "ENOENT") throw error;
-      });
-    }
+    await writeGeneratedFile(path.join(folder, "index.html"), html);
   }
   for (const file of stale) {
     try {
