@@ -128,6 +128,15 @@
   word-break: keep-all;
   overflow-wrap: anywhere;
 }
+.note-detail__summary,
+.note-detail__section > p {
+  text-wrap: pretty;
+}
+@media (min-width: 1190px) {
+  .note-detail--inline:has(.outline-disclosure:not([hidden])) .note-detail__headline {
+    max-inline-size: calc(100% - var(--outline-width) - var(--outline-gap));
+  }
+}
 .note-detail__layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(11rem, var(--outline-width));

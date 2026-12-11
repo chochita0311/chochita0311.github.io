@@ -579,14 +579,16 @@ body:has(#archive-detail-view:not([hidden])) .last-opened-note {
 }
 .tag-chip,
 .note-tag {
+  --chip-border-color: var(--tag-edge);
+  --chip-background: var(--tag-surface);
   display: inline-flex;
   align-items: center;
   max-width: 100%;
   padding: var(--edge) 0.55rem;
-  border: var(--edge) solid var(--tag-edge);
+  border: var(--edge) solid var(--chip-border-color);
   border-radius: var(--radius-pill);
   color: var(--tag-text);
-  background: var(--tag-surface);
+  background: var(--chip-background);
   font-size: var(--text-label);
   overflow-wrap: anywhere;
 }
@@ -598,16 +600,16 @@ body:has(#archive-detail-view:not([hidden])) .last-opened-note {
   font-size: 0.6875rem;
 }
 .tag-chip[aria-pressed="true"] {
+  --chip-border-color: color-mix(in srgb, var(--link-ink) 44%, transparent);
+  --chip-background: var(--surface-selected);
   color: var(--link-ink);
-  border-color: color-mix(in srgb, var(--link-ink) 44%, transparent);
-  background: var(--surface-selected);
   font-weight: var(--weight-semibold);
 }
 @media (hover: hover) {
   :is(.tag-chip:not([aria-pressed="true"]), .note-tag):hover {
+    --chip-border-color: var(--tag-hover-edge);
+    --chip-background: var(--tag-hover-surface);
     color: var(--tag-hover-text);
-    border-color: var(--tag-hover-edge);
-    background: var(--tag-hover-surface);
   }
 }
 .library-drawer .sidebar :is(a, button, summary) {
@@ -615,6 +617,36 @@ body:has(#archive-detail-view:not([hidden])) .last-opened-note {
 }
 .library-drawer .sidebar__category-list {
   --branch-toggle-width: var(--control-touch);
+}
+.library-drawer .tag-cloud {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 var(--space-2);
+}
+.library-drawer .tag-chip {
+  position: relative;
+  isolation: isolate;
+  min-inline-size: 0;
+  justify-content: space-between;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-2);
+  border-color: transparent;
+  background: transparent;
+  text-align: start;
+}
+/* The capsule sits inside the full-height drawer button. */
+.library-drawer .tag-chip::before {
+  position: absolute;
+  z-index: -1;
+  inset: var(--space-2) calc(-1 * var(--edge));
+  border: var(--edge) solid var(--chip-border-color);
+  border-radius: var(--radius-pill);
+  background: var(--chip-background);
+  content: "";
+}
+.library-drawer .tag-chip__count {
+  color: var(--page-text-muted);
+  font-variant-numeric: tabular-nums;
 }
 .archive-scope h1 {
   font: var(--lead-weight) var(--text-scope)/var(--leading-display) var(--font-family-display);
@@ -959,6 +991,21 @@ body:has(#archive-detail-view:not([hidden])) .last-opened-note {
   .note-card {
     --row-space: var(--space-3);
   }
+  .note-card--list .note-card__title {
+    text-wrap: balance;
+  }
+}
+
+@media (max-width: 360px) {
+  .topbar .brand-title {
+    font-size: clamp(1.125rem, 6vw, 1.325rem);
+  }
+  .library-drawer .tag-cloud {
+    column-gap: var(--space-1);
+  }
+  .library-drawer .tag-chip {
+    padding-inline: var(--space-1h);
+  }
 }
 
 @media (max-width: 860px) {
@@ -976,16 +1023,30 @@ body:has(#archive-detail-view:not([hidden])) .last-opened-note {
   }
 }
 
-.drawer-notes {
+[data-library-panel] + .drawer-notes {
   border-top: var(--edge) solid var(--surface-divider);
   margin-top: var(--space-4);
 }
-.drawer-notes > summary {
+.drawer-notes > summary,
+.drawer-notes [data-mobile-note-menu] a {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   min-height: var(--control-touch);
+  padding-inline: var(--space-3);
+  border-radius: var(--radius-tag);
   font-size: var(--text-small);
+}
+.drawer-notes > summary {
+  justify-content: space-between;
+  gap: var(--space-2);
+  background: var(--menu-recess);
+  font-weight: var(--weight-medium);
+}
+.drawer-notes > summary:is(:hover, :active) {
+  background: var(--surface-hover);
+}
+.drawer-notes[open] > summary {
+  color: var(--link-ink);
 }
 .drawer-notes > summary::after {
   content: "";
@@ -998,19 +1059,29 @@ body:has(#archive-detail-view:not([hidden])) .last-opened-note {
 .drawer-notes[open] > summary::after {
   transform: rotate(225deg);
 }
+.drawer-notes [data-mobile-note-menu] {
+  display: grid;
+  gap: var(--space-2);
+  margin-block-start: var(--space-2);
+}
 .drawer-notes [data-mobile-note-menu] > div {
   display: grid;
-  margin-block-end: var(--space-2);
+  padding: var(--space-1);
+  border-radius: var(--radius-group);
+  background: var(--menu-recess);
 }
 .drawer-notes [data-mobile-note-menu] a {
-  display: flex;
-  align-items: center;
-  min-height: var(--control-touch);
-  font-size: var(--text-small);
+  color: var(--page-body);
+  overflow-wrap: anywhere;
 }
 .drawer-notes [data-mobile-note-menu] a:first-child {
+  color: var(--page-text);
   font-weight: var(--weight-semibold);
 }
-.drawer-notes [data-topbar-collection] {
-  padding-inline-start: var(--space-4);
+.drawer-notes a[data-topbar-collection] {
+  padding-inline-start: var(--space-6);
+}
+.drawer-notes [data-mobile-note-menu] a:is(:hover, :focus-visible, :active) {
+  color: var(--link-ink);
+  background: var(--surface-panel);
 }

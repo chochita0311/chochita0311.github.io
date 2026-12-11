@@ -32,6 +32,11 @@
   color: var(--page-body);
   line-height: var(--leading-reading);
 }
+.about-background,
+.about-practice > p,
+.about-prose > p {
+  text-wrap: pretty;
+}
 .about-background {
   max-width: 49ch;
   margin-top: var(--space-4);
@@ -132,7 +137,6 @@
   .about-practice > p,
   .about-prose > p {
     text-align: justify;
-    text-wrap: pretty;
     hyphens: auto;
     hyphenate-limit-chars: 9 4;
   }
@@ -184,6 +188,50 @@
   font-variant-numeric: tabular-nums;
   letter-spacing: var(--tracking-row);
 }
+@media (max-width: 1152px) {
+  .about-intro {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-6);
+  }
+}
+@media (max-width: 960px) {
+  .about-main {
+    max-inline-size: calc(var(--reading-width) + 2 * var(--shell-gutter));
+  }
+  .about-intro,
+  .about-section {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .about-intro {
+    gap: var(--space-5);
+    padding-block-start: clamp(var(--space-6), 5vw, var(--space-12));
+  }
+  .about-background {
+    max-width: none;
+  }
+  .about-practice {
+    padding: var(--space-5) 0 0;
+    border-inline-start: 0;
+    border-block-start: var(--edge) solid var(--surface-divider);
+  }
+  .about-entries {
+    --about-mark-size: 2.5rem;
+    --about-date-gap: var(--space-4);
+  }
+  .about-organization {
+    justify-content: space-between;
+  }
+  .about-organization .about-mark {
+    order: 1;
+  }
+  .about-entry-body {
+    margin-inline-start: 0;
+  }
+  .about-entry-body.about-prose,
+  .about-degree-body {
+    margin-inline-end: 0;
+  }
+}
 @media (max-width: 860px) {
   .about-entries {
     --about-date-width: 0px;
@@ -192,31 +240,12 @@
   .about-entry-heading {
     grid-template-columns: minmax(0, 1fr);
   }
-  .about-organization + .about-date {
-    margin-inline-start: calc(var(--about-mark-size) + var(--about-mark-gap));
-  }
 }
 @media (max-width: 700px) {
-  .about-intro,
-  .about-section {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .about-intro {
-    gap: var(--space-5);
-  }
   .about-role {
     margin-top: var(--space-3);
   }
-  .about-practice {
-    padding: var(--space-5) 0 0;
-    border: 0;
-    border-top: var(--edge) solid var(--surface-divider);
-  }
-  .about-entry-body {
-    margin-inline-start: 0;
-  }
   .about-entries {
-    --about-mark-size: 3.5rem;
     --about-mark-gap: var(--space-3);
   }
 }
