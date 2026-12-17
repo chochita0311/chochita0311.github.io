@@ -26,8 +26,7 @@
 .nav-link[aria-current] {
   color: var(--link-ink);
 }
-.nav-link[aria-current],
-.drawer-routes a[aria-current] {
+.nav-link[aria-current] {
   text-decoration: underline;
   text-decoration-thickness: var(--focus-size);
   text-underline-offset: 0.3em;
@@ -299,8 +298,7 @@ input::placeholder {
   color: var(--link-ink);
   font-size: var(--text-small);
 }
-.browse-notes:hover,
-.drawer-routes a:hover {
+.browse-notes:hover {
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
@@ -507,6 +505,24 @@ input::placeholder {
   .sidebar .sidebar-branch-row :is(.sidebar-link, .sidebar-branch-toggle):hover {
     background: transparent;
   }
+  .sidebar-branch-toggle:hover::before {
+    content: "";
+    grid-area: 1 / 1;
+    /* Leave room for the selection rule in the narrower desktop button. */
+    width: min(var(--control-compact), calc(var(--branch-toggle-width) - var(--space-2)));
+    aspect-ratio: 1;
+    border-radius: var(--radius-control);
+    background: var(--surface-selected);
+  }
+  .sidebar-branch-toggle:hover .icon {
+    grid-area: 1 / 1;
+    color: var(--link-ink);
+  }
+  .sidebar-link:hover .library-label {
+    color: var(--link-ink);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
   .sidebar :is(.all-notes, .sidebar-sublist__item):not([aria-current]):hover::before,
   .sidebar-branch-row:not(:has([aria-current])):hover::before {
     content: "";
@@ -593,7 +609,8 @@ body:has(#archive-detail-view:not([hidden])) .last-opened-note {
   overflow-wrap: anywhere;
 }
 .tag-chip {
-  min-height: 1.625rem;
+  --chip-height: 1.625rem;
+  min-height: var(--chip-height);
   gap: var(--space-1h);
 }
 .tag-chip__count {
@@ -612,41 +629,43 @@ body:has(#archive-detail-view:not([hidden])) .last-opened-note {
     color: var(--tag-hover-text);
   }
 }
-.library-drawer .sidebar :is(a, button, summary) {
+.library-drawer .design-rail :is(a, button, summary),
+.library-drawer .last-opened-note {
   min-height: var(--control-touch);
 }
-.library-drawer .sidebar__category-list {
-  --branch-toggle-width: var(--control-touch);
+.library-drawer .sidebar__tags .section-label {
+  margin-bottom: var(--space-half);
 }
 .library-drawer .tag-cloud {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0 var(--space-2);
+  /* Wrap at the wide sidebar's content width, excluding its padding and divider. */
+  max-inline-size: calc(var(--shell-sidebar-max) - 2 * var(--space-3) - var(--edge));
+  align-items: center;
+  row-gap: 0;
 }
 .library-drawer .tag-chip {
+  --chip-inset: calc((var(--control-sm) - var(--chip-height)) / 2);
   position: relative;
   isolation: isolate;
-  min-inline-size: 0;
-  justify-content: space-between;
-  gap: var(--space-1);
-  padding: var(--space-3) var(--space-2);
+  min-inline-size: var(--control-touch);
+  min-height: var(--control-sm);
+  padding-block: calc(var(--chip-inset) + var(--edge));
   border-color: transparent;
   background: transparent;
   text-align: start;
 }
-/* The capsule sits inside the full-height drawer button. */
+/* The capsule grows with wrapped labels inside its button. */
 .library-drawer .tag-chip::before {
   position: absolute;
   z-index: -1;
-  inset: var(--space-2) calc(-1 * var(--edge));
+  inset: calc(var(--chip-inset) - var(--edge)) calc(-1 * var(--edge));
   border: var(--edge) solid var(--chip-border-color);
   border-radius: var(--radius-pill);
   background: var(--chip-background);
   content: "";
 }
 .library-drawer .tag-chip__count {
-  color: var(--page-text-muted);
-  font-variant-numeric: tabular-nums;
+  flex: none;
+  margin-left: 0;
 }
 .archive-scope h1 {
   font: var(--lead-weight) var(--text-scope)/var(--leading-display) var(--font-family-display);
@@ -719,7 +738,6 @@ body:has(#archive-detail-view:not([hidden])) .last-opened-note {
 }
 .note-card--list .note-card__summary {
   max-width: 100ch;
-  text-wrap: pretty;
 }
 @container (min-width: 43rem) {
   .note-card--list:has(.note-card__context) {
@@ -775,6 +793,31 @@ body:has(#archive-detail-view:not([hidden])) .last-opened-note {
 .note-card__summary code,
 .note-detail__summary code {
   font: inherit;
+}
+.note-card--list .note-card__link,
+.note-detail__headline,
+.note-detail__content {
+  container-type: inline-size;
+}
+.note-card--list .note-card__summary,
+.note-detail__summary,
+.note-detail__section > p {
+  text-wrap: pretty;
+  @container (min-width: 24rem) {
+    text-align: justify;
+    text-justify: inter-word;
+    &[data-wide-spaces] {
+      text-align: start;
+    }
+    code {
+      text-justify: none;
+    }
+    @media (scripting: none) {
+      &:has(code) {
+        text-align: start;
+      }
+    }
+  }
 }
 @media (prefers-reduced-motion: no-preference) {
   .nav-dropdown__trigger .icon,
@@ -1000,12 +1043,6 @@ body:has(#archive-detail-view:not([hidden])) .last-opened-note {
   .topbar .brand-title {
     font-size: clamp(1.125rem, 6vw, 1.325rem);
   }
-  .library-drawer .tag-cloud {
-    column-gap: var(--space-1);
-  }
-  .library-drawer .tag-chip {
-    padding-inline: var(--space-1h);
-  }
 }
 
 @media (max-width: 860px) {
@@ -1014,12 +1051,22 @@ body:has(#archive-detail-view:not([hidden])) .last-opened-note {
     min-width: var(--control-touch);
     min-height: var(--control-touch);
   }
-  .drawer-routes a {
-    display: inline-flex;
-    align-items: center;
+}
+/* Keep the rail's natural row sizes on a mouse-only PC, even in a narrow window. */
+@media (hover: none), (pointer: none), (any-pointer: coarse) {
+  .drawer-routes .nav-link {
     justify-content: center;
     min-width: var(--control-touch);
+  }
+  .drawer-routes .nav-link,
+  .library-drawer .note-library :is(a, button) {
     min-height: var(--control-touch);
+  }
+  .library-drawer .sidebar__category-list {
+    --branch-toggle-width: var(--control-touch);
+  }
+  .library-drawer .tag-chip {
+    --chip-inset: calc((var(--control-touch) - var(--chip-height) - var(--space-1)) / 2);
   }
 }
 

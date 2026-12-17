@@ -203,11 +203,13 @@
     const link = document.createElement("a");
     link.className = className;
     link.href = href;
-    link.append(document.createTextNode(label));
+    const name = document.createElement("span");
+    name.className = "library-label";
+    name.textContent = label;
     const quantity = document.createElement("span");
     quantity.className = "library-count";
     quantity.textContent = String(count);
-    link.append(quantity);
+    link.append(name, quantity);
     return link;
   }
   function renderSidebarCategories(categories) {

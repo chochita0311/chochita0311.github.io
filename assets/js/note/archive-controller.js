@@ -355,6 +355,55 @@
     );
   }
 
+  // A long identifier can leave a single gap to fill most of a line. Allow up to one em.
+  function hasWideSpaces(paragraph) {
+    const style = getComputedStyle(paragraph);
+    if (
+      style.textAlign !== "justify" ||
+      paragraph.offsetHeight <= Math.ceil(parseFloat(style.lineHeight))
+    ) {
+      return false;
+    }
+    const maxSpace = parseFloat(style.fontSize);
+    const range = document.createRange();
+    const text = document.createTreeWalker(paragraph, NodeFilter.SHOW_TEXT);
+    for (let node = text.nextNode(); node; node = text.nextNode()) {
+      const value = node.data;
+      for (let i = value.indexOf(" "); i >= 0; i = value.indexOf(" ", i + 1)) {
+        range.setStart(node, i);
+        range.setEnd(node, i + 1);
+        if (range.getBoundingClientRect().width > maxSpace) return true;
+      }
+    }
+    return false;
+  }
+
+  function watchProseSpacing() {
+    const sizes = new ResizeObserver((entries) => {
+      const paragraphs = entries
+        .filter((entry) => entry.contentRect.width)
+        .map((entry) => entry.target);
+      // Retry the native layout at the new width, batching reads between writes.
+      for (const p of paragraphs) p.removeAttribute("data-wide-spaces");
+      const loose = paragraphs.filter(hasWideSpaces);
+      for (const p of loose) p.toggleAttribute("data-wide-spaces", true);
+    });
+    function observeParagraphs() {
+      sizes.disconnect();
+      document
+        .querySelectorAll(
+          ".note-card--list .note-card__summary, .note-detail__summary, .note-detail__section > p",
+        )
+        .forEach((p) => sizes.observe(p));
+    }
+    // Both renderers replace their direct children. Ignore syntax highlighting inside them.
+    const render = new MutationObserver(observeParagraphs);
+    render.observe(archiveNoteList(), { childList: true });
+    render.observe(window.IndexNoteDetail.elements.detailContent(), { childList: true });
+    document.fonts.addEventListener("loadingdone", observeParagraphs);
+    observeParagraphs();
+  }
+
   function scrollArchiveListToTop() {
     window.requestAnimationFrame(() => {
       const top = 0;
@@ -1092,6 +1141,7 @@
     updateViewMode("list", { replaceHistory: true });
   });
 
+  watchProseSpacing();
   createArchiveSearchController();
   void initializeArchiveFromLocation().catch(() => {
     if (keepStaticPage()) return;

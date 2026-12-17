@@ -95,7 +95,8 @@
   --icon-sm: 1rem;
   --icon-md: 1.1875rem;
   --shell-topbar-height: 3.5rem;
-  --shell-sidebar-width: clamp(12rem, 16vw, 14.5rem);
+  --shell-sidebar-max: 14.5rem;
+  --shell-sidebar-width: clamp(12rem, 16vw, var(--shell-sidebar-max));
   --shell-inset: clamp(0.875rem, 1.5vw, 1.5rem);
   --shell-gutter: clamp(1.5625rem, 4.4vw, 4.75rem);
   --shell-content-max: 76rem;

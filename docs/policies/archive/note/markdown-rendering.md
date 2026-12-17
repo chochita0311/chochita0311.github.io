@@ -49,7 +49,7 @@
 ### Paragraphs
 - Plain text lines are merged into paragraphs until a block boundary is reached.
 - Empty lines break paragraphs.
-- For compatibility, keep paragraphs left-aligned and avoid leading spaces or tabs.
+- Start paragraphs at the left margin of the Markdown source, without leading spaces or tabs. The reader applies the [responsive text alignment rules](../../design/design-constitution.md#headings-and-reading-rhythm).
 
 ### Line Breaks
 - A single newline inside a paragraph is rendered as a visible line break.

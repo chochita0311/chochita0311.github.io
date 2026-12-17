@@ -59,6 +59,21 @@ async function readDocument(file) {
 
 async function checkShell(file, entry, pathname = file) {
   const document = await readDocument(file);
+  const sectionLinks = (selector) =>
+    Array.from(document.querySelectorAll(selector), (link) => {
+      assert.ok(link.classList.contains("nav-link"), file + " must share section link styling");
+      return {
+        label: link.textContent.trim(),
+        href: link.getAttribute("href"),
+        current: link.hasAttribute("aria-current"),
+      };
+    });
+  assert.deepEqual(
+    sectionLinks(".drawer-routes a"),
+    sectionLinks(".topbar__nav a"),
+    file + " must show the same sections and current destination in the drawer and header",
+  );
+
   const page = new URL(pathname, site);
   const base = new URL(document.querySelector("base[href]")?.getAttribute("href") ?? "", page);
   const scriptNodes = activeScripts(document);
