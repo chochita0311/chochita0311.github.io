@@ -22,7 +22,7 @@ Every approved feature should identify:
 - `Type`: `product` or `foundation`
 - `Surface`: `frontend`, `backend`, `fullstack`, `data`, `infra`, `docs`, `mixed`, or a project-local equivalent
 - `Execution Profile`: one profile from the installed profiles package
-- `Surface Lanes`: only when the feature spans multiple surfaces
+- `Surface Lanes`: when needed under the [surface lane rules](#surface-lane-rules)
 - `Required Evaluators`: evaluator roles expected for the run
 - `Contract Surfaces`: APIs, schemas, events, generated outputs, routes, commands, config, docs ownership, or other boundaries that must be checked
 
@@ -77,8 +77,10 @@ Every approved feature should identify:
 ## Split And Escalation Rules
 - Split a product feature when it absorbs unresolved foundation work.
 - Split a multi-surface feature when one lane can become a stable prerequisite for later lanes.
-- Return to planning when the selected profile exposes a wrong feature boundary.
-- Return to spec when the feature boundary is right but the active spec does not define the profile, lanes, contracts, or evaluation evidence clearly enough.
+- Recommend a return to planning when the selected profile exposes a wrong feature boundary.
+- Recommend a return to spec when the feature boundary is right but the active spec does not define the profile, lanes, contracts, or evaluation evidence clearly enough.
+
+The human owner decides either return after the run report under the [execution return rules](execution-loop-governance.md#practical-decision-rule).
 
 ## Non-Goals
 - replacing role contracts

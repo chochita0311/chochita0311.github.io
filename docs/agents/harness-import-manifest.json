@@ -3,7 +3,7 @@
   "source": {
     "repository": "ai-assets",
     "package_root": ".",
-    "revision": "62d74a2b7eeefdc99f0db70529289ef84a0aa21e"
+    "revision": "e77cb06f18b90fb0ec04fc61a1539079a091a029"
   },
   "selection": {
     "repository_surfaces": [
@@ -40,10 +40,10 @@
       "source": "harness/operations/harness-improvement.md",
       "target": "docs/agents/operations/harness-improvement.md",
       "ownership": "managed",
-      "baseline_source_revision": "b0d42dc12496ddba38a035daebe624b3b476f979",
+      "baseline_source_revision": "e77cb06f18b90fb0ec04fc61a1539079a091a029",
       "baseline_mapping_version": 10,
-      "source_sha256": "02d0805dfbc4d7a1c2dccea1c9823c5e78b17f50e30cb52dc3c2b6d74d86f81c",
-      "rendered_sha256": "12e905e3f832683fafabe2d7b37e7502e837ccad2f7255481d6071874ab76ff9"
+      "source_sha256": "099f5ef48c15db0bd74f7a6c0751ea03675b4ac2cd99b481eedaa6fdde3f4cfb",
+      "rendered_sha256": "b1a2d814bd228ab8b80d3c649e3adc3d73638788b18412503b7a5c1ba60369f7"
     },
     {
       "source": "agents/profiles/README.md",
@@ -94,10 +94,10 @@
       "source": "harness/profiles/fullstack-product.md",
       "target": "docs/agents/profiles/fullstack-product.md",
       "ownership": "managed",
-      "baseline_source_revision": "b0d42dc12496ddba38a035daebe624b3b476f979",
+      "baseline_source_revision": "e77cb06f18b90fb0ec04fc61a1539079a091a029",
       "baseline_mapping_version": 10,
-      "source_sha256": "73e0c50a7cc3636ad8affe6d191268fba88deac88d0fc2f6143e5e5d9ff8199d",
-      "rendered_sha256": "73e0c50a7cc3636ad8affe6d191268fba88deac88d0fc2f6143e5e5d9ff8199d"
+      "source_sha256": "a7f9a963344cdc5a3cf24978ff130f0ba937789e336b81734f26084166496b92",
+      "rendered_sha256": "2b715c9dc96aae2be94e8a81841a185adc511ed2f73cad7b66afe069e754bd5a"
     },
     {
       "source": "agents/profiles/infra-devtool.md",
@@ -112,55 +112,55 @@
       "source": "harness/roles/builder.md",
       "target": "docs/agents/roles/builder.md",
       "ownership": "managed",
-      "baseline_source_revision": "b0d42dc12496ddba38a035daebe624b3b476f979",
+      "baseline_source_revision": "e77cb06f18b90fb0ec04fc61a1539079a091a029",
       "baseline_mapping_version": 10,
-      "source_sha256": "700cdee5936586cb98aae9108074d7152911c0cb04f8acfcfa6589e72d4d2fd8",
-      "rendered_sha256": "a391ba0c23db502d35558e2c4270afe26b85c7ddd53e6619453df82509404d16"
+      "source_sha256": "f62baec88b4f94851ca5466abc3b5b58e68fe416b296c961f43596a90aca0918",
+      "rendered_sha256": "2cf309f61c2c54d17fb40776ac00e45dd0720d476b58e58801b282e66f90de9a"
     },
     {
       "source": "harness/roles/contract-evaluator.md",
       "target": "docs/agents/roles/contract-evaluator.md",
       "ownership": "managed",
-      "baseline_source_revision": "b0d42dc12496ddba38a035daebe624b3b476f979",
+      "baseline_source_revision": "e77cb06f18b90fb0ec04fc61a1539079a091a029",
       "baseline_mapping_version": 10,
-      "source_sha256": "9b9c9c7f433cda05a8dfbf6c41941cac9c1340ac5632db83826cb3f695d68885",
-      "rendered_sha256": "b0327e947df2348786b3f4b8a532388c2e75cd9444cb7666b50b4dcc14e5fe28"
+      "source_sha256": "69e3e72000189e9264d7ceee09cdb7ade78318a6182ef808bde9830173cfb6f3",
+      "rendered_sha256": "133df44927584e2ac39db3716f3efb0b3f8d03c40aa7b5061a1373b0b07be3d3"
     },
     {
       "source": "harness/roles/design-evaluator.md",
       "target": "docs/agents/roles/design-evaluator.md",
       "ownership": "managed",
-      "baseline_source_revision": "b0d42dc12496ddba38a035daebe624b3b476f979",
+      "baseline_source_revision": "e77cb06f18b90fb0ec04fc61a1539079a091a029",
       "baseline_mapping_version": 10,
-      "source_sha256": "4a3b1f14aecc180f6ef7e0533e6f2f0d22aa985a102b07a72c71aff589bc6fb6",
-      "rendered_sha256": "5b78420a4b90eecf6d5be57d63b2060123a8c33d4922dc61725b7478d097a159"
+      "source_sha256": "4faf97828c813d45b44e594d7290a425186ba8ccbb3cfb4c5f4f3b864d5af8af",
+      "rendered_sha256": "a1c78fda99f57b83be32e91ecc006a77b08fa4ed10cf9866a39e2a7e154797f5"
     },
     {
       "source": "harness/roles/feature-planner.md",
       "target": "docs/agents/roles/feature-planner.md",
       "ownership": "managed",
-      "baseline_source_revision": "b0d42dc12496ddba38a035daebe624b3b476f979",
+      "baseline_source_revision": "e77cb06f18b90fb0ec04fc61a1539079a091a029",
       "baseline_mapping_version": 10,
-      "source_sha256": "404a073071f04d4e8f6f67ffa866d6e1a573c1b1a85320a5fe8cbdb70dc47fa6",
-      "rendered_sha256": "aa8c6dfc0b8a77d1e9a16082972c5b4fabb9ca7a0a8ed204897b2ebbfaaffd1e"
+      "source_sha256": "93a7a4e88dcec9fb5676d92f1005b4c98b347bfb9efb3a00ea247f05cda252fe",
+      "rendered_sha256": "f275e51887420b34306e93e5f793418584af981ba34224353014e4bab7f28035"
     },
     {
       "source": "harness/roles/fix-agent.md",
       "target": "docs/agents/roles/fix-agent.md",
       "ownership": "managed",
-      "baseline_source_revision": "b0d42dc12496ddba38a035daebe624b3b476f979",
+      "baseline_source_revision": "e77cb06f18b90fb0ec04fc61a1539079a091a029",
       "baseline_mapping_version": 10,
-      "source_sha256": "dc9090e4a778db0fad2a930c5f804a5253d199b9faf5762389abaa10ee2fbef4",
-      "rendered_sha256": "31ad00070ca991af1bc0547ec5805e27e7e442b6d58c0a225060388629aac081"
+      "source_sha256": "806dd0c5704b202973413e89f4f60f40ed7c1a84ec20f0ba541b12fd0b5048bf",
+      "rendered_sha256": "a513e397d6bfea2d2887d77ff27e0f53c3869c5eabf55f524943990d0dfd1356"
     },
     {
       "source": "harness/roles/functional-evaluator.md",
       "target": "docs/agents/roles/functional-evaluator.md",
       "ownership": "managed",
-      "baseline_source_revision": "b0d42dc12496ddba38a035daebe624b3b476f979",
+      "baseline_source_revision": "e77cb06f18b90fb0ec04fc61a1539079a091a029",
       "baseline_mapping_version": 10,
-      "source_sha256": "1713370eb8edebe2df5ac2bd6314e0877f890b6b14c12651082fce1710e63cf0",
-      "rendered_sha256": "be9da5d154b8a643a7f060d674e9bb9b9eb944370c7558124aede582643d6a76"
+      "source_sha256": "b84a376751024e16b5b3e1859867165507e6bbee1ed4b2dfc1e22dcef16bc0f6",
+      "rendered_sha256": "b33e53b60a27392f65a9046541ebda22dc3d55d2370b3d879b59cefbb70b9137"
     },
     {
       "source": "harness/roles/orchestrator.md",
@@ -175,28 +175,28 @@
       "source": "harness/roles/prd-normalizer.md",
       "target": "docs/agents/roles/prd-normalizer.md",
       "ownership": "managed",
-      "baseline_source_revision": "b0d42dc12496ddba38a035daebe624b3b476f979",
+      "baseline_source_revision": "e77cb06f18b90fb0ec04fc61a1539079a091a029",
       "baseline_mapping_version": 10,
-      "source_sha256": "ae65924776f40fa1159cf10c128547f7847501fe864fcad1c18dc6070be8545d",
-      "rendered_sha256": "2cc93868483b9d5d532b5837035c526e1dd3dca807edcfbcd2238e008926fde5"
+      "source_sha256": "bde85af20043e6006f396d91128644db84d4a3e2958f38f591ee9d58064a7adf",
+      "rendered_sha256": "d1f3f9ac03a3d13706dfb3fd2ac055557f8436e29c5a165c00046c44035d8ccb"
     },
     {
       "source": "harness/roles/spec-agent.md",
       "target": "docs/agents/roles/spec-agent.md",
       "ownership": "managed",
-      "baseline_source_revision": "b0d42dc12496ddba38a035daebe624b3b476f979",
+      "baseline_source_revision": "e77cb06f18b90fb0ec04fc61a1539079a091a029",
       "baseline_mapping_version": 10,
-      "source_sha256": "8f2f7e9f9bea54000cbecfd0e07cc9f2e5ed0289b81923be8dfe7062ff777e33",
-      "rendered_sha256": "8327ff2f385fdcd921f320c42667b73c86a149cd811a5476edb0fb70968bcc5d"
+      "source_sha256": "ac828ada2c17c41bab033e9d42aa8d3797f56ef689d5e916fa54f766ded3bdb5",
+      "rendered_sha256": "4b9e9cd580bb880bed5e7939c62cbe71c51574741c6eab755b1053451d7d10f2"
     },
     {
       "source": "harness/roles/ux-heuristic-evaluator.md",
       "target": "docs/agents/roles/ux-heuristic-evaluator.md",
       "ownership": "managed",
-      "baseline_source_revision": "b0d42dc12496ddba38a035daebe624b3b476f979",
+      "baseline_source_revision": "e77cb06f18b90fb0ec04fc61a1539079a091a029",
       "baseline_mapping_version": 10,
-      "source_sha256": "476f795fe2c273017fd59e4c16e30b9498fdfc89daa570dcf6aeac49baf04caf",
-      "rendered_sha256": "b81dfb63d5bd0dac023cfdf64f83bc8443b220cd19731665f332a4ed81733592"
+      "source_sha256": "a3b5364fcd2c4ff43a63986e116f6f9c3545c5a9341825aac6c865694722d5c0",
+      "rendered_sha256": "91b8ecc8799920615c6b55c23c572cef518e3b4048692f9033cae6cbb0585698"
     },
     {
       "source": "harness/schemas/improvement-record.schema.json",
@@ -253,22 +253,40 @@
       "rendered_sha256": "51f8752e0c106cd2cdc3f4d73e7dfd23f29f036035b2d6df6697b937caa248f5"
     },
     {
+      "source": "evidence/README.md",
+      "target": "docs/evidence/README.md",
+      "ownership": "managed",
+      "baseline_source_revision": "e77cb06f18b90fb0ec04fc61a1539079a091a029",
+      "baseline_mapping_version": 10,
+      "source_sha256": "9cc5cae9ceea796e1bcee859cedd64d3fef0adf5cbb63ced517d72a502b6773e",
+      "rendered_sha256": "32ebecc934c5f34cbbe3a0b2053827d4277758be5ade03887460b5a2091b3ed0"
+    },
+    {
+      "source": "evidence/policies/design-evaluation/choosing-review-conditions.md",
+      "target": "docs/evidence/policies/design-evaluation/choosing-review-conditions.md",
+      "ownership": "managed",
+      "baseline_source_revision": "e77cb06f18b90fb0ec04fc61a1539079a091a029",
+      "baseline_mapping_version": 10,
+      "source_sha256": "faf5dd76e7d37f907bc92173381b99aabbdad2ade9a5a56c20baaff9bc027af1",
+      "rendered_sha256": "ded17ad8cab8e0238e186e983bc227ddcfaa8c5a00db18b59a7d553ff74faec6"
+    },
+    {
       "source": "harness/templates/evaluation.md",
       "target": "docs/plans/evaluation/template-evaluation.md",
       "ownership": "managed",
-      "baseline_source_revision": "b0d42dc12496ddba38a035daebe624b3b476f979",
+      "baseline_source_revision": "e77cb06f18b90fb0ec04fc61a1539079a091a029",
       "baseline_mapping_version": 10,
-      "source_sha256": "611abafaf668ef571b125d6d54881880ba6719df959e3a7f50e8f7b01ce44a43",
-      "rendered_sha256": "da2c4db2268cd18b160037497433c1b274fb9ab8d4a0a063395afe65c09d8aa1"
+      "source_sha256": "afacdad84fe7e1795e2c844f9ee821525fdd95a64ac1c35a4254ae083a07d83a",
+      "rendered_sha256": "0dd6616b4dae27a696049daec7a27402f52f59458094a1afcb07f4146a6b937a"
     },
     {
       "source": "harness/templates/feature.md",
       "target": "docs/plans/feature/template-feature.md",
       "ownership": "managed",
-      "baseline_source_revision": "b0d42dc12496ddba38a035daebe624b3b476f979",
+      "baseline_source_revision": "e77cb06f18b90fb0ec04fc61a1539079a091a029",
       "baseline_mapping_version": 10,
-      "source_sha256": "0bace722f683611d8a4b2a93b4f032b49179b3c0358dcf8c2a8f10efdc9ae911",
-      "rendered_sha256": "0bace722f683611d8a4b2a93b4f032b49179b3c0358dcf8c2a8f10efdc9ae911"
+      "source_sha256": "50965bb4698814b8a783cf43f3e5e0d53413455c865bc9902079e2010004e7b3",
+      "rendered_sha256": "f3e7958b0213b3e2b9174c4316c6e06b0cfb1a413d0536dc61855c986e0268e0"
     },
     {
       "source": "harness/templates/fix-log.md",
@@ -301,37 +319,37 @@
       "source": "harness/templates/run.md",
       "target": "docs/plans/run/template-run.md",
       "ownership": "managed",
-      "baseline_source_revision": "b0d42dc12496ddba38a035daebe624b3b476f979",
+      "baseline_source_revision": "e77cb06f18b90fb0ec04fc61a1539079a091a029",
       "baseline_mapping_version": 10,
-      "source_sha256": "079753e6738b649f1f3341c9bf3e8f2de7b999ba2736878b6c67609c266cbf20",
-      "rendered_sha256": "92951534ddd56ce73780b79f2364e293ca7ea487dcebebd5e986de412307a93a"
+      "source_sha256": "3a492df8a96215b1d53919098a22e18cf666da1c08069f5521786000aefe1f77",
+      "rendered_sha256": "4ba79445f227972441fc04d1d8eedbeeeffcf424d2adf4978b31a8280aa040e2"
     },
     {
       "source": "harness/templates/spec.md",
       "target": "docs/plans/spec/template-spec.md",
       "ownership": "managed",
-      "baseline_source_revision": "b0d42dc12496ddba38a035daebe624b3b476f979",
+      "baseline_source_revision": "e77cb06f18b90fb0ec04fc61a1539079a091a029",
       "baseline_mapping_version": 10,
-      "source_sha256": "3e8e6bdacfe5c610f7cf3e49c275145e334a9996c4cd15cd644dbf8f1b67a3c7",
-      "rendered_sha256": "3e8e6bdacfe5c610f7cf3e49c275145e334a9996c4cd15cd644dbf8f1b67a3c7"
+      "source_sha256": "f291ae19829df33b45673a8b6f9e59266f81bbc43c812a3908d78f1f6fc8c4ad",
+      "rendered_sha256": "fbbd2063c7a0fc736ea6fd4da00adbdcab42d7e86a0c5dfa511a66c99e50b71a"
     },
     {
       "source": "policies/review/design-evaluation.md",
       "target": "docs/policies/design/design-evaluation.md",
       "ownership": "managed",
-      "baseline_source_revision": "62d74a2b7eeefdc99f0db70529289ef84a0aa21e",
+      "baseline_source_revision": "e77cb06f18b90fb0ec04fc61a1539079a091a029",
       "baseline_mapping_version": 10,
-      "source_sha256": "907e6cb062eb5bb0472c58ca1f5fefdff8f53898aa035bdbdc9f959858045b64",
-      "rendered_sha256": "cdca365b348b6f1840d203cbd1dd16c4dd9ba3d85ca35cc348f821e70771d8a4"
+      "source_sha256": "690221d1b8e8602cb05d79b26bb4996733ca7c43ba0a3e3a6a16a3356cab8b39",
+      "rendered_sha256": "f8021f67eb0e59f3dd6b974171e7623839ca47c4e53313db2fc902609edbd839"
     },
     {
       "source": "policies/review/interaction-evaluation.md",
       "target": "docs/policies/experience/interaction-evaluation.md",
       "ownership": "managed",
-      "baseline_source_revision": "62d74a2b7eeefdc99f0db70529289ef84a0aa21e",
+      "baseline_source_revision": "e77cb06f18b90fb0ec04fc61a1539079a091a029",
       "baseline_mapping_version": 10,
-      "source_sha256": "61b13d6b3fc2d79b01c305a40925b3f7132f33f55de11448f448590e7d100ea9",
-      "rendered_sha256": "61b13d6b3fc2d79b01c305a40925b3f7132f33f55de11448f448590e7d100ea9"
+      "source_sha256": "efce7d9afe0c57354d00d54e73f713971b6767c480b42ff7521b89fd102d5751",
+      "rendered_sha256": "efce7d9afe0c57354d00d54e73f713971b6767c480b42ff7521b89fd102d5751"
     },
     {
       "source": "policies/competence-first-delegation.md",
@@ -364,28 +382,28 @@
       "source": "harness/policies/harness-improvement.md",
       "target": "docs/policies/harness/harness-improvement.md",
       "ownership": "managed",
-      "baseline_source_revision": "b0d42dc12496ddba38a035daebe624b3b476f979",
+      "baseline_source_revision": "e77cb06f18b90fb0ec04fc61a1539079a091a029",
       "baseline_mapping_version": 10,
-      "source_sha256": "1d9fb8a74ff818df103c0e0e3be398f174bc93d05edd4ad01dd4e134cb69eaf5",
-      "rendered_sha256": "1d9fb8a74ff818df103c0e0e3be398f174bc93d05edd4ad01dd4e134cb69eaf5"
+      "source_sha256": "b2f6d7ffb4b29bca309d1ffb0cecef612ff6bfe74cb6d20c84b1c101d8d4b437",
+      "rendered_sha256": "b2f6d7ffb4b29bca309d1ffb0cecef612ff6bfe74cb6d20c84b1c101d8d4b437"
     },
     {
       "source": "harness/policies/improvement-record-contract.md",
       "target": "docs/policies/harness/improvement-record-contract.md",
       "ownership": "managed",
-      "baseline_source_revision": "b0d42dc12496ddba38a035daebe624b3b476f979",
+      "baseline_source_revision": "e77cb06f18b90fb0ec04fc61a1539079a091a029",
       "baseline_mapping_version": 10,
       "source_sha256": "f6d79ff796501035bea74b6287bd8506cc8c9dec07803aed9d1bd3795f67684e",
-      "rendered_sha256": "48d50467fb0c0199d353749b369164d6becdb66fc93e09a5d7bd1cf73fdb7dbb"
+      "rendered_sha256": "58f487c57cf2a772408c79a0fe5f8043b4b37871eab514bd0c0ee36d8a3fdf89"
     },
     {
       "source": "harness/policies/operator-briefing-and-review-receipts.md",
       "target": "docs/policies/harness/operator-briefing-and-review-receipts.md",
       "ownership": "managed",
-      "baseline_source_revision": "b0d42dc12496ddba38a035daebe624b3b476f979",
+      "baseline_source_revision": "e77cb06f18b90fb0ec04fc61a1539079a091a029",
       "baseline_mapping_version": 10,
-      "source_sha256": "22117a79b8b7b1d025eba5804925b21e8138728f44a8c3e1f4e5170050212ddd",
-      "rendered_sha256": "b708545cd7dd5b48c6c3f154fdf872cae1aa7fffc88aaa7d924f359b300c09e8"
+      "source_sha256": "970fc52b047da97eaa95d56818d051a37787d0bdd76c1cc91b51c258b6e8dda6",
+      "rendered_sha256": "0ccdb9494ab625b596ab25e9c412e8701ef8a8c0f24561f50b84f55288899c99"
     },
     {
       "source": "harness/policies/prd-feature-management.md",

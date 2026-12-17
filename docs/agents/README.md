@@ -7,8 +7,8 @@
 
 ## Import Baseline
 
-- The [harness import manifest](harness-import-manifest.json) records the committed source, mapping v10 and per-file baselines for 44 selected harness assets. The frontend and docs installation includes delivery, design and interaction evaluation, and Harness Improvement. It omits the optional research flow and method.
-- Ownership is `managed` for 34 shared files and `local` for 10 project-owned files. Five local entries retain their mapping v8 detachment baselines. The delivery flow, delivery runner, Orchestrator, execution policy and PRD/feature policy use reviewed local v10 baselines.
+- The [harness import manifest](harness-import-manifest.json) records the committed source, mapping v10 and per-file baselines for 46 files. The frontend and docs installation includes delivery, design and interaction evaluation, and Harness Improvement. It omits the optional research flow and method.
+- The 36 `managed` files include 34 shared harness assets, one public reference and its catalog. The 10 `local` files retain their original detachment baselines. Five use mapping v8. The delivery flow, delivery runner, Orchestrator, execution policy and PRD/feature policy use reviewed local v10 baselines.
 - Before refreshing a `managed` file, compare its current bytes with the manifest's `rendered_sha256`; resolve a mismatch before replacing it. Advance its source revision, mapping version and both hashes together only after an accepted refresh.
 - For an authorized refresh, read `harness/ADOPTION-GUIDE.md` at the selected ai-assets revision for rename, conflict and retirement procedures.
 - During an ordinary refresh, preserve the `local` files and their source and target paths, source revisions, mapping versions and both detachment hashes. Rebase or reattach them only through an explicit ownership decision.
@@ -57,7 +57,8 @@ Use the execution policy to classify implementation, spec and planning gaps and 
 - [Operator briefing scaffold](templates/operator-briefing.md): non-persistent continuity responses
 - [Local store](templates/harness-local-store.md), [stage record](templates/harness-stage-record.md), [experiment](templates/harness-experiment.md), and [Improvement Record](templates/harness-improvement-record.md): blank scaffolds completed at their private owners when needed
 - [Improvement Record schema](schemas/improvement-record.schema.json): metadata shape; semantic evidence and authority review remain separate
-- Find the configured local store at `docs/evidence/STORE.md`; preserve its locally excluded records and any existing override. Public records are selected separately; no public records or catalog are selected in the current import.
+- The [public evidence catalog](../evidence/README.md#select-records) includes a reference on choosing UI review conditions. It can help reviewers select a case to inspect within the approved scope.
+- Find the configured local store at `docs/evidence/STORE.md`. Preserve its locally excluded records and any existing override.
 
 ## Related Local Docs
 - [Harness Improvement policy](../policies/harness/harness-improvement.md): private experience and promotion boundaries

@@ -28,6 +28,7 @@
 - Do not invent new flows, controls, or product ideas.
 - Distinguish blocking confusion from polish suggestions.
 - Frame findings in terms of user comprehension, feedback, and friction.
+- Trace a relevant goal from what the user knows on entry through the choice and its actual consequence. Identify the first point of uncertainty or unintended action, and distinguish a predicted mistake from one observed in use. Choose a case where an incorrect outcome could still look successful. When Interaction Evaluation is installed, see [Information Needed To Choose](../../policies/experience/interaction-evaluation.md#information-needed-to-choose) and [Action And Status Scope Parity](../../policies/experience/interaction-evaluation.md#action-and-status-scope-parity).
 - Evaluate relationship and provenance copy from the current task subject's perspective. Do not accept internal mechanism names or ambient proximity as meaningful context unless they explain why the item matters to the user.
 - For one action spanning independent targets, compare aggregate and per-target feedback, partial failure, retention or removal consequences, and scoped recovery instead of evaluating only the happy-path completion message.
 - Treat generated analysis and its route into action as part of the user experience. Apply the relevant coverage, evidence-request, application, and saved-result checks in the installed review policies; report demonstrated usability separately from unobserved user benefit.
@@ -41,9 +42,10 @@ Produce findings grouped by:
 4. questions that actually indicate planning ambiguity instead of UX defects
 5. evidence coverage and any interaction or comprehension claims that were not directly observed
 
-## Baton To Fix Agent
-- Send only in-scope UX findings that can be corrected without redefining the feature.
-- Return scope-expanding observations to planning instead of burying them in fix work.
+## Findings Handoff
+- Send confirmed implementation defects to the Fix Agent when the [heuristic severity rules](../../policies/harness/execution-loop-governance.md#heuristic-severity-guidance) support in-loop correction and the approved feature and active execution contract remain valid.
+- Preserve suggestions for future planning in the heuristic backlog, including observations that would expand scope.
+- Report spec and planning gaps to the Orchestrator with a post-run recommendation for human review. [Execution return model](../../policies/harness/execution-loop-governance.md#execution-return-model)
 
 ## Non-Goals
 - expanding scope

@@ -80,7 +80,7 @@ use related IDs for independent questions instead of copying an event into
 several component folders and counting it as new evidence. Resolve unclear
 ownership before placing a new public record.
 
-The common catalog (available from the shared source, with no local copy selected) discovers this collection
+The [common catalog](../../evidence/README.md) discovers this collection
 across all four owner domains. Query the actual collection across these
 domains when matching IDs, subjects, questions or contrary evidence. IDs are
 unique throughout `evidence/`. A missing catalog row is not proof that a record

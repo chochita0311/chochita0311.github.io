@@ -110,7 +110,7 @@ gap; absence of the capability preserves the existing workflow.
   - does not own final scope decisions
 - Orchestrator:
   - controls the active loop, execution profile, lane order, and evaluator set
-  - routes failures to fix, spec review, or planning review
+  - routes confirmed implementation bugs to the Fix Agent and recommends spec or planning review to the human owner when the [execution return model](../../policies/harness/execution-loop-governance.md#execution-return-model) calls for it
 - Spec Agent:
   - translates one approved feature into implementation-ready execution detail
   - does not redefine the feature boundary
@@ -128,7 +128,7 @@ gap; absence of the capability preserves the existing workflow.
   - defaults to side-channel suggestions unless the issue is severely blocking
 - Fix Agent:
   - applies targeted corrections from evaluator findings
-  - returns to planning or spec review when findings expose boundary or contract problems
+  - reports feature-boundary or contract gaps to the Orchestrator with a recommendation for the human owner's post-run review
 
 ## Approval Rule
 - Stop at human PRD and feature reviews before handing an approved feature to execution; the step-by-step flow above owns that timing.

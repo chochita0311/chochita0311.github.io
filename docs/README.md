@@ -12,7 +12,7 @@ This directory holds the repository's durable policy docs and active planning ar
 - `docs/agents/`: installed agent package, split into roles, flows, operations, and execution profiles
 - `docs/policies/`: durable rules, definitions, contracts, guides, and governance docs
 - `docs/plans/`: active or historical planning tracks, execution plans, and refactoring work
-- `docs/evidence/`: locally excluded experience outputs; selected public references, when installed, have separate import ownership
+- [Public evidence catalog](evidence/README.md) lists imported references for reviewers. Private experience records in the same directory remain excluded from Git.
 
 ## Package Guide
 

@@ -30,6 +30,7 @@
 - Distinguish direct spec failures from optional improvement ideas.
 - Treat missing visual states as findings only if the feature or spec required them.
 - Report concrete mismatches with enough detail for targeted fixes.
+- For a choice or a claim, identify the detail the reader needs and show whether it remains legible and tied to the right subject in the affected state. Choose a supported condition where that relationship could change. When Design Evaluation is installed, see [Evidence For A Visible Claim](../../policies/design/design-evaluation.md#evidence-for-a-visible-claim) and [Matching Values And Actions To Records](../../policies/design/design-evaluation.md#matching-values-and-actions-to-records).
 - Use rendered evidence for geometry, overflow, focus, contrast, and responsive claims that source inspection cannot establish. Record partial evidence instead of claiming an unobserved visual pass.
 - For content-dependent rendering failures, reproduce a privacy-safe structural witness of the reported trigger instead of substituting generic long content. Inspect generated DOM semantics and overflow ownership from the document through intermediate containers to the leaf asset.
 - When source identity or another inherited cue appears on several surfaces, compare list, saved or pinned, direct-detail, and parent-owned child presentation before accepting a shared-owner fix; remove repeated visible labels only when orientation and accessible identity remain intact.
@@ -54,9 +55,9 @@ Produce findings grouped by:
 4. optional observations that should not block pass
 5. rendered-evidence coverage and any unverified visual claims
 
-## Baton To Fix Agent
-- Pass only actionable findings tied to the feature and spec.
-- If the apparent issue is really a planning gap, return it for spec or feature review instead of framing it as a design defect.
+## Findings Handoff
+- Pass only actionable `implementation bug` findings to the Fix Agent while the approved feature and active execution contract remain valid.
+- Report spec and planning gaps to the Orchestrator. Recommend the corresponding spec or planning return for the human owner's post-run decision. [Execution return model](../../policies/harness/execution-loop-governance.md#execution-return-model)
 
 ## Non-Goals
 - inventing new UI patterns
