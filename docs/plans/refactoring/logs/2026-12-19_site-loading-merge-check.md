@@ -72,6 +72,8 @@ Relative to `67755df1`, the combined change covered 169 paths — 115 HTML files
 - Code review and a fresh set of 14,238 comparisons against the original search script found no difference in result order, note identity, tokens or observed callbacks. All 115 HTML files matched the originals after substituting the links alone. The shell check rejected 11 malformed variants and passed the controls. Lint and all eight site checks passed again.
 - An isolated rebuild reproduced the 110 Notes pages, three generated scripts, browse index and sitemap byte for byte. The search index again differed only in `generatedAt`. The local XML contained 114 unique URLs and 99 article modification dates. No new Search Console observation was made. The browser measurements were not repeated at closeout. Only the reported aggregates remain available.
 
+The subsequent [GitHub Pages deployment check](../../project/sitemap-verification.md#december-19-2026-notes-and-stylesheet-deployment) compared the public responses with the committed files. The timing results above remain local measurements.
+
 ## Residual Risks
 
 Measurements describe local Chromium runs. The HTTP protocol, caching, latency and parallelism of a public deployment can change the result. Other engines, physical phones and field performance were not measured. Updating shared stylesheet URLs requires keeping the [entry links and compatibility imports](../../../policies/project/developer-guide.md#shared-styles) in sync. The documentation review changed some heading fragments. In-repository links were updated, but external bookmarks to former fragments may need updating.
