@@ -25,6 +25,8 @@
 
 ## Invocation Context
 
+The `tmp/` references below identify local inputs from this run. Their exact snapshots are unavailable in the repository.
+
 - Golden sources:
   - `tmp/ai-generated-grid.html`
 - Relevant policies:

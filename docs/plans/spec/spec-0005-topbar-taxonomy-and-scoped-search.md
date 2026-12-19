@@ -11,6 +11,8 @@
 - Created: `2026-04-12`
 - Updated: `2026-04-12`
 
+**April 2026 contract.** The newest-first ordering below describes that implementation. Consult the [current matching and ranking rules](../../policies/archive/note/archive-search-contract.md#runtime-matching) for the present behavior.
+
 ## Source Set
 
 - Human-approved feature:

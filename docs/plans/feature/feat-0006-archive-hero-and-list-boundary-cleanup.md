@@ -9,6 +9,8 @@
 - Created: `2026-04-18`
 - Updated: `2026-04-18`
 
+**April 2026 draft.** The [May removal record](../refactoring/logs/2026-05-03_stale-parked-asset-removal-batch.md) supersedes the proposed retention of the parked hero configuration and restore note. The remaining draft has no recorded execution outcome here.
+
 ## Goal
 
 - Product feature:

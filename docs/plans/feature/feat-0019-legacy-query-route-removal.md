@@ -9,6 +9,8 @@
 - Created: `2026-04-19`
 - Updated: `2026-04-19`
 
+**April 2026 migration.** This removal concerned root-shell query handling. See the [current routing contract](../../policies/archive/note/note-data-contract.md#runtime-use) for queries received by the Notes entrance.
+
 ## Goal
 
 - Foundation feature:

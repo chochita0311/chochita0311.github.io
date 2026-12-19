@@ -9,6 +9,8 @@
 - Created: `2026-04-19`
 - Updated: `2026-04-19`
 
+**April 2026 migration.** For directory URLs and handling of incoming category and collection queries, see the [current routing contract](../../policies/archive/note/note-data-contract.md#runtime-use).
+
 ## Goal
 
 - Product feature:

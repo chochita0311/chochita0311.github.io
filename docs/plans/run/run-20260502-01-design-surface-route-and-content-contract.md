@@ -15,6 +15,8 @@
 
 ## Goal
 
+This run tested the May prototype. See the [current Design library](../../policies/project/architecture.md#design-collection-runtime) for the directory, workspace and live examples.
+
 - Execute the approved route and specimen-card contract for the first-pass design surface.
 
 ## Selected Loop
@@ -37,6 +39,8 @@
 
 ## Invocation Context
 
+The `tmp/` references below identify local inputs from this run. Their exact snapshots are unavailable in the repository.
+
 - Golden sources:
   - `tmp/design_card.html`
 - Relevant policies:
@@ -56,6 +60,8 @@
 - Heuristic backlog:
 
 ## Current Route
+
+This was the handoff recorded during the run. The run and linked feature record `passed`. The individual human review fields below were left blank.
 
 - Next role: `human-review`
 - Current blocker classification:

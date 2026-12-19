@@ -8,6 +8,8 @@
 - Created: `2026-04-11`
 - Updated: `2026-04-12`
 
+**April 2026 search behavior.** The original ordering and whole-word restrictions below describe this release. The [current matching and ranking rules](../../policies/archive/note/archive-search-contract.md#runtime-matching) cover substring queries against the whole-token index.
+
 ## Request Summary
 
 - Refine the archive landing experience so browsing, filtering, and navigation feel more usable without changing the static-first notes product model.
@@ -144,10 +146,10 @@
 
 ## Candidate Features
 
-- `feat-0002-numeric-source-note-ids-and-search-contract`: move note identity to numeric Markdown `id` values, remove legacy slug IDs, and fix downstream search-identity ownership
-- `feat-0003-archive-controls-and-popular-tag-filtering`: refine archive view controls, page-size behavior, global popular-tag filtering, sidebar focus clearing, and brand-title home reset
-- `feat-0004-static-search-index-foundation`: generate and validate the static reverse-index contract needed for archive search
-- `feat-0005-topbar-taxonomy-and-scoped-search`: restructure topbar category behavior to 2-depth navigation and wire scoped topbar search against the passed search index
+- [feat-0002-numeric-source-note-ids-and-search-contract](../feature/feat-0002-numeric-source-note-ids-and-search-contract.md): move note identity to numeric Markdown `id` values, remove legacy slug IDs, and fix downstream search-identity ownership
+- [feat-0003-archive-controls-and-popular-tag-filtering](../feature/feat-0003-archive-controls-and-popular-tag-filtering.md): refine archive view controls, page-size behavior, global popular-tag filtering, sidebar focus clearing, and brand-title home reset
+- [feat-0004-static-search-index-foundation](../feature/feat-0004-static-search-index-foundation.md): generate and validate the static reverse-index contract needed for archive search
+- [feat-0005-topbar-taxonomy-and-scoped-search](../feature/feat-0005-topbar-taxonomy-and-scoped-search.md): restructure topbar category behavior to 2-depth navigation and wire scoped topbar search against the passed search index
 
 ## Continuity Notes
 

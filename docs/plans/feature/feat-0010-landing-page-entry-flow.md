@@ -9,6 +9,8 @@
 - Created: `2026-04-18`
 - Updated: `2026-04-19`
 
+**April 2026 release.** The brand shortcut and scroll handoff describe the original landing flow. The [current layout and controls](../../policies/design/design-constitution.md#layout-and-component-roles) define the signature link and Home film today.
+
 ## Goal
 
 - Product feature:
@@ -119,6 +121,7 @@
 
 ## Harness Trace
 
+- Execution record: [run-20260418-01](../run/run-20260418-01-landing-page-entry-flow.md)
 - Active spec doc: [spec-0006-landing-page-entry-flow.md](../spec/spec-0006-landing-page-entry-flow.md)
 - Latest evaluator report: [eval-0010-functional-landing-page-entry-flow.md](../evaluation/eval-0010-functional-landing-page-entry-flow.md)
 - Latest fix note:

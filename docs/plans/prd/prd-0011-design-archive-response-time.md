@@ -1,92 +1,92 @@
-# PRD-0011 · Design 아카이브의 첫 화면과 예제 열기 속도 개선
+# PRD-0011 · Faster Design archive entry and specimen loading
 
-| ID | 상태 | 소유자 | 작성·갱신 |
+| ID | Status | Owner | Created and updated |
 | --- | --- | --- | --- |
-| `prd-0011` | `approved` | 사이트 소유자 (`human`) | 2026-12-03 |
+| `prd-0011` | `approved` | Site owner (`human`) | 2026-12-03 |
 
-**승인 범위와 진행 상태.** 소유자는 기존 사용성을 보존하면서 Design 첫 진입부터 선택한 요소를 조작할 때까지의 개선을 승인했다. 12월 3일 구현·검증한 `eed82747`을 GitHub Pages에 배포했다. 페이지별 후속 후보와 수치 목표는 제안 상태이며, 이 기능의 최종 수용은 소유자 검토를 기다린다. [승인된 Feature](../feature/feat-0032-design-entry-and-specimen-loading.md) · [실행 기록](../run/run-20261203-01-design-entry-loading.md) · [실측과 검증 범위](../evaluation/eval-0032-functional-design-entry-loading.md)
+**Approved scope and progress.** The owner approved improving the path from first Design entry to interacting with the selected item while preserving usability. The December 3 implementation was verified and deployed to GitHub Pages as `eed82747`. Follow-up candidates by page and numerical targets remain proposals. Final feature acceptance awaits owner review. [Approved feature](../feature/feat-0032-design-entry-and-specimen-loading.md) · [Run](../run/run-20261203-01-design-entry-loading.md) · [Measurements and coverage](../evaluation/eval-0032-functional-design-entry-loading.md)
 
-## 요청과 제품 목표
+## Request and product goal
 
-GitHub Pages에 배포한 뒤 Design 화면과 개별 요소가 로컬보다 늦게 열린다는 사용자 제보에서 시작했다. 방문자는 첫 화면에서 바로 탐색을 시작하고, 컴포넌트를 선택하면 무엇을 열었는지 확인한 뒤 실제 예제를 조작할 수 있어야 한다. 공유 링크로 처음 들어온 방문자와 이미 목록을 둘러본 방문자 모두 대상이다. [배포된 Design 아카이브](https://chochita0311.github.io/archive/design/)
+A user reported that the Design page and individual items opened more slowly on GitHub Pages than locally. Visitors should be able to browse immediately on arrival, recognize the component they selected and use its live example. This applies to first visits from a shared link and to visitors already browsing the list. [Public Design archive](https://chochita0311.github.io/archive/design/)
 
-**초기 비교에서는 Design 첫 진입과 개별 요소의 직접 링크에 지연이 컸다.** Switch 공유 링크를 새로 열면 예제가 준비되기까지 배포 데스크톱에서 5.25초, 모바일 모의 환경에서 16.67초가 걸렸다. 같은 탭에서 본 Switch를 다시 열 때는 각각 0.10초와 0.18초였다. 전체 사이트에서는 Home, Notes 목록·검색·본문까지 공통 자원의 영향과 각 페이지의 첫 사용 시점을 확인한다.
+**The initial comparison found long waits on first entry and direct links.** Opening a new Switch shared link took 5.25 s on deployed desktop and 16.67 s on simulated mobile before the example was ready. Reopening a previously viewed Switch in the same tab took 0.10 s and 0.18 s respectively. Check the effect of shared resources and time to first use across site Home, Notes lists, search and reading as well.
 
-## 배포본 기준선
+## Deployed baseline
 
-2026-12-03에 Chrome 156에서 경로별로 3회 측정한 중앙값이다. 같은 기기의 1440×900 화면에서 로컬 정적 HTTP 서버와 실제 배포 HTTPS 주소를 회선 제한 없이 비교했다. 모바일은 배포본을 390×844·다운로드 1.6Mbps·업로드 0.75Mbps·지연 120ms·CPU 4배 감속으로 열었다. 각 여정은 밝은 테마와 빈 브라우저 캐시에서 시작했고 CDN은 당시 운영 상태였다. ‘다시 열기’는 같은 문서의 캐시를 유지한 경우다.
+These are medians of 3 runs per route on 2026-12-03 in Chrome 156. Desktop compared a local static HTTP server with the public HTTPS site on the same device at 1440×900 without connection throttling. Mobile emulation used the public site at 390×844, 1.6 Mbps down, 0.75 Mbps up, 120 ms latency and 4× CPU slowdown. Each journey started in light mode with an empty browser cache. The CDN was in its production state. Reopening retained the same document’s cache.
 
-| 사용자 행동과 측정 종료점 | 로컬 데스크톱 | 배포 데스크톱 | 배포 모바일 모의 |
+| Action → endpoint | Local desktop | Public desktop | Public simulated mobile |
 | --- | ---: | ---: | ---: |
-| Design 주소 열기 → 제목과 탐색 링크 표시 | 0.09초 | 3.16초 | 10.78초 |
-| Switch 공유 링크 열기 → 상세 제목과 기본 예제 영역 표시 | — | 3.88초 | 12.29초 |
-| 같은 공유 링크 열기 → 기본 Switch 조작 준비 | — | 5.25초 | 16.67초 |
-| Design 홈의 Switch 클릭 → 조작 준비 | 0.15초 | 0.51초 | 1.06초 |
-| 같은 클릭 → 기본 소스를 읽고 복사할 수 있음 | 0.12초 | 0.78초 | 1.61초 |
-| Switch 예제를 Demo에서 Description으로 변경 → 새 예제 표시·준비 | 0.12초 | 0.23초 | 0.48초 |
-| 홈을 거쳐 같은 Switch 다시 열기 → 조작 준비 | 0.10초 | 0.10초 | 0.18초 |
+| Open Design → title and navigation links visible | 0.09 s | 3.16 s | 10.78 s |
+| Open shared Switch link → detail title and default example area visible | — | 3.88 s | 12.29 s |
+| Open the same shared link → default Switch usable | — | 5.25 s | 16.67 s |
+| Click Switch on Design home → usable | 0.15 s | 0.51 s | 1.06 s |
+| Same click → default source readable and copyable | 0.12 s | 0.78 s | 1.61 s |
+| Change Switch from Demo to Description → new example visible and ready | 0.12 s | 0.23 s | 0.48 s |
+| Return through home and reopen the same Switch → usable | 0.10 s | 0.10 s | 0.18 s |
 
-표시는 대상 제목·링크 또는 컨트롤이 생긴 뒤 연속 애니메이션 프레임으로 그릴 기회를 확인한 근삿값이다. 실행 예제는 선택한 프레임이 준비 신호를 보내고 실제 내용이 생긴 시점까지 쟀다. 홈 경유 측정은 홈의 Switch 샘플과 글꼴이 준비된 뒤 클릭했으며, 열린 상세에서 스위치의 켜짐·꺼짐도 확인했다. 예제 변경은 데스크톱 3회에서 0.23~1.90초로 편차가 있었다. 대시는 미측정이며, 실사용자 분포와 실물 모바일·Safari 성능은 별도 확인이 필요하다.
+Display times approximate a paint opportunity using successive animation frames after the title, link or control appeared. Live examples required both the selected frame’s ready signal and actual content. Home clicks waited for the Switch sample and fonts to be ready. The test toggled Switch on and off in the open detail. Example changes varied from 0.23 to 1.90 s across 3 desktop runs. A dash indicates no measurement. Field distributions, physical mobile devices and Safari require separate evaluation.
 
-### 다른 페이지에서의 차이
+### Other pages
 
-| 배포 데스크톱에서 연 화면 | 관찰한 시점과 중앙값 |
+| Public desktop route | Endpoint and median |
 | --- | --- |
-| Components → Accordion → 브라우저 뒤로 | Components 직접 진입 후 주제 링크 **3.45초**. 카드 클릭 후 상세 제목 **0.63초**, 예제 준비 **1.93초**, 뒤로 간 뒤 목록 표시 **0.05초** |
-| 열린 Design 홈 → Typefaces → All items | 서체 목록의 이름과 링크 **0.06초**, 첫 카드의 서체 샘플 요소 표시 **0.18초**. 24개 카드 중 9개가 화면에 보였고 현재 페이지용 데이터 두 묶음의 압축 본문은 약 171KB였다. 이어 전체 목록의 다음 페이지 표시와 ‘switch’ 검색 결과 표시는 각각 **0.05초** |
-| 색상·Studio·Storybook 직접 링크 | Indigo의 색상 복사 컨트롤 **3.60초**, Studio Press button의 편집용 미리보기 문서 설정과 검사 패널 표시 **3.74초**, Astryx Storybook의 첫 컬렉션 링크 **4.19초** |
-| Home·Notes 직접 진입 | 홈의 Design 진입 링크 **0.73초**, `/archive/`의 첫 노트 링크 **1.33초**, `/archive/note/`의 첫 노트 링크 **0.92초**, `/archive/note/?id=1`의 제목·본문 **1.48초** |
+| Components → Accordion → browser Back | Topic link **3.45 s** after direct Components entry. After the card click, detail title **0.63 s** and example ready **1.93 s**. List visible **0.05 s** after Back. |
+| Open Design home → Typefaces → All items | Typeface names and links **0.06 s**, first card’s sample element **0.18 s**. Of 24 cards, 9 were visible. Two data bundles for the current page totaled about 171 KB compressed. The next All items page and the results for `switch` each appeared in **0.05 s**. |
+| Direct color, Studio and Storybook links | Indigo copy control **3.60 s**, Studio Press button editable preview document set up and inspector visible **3.74 s**, first Astryx Storybook collection link **4.19 s**. |
+| Direct Home and Notes entry | Design link on Home **0.73 s**, first note link on `/archive/` **1.33 s**, first note link on `/archive/note/` **0.92 s**, title and body on `/archive/note/?id=1` **1.48 s**. |
 
-## 개선 전 배포본에서 확인한 대기 경로
+## Sources of delay in the earlier deployment
 
-변경 전 리비전은 `f566b9d9`다. 당시 `archive/design/index.html` 161행은 전체 색인을 불렀고, `archive/design/elements/library/catalog.js` 273행과 737행은 각각 카드별 데이터와 상세의 모든 제공처를 요청했다. 당시 글꼴 선언은 `assets/css/tokens.css` 15·21행에 있다. 아래 링크는 현재 파일 위치이며 당시 내용은 `git show f566b9d9:<경로>`로 확인할 수 있다.
+At revision `f566b9d9`, `archive/design/index.html` line 161 loaded the full index. In `archive/design/elements/library/catalog.js`, lines 273 and 737 requested per-card data and all detail providers respectively. Font declarations were in `assets/css/tokens.css` lines 15 and 21. Links below point to current file locations. Read the earlier content with `git show f566b9d9:<path>`.
 
-1. **제목과 탐색 링크가 전체 카탈로그 뒤에 있다.** Design의 본문은 처음에 비어 있다. 홈 본문을 채우기 전에 브라우저가 8,606개 항목의 색인을 받고 검색용 자료를 구성한다. Studio 33개를 합친 표시 건수는 8,639개다. 색인 하나의 크기는 압축 해제 후 3.81MB, 배포 응답 본문은 약 471KB였다. 데스크톱에서 첫 콘텐츠는 0.43초에 그려졌고 색인 수신은 3.11초에 끝났다. 모바일 모의에서는 각각 0.60초와 10.63초였다. 제목과 탐색 링크는 그 직후에 나타났다. [Design 진입 문서](../../../archive/design/index.html) · [카탈로그 색인](../../../archive/design/elements/library/index.js) · [목록과 검색 초기화](../../../archive/design/elements/library/catalog.js)
-2. **Switch 상세는 다섯 제공처의 데이터를 기다린다.** 기본 예제는 shadcn이다. 첫 방문에서는 shadcn, Astryx, Base UI, Radix Primitives, Radix Themes의 데이터를 모두 받은 뒤 상세를 그린다. 같은 탭에서는 읽어 둔 묶음을 재사용한다. 홈에서 처음 클릭한 경우 다섯 응답의 압축 본문 합계는 약 114KB였다. 공유 링크로 들어온 기본 예제는 프레임 안에서만 리소스 69개(응답 본문 약 374KB)를 추가로 읽었다. 소스 리더는 상세 표시 후 파일 목록과 선택한 파일 묶음을 읽는다. [상세·소스 선택](../../../archive/design/elements/library/catalog.js) · [미리보기 실행과 준비 신호](../../../archive/design/elements/library/preview.js)
-3. **목록마다 이미 하는 일과 줄일 일이 다르다.** Components는 포스터와 화면 안 예제의 재생 제어를 이미 사용한다. 일반 미리보기 목록은 현재 페이지에 만든 카드마다 상세 데이터 묶음을 요청하고, 검색 입력은 결과를 다시 그린다. Storybook 데이터는 해당 화면을 열 때 읽는다. 공통 글꼴 중 Pretendard와 Material Symbols는 각각 2.06MB, 1.15MB의 응답이 관찰됐다. 이들이 본문 표시를 얼마나 늦추는지는 별도 비교가 필요하다. [카드 로딩과 페이지 이동](../../../archive/design/elements/library/catalog.js) · [재생 범위](../../../archive/design/elements/library/gallery.js) · [검색과 Studio](../../../archive/design/elements/app.js) · [글꼴 정의](../../../assets/css/tokens.css)
+1. **The title and navigation waited for the full catalog.** The Design body was initially empty. Before populating home, the browser fetched an index of 8,606 items and built the search data. Adding 33 Studio entries gave a displayed count of 8,639. The index was 3.81 MB uncompressed and about 471 KB in the deployed response body. On desktop, first content painted at 0.43 s and index receipt finished at 3.11 s. Simulated mobile took 0.60 s and 10.63 s respectively. The title and links followed shortly afterward. [Design entry](../../../archive/design/index.html) · [Catalog index](../../../archive/design/elements/library/index.js) · [List and search initialization](../../../archive/design/elements/library/catalog.js)
+2. **Switch details waited for five providers.** The default example used shadcn. First visits fetched shadcn, Astryx, Base UI, Radix Primitives and Radix Themes before drawing the detail. The same tab reused loaded bundles. The first home click fetched about 114 KB across the five compressed responses. On direct entry the default example loaded another 69 resources inside the frame alone, roughly 374 KB of response bodies. After detail display the source reader loaded the file list and selected file bundle. [Detail and source selection](../../../archive/design/elements/library/catalog.js) · [Preview and readiness](../../../archive/design/elements/library/preview.js)
+3. **Lists had different loading behavior.** Components already used posters and controlled playback for on-screen specimens. Standard preview lists requested a detail bundle per card on the current page. Search input redrew results. Storybook fetched its data on entry. Shared font responses measured 2.06 MB for Pretendard and 1.15 MB for Material Symbols. Their effect on content display required a separate comparison. [Cards and pagination](../../../archive/design/elements/library/catalog.js) · [Playback scope](../../../archive/design/elements/library/gallery.js) · [Search and Studio](../../../archive/design/elements/app.js) · [Fonts](../../../assets/css/tokens.css)
 
-## 페이지별 개선 후보와 범위
+## Candidates and scope by page
 
-아래 순위와 목표는 소유자 검토용 제안이다. 같은 데이터를 쓰는 화면도 방문자가 하려는 첫 행동에 따라 완료 시점이 다르다.
+The priorities and targets below are proposals for owner review. Pages that share data can have different completion points depending on the visitor’s first action.
 
-| 우선순위와 화면 | 방문자가 먼저 할 수 있어야 할 일 | 개선 방향 |
+| Priority and surface | First visitor task | Proposed approach |
 | --- | --- | --- |
-| 1 · Design 홈 `/archive/design/`, `#/` | 제목을 읽고 카테고리·검색을 선택 | 첫 화면에 필요한 이름·개수·링크로 탐색을 연다. 전체 검색 색인, 팔레트 편집 도구, 홈의 실행 샘플은 각 기능이 필요할 때 준비한다. 첫 검색도 별도 시간 목표를 둔다. |
-| 1 · 개별 요소 `#/asset/…`, 직접 링크 | 선택한 이름과 출처를 확인하고 지정한 예제를 사용 | 선택한 제공처를 먼저 읽고, 해당 예제의 실행 코드·스타일을 더 적은 요청으로 전달하는 방안을 비교한다. 다른 제공처 비교와 소스 읽기는 독립적으로 준비한다. 색상·아이콘은 복사·다운로드, 가이드·외부 참조형은 본문·원문 링크를 첫 사용 기준으로 삼는다. |
-| 1 · 예제·제공처·소스 파일 변경 | 기존 예제를 보면서 다음 선택을 확인하고 새 예제와 코드를 비교 | 준비 중에는 다음 선택을 알리고 이전 화면을 유지한다. 새 프레임이 준비된 뒤 교체하고, 늦게 끝난 이전 요청이 새 선택을 덮는 일을 막는다. 복사·다운로드는 현재 선택의 파일을 대상으로 한다. |
-| 2 · All items, 카테고리·주제·제공처, 검색·필터·페이지, Saved | 첫 결과를 열고 다른 결과로 이동하거나 원래 카드로 복귀 | 결과 이름·링크를 먼저 표시한다. 미리보기와 서체 샘플은 보이는 카드부터 준비하고 이름 목록에서는 실행 프레임을 생략한다. 예제 재생·정지 선택을 보존하고 검색 중 늦은 결과가 최신 입력을 덮지 않게 한다. |
-| 2 · 모션·차트·블록·템플릿 | 목록에서 실행 가능한 표본을 구별하고 한 개를 열어 사용 | 목록은 기존 포스터나 설명으로 먼저 탐색할 수 있게 하고 선택한 표본의 실행 코드·미디어를 우선한다. 원문만 제공하는 항목은 해당 링크를 바로 제공한다. |
-| 2 · Studio `#/studio`, `#/s/…` | 예제를 열어 조작한 뒤 Anatomy, Code and export, Source 이용 | 실행에 필요한 현재 표본의 HTML을 우선한다. 검사, HTML 편집, 원본 예제 단독 열기와 내보내기를 보존한다. |
-| 2 · 팔레트·도구, Storybook, Source notes·coverage | 색상 복사, 변환기 열기, 참고 목록과 본문 읽기 | 각 화면에 필요한 데이터만 우선한다. 변환기·생성기는 해당 도구를 열 때, 외부 사이트는 원문을 선택할 때 대상으로 삼는다. |
-| 공통 · 사이트 Home과 Notes 목록·검색·본문 | 영상 전에도 두 라이브러리에 진입하고, 첫 노트·검색 결과·본문을 읽기 | 홈의 영상·최근 글과 진입 링크를 독립적으로 표시한다. Notes는 목록, 검색용 색인, 선택한 Markdown의 대기를 분리한다. 글꼴은 필요한 문자 범위별 전달, 아이콘은 실제 쓰는 기호만 전달하는 방안을 비교한다. |
+| 1 · Design home `/archive/design/`, `#/` | Read the title and choose a category or search | Start navigation with the names, counts and links needed for the first view. Prepare the full search index, palette tools and live home samples as needed. Give the first search its own timing target. |
+| 1 · Individual item `#/asset/…`, direct link | Confirm name and source and use the specified example | Load the selected provider first. Compare ways to deliver the example’s code and styles with fewer requests. Prepare other providers and source reading independently. Use copy or download as the endpoint for colors and icons, and body text or the original link for guides and external references. |
+| 1 · Change example, provider or source file | See the pending selection alongside the current example, then compare the next example and code | Identify the new selection while retaining the previous view. Replace the frame when ready. Prevent late responses from overriding newer selections. Copy and download the currently selected file. |
+| 2 · All items, categories, topics, providers, search, filters, pagination and Saved | Open the first result and move to another or return to the original card | Show result names and links first. Prepare visible cards’ previews and type samples first. Omit live frames in name lists. Preserve play and pause choices and keep late results from replacing the latest query. |
+| 2 · Motion, charts, blocks and templates | Identify a working specimen and open it for use | Start browsing with existing posters or descriptions and prioritize the selected specimen’s code and media. Show direct links immediately for source-only entries. |
+| 2 · Studio `#/studio`, `#/s/…` | Use a specimen, then open Anatomy, Code and export, and Source | Prioritize the current example’s runnable HTML. Preserve inspection, HTML editing, standalone opening of the original example and export. |
+| 2 · Palettes and tools, Storybook, Source notes and coverage | Copy a color, open a converter, read reference lists and content | Prioritize the data each view needs. Load converters and generators when opened and access external sites when the original source is selected. |
+| Shared · Site Home and Notes lists, search and articles | Enter both libraries before the film loads and read the first note, search result or article | Show entry links independently of Home video and recent writing. Separate waits for the list, search index and selected Markdown. Compare font delivery by character range and limiting icon delivery to used symbols. |
 
-## 수용 기준 제안
+## Proposed acceptance criteria
 
-같은 배포 조건에서 변경 전후 각 5회씩 측정해 경로별 중앙값과 75백분위수(정렬한 5회 중 네 번째)를 기록한다. 아래 목표는 **75백분위수**에 적용한다. 첫 방문은 매번 빈 브라우저 캐시로, 클릭·다시 열기는 위 표와 같은 시작 화면과 캐시 상태로 맞춘다. 새 배포와 이전 배포는 같은 Chrome·기기·테마·화면 크기·네트워크 조건에서 비교한다.
+Measure five runs per route before and after under matched deployment conditions. Record the median and 75th percentile, the fourth of five sorted samples. The targets below apply to the **75th percentile**. Begin each first visit with an empty browser cache. For clicks and repeat visits, reproduce the starting view and cache state above. Compare releases using the same Chrome version, device, theme, viewport and network conditions.
 
-| 관찰 구간 | 데스크톱 제안 | 모바일 모의 제안 |
+| Interval | Proposed desktop maximum | Proposed simulated mobile maximum |
 | --- | ---: | ---: |
-| Design 홈·컬렉션·참고 목록 직접 진입 → 제목과 작동하는 탐색 링크, 또는 Indigo 상세 → 색상 복사 가능 | 1.5초 이내 | 2.5초 이내 |
-| 화면 안에서 새 요소·예제 선택 → 선택이 반영되거나 대상 이름과 함께 대기 상태 표시 | 0.10초 이내 | 0.20초 이내 |
-| Switch·Accordion 공유 링크 첫 진입 → 지정된 기본 예제를 실제 조작 | 2.5초 이내 | 4.0초 이내 |
-| 열린 목록·홈에서 처음 선택한 Switch·Accordion → 예제 조작 | 0.7초 이내 | 1.0초 이내 |
-| 같은 제공처의 예제 변경 또는 같은 탭에서 다시 열기 → 선택한 예제 조작 | 0.35초 이내 | 0.60초 이내 |
-| 상세에서 소스 파일 선택 → 해당 코드를 읽고 복사 가능 | 0.5초 이내 | 1.0초 이내 |
-| 홈 진입 직후 첫 검색 확정 → 열 수 있는 결과 | 0.8초 이내 | 1.5초 이내 |
-| 데이터가 준비된 검색·필터·페이지 전환·뒤로 가기 → 맞는 결과와 포커스 | 0.20초 이내 | 0.30초 이내 |
+| Direct Design home, collection or reference list → title and working links, or Indigo detail → color copy available | 1.5 s | 2.5 s |
+| Select an item or example in the current view → selection shown or pending state with target name | 0.10 s | 0.20 s |
+| First Switch or Accordion shared-link visit → use the specified default example | 2.5 s | 4.0 s |
+| First Switch or Accordion selection from the open list or home → use example | 0.7 s | 1.0 s |
+| Change example within a provider or reopen in the same tab → use selected example | 0.35 s | 0.60 s |
+| Select a source file within detail → read and copy that code | 0.5 s | 1.0 s |
+| Submit the first search just after entering home → openable result | 0.8 s | 1.5 s |
+| Search, filter, paginate or go Back with data ready → correct results and focus | 0.20 s | 0.30 s |
 
-- **어디서 단축됐는지 확인한다.** 첫 응답, 항목 이름과 링크, 실행 예제 또는 본문, 선택한 소스의 복사 가능 시점을 각각 남긴다. 상위 페이지와 프레임의 요청 수·압축 응답 바이트·캐시 적중을 구분한다. 여러 제공처의 컴포넌트, 단일 제공처 요소, Studio, 원문 전용 자료를 각각 확인한다. 다른 제공처와 소스 파일을 지연시킨 상태에서도 선택한 기본 컴포넌트 예제를 사용할 수 있어야 한다. 검색 색인을 늦게 받으면 로드 중과 검색 결과 0건을 구분한다.
-- **선택과 복귀를 확인한다.** 공유 URL의 항목·제공처·예제, 잘못된 예제의 기본 선택과 안내, 이전 atlas·elements 링크, 북마크, 뒤로·앞으로 가기의 필터·페이지·스크롤·포커스를 보존한다. A→B를 빠르게 선택하면 B의 제목·예제·소스가 일치해야 한다. B의 요청이 실패하면 해당 영역에 상태와 복구 경로를 표시하고 나머지 탐색은 계속할 수 있어야 한다.
-- **공통 화면의 허용 변화를 확인한다.** 두 테마, 좁은 화면의 Library 서랍, 키보드, 모션 줄이기, 한글·영문·아이콘을 확인한다. 홈 진입 링크, 두 Notes 목록의 첫 행, 첫 검색 결과, 본문의 허용 증가폭은 변경 전 75백분위수를 기준으로 `100ms와 기준값의 10% 중 큰 값`을 제안한다. 기준선이 없는 검색은 변경 전 수치부터 확보한다.
+- **Locate savings.** Record first response, item names and links, usable example or body, and when the selected source can be copied. Record request counts, compressed response bytes and cache hits separately for the parent page and frame. Check a multi-provider component, single-provider item, Studio example and source-only reference. The selected component’s default example must work while other providers and source files are delayed. Distinguish a pending search index from zero results.
+- **Check selection and return.** Preserve the item, provider and example in shared URLs, default selection and guidance for invalid examples, older atlas and elements links, bookmarks, and filter, page, scroll and focus restoration on Back and Forward. After rapid A → B selection, B’s title, example and source must agree. If B fails, show local status and a recovery path while keeping other navigation usable.
+- **Check shared pages.** Cover both themes, the narrow Library drawer, keyboard, reduced motion, Korean, English and icons. For Home entry links, the first row in each Notes list, first search result and article body, the proposed maximum increase is the greater of `100 ms` and `10%` of the baseline 75th percentile. Measure search before the change if a baseline is missing.
 
-## 제약과 검토할 결정
+## Constraints and decisions for review
 
-배포 대상은 GitHub Pages의 정적 HTML·CSS·JS다. 카탈로그 전체의 접근성, 실행 예제의 격리, 원본 코드·라이선스, 로컬 저장 북마크와 테마를 유지한다. Form Archive가 생성하는 색인·예제 변경은 생성 원본 또는 이 저장소의 가져오기 과정에 반영해 다음 가져오기에서도 재현되어야 한다. 사이트는 진입 HTML과 공통 셸을 소유한다. 호스팅 이전, 서버 신설, 시각 개편, 콘텐츠 삭제는 이번 범위 밖이다. [카탈로그 소유권과 경로](../../policies/project/architecture.md#design-collection-runtime) · [가져오기 스크립트](../../../scripts/import-design-catalog.mjs) · [사이트 디자인 기준](../../policies/design/design-constitution.md)
+The release target is static HTML, CSS and JavaScript on GitHub Pages. Preserve access to the entire catalog, isolation of live examples, original code and licenses, locally saved bookmarks and theme. Changes to Form Archive indexes and examples must be reproducible on the next import through their source generator or this repository’s importer. This site owns the entry HTML and shared shell. Hosting changes, new servers, visual redesign and content removal are out of scope. [Catalog ownership and paths](../../policies/project/architecture.md#design-collection-runtime) · [Importer](../../../scripts/import-design-catalog.mjs) · [Site design rules](../../policies/design/design-constitution.md)
 
-제안 시간은 측정 기준으로 사용한다. 공개 배포에서는 모바일 첫 방문을 모의해 Design 홈·Switch·Accordion 세 경로를 변경 전후로 측정했다. 나머지 경로의 배포 전후 시간과 실물 기기에서의 지연은 후속 확인 대상으로 남는다. [측정 범위와 결과](../evaluation/eval-0032-functional-design-entry-loading.md#검증-범위)
+Use the proposed times as benchmarks. Public before-and-after measurements covered simulated mobile first visits to Design home, Switch and Accordion. Other deployed page comparisons and physical-device latency remain open. [Coverage and results](../evaluation/eval-0032-functional-design-entry-loading.md#verification-limits)
 
-## 근거와 변경 기록
+## Evidence and change history
 
-- 대표 재현 경로는 같은 Switch를 홈에서 여는 경우와 새 탭에서 직접 여는 경우, Components에서 Accordion을 열고 돌아오는 경우다. [Switch 직접 링크](https://chochita0311.github.io/archive/design/#/asset/component-switch) · [Switch Description](https://chochita0311.github.io/archive/design/#/asset/component-switch?impl=shadcn%2Fbase&example=switch-description) · [Components](https://chochita0311.github.io/archive/design/#/browse/component)
-- 2026-12-03 초안. 이전 배포 점검은 두 테마의 Design 디렉터리 46곳과 일부 표본의 동작을 확인했다. 이번 기준선은 위 표에 명시한 방문 경로의 시간 표본이다. 공개 배포본의 Design 진입 HTML·색인·카탈로그 라우터·앱·프레임 로더·공통 예제 런타임 6개는 체크아웃 `f566b9d9`와 내용 해시가 일치했다. [이전 배포 점검](../design/design-plan.md#library-pair-adoption) · [공유 링크 복원](../../../assets/js/design/archive-controller.js) · [Notes 검색 동작](../../policies/archive/note/archive-search-contract.md)
-- 2026-12-03 첫 진입과 예제 열기 개선을 구현하고 `eed82747`을 GitHub Pages에 배포했다. 페이지별 로컬 비교와 공개 사이트의 모바일 모의 첫 방문 결과는 평가 문서에서 확인할 수 있다. [실측 결과와 남은 지연](../evaluation/eval-0032-functional-design-entry-loading.md)
+- Representative journeys open the same Switch from home and directly in a new tab, or open Accordion from Components and return. [Direct Switch link](https://chochita0311.github.io/archive/design/#/asset/component-switch) · [Switch Description](https://chochita0311.github.io/archive/design/#/asset/component-switch?impl=shadcn%2Fbase&example=switch-description) · [Components](https://chochita0311.github.io/archive/design/#/browse/component)
+- 2026-12-03 draft. Earlier deployment checks covered 46 Design directory locations in both themes and selected specimen behavior. This baseline sampled the journeys in the tables. Six deployed files matched content hashes at `f566b9d9` — the Design entry HTML, index, catalog router, app, frame loader and shared specimen runtime. [Earlier deployment check](../design/design-plan.md#library-pair-adoption) · [Shared link restoration](../../../assets/js/design/archive-controller.js) · [Notes search behavior](../../policies/archive/note/archive-search-contract.md)
+- 2026-12-03 implemented the first-visit and specimen-opening changes and deployed `eed82747` to GitHub Pages. See the [evaluation](../evaluation/eval-0032-functional-design-entry-loading.md) for local comparisons by page and simulated mobile first visits to the public site.

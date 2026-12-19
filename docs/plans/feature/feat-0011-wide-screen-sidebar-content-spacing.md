@@ -92,6 +92,7 @@
 
 ## Harness Trace
 
+- Execution record: [run-20260418-02](../run/run-20260418-02-wide-screen-sidebar-content-spacing.md)
 - Active spec doc: [spec-0007-wide-screen-sidebar-content-spacing.md](../spec/spec-0007-wide-screen-sidebar-content-spacing.md)
 - Latest evaluator report: [eval-0011-functional-wide-screen-sidebar-content-spacing.md](../evaluation/eval-0011-functional-wide-screen-sidebar-content-spacing.md)
 - Latest fix note:

@@ -1,7 +1,7 @@
 # Developer Guide
 
 ## Local Run
-Follow the local run instructions in `README.md`.
+Follow the [local preview instructions](../../../README.md#run-locally).
 
 ## Change Approach
 - Read the touched files first.
@@ -12,6 +12,10 @@ Follow the local run instructions in `README.md`.
 - When a repeatable visual or interaction rule emerges, move it to the owning policy layer instead of leaving it as one-off memory.
 - Use `docs/policies/design/design-evaluation.md` for reusable visual evaluation rules.
 - Use `docs/policies/experience/interaction-evaluation.md` for reusable interaction-quality evaluation rules.
+
+## Shared styles
+
+When a shared CSS URL or its version changes, update the imports in [app.css](../../../assets/css/app.css) and the corresponding links in [Home](../../../index.html), [About](../../../about/index.html), [Archive](../../../archive/index.html), [Design](../../../archive/design/index.html) and the [Notes template](../../../scripts/templates/notes.html). Keep the [cascade order](architecture.md#css-ownership) and [rebuild Notes](../archive/note/note-maintenance-workflow.md#core-workflow). Run `node scripts/check-note-shell.mjs` to compare the links with the imports used by cached HTML. Check both appearances at narrow and wide widths in the local preview.
 
 ## Icon Changes
 Follow the shared icon workflow from registry update and font subset regeneration through markup, accessibility and verification. The policy defines its scope for site-owned controls and imported Design specimens. [Icon change workflow](../system/icon.md#change-workflow) · [Approved source and scope](../system/icon.md#approved-source)
@@ -27,10 +31,11 @@ Follow the shared icon workflow from registry update and font subset regeneratio
 
 ## Sitemap and Search Console
 
-Use the project’s sitemap procedure to deploy and submit the file, diagnose fetch failures, and check article indexing. [Sitemap operations](sitemap-operations.md#배포와-제출)
+Use the project’s sitemap procedure to deploy and submit the file, diagnose fetch failures, and check article indexing. [Sitemap operations](sitemap-operations.md#deployment-and-submission)
 
 ## Verification
 - Run the simplest verification that matches the change.
+- For Notes search changes, run `node scripts/check-note-search.mjs` to check [matching and ranking](../archive/note/archive-search-contract.md#runtime-matching), scoped tag options, replacement indexes and superseded searches. In the local preview, search from Notes, open a result and return to it. Check the query, selected tag and focus.
 - For a Technology revision, open the chapter from the local listing and test its Contents, cited passages and promised reader task. [Verify note changes](../archive/note/note-maintenance-workflow.md#verify-changes) · [Reviewing learning depth](../archive/note/technical-note-writing-standard.md#reviewing-learning-depth)
 - For reader rendering changes, use the code, link and heading/table checks in the [Markdown rendering rules](../archive/note/markdown-rendering.md#renderer-checks). Exercise the affected [reading tasks](../archive/note/markdown-rendering.md#note-reading-tasks) in the local preview.
 - For navigation changes, test entry from a list or direct link, browser history and superseded requests. Delay a Back or Forward request to a note in another collection. Choose Next on the article still on screen, then use its return link. It should restore the list and focused row from which you opened that article, even if the new navigation replaced the list’s entry in browser history. [Interaction checks](../experience/interaction-evaluation.md#transition-stability-and-continuity)

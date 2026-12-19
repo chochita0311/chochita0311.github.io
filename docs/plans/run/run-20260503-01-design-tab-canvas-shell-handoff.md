@@ -15,6 +15,8 @@
 
 ## Goal
 
+This run tested the May prototype. See the [current Design library](../../policies/project/architecture.md#design-collection-runtime) for the directory, workspace and live examples.
+
 - Execute the topbar Notes/Design route wiring and design canvas handoff for `feat-0031`.
 
 ## Selected Loop
@@ -59,6 +61,8 @@
 - Heuristic backlog:
 
 ## Current Route
+
+This was the handoff recorded during the run. The run and linked feature record `passed`. The individual human review fields below were left blank.
 
 - Next role: `human-review`
 - Current blocker classification:

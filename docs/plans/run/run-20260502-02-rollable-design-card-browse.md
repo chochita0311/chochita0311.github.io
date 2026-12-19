@@ -42,6 +42,8 @@ This passed run records the May orbital-card implementation. The [October conste
 
 ## Invocation Context
 
+The `tmp/` references below identify local inputs from this run. Their exact snapshots are unavailable in the repository.
+
 - Golden sources:
   - `tmp/design_card.html`
 - Relevant policies:
@@ -61,6 +63,8 @@ This passed run records the May orbital-card implementation. The [October conste
 - Heuristic backlog:
 
 ## Current Route
+
+This was the handoff recorded during the run. The run and linked feature record `passed`. The individual human review fields below were left blank.
 
 - Next role: `human-review`
 - Current blocker classification:

@@ -25,7 +25,7 @@ These findings describe the December 6 baseline at `b3d0b3f`. For later chapter 
 
 ## Finding notes by API name
 
-The archive indexes titles, tags, and body text. The generator strips inline code and fenced code blocks from the body and omits the summary. A visible API name can therefore be missing from search. The following checks used the project's search controller and its index generator on local copies of the Technology collection. [Search contract](../../policies/archive/note/archive-search-contract.md) · [Index generator](../../../scripts/generate-archives-index.mjs#L143)
+The archive indexes titles, tags, and body text. The generator strips inline code and fenced code blocks from the body and omits the summary. A visible API name can therefore be missing from search. The following checks used the project's search controller and its index generator on local copies of the Technology collection. [Search contract](../../policies/archive/note/archive-search-contract.md) · [December 6 index generator](https://github.com/chochita0311/chochita0311.github.io/blob/b3d0b3f88aca0f7e7ec069163a2606368d6499fd/scripts/generate-archives-index.mjs#L143-L156)
 
 | Search queries | Result for the note that teaches the API |
 | --- | --- |

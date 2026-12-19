@@ -11,6 +11,8 @@
 - Created: `2026-04-11`
 - Updated: `2026-04-11`
 
+**April 2026 contract.** The controls and brand action below belong to the original archive shell. See the [current layout and controls](../../policies/design/design-constitution.md#layout-and-component-roles) for navigation, tags and page size.
+
 ## Source Set
 
 - Human request:

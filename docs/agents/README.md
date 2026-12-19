@@ -25,13 +25,13 @@
 - After parent PRD approval, the [Feature Planner](roles/feature-planner.md) proposes loop-sized product and foundation features for a separate boundary review. [Delivery approval sequence](flows/delivery.md#step-by-step-flow)
 
 ### Execution Roles
-- `docs/agents/roles/spec-agent.md`: translate one approved feature into an implementation-facing spec
+- [spec-agent.md](roles/spec-agent.md): translate one approved feature into an implementation-facing spec
 - The [Builder](roles/builder.md) implements the approved feature from its active spec or designated [docs-content writing contract](../policies/harness/execution-loop-governance.md#docs-content-writing-contract).
-- `docs/agents/roles/contract-evaluator.md`: evaluate APIs, schemas, generated artifacts, source-of-truth ownership, and integration boundaries
-- `docs/agents/roles/design-evaluator.md`: evaluate visual and design-surface correctness against sources and spec
-- `docs/agents/roles/functional-evaluator.md`: evaluate runtime behavior, state handling, workflows, and regressions
-- `docs/agents/roles/ux-heuristic-evaluator.md`: evaluate interaction clarity and friction without inventing new scope
-- `docs/agents/roles/fix-agent.md`: apply targeted corrections from approved evaluator findings
+- [contract-evaluator.md](roles/contract-evaluator.md): evaluate APIs, schemas, generated artifacts, source-of-truth ownership, and integration boundaries
+- [design-evaluator.md](roles/design-evaluator.md): evaluate visual and design-surface correctness against sources and spec
+- [functional-evaluator.md](roles/functional-evaluator.md): evaluate runtime behavior, state handling, workflows, and regressions
+- [ux-heuristic-evaluator.md](roles/ux-heuristic-evaluator.md): evaluate interaction clarity and friction without inventing new scope
+- [fix-agent.md](roles/fix-agent.md): apply targeted corrections from approved evaluator findings
 
 Use the execution policy to classify implementation, spec and planning gaps and choose the corresponding in-loop or post-run route. [Execution return model](../policies/harness/execution-loop-governance.md#execution-return-model)
 
@@ -44,13 +44,13 @@ Use the execution policy to classify implementation, spec and planning gaps and 
 - [Harness Improvement](operations/harness-improvement.md): configured stage entry and closing, bounded investigation and authorized common export. [Inputs for observation and comparison](operations/harness-improvement.md#investigation-inputs)
 
 ## Profiles Package
-- `docs/agents/profiles/README.md`: explain reusable execution profiles
-- `docs/agents/profiles/frontend-product.md`: user-facing screen, route, component, and interaction work
-- `docs/agents/profiles/backend-product.md`: service, API, job, command, persistence, and message behavior work
+- [README.md](profiles/README.md): explain reusable execution profiles
+- [frontend-product.md](profiles/frontend-product.md): user-facing screen, route, component, and interaction work
+- [backend-product.md](profiles/backend-product.md): service, API, job, command, persistence, and message behavior work
 - The [fullstack profile](profiles/fullstack-product.md) coordinates coupled surfaces. Use the [required lane fields](../policies/harness/execution-profiles.md#surface-lane-rules) for each declared lane.
-- `docs/agents/profiles/foundation-contract.md`: contract, invariant, ownership, identity, and generated-output foundation work
-- `docs/agents/profiles/infra-devtool.md`: infrastructure, tooling, scripts, CI, and local workflow work
-- `docs/agents/profiles/docs-content.md`: documentation, content, policy, guide, and information-architecture work
+- [foundation-contract.md](profiles/foundation-contract.md): contract, invariant, ownership, identity, and generated-output foundation work
+- [infra-devtool.md](profiles/infra-devtool.md): infrastructure, tooling, scripts, CI, and local workflow work
+- [docs-content.md](profiles/docs-content.md): documentation, content, policy, guide, and information-architecture work
 
 ## Experience And Response Assets
 
@@ -65,19 +65,19 @@ Use the execution policy to classify implementation, spec and planning gaps and 
 - [Improvement Record contract](../policies/harness/improvement-record-contract.md): common knowledge/work identity and exchange
 - [Operator context policy](../policies/harness/operator-briefing-and-review-receipts.md): conditional briefings and review receipts
 - [Delegation policy](../policies/harness/competence-first-delegation.md): competence, bounded packets and final ownership
-- `docs/policies/harness/prd-feature-management.md`: planning-governance rule for PRDs, features, approval, and traceability
-- `docs/policies/harness/execution-loop-governance.md`: execution-loop rules, fail classification, routing, and artifact ownership
-- `docs/policies/harness/execution-profiles.md`: profile selection, surface-lane, and evaluator routing rules
-- `docs/policies/harness/traceability-and-link-hygiene.md`: portable path, link, and source-of-truth reference rules
-- `docs/policies/design/design-evaluation.md`: reusable visual evaluation assets
-- `docs/policies/experience/interaction-evaluation.md`: reusable interaction-quality evaluation assets
-- `docs/plans/prd/template-prd.md`: local PRD template for bounded planning documents
-- `docs/plans/feature/template-feature.md`: local feature template for product and foundation features
-- `docs/plans/spec/template-spec.md`: local spec template for one approved execution target
-- `docs/plans/run/template-run.md`: local run template for one active execution pass
-- `docs/plans/evaluation/template-evaluation.md`: local evaluator report template
-- `docs/plans/fix/template-fix-log.md`: local fix-log template
-- `docs/plans/heuristic/template-heuristic-backlog.md`: local heuristic backlog template
+- [prd-feature-management.md](../policies/harness/prd-feature-management.md): planning-governance rule for PRDs, features, approval, and traceability
+- [execution-loop-governance.md](../policies/harness/execution-loop-governance.md): execution-loop rules, fail classification, routing, and artifact ownership
+- [execution-profiles.md](../policies/harness/execution-profiles.md): profile selection, surface-lane, and evaluator routing rules
+- [traceability-and-link-hygiene.md](../policies/harness/traceability-and-link-hygiene.md): portable path, link, and source-of-truth reference rules
+- [design-evaluation.md](../policies/design/design-evaluation.md): reusable visual evaluation assets
+- [interaction-evaluation.md](../policies/experience/interaction-evaluation.md): reusable interaction-quality evaluation assets
+- [template-prd.md](../plans/prd/template-prd.md): local PRD template for bounded planning documents
+- [template-feature.md](../plans/feature/template-feature.md): local feature template for product and foundation features
+- [template-spec.md](../plans/spec/template-spec.md): local spec template for one approved execution target
+- [template-run.md](../plans/run/template-run.md): local run template for one active execution pass
+- [template-evaluation.md](../plans/evaluation/template-evaluation.md): local evaluator report template
+- [template-fix-log.md](../plans/fix/template-fix-log.md): local fix-log template
+- [template-heuristic-backlog.md](../plans/heuristic/template-heuristic-backlog.md): local heuristic backlog template
 
 ## Planning Artifact Placement
 - Store bounded PRD instances under `docs/plans/prd/`.

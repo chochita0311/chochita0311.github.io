@@ -8,6 +8,8 @@
 - Created: `2026-04-18`
 - Updated: `2026-04-18`
 
+**April 2026 proposal.** The PRD was approved. Its three linked feature drafts have no recorded execution outcome here. Check the [current layout and controls](../../policies/design/design-constitution.md#layout-and-component-roles) and [current entry pages](../../policies/project/architecture.md#runtime-entry-shells) before reusing the proposed footer, navigation or card treatments.
+
 ## Request Summary
 
 - Refine archive pagination behavior, grid-card presentation, and user-facing navigation labels so note browsing feels more stable and future-facing.
@@ -129,9 +131,9 @@
 
 ## Candidate Features
 
-- `feat-0007-footer-pagination-anchor-and-control-relocation`: keep footer pagination controls stable across page turns, move page-size into the footer left area, move page navigation into the footer center area, and redesign the page-size control
-- `feat-0008-notes-root-and-topbar-placeholder-reframe`: rename the archive root and user-facing `Categories` language to `Notes`, then update topbar labels to the future-facing placeholder set
-- `feat-0009-popular-tag-threshold-and-grid-card-polish`: raise the popular-tag threshold and tighten grid-card spacing, truncation, and hidden-tag reveal behavior
+- [feat-0007-footer-pagination-anchor-and-control-relocation](../feature/feat-0007-footer-pagination-anchor-and-control-relocation.md): keep footer pagination controls stable across page turns, move page-size into the footer left area, move page navigation into the footer center area, and redesign the page-size control
+- [feat-0008-notes-root-and-topbar-placeholder-reframe](../feature/feat-0008-notes-root-and-topbar-placeholder-reframe.md): rename the archive root and user-facing `Categories` language to `Notes`, then update topbar labels to the future-facing placeholder set
+- [feat-0009-popular-tag-threshold-and-grid-card-polish](../feature/feat-0009-popular-tag-threshold-and-grid-card-polish.md): raise the popular-tag threshold and tighten grid-card spacing, truncation, and hidden-tag reveal behavior
 
 ## Continuity Notes
 

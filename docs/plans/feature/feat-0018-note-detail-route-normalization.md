@@ -9,6 +9,8 @@
 - Created: `2026-04-19`
 - Updated: `2026-04-19`
 
+**April 2026 migration.** The reader now ignores the `id` query parameter. See the [current ID and URL rules](../../policies/archive/note/note-data-contract.md#id-rules) for article links and internal IDs.
+
 ## Goal
 
 - Product feature:

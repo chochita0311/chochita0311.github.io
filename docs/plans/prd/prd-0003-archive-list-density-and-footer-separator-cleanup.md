@@ -8,6 +8,8 @@
 - Created: `2026-04-18`
 - Updated: `2026-04-18`
 
+**April 2026 proposal.** The linked feature remained a draft. The [May removal record](../refactoring/logs/2026-05-03_stale-parked-asset-removal-batch.md) supersedes the requirement to retain the parked configuration and restore note.
+
 ## Request Summary
 
 - Clean up redundant archive-list chrome around the hero and footer so the list view feels tighter and visually cleaner.
@@ -82,7 +84,7 @@ The last two criteria describe April's decision to move and retain the hero-copy
 
 ## Candidate Features
 
-- `feat-0006-archive-hero-and-list-boundary-cleanup`: remove the archive hero copy section, tighten list-view spacing, clean up the list-to-footer divider boundary, and park the removed hero-copy config in `./stale/`
+- [feat-0006-archive-hero-and-list-boundary-cleanup](../feature/feat-0006-archive-hero-and-list-boundary-cleanup.md): remove the archive hero copy section, tighten list-view spacing, clean up the list-to-footer divider boundary, and park the removed hero-copy config in `./stale/`
 
 ## Continuity Notes
 

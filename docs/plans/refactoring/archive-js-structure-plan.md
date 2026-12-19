@@ -4,6 +4,8 @@
 
 **December 10, 2026 follow-up.** The Notes index, rail and Home shell changes passed local verification. GitHub Pages delivery of the new modules and Safari and Firefox runtime checks remain open. [Notes shell and Home checkpoint](#december-10-2026-notes-shell-and-home-checkpoint)
 
+**December 19, 2026 follow-up.** The [Notes search work](notes-search-plan.md) separated word lookup from ranking. The [local comparison](logs/2026-12-19_notes-search-merge-check.md) covers search behavior and response time.
+
 ## Purpose
 
 Prepare the note archive runtime for continued growth by splitting the note browse/read controller into clearer ownership boundaries before the current orchestrator becomes too risky to extend.

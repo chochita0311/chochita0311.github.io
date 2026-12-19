@@ -67,7 +67,7 @@ Create one controlled icon system for the repo so icon choice, naming, accessibi
 - Exit gate:
   - Every current icon token used by the published UI is mapped to a source file and usage context.
 - Status:
-  - Completed on 2026-04-10. Inventory recorded in `docs/plans/refactoring/icon-control-inventory.md`.
+  - Completed on 2026-04-10. Inventory recorded in [the April inventory](icon-control-inventory.md).
 
 ## Phase 2: Define The Icon Contract
 

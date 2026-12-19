@@ -7,6 +7,31 @@
       .toLowerCase();
   }
 
+  function includesTerm(text, terms) {
+    for (const term of terms) {
+      if (text.includes(term)) return true;
+    }
+    return false;
+  }
+
+  function rankMatches(notes, { matchedIds, terms, shortTags, phrase }) {
+    const ranked = [];
+    for (const note of notes) {
+      const tags = note.tags.map(normalizeSearchText);
+      const exactTag = shortTags.some((tag) => tags.includes(tag));
+      if (!matchedIds.has(note.id) && !exactTag) continue;
+
+      const title = normalizeSearchText(note.title);
+      let rank = 0;
+      if (title === phrase) rank = 4;
+      else if (terms.length && title.includes(phrase)) rank = 3;
+      else if (includesTerm(title, terms)) rank = 2;
+      else if (exactTag || tags.some((tag) => includesTerm(tag, terms))) rank = 1;
+      ranked.push({ note, rank });
+    }
+    return ranked.sort((a, b) => b.rank - a.rank).map(({ note }) => note);
+  }
+
   function createController({
     beginRenderRequest,
     applyTagFilter,
@@ -26,6 +51,7 @@
   }) {
     let controlBound = false;
     let debounceTimer = null;
+    let vocabulary;
 
     function tokenizeSearchQuery(value) {
       const normalized = normalizeSearchText(value);
@@ -46,33 +72,34 @@
       });
     }
 
+    function matchingNoteIds(terms) {
+      const matchedIds = new Set();
+      if (!terms.length) return matchedIds;
+
+      // The loader replaces the whole dictionary. Reuse its keys until the next load.
+      const postings = archiveState.searchIndex.terms;
+      if (!vocabulary || vocabulary.postings !== postings) {
+        vocabulary = { postings, words: Object.keys(postings) };
+      }
+      for (const word of vocabulary.words) {
+        if (!includesTerm(word, terms)) continue;
+        const ids = postings[word];
+        for (const id of ids) matchedIds.add(id);
+      }
+      return matchedIds;
+    }
+
     function searchNotes(query) {
+      // The loaded index can supply different rules from the initial eligibility check.
       const tokens = tokenizeSearchQuery(query);
       archiveState.searchTokens = tokens;
-      const matchedIds = new Set();
       if (!tokens.length) return [];
       const terms = tokens.filter((token) => token.length > 1);
       const shortTags = tokens.filter((token) => token.length === 1);
-      for (const [word, ids] of Object.entries(archiveState.searchIndex.terms)) {
-        if (terms.some((term) => word.includes(term))) {
-          for (const id of ids) matchedIds.add(id);
-        }
-      }
+      const matchedIds = matchingNoteIds(terms);
       const phrase = normalizeSearchText(query);
-      const ranked = [];
-      for (const note of notesForSelection(archiveState.category, archiveState.collection)) {
-        const tags = note.tags.map(normalizeSearchText);
-        const exactTag = shortTags.some((tag) => tags.includes(tag));
-        if (!matchedIds.has(note.id) && !exactTag) continue;
-        const title = normalizeSearchText(note.title);
-        let rank = 0;
-        if (title === phrase) rank = 4;
-        else if (terms.length && title.includes(phrase)) rank = 3;
-        else if (terms.some((term) => title.includes(term))) rank = 2;
-        else if (exactTag || tags.some((tag) => terms.some((term) => tag.includes(term)))) rank = 1;
-        ranked.push({ note, rank });
-      }
-      return ranked.sort((a, b) => b.rank - a.rank).map(({ note }) => note);
+      const notes = notesForSelection(archiveState.category, archiveState.collection);
+      return rankMatches(notes, { matchedIds, terms, shortTags, phrase });
     }
 
     async function renderSearchResults(query) {

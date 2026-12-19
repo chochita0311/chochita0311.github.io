@@ -9,6 +9,8 @@
 - Created: `2026-04-18`
 - Updated: `2026-04-18`
 
+**April 2026 draft.** The footer placement below was proposed for that layout. See the [current layout and controls](../../policies/design/design-constitution.md#layout-and-component-roles) for page size, tags and view selection.
+
 ## Goal
 
 - Product feature:

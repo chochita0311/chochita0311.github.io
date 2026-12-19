@@ -11,6 +11,8 @@
 - Created: `2026-04-18`
 - Updated: `2026-04-18`
 
+**April 2026 contract.** The old signature action and landing behavior belong to this release. See the [current layout and controls](../../policies/design/design-constitution.md#layout-and-component-roles) for current Home navigation and playback.
+
 ## Source Set
 
 - Human request:

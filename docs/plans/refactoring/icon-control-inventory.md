@@ -4,14 +4,14 @@
 
 Record the April 2026 baseline icon inventory for the refactor track, including the archive entry paths updated during the April route migration. The current site uses the self-hosted subset and the shared registry documented in Icon Control. [Current source and scope](../../policies/system/icon.md#approved-source)
 
-## Approved Runtime Source
+## Runtime source approved in April 2026
 
 - Google Material Symbols Outlined loaded from Google Fonts in:
   - `index.html`
   - `archive/index.html`
   - `archive/note/index.html`
 
-## Verified Icon Names In Current Use
+## Icon names verified in April 2026
 
 - Navigation and structure:
   - `expand_more`

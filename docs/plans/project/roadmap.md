@@ -7,7 +7,7 @@
 
 ## Near-Term Priorities
 
-- Recheck the December 9 sitemap submission and the representative article’s index status around December 16, 2026 (suggested). If needed, request indexing once each for Home, the Notes entrance and a representative article. Compare against the December 9 verification and add the new dates and results to the same document. [December 9 sitemap verification](../../policies/project/sitemap-operations.md#2026-12-09-검증-기록)
+- Recheck the [December 9 sitemap submission](sitemap-verification.md#december-9-2026-submission), the representative article’s index status and [About indexing](sitemap-verification.md#december-9-2026-about-deployment). December 16, 2026 was the suggested follow-up date. No later result is recorded here. Follow [sitemap operations](../../policies/project/sitemap-operations.md#processing-and-troubleshooting) and, if needed, request indexing once each for Home, the Notes entrance and a representative article. Compare with December 9 and add the new dates and findings to the verification history.
 - Reduce ambiguity between Markdown archive content and UI preview data.
 - Keep the generated note index simple for now while preparing the runtime for future archive growth.
 - Keep the generated archive index field set under review so it stays lean for current browse needs without blocking future features such as bookmarks, tag search, and richer sorting.

@@ -49,7 +49,7 @@
   - `assets/js/note/list-renderer.js` owns note list card markup, empty-state markup, and list page rendering.
   - `assets/js/note/view-controls.js` owns note archive view-mode, page-size, responsive list fallback, and pagination controls.
   - `assets/js/note/popular-tags.js` owns archive-wide popular-tag counts and shortcuts, plus the searchable tag picker and its counts within the current results.
-  - `assets/js/note/search.js` owns note search control and execution orchestration against the generated note search index.
+  - `assets/js/note/search.js` controls search input, looks up candidate IDs and [ranks notes in the current scope](../archive/note/archive-search-contract.md#runtime-matching). It reuses the list of words while the loaded dictionary stays the same. The archive controller replaces the whole dictionary on load and owns request sharing and retries. Each search evaluates the current scope and tags again.
   - `assets/js/note/detail-renderer.js` owns note Markdown parsing and rendered body construction.
   - When the note reader displays a fenced code block, `assets/js/note/code-syntax.mjs` resolves its `data-code-language` label and loads the matching highlight.js grammars, including embedded languages. This module owns the Notes-specific [syntax rules](../archive/note/markdown-rendering.md#code-blocks). The source stays readable and copyable as the grammars load.
   - `assets/js/note/detail-controller.js` owns breadcrumb navigation, clipboard feedback, Contents focus and reference disclosures. It makes overflowing code and tables keyboard reachable and keeps a compact leading row header visible while a table scrolls.
@@ -61,7 +61,8 @@
 
 ## CSS Ownership
 
-- `assets/css/app.css` is the shell entry stylesheet imported by active entry shells; it owns the shared stylesheet import order. Home also loads `assets/css/home.css` and About loads `assets/css/about.css`.
+- The entry HTML links directly to the five shared stylesheets after the appearance bootstrap, in this order — tokens, semantic roles, base, layouts and components. The browser can discover all five while parsing HTML. Page-specific styles follow, including `assets/css/home.css` on Home and `assets/css/about.css` on About.
+- [app.css](../../../assets/css/app.css) retains the ordered imports for cached HTML. The [shell check](../../../scripts/check-note-shell.mjs) compares the shared URLs, versions and order in each entrance, the Notes template and all published Notes pages with these imports. [Updating shared styles](developer-guide.md#shared-styles)
 - `assets/css/tokens.css` owns raw scales and reusable primitive values such as spacing, color bases, radius, typography scale, and shell dimensions.
 - `assets/css/base.css` owns browser-base element styling and shared base utility classes such as icon class primitives.
 - `assets/css/semantic.css` owns semantic variable mapping only, such as page-role colors and surfaces derived from tokens.
@@ -129,13 +130,15 @@
 - CSS:
   - `assets/css/app.css`
   - `assets/css/tokens.css`
-  - `assets/css/base.css`
   - `assets/css/semantic.css`
+  - `assets/css/base.css`
   - `assets/css/layouts.css`
   - `assets/css/components.css`
   - `assets/css/note/detail.css`
   - `assets/css/design/elements.css`
+  - `assets/css/code-one-dark.css`
   - `assets/css/home.css`
+  - `assets/css/about.css`
 - Content and owner docs:
   - `NOTES/`
   - `docs/policies/archive/note/note-data-contract.md`
@@ -159,6 +162,6 @@
 
 - Add or update notes under `NOTES/`.
 - The browse and search indexes derive from the notes. The reader builds its outline from the opened Markdown file. The sitemap generator adds the static entrances and uses the browse index for Notes categories, collections, articles and article revision dates. After a note or its URL pattern changes, follow the [note maintenance workflow](../archive/note/note-maintenance-workflow.md#core-workflow) to rebuild and verify the static pages, indexes and sitemap together.
-- Update `robots.txt` if the sitemap filename or published domain changes.
+- Update `robots.txt` if the sitemap filename or published domain changes. Follow [sitemap operations](sitemap-operations.md) for deployment, submission and indexing checks.
 - Keep the visible category and collection structure aligned with the archive tree.
 - Verify the app against a local HTTP server before publishing.

@@ -195,4 +195,4 @@ These are concept candidates for child planning. The PRD does not approve all of
 - `2026-05-02`: added the first-pass implementation boundary: ignore dynamic data injection initially and use 20 static specimen cards based on the centered card in `tmp/design_card.html`.
 - `2026-05-02`: approved by the human owner for downstream feature planning and linked draft child features `feat-0028` through `feat-0031`.
 - `2026-05-02`: narrowed the approved PRD boundary to list handling only; card detail, quick-peek, expansion, and external-link handoff behavior are out of scope for this PRD.
-- `2026-05-03`: passed after active child features `feat-0028`, `feat-0029`, and `feat-0031` passed; `feat-0030` remains superseded because card detail and quick-peek behavior are out of scope.
+- `2026-05-03`: passed after active child features `feat-0028`, `feat-0029`, and `feat-0031` passed; [feat-0030](../feature/feat-0030-design-card-detail-or-peek-flow.md) remains superseded because card detail and quick-peek behavior are out of scope.

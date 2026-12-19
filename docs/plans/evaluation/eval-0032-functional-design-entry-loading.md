@@ -1,84 +1,84 @@
-# Design 아카이브 반응 속도와 사용성 검증
+# Design archive response time and usability evaluation
 
 2026-12-03 · [RUN-20261203-01](../run/run-20261203-01-design-entry-loading.md) · [FEAT-0032](../feature/feat-0032-design-entry-and-specimen-loading.md) · [SPEC-0011](../spec/spec-0011-design-entry-loading.md)
 
-GitHub Pages에서 모바일 첫 방문을 모의했을 때 화면을 사용할 수 있기까지의 75백분위수 대기 시간은 Design 홈에서 77%, Switch 공유 링크에서 65%, Accordion에서 67% 줄었다. 같은 로컬 서버에서 비교했을 때 홈은 9.18초에서 2.43초로, 새 탭의 Switch는 14.60초에서 5.31초로 줄었다. 홈의 샘플과 글꼴이 준비된 뒤 Switch를 클릭하면 조작까지 1.62초에서 0.53초로 줄었다.
+On simulated mobile first visits to GitHub Pages, the 75th percentile time to usability fell by 77% on Design home, 65% on the Switch shared link and 67% on Accordion. On the same local server, home fell from 9.18 s to 2.43 s and Switch in a new tab from 14.60 s to 5.31 s. After the home samples and fonts were ready, the time from clicking Switch to using it fell from 1.62 s to 0.53 s.
 
-| 평가 대상 | 기능 판정 | 증거 범위 |
+| Scope | Functional verdict | Evidence |
 | --- | --- | --- |
-| 정적 프런트엔드 (`frontend-product`), 검색 경합 수정 후의 첫 진입·예제 조작과 배포 호환성 | PASS WITH SUGGESTIONS · 아래 표본의 기능 검사를 통과했고 첫 진입 시간이 단축됐다. | 부분 검증. 개별 수치 목표와 최종 기능 수용은 별도로 판단한다. |
+| Static frontend (`frontend-product`), first entry, specimen interaction and release compatibility after the search race fix | PASS WITH SUGGESTIONS · The functional samples below passed and first visits were faster. | Partial coverage. Individual numerical targets and final feature acceptance require separate decisions. |
 
-## GitHub Pages의 변경 전후 첫 방문
+## First visits to GitHub Pages before and after the change
 
-2026-12-03 같은 기기의 Chrome 156.0.8078.129에서 기존 배포 `f566b9d9`와 개선 배포 `eed82747`을 측정했다. 밝은 테마, 390×844, 다운로드 1.6Mbps·업로드 0.75Mbps·지연 120ms, CPU 4배 감속을 적용했다. 각 배포에서 홈 → Switch → Accordion을 다섯 번 반복했고 매 방문마다 새 브라우저 컨텍스트와 빈 캐시로 시작했다. 브라우저가 실제 받은 진입 스크립트로 매회 배포 버전을 확인했다. [공개 Design 아카이브](https://chochita0311.github.io/archive/design/)
+On 2026-12-03, Chrome 156.0.8078.129 on the same device opened releases `f566b9d9` and `eed82747` in light mode at 390×844, with 1.6 Mbps down, 0.75 Mbps up, 120 ms latency and 4× CPU slowdown. Each release ran through home → Switch → Accordion five times. Each visit started in a fresh browser context with an empty cache. The entry scripts the browser received identified the release on every visit. [Public Design archive](https://chochita0311.github.io/archive/design/)
 
-단위는 밀리초다. 홈은 제목과 작동하는 진입 링크가 표시될 때까지, 상세는 선택한 프레임이 준비 신호를 보내고 실제 컨트롤이 표시될 때까지 측정했다. 두 경우 모두 다음 두 애니메이션 프레임을 기다렸다. Switch와 Accordion은 각 방문에서 실제로 클릭해 상태가 바뀌는지도 확인했다.
+Times are milliseconds. Home required the title and working navigation links. Details required a ready signal from the selected frame and a visible control. Both measurements included the next two animation frames. Clicks verified a state change on Switch and Accordion on every visit.
 
-| 주소 → 사용 가능한 시점 | 기존 5회 (측정 순) | 개선 5회 (측정 순) | 중앙값 기존 → 개선 | 75백분위수 기존 → 개선 |
+| URL → usable endpoint | Before, 5 runs in order | After, 5 runs in order | Median before → after | 75th percentile before → after |
 | --- | --- | --- | ---: | ---: |
-| Design 홈 → 탐색 링크 | 11051, 10426, 11179, 11222, 10971 | 3012, 2568, 2579, 2566, 2461 | 11051 → 2568 | 11179 → 2579 |
-| Switch 공유 링크 → 토글 조작 | 17642, 16216, 16961, 16205, 16195 | 6009, 5542, 5888, 5574, 5503 | 16216 → 5574 | 16961 → 5888 |
-| Accordion 공유 링크 → 펼치기 | 17986, 16535, 16878, 16499, 15921 | 5637, 5630, 5602, 5740, 5620 | 16535 → 5630 | 16878 → 5637 |
+| Design home → navigation links | 11051, 10426, 11179, 11222, 10971 | 3012, 2568, 2579, 2566, 2461 | 11051 → 2568 | 11179 → 2579 |
+| Shared Switch link → toggle | 17642, 16216, 16961, 16205, 16195 | 6009, 5542, 5888, 5574, 5503 | 16216 → 5574 | 16961 → 5888 |
+| Shared Accordion link → expand | 17986, 16535, 16878, 16499, 15921 | 5637, 5630, 5602, 5740, 5620 | 16535 → 5630 | 16878 → 5637 |
 
-공개 사이트에서 홈의 75백분위수는 2.579초로 제안 목표 2.5초를 79ms 넘었다. Switch와 Accordion도 4초 목표를 넘었다. CDN은 각 배포 당시의 운영 상태였다. PRD의 최초 공개 기준선은 경로당 3회 중앙값이며, 위 비교의 변경 전·후 표본은 각각 새로 측정한 5회다.
+On the public site, the home 75th percentile of 2.579 s exceeded the proposed 2.5 s target by 79 ms. Switch and Accordion also exceeded their 4 s target. The CDN was in its production state at each deployment. The PRD’s initial public baseline used the median of three runs per route. The comparison above used five fresh samples on each side.
 
-## 동일한 로컬 서버에서의 측정 조건
+## Matched local measurements
 
-- 같은 정적 파일 서버에서 기존 체크아웃 `f566b9d9`와 변경본을 차례로 열었다. 두 버전 모두 HTTPS·HTTP/2, 텍스트 gzip, 같은 캐시 정책을 적용했다. Chrome 156에서 경로와 버전마다 5회 반복했다.
-- 데스크톱은 1440×900, 다운로드 10Mbps·업로드 5Mbps·지연 40ms다. 모바일은 390×844, 1.6Mbps·0.75Mbps·120ms 및 CPU 4배 감속이다. 첫 방문은 밝은 테마와 빈 브라우저 캐시로 시작했다.
-- 주소를 연 시간은 탐색 시작부터, 클릭·입력 시간은 해당 이벤트부터 쟀다. 제목·링크·코드는 대상이 나타난 후 두 번의 애니메이션 프레임을, 실행 예제는 해당 프레임의 준비 신호와 실제 내용까지 기다렸다. Switch와 Accordion의 상태도 실제 클릭으로 전환했다.
-- 아래 셀은 5회 중 **중앙값 / 75백분위수**이며 단위는 밀리초다. 75백분위수는 양쪽 환경 모두 각 경로의 표본 5개를 정렬한 네 번째 값이다. [PRD의 최초 배포본 기준선](../prd/prd-0011-design-archive-response-time.md#배포본-기준선)
+- The same static server served checkout `f566b9d9` and the changed version in turn. Both used HTTPS, HTTP/2, gzip for text and the same cache policy. Chrome 156 ran each route five times per version.
+- Desktop used 1440×900, 10 Mbps down, 5 Mbps up and 40 ms latency. Mobile used 390×844, 1.6 Mbps down, 0.75 Mbps up, 120 ms latency and 4× CPU slowdown. First visits began in light mode with an empty browser cache.
+- Timings started at navigation start for a URL and at the event for a click or input. Title, link and code timings included two animation frames after the target appeared. Live specimens required the selected frame’s ready signal and actual content. Clicks confirmed Switch and Accordion state changes.
+- Each cell shows the **median / 75th percentile** in milliseconds across five runs. In both environments the 75th percentile was the fourth of five sorted observations for that route. [Initial public baseline](../prd/prd-0011-design-archive-response-time.md#deployed-baseline)
 
-| 사용자 행동과 완료 시점 | 데스크톱 기존 | 데스크톱 변경 | 모바일 기존 | 모바일 변경 |
+| Action → endpoint | Desktop before | Desktop after | Mobile before | Mobile after |
 | --- | ---: | ---: | ---: | ---: |
-| Design 홈 주소 → 제목과 탐색 링크 | 1562 / 1562 | 485 / 495 | 9174 / 9180 | 2423 / 2426 |
-| Switch 공유 링크 → 상세 제목과 예제 영역 | 1819 / 1820 | 540 / 544 | 10468 / 10471 | 2593 / 2595 |
-| 같은 공유 링크 → 기본 Switch 조작 | 2638 / 2641 | 1084 / 1086 | 14587 / 14601 | 5308 / 5310 |
-| 같은 공유 링크 → 기본 소스 읽기·복사 가능 | 2019 / 2021 | 719 / 723 | 11504 / 11504 | 3492 / 3495 |
-| Accordion 공유 링크 → 기본 예제 조작 | 2595 / 2596 | 1115 / 1116 | 14290 / 14297 | 5439 / 5451 |
-| 홈 샘플과 글꼴 준비 후 Switch 클릭 → 조작 | 380 / 381 | 214 / 214 | 1624 / 1624 | 525 / 526 |
-| 열린 Switch의 Demo → Description 예제 준비 | 232 / 232 | 231 / 231 | 595 / 596 | 558 / 561 |
-| 예제를 본 뒤 홈으로 돌아와 `switch` 입력 → 일치 링크 | 38 / 38 | 38 / 39 | 85 / 94 | 33 / 33 |
+| Design home URL → title and navigation links | 1562 / 1562 | 485 / 495 | 9174 / 9180 | 2423 / 2426 |
+| Shared Switch link → detail title and specimen area | 1819 / 1820 | 540 / 544 | 10468 / 10471 | 2593 / 2595 |
+| Same shared link → default Switch usable | 2638 / 2641 | 1084 / 1086 | 14587 / 14601 | 5308 / 5310 |
+| Same shared link → default source readable and copyable | 2019 / 2021 | 719 / 723 | 11504 / 11504 | 3492 / 3495 |
+| Shared Accordion link → default example usable | 2595 / 2596 | 1115 / 1116 | 14290 / 14297 | 5439 / 5451 |
+| Click Switch after home samples and fonts are ready → usable | 380 / 381 | 214 / 214 | 1624 / 1624 | 525 / 526 |
+| Open Switch, change Demo → Description ready | 232 / 232 | 231 / 231 | 595 / 596 | 558 / 561 |
+| Return home after viewing a specimen, type `switch` → matching link | 38 / 38 | 38 / 39 | 85 / 94 | 33 / 33 |
 
-**첫 검색에는 두 시점이 있다.** 모바일 홈의 탐색 링크가 생기자마자 검색을 열고 `switch`를 입력했다. 변경 전은 입력 후 93 / 95ms에 링크와 전체 건수가 함께 나타났다. 변경본에서는 35 / 42ms에 실제 Switch 링크를 열 수 있고, 설명·검색어까지 반영한 전체 건수와 필터는 3114 / 3116ms에 준비됐다. 제목에서 찾을 수 없는 본문·검색어 일치는 전체 자료가 필요하다. 첫 화면에서 미리 내려받던 시간을 이 검색 단계로 옮긴 결과다.
+**The first search had two distinct endpoints.** On mobile, the test opened search and typed `switch` as soon as the home navigation links appeared. Previously the link and full count appeared together 93 / 95 ms after input. In the changed version the Switch link could open at 35 / 42 ms. The complete count and filters, including descriptions and search terms, were ready at 3114 / 3116 ms. Body or keyword matches absent from titles required the full data. The change shifted download time from initial display to this part of search.
 
-### 다른 Design 페이지의 첫 방문
+### First visits to other Design pages
 
-데스크톱에서 각 주소를 빈 캐시로 열고 아래 요소가 나타난 시점을 측정했다. 단위와 표본 수는 위 표와 같다.
+Each desktop URL opened with an empty cache. Timing ended when the element below appeared. Units and sample counts match the preceding table.
 
-| 화면과 측정 종료점 | 기존 중앙값 / 75백분위수 | 변경 중앙값 / 75백분위수 |
+| Page → endpoint | Before, median / 75th percentile | After, median / 75th percentile |
 | --- | ---: | ---: |
-| Components → 첫 주제 링크 | 1561 / 1563 | 628 / 628 |
-| Typefaces → 첫 카드의 서체 샘플 요소 | 1762 / 1764 | 732 / 732 |
-| Indigo → 색상 스케일 복사 버튼 | 1638 / 1640 | 594 / 594 |
-| Studio Press button → 예제를 단독으로 여는 링크 | 1562 / 1564 | 492 / 494 |
-| Astryx Storybook → 첫 컬렉션 링크 | 1843 / 1848 | 629 / 630 |
+| Components → first topic link | 1561 / 1563 | 628 / 628 |
+| Typefaces → first card’s type sample element | 1762 / 1764 | 732 / 732 |
+| Indigo → copy color scale button | 1638 / 1640 | 594 / 594 |
+| Studio Press button → standalone specimen link | 1562 / 1564 | 492 / 494 |
+| Astryx Storybook → first collection link | 1843 / 1848 | 629 / 630 |
 
-## 어떤 전송이 줄었나
+## Transfer changes
 
-- 홈의 색인은 원본 3,805,685바이트에서 398,268바이트로 줄었다. 같은 파일을 gzip으로 압축했을 때 약 470KB와 93KB다. 8,606개 항목의 원래 위치와 Studio 33개의 접근 경로를 보존했다.
-- Switch는 다섯 제공처의 묶음 대신 선택한 항목의 상세 한 파일을 받는다. 이 파일의 gzip 본문은 약 5.9KB다. 프레임 내부 리소스 수는 Switch 69→28개, Accordion 73→32개였다. Switch 프레임 응답 본문 합계는 약 375KB에서 361KB로 줄었다. 공통 모듈을 합쳐 요청과 순차 대기를 줄인 효과가 크다.
-- 공통 셸에서 영문 글꼴은 2.06MB 원본의 130KB 부분집합을 먼저 사용하고, 한글에 필요한 원본은 계속 제공한다. 사이트 기호는 1.15MB에서 6.8KB로 줄었다. 헤더 사진과 탭 아이콘의 압축 본문은 약 124KB에서 28KB로 줄었다.
+- The home index shrank from 3,805,685 to 398,268 bytes, or approximately 470 KB and 93 KB with gzip. The original positions of 8,606 items and routes to 33 Studio entries were preserved.
+- Switch fetched one item detail file of about 5.9 KB gzipped in place of five provider bundles. In-frame resource counts fell from 69 to 28 for Switch and from 73 to 32 for Accordion. Switch frame response bodies fell from about 375 KB to 361 KB in total. Bundling shared modules primarily reduced requests and sequential waits.
+- For Latin text the shared shell first used a 130 KB subset of the 2.06 MB font, keeping the original for Korean. The site symbols shrank from 1.15 MB to 6.8 KB. The header photo and tab icon together fell from about 124 KB to 28 KB compressed.
 
-## 사용성과 데이터
+## Usability and data
 
-| 확인 대상 | 관찰한 결과 |
+| Check | Observation |
 | --- | --- |
-| 메뉴와 카탈로그 | 기존·변경본의 Design 디렉터리 46개 주소에서 제목, 현재 메뉴, 표시 건수, 본문 앞쪽 최대 48개 링크가 일치했다. 생성물 검사에서 전체 8,606개 항목의 내용·순서와 여러 제공처가 있는 51개 항목의 모든 레코드가 원본과 일치했다. |
-| 검색과 복귀 | 한글 ‘스위치’ 검색, Accordion 결과에서 Enter로 진입한 뒤 뒤로·앞으로 이동, 원래 카드의 포커스를 확인했다. 카테고리 응답을 지연시키고 `switch → checkbox → switch`로 바꿔도 마지막으로 포커스한 링크가 유지됐다. |
-| 예제와 출처 선택 | Base UI의 특정 Switch 예제를 공유 주소로 열어 토글하고, 소스 파일을 바꿔 복사한 클립보드 내용과 화면의 코드를 대조했다. 잘못된 예제 주소는 기본 예제로 복원됐고 선택기도 작동했다. 이전 atlas·elements 링크, 카테고리·원문·관련 예제 링크가 열렸다. |
-| 느린 요청과 복구 | 다른 제공처와 소스 요청을 막아도 기본 Switch를 조작했다. 선택한 상세가 실패하면 재시도로 복구했다. 잘못된 참조 주소를 정정한 직후의 실패도 복구됐다. 늦게 도착한 Accordion 응답은 나중에 연 Studio 화면에 영향을 주지 않았다. Astryx 훅은 부모 컴포넌트 목록을 차단해도 예제와 소스, 부모 링크를 표시했다. |
-| 목록과 모바일 조작 | 좁은 화면에서 24개의 서체 카드 중 최초 8개에 표본이 생겼고, 맨 아래로 이동하자 마지막 표본도 표시됐다. 데이터가 도착할 때 열린 Library 서랍의 키보드 포커스가 유지됐다. 모션 줄이기에서는 자동 재생이 꺼졌고 수동 재생·정지는 작동했다. |
-| 저장과 화면 표시 | 북마크를 저장하고 새로고침한 뒤 Saved에서 다시 열었다. 어두운 테마가 새 문서와 예제 프레임에도 적용됐다. 영문 표본과 등록된 25가지 기호는 두 굵기에서 원본과 렌더링 픽셀이 일치했다. 헤더 사진은 25·50·75픽셀에서 원본과 투명 윤곽이 일치했다. |
-| 생성 재현과 대체 경로 | 처음에는 75개 대상 파일과 두 글꼴의 재생성 해시를 확인했다. 캐시 호환성 수정 후에는 같은 스냅샷을 별도로 가져와 배포 후보의 `elements/` 전체 18,911개 파일과 바이트 단위로 대조했다. 공통 실행 파일의 42개 모듈은 원래의 의존성과 선언을 보존했다. 묶음 파일을 차단해도 원본 모듈로 Switch를 조작했다. [재생성과 확인 명령](../../../README.md#refresh-the-design-library) |
-| 배포 시 캐시 호환성 | 이전 Design HTML과 새 외부 파일을 조합한 경우, 이전 미리보기 HTML과 새 외부 파일을 조합한 경우를 Chrome에서 각각 확인했다. 두 경우 모두 Switch를 켜고 끌 수 있었고 기본 소스를 읽고 복사할 수 있는 상태까지 도달했다. |
+| Menu and catalog | Across 46 Design directory URLs, titles, selected menus, displayed counts and up to the first 48 body links matched between versions. Generated data matched the original content and order of all 8,606 items and every record for the 51 items with multiple providers. |
+| Search and return | Checks covered the Korean query `스위치`, opening an Accordion result with Enter, Back and Forward, and focus on the original card. With category responses delayed, `switch → checkbox → switch` retained the last focused link. |
+| Specimens and sources | A shared link opened a specific Base UI Switch example. The test toggled it, switched source files and compared clipboard contents with the displayed code. An invalid example URL restored the default and the selector worked. Older atlas and elements links, category links, original sources and related examples opened. |
+| Slow requests and recovery | The default Switch worked with other providers and source requests blocked. Retry recovered a failed selected detail, including failure immediately after correcting an invalid reference URL. A late Accordion response left the subsequently opened Studio view intact. An Astryx hook displayed its example, source and parent link with the parent component list blocked. |
+| Lists and mobile interaction | On a narrow screen the first 8 of 24 typeface cards initially showed samples. Scrolling to the bottom revealed the last sample. Keyboard focus stayed in the open Library drawer as data arrived. Reduced motion disabled autoplay and manual play and pause worked. |
+| Persistence and display | A saved bookmark reopened from Saved after reload. Dark mode carried into new documents and specimen frames. The Latin sample and all 25 registered symbols matched the original rendered pixels at two weights. The header photo matched the original transparency outline at 25, 50 and 75 pixels. |
+| Reproduction and fallback | Initial regeneration checks compared hashes for 75 target files and two fonts. After the cache compatibility fix, a separate import of the same snapshot matched all 18,911 release-candidate files under `elements/` byte for byte. The 42 bundled modules retained their dependencies and declarations. Switch worked with original modules when the bundle was blocked. [Regeneration and checks](../../../README.md#refresh-the-design-library) |
+| Release cache compatibility | Chrome paired earlier Design HTML with new external files, then earlier preview HTML with new external files. In both cases Switch toggled on and off and the default source became readable and available to copy. |
 
-### 공통 화면
+### Shared pages
 
-모바일 첫 방문의 75백분위수에서 사이트 홈의 Design 진입 링크는 638→648ms, `/archive/`의 첫 노트 링크는 1095→1045ms, `/archive/note/`는 1097→1042ms, `/archive/note/?id=1`의 제목·본문은 1308→1224ms였다. 네 경로 모두 PRD에서 제안한 허용 증가폭 이내였다. 한글 본문과 수동 테마 유지도 확인했다.
+At the mobile first-visit 75th percentile, the Design link on site Home changed from 638 to 648 ms, the first note link on `/archive/` from 1095 to 1045 ms, the first on `/archive/note/` from 1097 to 1042 ms and the title and body on `/archive/note/?id=1` from 1308 to 1224 ms. All four met the PRD’s proposed tolerance. Checks also covered Korean text and persistence of a manual appearance choice. The article query describes the December 3 release. See the [current URL contract](../../policies/archive/note/note-data-contract.md#id-rules).
 
-### 검증 범위
+### Verification limits
 
-공개 배포 전후의 재측정은 모바일 모의 첫 방문 세 경로에 한정했다. 다른 화면과 검색, 열린 홈에서의 클릭, 공통 셸의 변경 전후 시간은 동일한 로컬 서버에서 얻은 값이다. 로컬 측정은 집계값을 보존했고 당시 회차별 브라우저 기록을 다시 분석하려면 재측정이 필요하다. 기능 확인은 표에 기재한 표본에서 수행했고 전체 데이터는 생성물 검사로 대조했다. [검사 스크립트](../../../scripts/check-design-loading.mjs)
+Public before-and-after measurements covered simulated mobile first visits on three routes, with five visits per route for each deployed version. Timings for other pages, search, clicks from an open home and the shared shell came from the same local server. Only aggregates were retained locally. Analyzing individual browser runs again would require fresh measurements. Functional checks covered the listed samples. The [generated data check](../../../scripts/check-design-loading.mjs) compared the full dataset.
 
-Notes 첫 검색의 변경 전후 시간, 요소를 선택한 뒤 이름이나 대기 상태가 보이기까지의 0.10초·0.20초 목표, 준비된 필터·페이지·스크롤 복귀의 전체 조합은 측정하지 않았다. 소스 표의 시간은 공유 링크 진입부터 **기본 파일**의 복사 버튼이 활성화될 때까지다. 상세 안에서 **다른 파일**을 선택해 복사한 내용은 대조했지만 그 전환 시간은 측정하지 않았다. 실사용자 분포와 실물 모바일·Safari의 성능도 후속 검증 대상이다.
+Unmeasured cases included the change in first Notes search time, the 0.10 s and 0.20 s targets for showing a name or pending state after selection, and the full set of ready-data filter, pagination and scroll restoration combinations. The source timing ran from opening the shared URL until the **default file** copy button became active. Copying a **different file** within the detail view was checked for content but the switch time was unmeasured. Field distributions, physical mobile devices and Safari performance still need verification.

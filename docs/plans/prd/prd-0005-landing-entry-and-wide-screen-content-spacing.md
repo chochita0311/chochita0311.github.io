@@ -8,6 +8,8 @@
 - Created: `2026-04-18`
 - Updated: `2026-04-19`
 
+**April 2026 release.** The landing and brand-link behavior below belongs to that release. See the [current entry pages](../../policies/project/architecture.md#runtime-entry-shells) and [current layout and controls](../../policies/design/design-constitution.md#layout-and-component-roles) for Home and the signature link.
+
 ## Request Summary
 
 - Introduce a landing-first shell state before the archive list opens so the product does not drop users directly into browse mode.
@@ -137,8 +139,8 @@ The landing motion criteria below record the original April scroll-scrubbed trea
 
 ## Candidate Features
 
-- `feat-0010-landing-page-entry-flow`: define and implement the landing-first experience, entry CTA, and transition into archive browsing
-- `feat-0011-wide-screen-sidebar-content-spacing`: rebalance the sidebar-to-content gap for archive list and note-detail views on large displays
+- [feat-0010-landing-page-entry-flow](../feature/feat-0010-landing-page-entry-flow.md): define and implement the landing-first experience, entry CTA, and transition into archive browsing
+- [feat-0011-wide-screen-sidebar-content-spacing](../feature/feat-0011-wide-screen-sidebar-content-spacing.md): rebalance the sidebar-to-content gap for archive list and note-detail views on large displays
 
 ## Continuity Notes
 

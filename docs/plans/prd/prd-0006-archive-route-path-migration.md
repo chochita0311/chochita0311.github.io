@@ -8,6 +8,8 @@
 - Created: `2026-04-19`
 - Updated: `2026-04-19`
 
+**April 2026 migration.** The query URLs below were canonical for that migration. The [current routing contract](../../policies/archive/note/note-data-contract.md#runtime-use) covers category and collection directories. The [current ID and URL rules](../../policies/archive/note/note-data-contract.md#id-rules) distinguish article slugs from internal numeric IDs.
+
 ## Request Summary
 
 - Move landing, archive browse, and note-detail route ownership toward a cleaner archive-entry-oriented structure so landing no longer depends on query-string exclusions layered onto the root shell.
@@ -105,10 +107,10 @@
 
 ## Candidate Features
 
-- `feat-0016-landing-and-archive-entry-route-separation`: separate landing root entry from archive family and note archive entry ownership
-- `feat-0017-note-archive-path-routing`: migrate note category and collection browse state toward canonical `/archive/note/...` routing
-- `feat-0018-note-detail-route-normalization`: align note detail ownership to canonical `/archive/note?id=<note-id>`
-- `feat-0019-legacy-query-route-removal`: remove legacy query-route ownership only after the full path migration is complete and no active runtime surface still depends on it
+- [feat-0016-landing-and-archive-entry-route-separation](../feature/feat-0016-landing-and-archive-entry-route-separation.md): separate landing root entry from archive family and note archive entry ownership
+- [feat-0017-note-archive-path-routing](../feature/feat-0017-note-archive-path-routing.md): migrate note category and collection browse state toward canonical `/archive/note/...` routing
+- [feat-0018-note-detail-route-normalization](../feature/feat-0018-note-detail-route-normalization.md): align note detail ownership to canonical `/archive/note?id=<note-id>`
+- [feat-0019-legacy-query-route-removal](../feature/feat-0019-legacy-query-route-removal.md): remove legacy query-route ownership only after the full path migration is complete and no active runtime surface still depends on it
 
 ## Continuity Notes
 

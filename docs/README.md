@@ -1,77 +1,62 @@
 # Docs Map
 
-This directory holds the repository's durable policy docs and active planning artifacts.
+Use this map to find the document that owns a decision, procedure or result.
 
 ## Start Here
-- Start with `README.md` for project overview and local usage.
-- Use `AGENTS.md` for repo-local operational rules and source-of-truth routing.
-- Use this file when you need to find the owning doc layer quickly.
+
+- [README](../README.md) introduces the library and explains how to [run it locally](../README.md#run-locally).
+- [Repository instructions](../AGENTS.md) cover working rules and where to document changes.
+- For current behavior, start with the [project policy](policies/project/policy.md), [architecture](policies/project/architecture.md) or [developer guide](policies/project/developer-guide.md). For planned work, start with the [roadmap](plans/project/roadmap.md).
 
 ## What Lives Here
 
-- `docs/agents/`: installed agent package, split into roles, flows, operations, and execution profiles
-- `docs/policies/`: durable rules, definitions, contracts, guides, and governance docs
-- `docs/plans/`: active or historical planning tracks, execution plans, and refactoring work
-- [Public evidence catalog](evidence/README.md) lists imported references for reviewers. Private experience records in the same directory remain excluded from Git.
+| Reader’s question | Where to look |
+| --- | --- |
+| Which rule or procedure applies today? | [Policies](policies/) own project rules, contracts, reusable checks and operating guides. |
+| What is proposed, approved or still open? | [Plans](plans/) record scope, sequencing and decisions. Check the status of the specific feature and the latest dated entry. |
+| What happened in a particular release or review? | [Execution records](#execution-and-history) preserve conditions, outcomes and limits. Older routes, screenshots, counts and targets describe their recorded versions. |
+| How do I run or maintain a workflow? | The [agent package](agents/README.md) maps roles, flows, operations, profiles, templates and schemas. The [public evidence catalog](evidence/README.md) lists imported references for reviewers. Private experience in that directory stays outside Git. |
 
 ## Package Guide
 
-- `docs/agents/roles/`: general-purpose harness role docs for planning, spec, build, evaluation, and fix loops
-- `docs/agents/flows/`: sequence and baton-flow docs that compose roles into workflows
-- `docs/agents/operations/`: run-start and run-continuation invocation docs
-- `docs/agents/profiles/`: execution-profile presets for frontend, backend, fullstack, contract, infrastructure, and docs/content work
-- `docs/agents/templates/`: reusable operator and private-experience scaffolds
-- `docs/agents/schemas/`: Improvement Record metadata schema
-- `docs/policies/project/`: project/runtime policy, architecture, and workflow rules
-- `docs/policies/project/architecture.md`: runtime file ownership, including the generated `sitemap.xml` and the separately maintained `robots.txt`
-- For project-wide development and verification, see the [developer guide](policies/project/developer-guide.md).
-- [Sitemap operations](policies/project/sitemap-operations.md#배포와-제출) covers deployment, submission and Google indexing checks. The [December 9 verification](policies/project/sitemap-operations.md#2026-12-09-검증-기록) records the observed rollout and reporting results.
-- `docs/policies/archive/`: archive-domain workflow, contracts, search rules, and rendering rules
-- Use the [note maintenance workflow](policies/archive/note/note-maintenance-workflow.md) to add, revise, import or move a note and verify the generated files.
-- For Korean and English Technology notes, the writing standard covers chapter scope and length, titles and summaries, engineering depth, and how to preserve original sections in Contents during revision. [Technical Note Writing Standard](policies/archive/note/technical-note-writing-standard.md)
-- The [note data contract](policies/archive/note/note-data-contract.md) defines frontmatter, numeric IDs and generated records. The [Markdown rendering rules](policies/archive/note/markdown-rendering.md) explain which headings enter Contents and how the reader displays links, tables and code.
-- [Archive search contract](policies/archive/note/archive-search-contract.md) covers indexed fields, eligible terms, ranking and filter links.
-- [Workflow Governance](policies/harness/workflow-governance.md) defines how to select and switch flows, check authority and account for resource use.
-- `docs/policies/harness/execution-loop-governance.md`: delivery control, failure and return routing, and execution artifact ownership
-- `docs/policies/harness/execution-profiles.md`: profile selection, surface-lane, and evaluator routing rules
-- `docs/policies/harness/traceability-and-link-hygiene.md`: portable path, link, and source-of-truth reference rules
-- `docs/policies/design/`: durable design rules, reusable design-evaluation assets, and design-document governance
-- `docs/policies/experience/`: reusable interaction-quality evaluation assets
-- `docs/policies/system/`: cross-cutting shared system policy such as icon governance
-- `docs/policies/harness/prd-feature-management.md`: durable planning-governance rule for PRD and feature traceability
-- `docs/plans/prd/`: bounded PRD documents and PRD template
-- The Design archive response-time plan records the original GitHub Pages timings and proposed targets by page. The evaluation reports public mobile-emulated first visits for Design home, Switch and Accordion, alongside local comparisons, search behavior, usability and release compatibility. [PRD-0011](plans/prd/prd-0011-design-archive-response-time.md) · [Performance and usability results](plans/evaluation/eval-0032-functional-design-entry-loading.md)
-- `docs/plans/feature/`: loop-sized feature documents and feature template
-- `docs/plans/spec/`: implementation-facing spec documents and spec template
-- `docs/plans/run/`: active run records and run template
-- `docs/plans/evaluation/`: evaluator reports for active or historical execution loops
-- `docs/plans/fix/`: fix logs tied to evaluator findings
-- `docs/plans/heuristic/`: heuristic suggestion backlog records
-- `docs/plans/project/`: project direction and roadmap planning
-- The [Technology depth review](plans/project/technical-note-depth-review.md) records the decisions for all 78 chapters, the comparison with the original notes, the Contents repairs and verification of the engineering examples. The [earlier editorial review](plans/project/technical-note-editorial-review.md) preserves the title, summary and search findings for the original 67 notes.
-- `docs/plans/design/`: design sequencing, open decisions, and implementation history. [Current design work](plans/design/design-plan.md#current-work)
-- [Design constitution](policies/design/design-constitution.md) and [Design library runtime](policies/project/architecture.md#design-collection-runtime) define the shared appearance and the working catalog.
+### Current project guidance
+
+| Task | Owning documents |
+| --- | --- |
+| Find runtime owners and check a change | [Entry pages and generated data](policies/project/architecture.md#runtime-entry-shells) · [JavaScript](policies/project/architecture.md#javascript-ownership) · [CSS](policies/project/architecture.md#css-ownership) · [Verification](policies/project/developer-guide.md#verification) |
+| Add, revise, import or move a note | [Maintenance workflow](policies/archive/note/note-maintenance-workflow.md) · [Frontmatter, numeric IDs, URLs and generated records](policies/archive/note/note-data-contract.md) |
+| Write or review a Technology chapter in Korean or English | [Writing standard](policies/archive/note/technical-note-writing-standard.md) covers scope, length, titles, summaries, engineering depth and preserving original sections in Contents. |
+| Check reading or search behavior | [Markdown rendering](policies/archive/note/markdown-rendering.md) covers Contents, links, tables and code. [Search contract](policies/archive/note/archive-search-contract.md) covers fields, eligible terms, ranking and filter links. |
+| Publish and diagnose the sitemap | [File ownership](policies/project/architecture.md#generated-runtime-data) distinguishes generated XML from manually maintained `robots.txt`. [Inclusion and dates](policies/archive/note/note-maintenance-workflow.md#generated-outputs) · [Deployment, submission and indexing checks](policies/project/sitemap-operations.md) |
+| Maintain the site's appearance or catalog | [Creative brief](../DESIGN.md) · [Design constitution](policies/design/design-constitution.md) · [Document governance](policies/design/design-document-governance.md) · [Icon policy](policies/system/icon.md) · [Design library runtime](policies/project/architecture.md#design-collection-runtime) |
+| Review a screen or interaction | [Design evaluation](policies/design/design-evaluation.md) · [Interaction quality, transitions and navigation continuity](policies/experience/interaction-evaluation.md) |
+
+### Planning and open work
+
+- [Project roadmap](plans/project/roadmap.md) and [current design work](plans/design/design-plan.md#current-work) identify priorities, deferred work and open decisions. The [About plan](plans/design/about-profile-plan.md) distinguishes the delivered profile from the original proposal.
+- [PRDs](plans/prd/) define product boundaries. [Features](plans/feature/) describe individual execution targets and [specs](plans/spec/) describe implementation contracts for approved features. Each directory includes a template. Check [PRD and feature governance](policies/harness/prd-feature-management.md) for approval and traceability.
+- [Refactoring plans and inventories](plans/refactoring/) record scope and validation gates for individual changes.
+
+### Execution and history
+
+- [Runs](plans/run/) track active and completed passes. [Evaluations](plans/evaluation/) record findings, [fix logs](plans/fix/) track corrections and [heuristic backlogs](plans/heuristic/) collect suggestions. The `template-*` files are blank starting points. [Refactoring logs](plans/refactoring/logs/) record checks against specific baselines.
+- Local verification of [Notes search](plans/refactoring/notes-search-plan.md) and [site loading](plans/refactoring/site-loading-plan.md) finished on December 19, 2026. See the [search comparison](plans/refactoring/logs/2026-12-19_notes-search-merge-check.md) for first and repeated queries and the [site loading comparison](plans/refactoring/logs/2026-12-19_site-loading-merge-check.md) for stylesheet loading, the two rejected experiments and the documentation review.
+- [Sitemap verification](plans/project/sitemap-verification.md) records the December 9 submission, internal link checks and subsequent About deployment. The [roadmap](plans/project/roadmap.md#near-term-priorities) tracks the follow-up.
+- April planning and delivery records cover the [view toggle](plans/prd/prd-0001-archive-grid-view-replacement.md), [discovery and search](plans/prd/prd-0002-archive-discovery-and-navigation-refinement.md), [landing and spacing](plans/prd/prd-0005-landing-entry-and-wide-screen-content-spacing.md) and [typography and navigation](plans/prd/prd-0009-public-surface-typography-and-navigation-polish.md). The [archive density](plans/prd/prd-0003-archive-list-density-and-footer-separator-cleanup.md) and [control placement](plans/prd/prd-0004-archive-navigation-and-label-polish.md) proposals link to drafts with no recorded completion.
+- The [April reader utility work](plans/prd/prd-0007-note-detail-utility-and-reading-polish.md#continuity-notes) closed in its PRD. Earlier refactoring records cover the [icon inventory](plans/refactoring/icon-control-plan.md), [runtime and documentation boundaries](plans/refactoring/runtime-boundary-and-package-docs-plan.md) and [unused JavaScript cleanup](plans/refactoring/unused-js-symbol-cleanup-plan.md).
+- [Technology depth review](plans/project/technical-note-depth-review.md) covers 78 chapters, original notes, Contents repairs and engineering examples. The [earlier editorial review](plans/project/technical-note-editorial-review.md) covers titles, summaries and search for the original 67 notes.
 - [Library Pair adoption](plans/design/design-plan.md#library-pair-adoption) records the December rollout. The [October constellation study](plans/design/design-collection-session-summary.md) preserves the earlier canvas decisions and tests.
-- `docs/plans/refactoring/`: refactor tracks, inventories, and implementation plans
+- [Design response-time PRD](plans/prd/prd-0011-design-archive-response-time.md) records the original Pages timings and proposed targets. The [evaluation](plans/evaluation/eval-0032-functional-design-entry-loading.md) reports mobile-emulated first visits to Design home, Switch and Accordion, local comparisons, search, usability and release compatibility. The [feature](plans/feature/feat-0032-design-entry-and-specimen-loading.md) records the owner review status.
 
 ## Navigation Shortcuts
 
-- [Harness import baseline](agents/README.md#import-baseline): accepted source provenance, file ownership, and refresh rules.
-- [Harness Improvement](agents/operations/harness-improvement.md): stage entry/closing, local store setup, and authorized common export; discover the local binding at `docs/evidence/STORE.md`.
-- [Improvement Record contract](policies/harness/improvement-record-contract.md): knowledge/work identity and exchange boundaries.
-- [Operator context](policies/harness/operator-briefing-and-review-receipts.md) and [delegation policy](policies/harness/competence-first-delegation.md): conditional continuity and worker routing.
-
-- Use `docs/agents/` when you are refining reusable agent packages and execution docs.
-- Follow the [Delivery Flow](agents/flows/delivery.md) for planning and approval. Use the [Delivery Runner](agents/operations/delivery-runner.md) to start or continue an approved feature run.
-- Use `docs/policies/` when you need source-of-truth rules.
-- Use `docs/policies/harness/prd-feature-management.md` when you need the operating rules for PRD and feature traceability.
-- Use `docs/policies/harness/execution-loop-governance.md` when you need execution-loop routing, fail classification, heuristic handling, or the explicit return model for local fix, return-to-spec, return-to-planning, and re-entry.
-- Use `docs/policies/harness/execution-profiles.md` when you need to choose execution profile, surface lanes, or evaluator routing.
-- Use `docs/policies/harness/traceability-and-link-hygiene.md` when planning or execution artifacts need portable links, source/generated ownership, or stale-reference checks.
-- Use `docs/policies/experience/interaction-evaluation.md` when you need reusable rules for transition stability, navigation continuity, or interaction-quality review.
-- Use `docs/plans/prd/` for upper-boundary planning documents.
-- Use `docs/plans/feature/` for loop-sized execution targets.
-- Use `docs/plans/spec/` for implementation-facing specs derived from approved features.
-- Use `docs/plans/run/` for active run records tied to one execution pass.
-- Use `docs/plans/evaluation/`, `docs/plans/fix/`, and `docs/plans/heuristic/` for execution trace artifacts.
-- Use `docs/plans/` when you need active work context, sequencing, or historical implementation tracks.
+| Workflow task | Reference |
+| --- | --- |
+| Select or switch a flow, check authority or account for resources | [Workflow governance](policies/harness/workflow-governance.md) · [Orchestrator](agents/roles/orchestrator.md) |
+| Plan, approve or run a feature | Follow the [delivery flow](agents/flows/delivery.md) for planning and approval. Use the [delivery runner](agents/operations/delivery-runner.md) to start or resume an approved feature run. |
+| Choose a frontend, backend, fullstack, contract, infrastructure or docs profile | [Profile set](agents/profiles/README.md) · [Surface lanes and evaluator routing](policies/harness/execution-profiles.md) |
+| Locate execution artifacts, classify failures or handle suggestions | [Execution loop](policies/harness/execution-loop-governance.md) · [Local fixes, returns to spec or planning and re-entry](policies/harness/execution-loop-governance.md#execution-return-model) |
+| Check portable links, stale references and source or generated ownership | [Traceability and link hygiene](policies/harness/traceability-and-link-hygiene.md) |
+| Maintain reusable roles, workflows or templates | [Agent package](agents/README.md) · [Import baseline, ownership and refresh rules](agents/README.md#import-baseline) |
+| Handle stage entry, closing or authorized common export | [Harness Improvement](agents/operations/harness-improvement.md) covers local setup and the private binding at `docs/evidence/STORE.md`. [Record identity and exchange](policies/harness/improvement-record-contract.md) · [Metadata schema](agents/schemas/improvement-record.schema.json) |
+| Check when to brief an operator or delegate work | [Operator context](policies/harness/operator-briefing-and-review-receipts.md) · [Delegation policy](policies/harness/competence-first-delegation.md) |

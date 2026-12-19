@@ -42,6 +42,8 @@
 
 ## Current Route
 
+This was the handoff recorded during the run. The run and linked feature record `passed`. The individual human review fields below were left blank.
+
 - Next role: `human-review`
 - Current blocker classification:
 - In-run route: `completed`

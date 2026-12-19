@@ -22,6 +22,19 @@ const detail = "/assets/js/note/detail-controller.js";
 const library = "/assets/js/shell/library.js";
 const handoff = "/assets/js/shell/handoff.js";
 const notesTemplate = "scripts/templates/notes.html";
+const legacySheet = new URL("/assets/css/app.css", site);
+const stylesheetSelector = 'link[rel~="stylesheet" i]';
+// Cached HTML still uses these imports. New shells must expose the same cascade directly.
+const sharedStyles = (await read("assets/css/app.css"))
+  .trim()
+  .split(/\r?\n/)
+  .map((line) => {
+    const match = line.match(/^@import url\("([^"]+)"\);$/);
+    assert.ok(match, "Unexpected rule in app.css: " + line);
+    return new URL(match[1], legacySheet);
+  });
+const sharedPaths = new Set([legacySheet.pathname, ...sharedStyles.map((url) => url.pathname)]);
+for (const style of sharedStyles) await access(new URL(style.pathname.slice(1), root));
 
 function isClassic(script) {
   return (
@@ -31,12 +44,12 @@ function isClassic(script) {
   );
 }
 
-function activeScripts(document) {
+function activeElements(document, selector) {
   // LinkeDOM can expose fallback text as child elements that a browser never runs.
-  return [...document.querySelectorAll("script")].filter(
-    (script) =>
-      script.namespaceURI === "http://www.w3.org/1999/xhtml" &&
-      !script.closest("template, noscript, iframe, noembed, noframes, xmp, plaintext"),
+  return [...document.querySelectorAll(selector)].filter(
+    (element) =>
+      element.namespaceURI === "http://www.w3.org/1999/xhtml" &&
+      !element.closest("template, noscript, iframe, noembed, noframes, xmp, plaintext"),
   );
 }
 
@@ -55,6 +68,26 @@ async function readDocument(file) {
     }
   }
   return document;
+}
+
+function checkStylesheets(document, base, file) {
+  const styles = activeElements(document, stylesheetSelector);
+  const styleUrls = styles.map((link) => new URL(link.getAttribute("href"), base));
+  assert.deepEqual(
+    styleUrls.slice(0, sharedStyles.length).map(String),
+    sharedStyles.map(String),
+    file + " must load the shared styles in app.css order before page styles",
+  );
+  for (const link of styles.slice(0, sharedStyles.length)) {
+    assert.ok(
+      link.parentElement === document.head &&
+        !link.matches('[rel~="alternate" i], [disabled], [media]'),
+      file + " must apply shared styles unconditionally in the head",
+    );
+  }
+  for (const url of styleUrls.slice(sharedStyles.length)) {
+    assert.ok(!sharedPaths.has(url.pathname), file + " must load shared styles only once");
+  }
 }
 
 async function checkShell(file, entry, pathname = file) {
@@ -76,7 +109,7 @@ async function checkShell(file, entry, pathname = file) {
 
   const page = new URL(pathname, site);
   const base = new URL(document.querySelector("base[href]")?.getAttribute("href") ?? "", page);
-  const scriptNodes = activeScripts(document);
+  const scriptNodes = activeElements(document, "script");
   const scripts = scriptNodes.filter((script) => script.hasAttribute("src"));
   const urls = scripts.map((script) => new URL(script.getAttribute("src"), base));
   const position = (path) => urls.findIndex((url) => url.origin === site && url.pathname === path);
@@ -93,10 +126,11 @@ async function checkShell(file, entry, pathname = file) {
     file + " must run the appearance bootstrap while parsing",
   );
   assert.equal(
-    document.head.querySelector('script[src], link[rel="stylesheet"]'),
+    document.head.querySelector(`script[src], ${stylesheetSelector}`),
     theme,
     file + " must set the initial appearance before styles load",
   );
+  checkStylesheets(document, base, file);
 
   for (const dependency of [icons, routes, entry]) before(dependency, topbar);
   if (entry === sidebar) {
@@ -202,7 +236,7 @@ async function checkNoteRedirect(file, target) {
     archiveRoutes.canonicalUrl(target),
     file + " redirect canonical URL",
   );
-  const scripts = activeScripts(document);
+  const scripts = activeElements(document, "script");
   const [redirect] = scripts;
   assert.ok(
     scripts.length === 1 &&

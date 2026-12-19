@@ -107,6 +107,7 @@
 
 ## Harness Trace
 
+- Execution record: [run-20260411-03](../run/run-20260411-03-archive-controls-and-popular-tag-filtering.md)
 - Active spec doc: [spec-0003-archive-controls-and-popular-tag-filtering.md](../spec/spec-0003-archive-controls-and-popular-tag-filtering.md)
 - Latest evaluator report: [eval-0003-functional-archive-controls-and-popular-tag-filtering.md](../evaluation/eval-0003-functional-archive-controls-and-popular-tag-filtering.md)
 - Latest fix note:

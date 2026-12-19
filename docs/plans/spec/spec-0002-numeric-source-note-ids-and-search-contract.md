@@ -11,6 +11,8 @@
 - Created: `2026-04-11`
 - Updated: `2026-04-11`
 
+**April 2026 contract.** The source tree and slug removal below refer to that migration. The [current ID and URL rules](../../policies/archive/note/note-data-contract.md#id-rules) explain how numeric IDs and public article slugs coexist under `NOTES/`.
+
 ## Source Set
 
 - Human request:

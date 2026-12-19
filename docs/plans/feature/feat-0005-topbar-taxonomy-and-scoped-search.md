@@ -9,6 +9,8 @@
 - Created: `2026-04-12`
 - Updated: `2026-04-12`
 
+**April 2026 release.** The search scope and ordering below describe this feature at delivery. See the [current matching and ranking rules](../../policies/archive/note/archive-search-contract.md#runtime-matching) for partial words and relevance.
+
 ## Goal
 
 - Product feature:
@@ -114,6 +116,7 @@
 
 ## Harness Trace
 
+- Execution record: [run-20260412-03](../run/run-20260412-03-topbar-taxonomy-and-scoped-search.md)
 - Active spec doc: [spec-0005-topbar-taxonomy-and-scoped-search.md](../spec/spec-0005-topbar-taxonomy-and-scoped-search.md)
 - Latest evaluator report: [eval-0005-functional-topbar-taxonomy-and-scoped-search.md](../evaluation/eval-0005-functional-topbar-taxonomy-and-scoped-search.md)
 - Latest fix note:

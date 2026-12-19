@@ -1,16 +1,16 @@
-# RUN-20261203-01 · Design 첫 진입과 예제 열기
+# RUN-20261203-01 · Design entry and specimen loading
 
-| 실행 범위 | 상태 | 계약 |
+| Scope | Status | Contracts |
 | --- | --- | --- |
-| 정적 프런트엔드 · Design 및 공통 셸 | 구현·검증 완료. 소유자가 요청한 검사와 결함 수정을 마치고 `eed82747`을 GitHub Pages에 배포 | [PRD-0011](../prd/prd-0011-design-archive-response-time.md) · [FEAT-0032](../feature/feat-0032-design-entry-and-specimen-loading.md) · [SPEC-0011](../spec/spec-0011-design-entry-loading.md) |
+| Static frontend · Design and shared shell | Implementation and verification complete. The owner’s requested checks and fixes were completed and `eed82747` was deployed to GitHub Pages. | [PRD-0011](../prd/prd-0011-design-archive-response-time.md) · [FEAT-0032](../feature/feat-0032-design-entry-and-specimen-loading.md) · [SPEC-0011](../spec/spec-0011-design-entry-loading.md) |
 
-출발점은 2026-12-03의 기존 체크아웃 `f566b9d9`와 그 시점의 Form Archive 스냅샷이다. 소유자가 사용성을 보존하면서 개선을 진행하도록 요청한 뒤 첫 진입에서 예제 조작까지를 이번 실행 범위로 삼았다. PRD의 수치 목표는 설계·비교 기준이며 공개 배포에서의 최종 수용 결과는 별도다.
+The baseline was checkout `f566b9d9` on 2026-12-03 and the corresponding Form Archive snapshot. The owner requested performance improvements that preserved usability. The run covered first entry through interaction with a specimen. The PRD’s numerical targets guided design and comparison. Final acceptance on the public deployment remained a separate decision.
 
-1. 홈 탐색 자료, 카테고리, 여러 제공처가 있는 항목의 상세를 분리했다. 진입 동작을 실제로 재어 보니 홈 샘플이 뜬 직후 전체 검색 자료를 미리 받는 구현은 느린 회선에서 예제 전환과 첫 검색을 지연시켰다.
-2. 홈에서 미리 받는 자료를 제목 목록으로 줄였다. 검색 중에는 곧바로 열 수 있는 일치 항목을 먼저 표시하고 전체 결과와 필터를 이어서 채운다. 목록의 일반 예제는 화면 가까이에 온 뒤 준비한다. 미리보기의 공통 실행 파일과 선택한 예제의 스타일은 함께 받는다.
-3. 첫 방문에서 헤더의 25픽셀 사진 하나가 압축 응답 기준 약 123KB를 차지했다. 원본과 같은 크기·윤곽의 작은 사본을 제공했다. 공통 글꼴은 한글 원본을 유지하고 영문과 사이트 기호를 작게 나눴다.
-4. 비동기 로딩과 여러 화면이 공유하는 상태를 독립 검토했다. 같은 검색으로 돌아올 때 포커스 손실, 잘못된 공유 주소 정정 후 재시도 누락, 훅의 부모 링크 때문에 예제가 대기하는 경우, 모바일 메뉴 포커스 손실을 수정했다. 각각 지연이나 실패를 주입한 브라우저에서 재현하고 수정 결과를 확인했다.
-5. 배포를 앞두고 이전 HTML과 새 스크립트를 함께 열었더니 Design 본문이 비거나 Switch 프레임 초기화가 실패했다. 기존 문서가 쓰는 스크립트 세 개를 같은 URL과 내용으로 유지하고 새 문서에서만 최적화된 진입 스크립트를 요청하도록 가져오기 과정을 고쳤다. Chrome에서 현재 문서, 이전 Design HTML, 이전 미리보기 HTML, 공통 모듈 묶음 요청 실패를 각각 재현해 Switch 조작과 소스 읽기를 확인했다.
-6. 코드 리뷰와 브라우저 재검증 후 `npm run lint`, 카탈로그·모듈 검사와 아이콘 검사를 통과했다. 같은 스냅샷의 전체 가져오기도 재현했다. 문서 소유권과 내용 보존을 각각 독립 검토해 과거 기준선, 현재 동작, 측정 공백을 담당 문서에 반영했다. GitHub Pages 빌드 성공 후 실제 URL에서 진입 HTML 두 개, 진입 스크립트 네 개, 공통 미리보기 모듈 묶음과 Switch 상세 데이터가 커밋과 일치함을 확인했다.
+1. Split the home navigation data, categories and details for items with multiple providers. Timing the first visit showed that preloading all search data as soon as the home sample appeared delayed specimen changes and the first search on slow connections.
+2. Limited the home preload to titles. Search showed matches that could open immediately, followed by the complete results and filters. Standard list specimens initialized near the viewport. Preview frames fetched the shared runtime and the selected specimen’s styles together.
+3. On first visit, one 25-pixel header photograph accounted for about 123 KB compressed. A smaller copy preserved the dimensions and outline. The shared fonts retained the Korean original and used small subsets for Latin text and site symbols.
+4. An independent review covered asynchronous loading and state shared across views. Browser tests with delayed or failed requests reproduced and verified fixes for lost focus on return to the same search, missing retry after correcting an invalid shared URL, a hook’s parent link blocking its specimen and lost mobile menu focus.
+5. Before deployment, pairing earlier HTML with new scripts left Design content blank or broke Switch frame initialization. The importer retained three scripts at their previous URLs with their previous contents. Only new documents requested the optimized entry scripts. Chrome checks covered the current document, earlier Design HTML, earlier preview HTML and a failed shared module bundle. Each check verified Switch interaction and source reading.
+6. After code review and browser retesting, `npm run lint`, the catalog and module checks and the icon check passed. A full import from the same snapshot was reproduced. Independent checks of document ownership and content preservation placed historical baselines, current behavior and measurement gaps in their respective documents. After a successful Pages build, the two entry HTML files, four entry scripts, shared preview module bundle and Switch detail data at the public URLs matched the commit.
 
-기능 수용은 소유자 검토 대상으로 남아 있다. 평가에는 같은 조건에서의 변경 전후 시간, 검색의 첫 링크와 전체 목록의 시차, 실제로 확인한 페이지와 남은 측정 범위를 기록했다. [성능 및 사용성 검증](../evaluation/eval-0032-functional-design-entry-loading.md)
+Final feature acceptance still awaits owner review. The [performance and usability evaluation](../evaluation/eval-0032-functional-design-entry-loading.md) records matched comparisons, the interval between the first search link and complete results, the views tested and the remaining gaps.

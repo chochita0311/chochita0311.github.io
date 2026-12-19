@@ -1,0 +1,45 @@
+# Sitemap verification history
+
+Each entry describes the deployment and Search Console observations at the stated time. Use [sitemap operations](../../policies/project/sitemap-operations.md) for the procedure and the [roadmap](roadmap.md#near-term-priorities) for pending checks.
+
+## December 9, 2026 submission
+
+After the new article URLs went live, `sitemap.xml` was resubmitted in Google Search Console. Google acknowledged the submission and fetched the file in a live test. The Sitemaps report still showed **Couldn't fetch** and **0 discovered pages** that day, without identifying a cause. Times below are Korea Standard Time (KST).
+
+### Submitted URLs
+
+The repository first included a sitemap on April 18, 2026. In the earlier sitemap, `/archive/note?id=95` redirected with HTTP 301 to `/archive/note/?id=95`. The initial HTML supplied the list title, description and canonical URL. Even after JavaScript opened the article, the sharing title and description still described the list. [First sitemap commit](https://github.com/chochita0311/chochita0311.github.io/commit/89c2945a235d75e342f479e6a46b5a36d8edb7a3) · [Earlier Notes HTML](https://github.com/chochita0311/chochita0311.github.io/blob/1728160d/archive/note/index.html)
+
+The December 9 deployment served the article title, summary, body and canonical URL in HTML at `/archive/note/<category>/<collection>/<slug>/`. The path identified the collection and article for direct visits and sharing. The December submission listed these new URLs at the same `/sitemap.xml` location. [Deployment commit](https://github.com/chochita0311/chochita0311.github.io/commit/0bd4c8af84cbfdd0dbfa2b902b944b05a8a8752b) · [Google’s URL structure guidance](https://developers.google.com/search/docs/crawling-indexing/url-structure)
+
+The submitted file contained **111 URLs** for 98 notes, two categories, seven collections and four main entrances. Design used fragments on one page, so only `/archive/design/` appeared. Only the 98 notes had `lastmod` dates. The [public sitemap](https://chochita0311.github.io/sitemap.xml) returned HTTP 200 with `application/xml`. All 111 URLs returned the deployed HTML with HTTP 200 and no redirect. The 98 notes and nine taxonomy pages declared their own canonical URLs in the initial HTML. The Notes entrance shared its HTML with category queries and omitted the initial canonical. [robots.txt](https://chochita0311.github.io/robots.txt) returned HTTP 200, allowed all crawling and pointed to the same sitemap.
+
+### Search Console observations
+
+Google sign-in in the automated browser displayed a warning that the browser or app might be insecure.
+
+| Check | Observation |
+| --- | --- |
+| Sitemaps report | The previous submission date was October 3. Resubmission of the same URL on December 9 produced a confirmation and updated the submission date. The list showed **Couldn't fetch** with a blank last read date. Details showed December 9 as the last read date, a message that the sitemap could not be read and 0 discovered pages. No specific cause was given. |
+| Live sitemap inspection | At 11:43 on December 9 the Google smartphone inspection tool reported that crawling was allowed and the fetch succeeded. |
+| Site and Home indexing | As of December 4, one page was indexed under **All known pages**. Home inspection on December 9 reported that the URL was on Google. The recorded last crawl was October 3 at 18:08. Google selected Home itself as canonical. |
+| Notes entrance and [Elasticsearch article](https://chochita0311.github.io/archive/note/technology/data-engineering/elasticsearch-text-and-keyword-search/) | Both URLs were unknown to Google in the index inspection. Live tests that day found both eligible for indexing. The article fetch succeeded at 12:03 and the article declared itself canonical. At 12:06 the rendered Notes entrance included category links and links to actual articles. |
+| Host and manual actions | Crawl stats updated December 7 showed no host problems in the preceding 90 days. All 110 recorded requests returned HTTP 200 and had the refresh purpose. The Manual actions report showed no detected issues. |
+
+Zero referred to the **URLs Google read from that sitemap**. Home was already indexed. A live fetch established access at the time of inspection. Each article needs its own index inspection to determine whether it appears in the search index. [Sitemaps report](https://search.google.com/search-console/sitemaps?resource_id=https%3A%2F%2Fchochita0311.github.io%2F) · [Page indexing report](https://search.google.com/search-console/index?resource_id=https%3A%2F%2Fchochita0311.github.io%2F)
+
+### Internal links before and after deployment
+
+At 13:26, following links in the initial public HTML from Home reached four pages — Home, Archive, Notes and Design. The Notes entrance added category and article links after JavaScript ran. Generating links to English and Technology in the initial Notes HTML made all 111 URLs, including the 98 notes, reachable in the same local test. The mobile Home body’s **Notes** link also pointed to this entrance. [Static category links](https://github.com/chochita0311/chochita0311.github.io/commit/5ed6ac0f86b218c42b579ed232519ebb800a2dcc) · [Home Notes link](https://github.com/chochita0311/chochita0311.github.io/commit/cedadabcc00bd9c2ecd06bf97bb792188e765a8f)
+
+At 13:38 the same walk from public Home reached **all 111 URLs**. Every URL returned HTTP 200 without a redirect and its HTML matched the deployed commit byte for byte. Public `robots.txt` named the same XML sitemap. Only the 98 notes had modification dates. The mistyped path `/archive/not/technology` returned HTTP 404.
+
+With JavaScript disabled in mobile and desktop Chrome, following **Notes → Technology → Elasticsearch article** from the Home body led to a readable article. [Pages deployment](https://github.com/chochita0311/chochita0311.github.io/actions/runs/48229756015) · [Public Notes entrance](https://chochita0311.github.io/archive/note/)
+
+This established discovery through internal links. A subsequent [Search Console check](roadmap.md#near-term-priorities) was still needed to establish whether Google revisited the site, processed the sitemap or indexed individual articles.
+
+## December 9, 2026 About deployment
+
+At 20:28 KST the check of `86e9db59` covered public Home, [About](https://chochita0311.github.io/about/), a [representative Spring article](https://chochita0311.github.io/archive/note/technology/spring/spring-jdbc-template-batch-writes/), the About stylesheet, FLO icon, sitemap and `robots.txt`. Every response returned HTTP 200 without a redirect and matched the deployed file byte for byte. The [Pages deployment](https://github.com/chochita0311/chochita0311.github.io/actions/runs/48291210728) succeeded. The managed job displayed a Node.js 20 end-of-support notice for `actions/upload-artifact@v4`.
+
+The [public sitemap](https://chochita0311.github.io/sitemap.xml) then contained **112 URLs** and 98 article `lastmod` dates. The new `/about/` entry had no modification date. [robots.txt](https://chochita0311.github.io/robots.txt) pointed to the same sitemap. Search Console reprocessing and About indexing remained separate open checks.

@@ -7,6 +7,8 @@
 - Created: `2026-04-11`
 - Updated: `2026-04-11`
 
+**April 2026 record.** The [feature](../feature/feat-0001-archive-grid-view-replacement.md) and [corrected run](../run/run-20260411-01-archive-grid-view-replacement.md) record a pass for the list and grid toggle. This PRD retains its recorded approval status.
+
 ## Request Summary
 - Keep the current archive list view as the main default browse surface.
 - Add a grid-view mode that can be toggled from the archive screen based on `./tmp/ai-generated-grid.html`.
@@ -70,7 +72,7 @@
 - The grid mode feels materially informed by `./tmp/ai-generated-grid.html` in the archive-grid area without copying unrelated demo-shell features.
 
 ## Candidate Features
-- `feat-0001-archive-grid-view-replacement`: keep list as the default archive view, add a list/grid toggle, and render the alternate grid mode while preserving existing shell and data boundaries
+- [feat-0001-archive-grid-view-replacement](../feature/feat-0001-archive-grid-view-replacement.md): keep list as the default archive view, add a list/grid toggle, and render the alternate grid mode while preserving existing shell and data boundaries
 
 ## Continuity Notes
 - `2026-04-11`: initial PRD approved for grid replacement

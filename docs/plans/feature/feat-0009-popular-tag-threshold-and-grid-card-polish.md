@@ -9,6 +9,8 @@
 - Created: `2026-04-18`
 - Updated: `2026-04-18`
 
+**April 2026 draft.** The proposed tag threshold and truncation rules belong to this draft. See the [current layout and controls](../../policies/design/design-constitution.md#layout-and-component-roles) for result summaries and filters.
+
 ## Goal
 
 - Product feature:

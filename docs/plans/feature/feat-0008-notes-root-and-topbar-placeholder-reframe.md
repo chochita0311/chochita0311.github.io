@@ -9,6 +9,8 @@
 - Created: `2026-04-18`
 - Updated: `2026-04-18`
 
+**April 2026 draft.** The archive now uses `NOTES/`. The [current entry pages](../../policies/project/architecture.md#runtime-entry-shells) include working Design and About pages. The placeholder assumptions below belong to this draft.
+
 ## Goal
 
 - Foundation feature:

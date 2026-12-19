@@ -15,6 +15,8 @@
 - Created: `2026-05-02`
 - Updated: `2026-05-02`
 
+**May 2026 prototype.** The static cards below describe the initial implementation. The [current Design library](../../policies/project/architecture.md#design-collection-runtime) uses the imported Form Archive catalog.
+
 ## Source Set
 
 - Human request:

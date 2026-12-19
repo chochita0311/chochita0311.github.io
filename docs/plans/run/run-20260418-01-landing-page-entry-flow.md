@@ -24,6 +24,8 @@
 
 ## Invocation Context
 
+The `tmp/` references below identify local inputs from this run. Their exact snapshots are unavailable in the repository.
+
 - Golden sources:
   - `tmp/sample.html`
   - `tmp/Video_Generation_With_Specific_Effects.mp4`
@@ -43,6 +45,8 @@
 - Heuristic backlog:
 
 ## Current Route
+
+This was the handoff recorded during the run. The run and linked feature record `passed`. The individual human review fields below were left blank.
 
 - Next role: `human-review`
 - Current blocker classification:

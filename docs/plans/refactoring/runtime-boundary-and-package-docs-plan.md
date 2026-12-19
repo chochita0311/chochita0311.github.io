@@ -166,7 +166,7 @@ Exit gate:
 - Runtime JavaScript has a clear domain map, `assets/js/` remains the static asset root, archive-wide routing remains separate from note browse/search code, and any further detail-route or state-boundary splitting is explicitly handed off to the existing archive JS structure track.
 
 Status:
-- First domain move completed on 2026-05-03.
+- The [initial domain move](logs/2026-05-03_runtime-js-domain-structure-batch.md) and [Notes package move](logs/2026-05-03_note-archive-package-boundary-batch.md) took place on 2026-05-03. The paths below describe that work. See [current JavaScript ownership](../../policies/project/architecture.md#javascript-ownership) for the active entry scripts.
 - `assets/js/` remains the static runtime JavaScript root.
 - Shared runtime icons now live under `assets/js/shared/icons.js`.
 - Shell runtime files now live under `assets/js/shell/`: `bootstrap.js`, `sidebar.js`, `topbar.js`, and `handoff.js`.
@@ -214,7 +214,7 @@ Exit gate:
 - CSS ownership is explicit enough for future additions, and any split has proven no visible drift on the active routes.
 
 Status:
-- Ownership audit completed on 2026-05-03.
+- Ownership audit completed on 2026-05-03. The import and handoff responsibilities below describe the May shell. See [current CSS ownership](../../policies/project/architecture.md#css-ownership) for the active entry pages.
 - No selector movement was made in the 2026-05-03 batch because the layers were coherent at that time:
   - `tokens.css`, `base.css`, and `semantic.css` keep primitive, browser-base, and semantic-variable ownership separate.
   - `layouts.css` owns shell, archive canvas, landing-entry layout, and responsive layout structure.

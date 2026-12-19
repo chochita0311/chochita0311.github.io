@@ -100,7 +100,7 @@ If documents conflict:
 - Update [design-constitution.md](./design-constitution.md) when a durable rule changes.
 - Update [design-evaluation.md](./design-evaluation.md) when a reusable design-evaluation rule or caution emerges from real review work.
 - Update [design-plan.md](../../plans/design/design-plan.md) when active scope, sequencing, or uncertainty changes.
-- Do not update all three documents by default. Update only the document that owns the change.
+- Update only the document that owns the change.
 
 ## Rule Promotion
 When new design input appears:

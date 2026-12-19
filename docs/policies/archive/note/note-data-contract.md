@@ -149,7 +149,7 @@ updated: 2026-12-07
 - Tag click:
   - filter notes by exact tag match
 - Reading:
-  - the reader looks up an incoming article URL by its category, collection and slug
+  - the interactive reader matches an incoming article URL by category, collection and slug in the loaded browse index. It requests Markdown only after resolving the record, using that record’s `path`.
   - direct links serve an HTML article with its title, description, canonical URL, body and Contents. The interactive reader uses the original Markdown for navigation and copy.
 - At `/archive/note/`, the browser redirects a query with an existing `category` and optionally one of its `collection` values to the corresponding directory. It carries over the search text, tag, view and fragment. Narrow screens use the list view. A collection alone does not trigger this redirect. If the requested category or category–collection pair is missing from the loaded index, the reader shows **Notes unavailable**. A direct request for a nonexistent directory such as `/archive/not/technology` receives HTTP 404 from the static host.
 - The current Notes shortcut remembers one Last opened ID. The bookmark contract below applies if saving multiple notes is introduced.
