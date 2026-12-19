@@ -806,7 +806,9 @@
       collection: noteRecord.collection,
       revealCategory: enteringNote,
     });
-    document.getElementById("archive-detail-view").removeAttribute("data-prerendered");
+    const article = document.getElementById("archive-detail-view");
+    article.removeAttribute("data-prerendered");
+    article.dataset.noteId = noteRecord.id;
     window.IndexNoteDetail.setArchiveMode("detail");
     const title = window.IndexNoteDetail.elements.detailTitle();
     const summary = window.IndexNoteDetail.elements.detailSummary();

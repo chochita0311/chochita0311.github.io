@@ -39,6 +39,7 @@ function renderArticle(template, renderer, note, previous, next) {
     return link;
   };
   const article = get("archive-detail-view");
+  article.dataset.noteId = note.id;
   article.hidden = false;
   const articlePath = routes.buildNoteDetailPath(note);
   article.dataset.prerendered = articlePath;
@@ -176,6 +177,7 @@ export async function writeNotePages(notes, root) {
   const template = await readFile(new URL("./templates/notes.html", import.meta.url), "utf8");
   const runtime = await loadRenderers();
   const pages = new Map();
+  const articleIds = new Map();
   const scopes = new Map([[routes.buildNoteListPath(), { notes }]]);
   function addToScope(url, category, collection, note) {
     if (!scopes.has(url)) scopes.set(url, { category, collection, notes: [] });
@@ -195,8 +197,10 @@ export async function writeNotePages(notes, root) {
     );
     const previous = sameCollection(notes[i - 1], note) ? notes[i - 1] : null;
     const next = sameCollection(notes[i + 1], note) ? notes[i + 1] : null;
+    const articlePath = routes.buildNoteDetailPath(note);
+    articleIds.set(articlePath, note.id);
     pages.set(
-      routes.buildNoteDetailPath(note),
+      articlePath,
       renderArticle(template, runtime.NoteDetailRenderer, note, previous, next),
     );
   }
@@ -205,10 +209,12 @@ export async function writeNotePages(notes, root) {
     for (const alias of note.aliases) {
       const oldPath = previousArticlePath(alias, note.path);
       if (pages.has(oldPath)) throw new Error("Previous article path already in use: " + oldPath);
+      articleIds.set(oldPath, note.id);
       pages.set(oldPath, renderRedirect(note, runtime.NoteDetailRenderer));
     }
   }
   await syncPages(directory, pages);
+  return { listings: [...scopes.keys()], articleIds };
 }
 
 async function syncPages(directory, pages) {

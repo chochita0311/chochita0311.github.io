@@ -13,6 +13,7 @@ const site = "https://chocheetah.test";
 const indexBootstrap = "/assets/js/note/index-bootstrap.js";
 const sidebar = "/assets/js/shell/sidebar.js";
 const recent = "/assets/js/landing/recent-notes.mjs";
+const readership = "/assets/js/shell/readership.mjs";
 const film = "/assets/js/landing/film.js";
 const icons = "/assets/js/shared/icons.js";
 const routes = "/assets/js/archive/route.js";
@@ -112,6 +113,12 @@ async function checkShell(file, entry, pathname = file) {
   const scriptNodes = activeElements(document, "script");
   const scripts = scriptNodes.filter((script) => script.hasAttribute("src"));
   const urls = scripts.map((script) => new URL(script.getAttribute("src"), base));
+  const showsCounts = file === "index.html" || entry === sidebar;
+  assert.equal(
+    urls.filter((url) => url.origin === site && url.pathname === readership).length,
+    showsCounts ? 1 : 0,
+    file + " loads the optional counts only on Home and Notes",
+  );
   const position = (path) => urls.findIndex((url) => url.origin === site && url.pathname === path);
   const before = (dependency, consumer) => {
     const start = position(dependency);
@@ -193,6 +200,13 @@ async function checkShell(file, entry, pathname = file) {
     if (url.origin !== site) continue;
     await access(new URL(url.pathname.slice(1), root));
     if (script === theme || !url.pathname.startsWith("/assets/js/")) continue;
+    // The independent counter is optional. It must never delay the ordered shell.
+    if (url.pathname === readership) {
+      assert.equal(script.getAttribute("type"), "module", file);
+      assert.ok(script.hasAttribute("async") && script.parentElement === document.body, file);
+      assert.ok(script.matches("main ~ script"), file + " must parse the content before counts");
+      continue;
+    }
     assert.ok(
       script.hasAttribute("defer") && !script.hasAttribute("async") && isClassic(script),
       file + " must load " + url.pathname + " as an ordered deferred classic script",

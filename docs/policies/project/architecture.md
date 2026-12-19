@@ -26,6 +26,7 @@
 - `scripts/generate-note-shell.mjs` writes the classic `assets/js/note/index-bootstrap.js` for Home, About and Design, joins the index and rail in `assets/js/shell/sidebar.js` for Archive and generated Notes, and writes `assets/js/landing/main.js` for cached Home HTML. The Sidebar and legacy Home scripts keep the public URLs used by older HTML.
 - Full Notes generation publishes the shell replacements before writing Notes HTML or either index. A shell replacement failure stops the sitemap command and can leave earlier shell replacements in place. Rerunning the generator skips shell files whose contents already match. [Generation and verification commands](developer-guide.md#verification)
 - `assets/generated/archives-index.json` is the generated runtime archive index derived from `NOTES/`.
+- [Readership routes](../../../assets/generated/readership-routes.json) map article URLs and aliases to stable positive IDs. Other eligible public pages have a null ID. The build has no access to reporting credentials or counts. The [private job](developer-guide.md#readership-display) uses this map to query the production stream.
 - `assets/generated/archives-search-index.json` is the generated reverse search index derived from Markdown title, tags, and body content.
 - `sitemap.xml` is the generated crawl-discovery file. [URL and modification date rules](../archive/note/note-maintenance-workflow.md#generated-outputs)
 - `robots.txt` is the crawl-entry file that keeps the published sitemap location discoverable to search crawlers.
@@ -40,6 +41,7 @@
   - `assets/js/shell/notes-rail.mjs` renders the Notes rail from the generated index, opens the current category, and coordinates category previews with the disclosure buttons. Visiting a new scope or successfully opening a different note reveals its category. Exploring another branch preserves the current selection.
   - `assets/js/shell/topbar.js` builds the header’s Notes menu from the generated note index. It also fills the Notes collection links in the Home, About and Design drawers.
   - `assets/js/shell/library.js` places the current section’s directory in the mobile Library dialog and manages the compact search control.
+  - The [readership module](../../../assets/js/shell/readership.mjs) on production Home and Notes calls one fixed Apps Script endpoint per top-level document, independently of navigation and analytics consent. The public call omits credentials, referrer, article path and search terms. Google receives connection information even if analytics is off. The result is `null` or an object with inclusive Korea dates `from` and `through`, cumulative `visitors` and a `views` map keyed by article ID. The static generator and mounted reader set `data-note-id`. The module reapplies counts after committed openings and list replacements. It never loads the Google tag or requests a private report.
   - On top-level published and loopback pages, the shell imports [Privacy](../../../assets/js/shell/privacy.mjs). It shows the prompt until a choice is saved and keeps the settings link only on Home. It synchronizes choices across tabs and browser history. Local storage holds the answer and selection time in `chocheetah:analytics:v1` on the published site and `chocheetah:analytics-preview:v1` on loopback. Either answer expires after 180 days. Browsing never extends it. An unavailable or invalid value grants nothing.
   - `assets/js/shell/handoff.js` routes Notes links through the mounted archive, resets the Design index when reselected and leaves cross-document navigation to the browser.
   - [Page views](../../../assets/js/shell/page-views.mjs) checks the displayed view and the public URL declared in `og:url`. The Notes controller emits `archive:page-shown` without a payload after committing a route. A new document, restored page or newly opened article qualifies once. Returning to a list ends the current article. A grant from another tab applies to future openings only.
@@ -76,6 +78,7 @@
 - `assets/css/layouts.css` owns shell, page, and responsive layout structure, including shared archive canvas sizing and sticky shell regions.
 - `assets/css/components.css` owns reusable UI selectors and shared component typography behavior.
 - [Privacy styles](../../../assets/css/privacy.css) apply to the notice and the choice controls. The prompt’s measured height reserves room below the content, navigation rail and outline.
+- [Readership styles](../../../assets/css/readership.css) place optional figures in existing rows on Home, the article header, mobile lists and grid cards. The desktop list keeps its original markup.
 - `assets/css/note/detail.css` owns note-detail-specific presentation and should not redefine shared archive shell layout.
 - `assets/css/design/elements.css` maps the catalog’s controls, surfaces, type and navigation to site tokens. The importer scopes the original library styles to the Design workspace and keeps the shared navigation independent.
 - `assets/css/design/cards.css` and `assets/js/design/cards.js` retain the historical orbital-card study. The [May implementation record](../../plans/run/run-20260502-02-rollable-design-card-browse.md) describes that browser.
@@ -113,6 +116,7 @@
   - `archive/design/`
 - Generated data and crawl support:
   - `assets/generated/archives-index.json`
+  - `assets/generated/readership-routes.json`
   - `assets/generated/archives-search-index.json`
   - `sitemap.xml`
   - `robots.txt`
@@ -136,6 +140,7 @@
   - `assets/js/shell/library.js`
   - `assets/js/shell/privacy.mjs`
   - `assets/js/shell/page-views.mjs`
+  - `assets/js/shell/readership.mjs`
   - `assets/js/shell/google-tag.mjs`
   - `assets/js/shell/handoff.js`
 - CSS:
@@ -151,6 +156,7 @@
   - `assets/css/home.css`
   - `assets/css/about.css`
   - `assets/css/privacy.css`
+  - `assets/css/readership.css`
 - Content and owner docs:
   - `NOTES/`
   - `docs/policies/archive/note/note-data-contract.md`

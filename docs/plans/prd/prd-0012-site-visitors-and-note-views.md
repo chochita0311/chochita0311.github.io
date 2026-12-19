@@ -32,11 +32,11 @@ Keep note order, filters and the number of notes unchanged. Exclude popularity r
 | Duplicate events | Restoring a list, switching layout, filtering, jumping to a heading or copying text adds no note views. GA4 can treat browser history changes as views independently of the initial page load. Each opening must have a single source of measurement. |
 | Search privacy | Keep typed text out of analytics, including search events, URLs, referrers and titles. Notes puts searches in `?q=` and Design can carry searches in its fragment. Restrict reported locations to known public paths. |
 
-## Proposed public totals
+## Public totals
 
 - **Visitors** use GA4’s distinct `totalUsers` for the whole measured site and period. Count from the first production measurement through the stated cutoff in Korea time. Summing daily or page totals would count returning visitors repeatedly. Consent, blocking and device changes limit how closely the figure represents people.
 - **Views** use `screenPageViews` for the web stream’s article paths. Repeated openings count. Preserve the history of a moved article through its stable note ID and former paths. Keep counts separate from Markdown and the generated browse and search indexes.
-- **Publication** would expose only the reporting period, note identifiers and aggregate numbers as a daily static snapshot. Keep reporting credentials and individual events out of public files. A failed refresh retains the last valid snapshot and its cutoff. With no valid value, omit the counter and its separator. Never substitute a sample or a zero for missing data.
+- **Publication** uses a Google Apps Script web app. Every three hours the private job checks GA4 from 2026-12-20 through today in Korea. A public read returns only the reporting period, note identifiers and aggregate numbers. The site requests these figures without cookies or a referrer, even when readers decline analytics. Explain the separate connection to Google in Privacy. Keep credentials and individual events private. A failed refresh retains the last valid snapshot and cutoff. With no valid value, omit the counter and its separator. Never substitute a sample or a zero for missing data.
 
 ## Acceptance envelope
 
@@ -52,7 +52,7 @@ Review the [local page-view rules](../feature/feat-0033-library-page-views.md) a
 
 The first approval covered local implementation and verification of the page-view rules. On 2026-12-20 the owner chose 180 days from each explicit choice for both answers, the Home-only settings link and the compact notice. The next approval covered local simulation starting with the page open at permission. The preview stays independent of actual collection.
 
-After the stream and notice review and the isolated tag test, the owner [separately approved production collection and deployment](../feature/feat-0035-ga4-collection.md#separate-live-decision). The public totals, refresh schedule, cutoff and publication mechanism remain proposals.
+After the stream and notice review and the isolated tag test, the owner [separately approved production collection and deployment](../feature/feat-0035-ga4-collection.md#separate-live-decision). On 2026-12-20 the owner approved the [Apps Script reporting boundary](../feature/feat-0036-readership-totals.md) and a single integration release after verification. No report updates in Git.
 
 ## Sources and history
 

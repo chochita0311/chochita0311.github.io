@@ -8,6 +8,8 @@ I keep my study notes and interactive design examples at [chochita0311.github.io
 
 You can use the whole library with analytics off. If you select **Allow**, Google Analytics measures visits, note views, scrolling and external link clicks starting with the current page. Either choice lasts 180 days in this browser. To change it, open **[Privacy](https://chochita0311.github.io/privacy/)** below **Recently updated** on Home.
 
+Home shows the estimated number of visitors since December 20, 2026. Note views include repeat openings. These totals depend on permission and can lag behind visits. Home and Notes request public totals from Google even when analytics is off, without sending cookies, article addresses or search terms.
+
 <details>
 <summary>Browsing and search tips</summary>
 
