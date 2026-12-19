@@ -1,34 +1,64 @@
-# chochita0311.github.io
+# Chocheetah’s library
 
-Lightweight static Markdown archive site for browsing and reading personal study materials on GitHub Pages.
+I keep my study notes and interactive design examples at [chochita0311.github.io](https://chochita0311.github.io/).
 
-## Project Overview
-- The Chocheetah signature opens the home page with entrances to Notes and Design, recent writing, and a search field that opens results in Notes. The muted film plays when the page is visible and the browser permits autoplay. Use the film button to pause or play. With reduced motion enabled, the poster is shown until you press Play.
-- About opens the author profile at `/about/`. Find it in the desktop header and the compact Library drawer. The page covers the author's AI engineering practice, career experience, and education. It links to the AI assets repository and the master's thesis.
-- Home, About, Notes and Design share two editions. Cobalt light uses regular display titles and stacked descriptions. Satellite dark uses bold titles. Both editions place each note’s summary below its title. List rows and grid cards show the same summary and collection. Select a result’s collection to narrow your current search or tag filter. Inside a chosen collection, the name appears once, in the heading or above the search title. The site follows the system appearance on the first visit and remembers a manual selection across pages.
-- Collections, Popular tags and Last opened share one sidebar scroll area. In the wide sidebar, hover over another category to preview its collections while the current category stays open. In the narrow Library drawer, hovering leaves the branches in place. In either layout, select a category name to open its notes or use its arrow to expand or collapse the branch with a mouse, keyboard or touch. While browsing, **Last opened** appears below Popular tags if the last note that loaded successfully in this browser is still in the archive. Select it to return to that note. The shortcut sits near the bottom when the desktop sidebar has spare room. Choose the number of notes per page above the results and turn pages below them. Open **Tags** above the notes for suggestions and counts in the current collection or search results. Type a tag name or browse the full list. Selecting a tag in the sidebar or in a note opens all notes with that tag. On narrow screens the tag picker stays above the list and the Library button opens the collection shelf.
-- If a listed note’s text fails to load, use **Try again** or return to the list or article you came from. A direct article link keeps its static text readable if interactive loading fails and offers a way back to its collection. Opening `/archive/note/?id=95` shows the Notes list because the reader ignores the `id` query parameter.
-- In the reader, hover over a source count or activate it to open its links. A single source links directly. After copying the note body or a code block, its button shows a check for two seconds. Moving away or pressing Escape dismisses the “Copied!” label immediately.
-- Code blocks in Notes use the JetBrains One Dark editor palette in both appearances. A Markdown fence label such as `rust`, `js`, `go` or `sql` selects the syntax. Unlabeled examples keep their original text on the same dark background.
-- Notes search finds parts of words of two or more characters in titles, tags and note text, including Korean. A single character can match an indexed tag exactly. Title matches appear first. An unfinished query gets a typing hint. A search with no matches offers ways to edit or clear it and, where applicable, broaden the scope.
-- The Design tab opens the design library. Use the left directory or search by pattern name. The right workspace shows category indexes, palettes, live variants and their source code. Design search waits for composed text such as Korean input. From a search with no matches, edit the term, widen the search when available or clear the term within the same scope. If Saved has no bookmarks yet, it explains how to save a specimen and links to all items. Use the breadcrumb or browser Back to return to a collection.
-- Durable Markdown notes live under `NOTES/`. The [AI Engineering collection](https://chochita0311.github.io/archive/note/technology/ai-engineering/) covers building workflows for coding agents.
-- Current verified content shape: `NOTES/<category>/<collection>/<note>.md`
-- GitHub Pages must serve the repo as static files so runtime `.md` fetches keep working
-- Each note has an address under its category and collection, such as `/archive/note/technology/data-engineering/airflow-dag-runs-and-task-retries/`. Opening a category or collection address serves its list, and opening a note address serves the article as HTML. With JavaScript disabled, follow a category link from the [Notes entrance](https://chochita0311.github.io/archive/note/) to read its notes. The interactive reader also uses the browse index and original Markdown. The [design constitution](docs/policies/design/design-constitution.md) defines the typography, color roles, spacing and layouts for both appearances.
+- **[Notes](https://chochita0311.github.io/archive/note/)** · Browse or search my technology and English notes. Start with [How Refactoring Led to My First Agent Skill](https://chochita0311.github.io/archive/note/technology/ai-engineering/building-a-coding-agent-harness/).
+- **[Design](https://chochita0311.github.io/archive/design/)** · Try different versions of a component, inspect the code, and bookmark examples in your browser.
+- **[About](https://chochita0311.github.io/about/)** · My work on backend systems and the tools I build for coding agents.
 
-## Local Development
+<details>
+<summary>Browsing and search tips</summary>
 
-### Run Locally
-On macOS, double-click [preview-archive.command](scripts/preview-archive.command) in Finder to open the note library in your browser. The launcher normally uses port 4173 and reuses a running preview of this checkout. Keep the serving Terminal window open. Reload the page after editing HTML, CSS or JavaScript. A hard reload fetches fresh assets if a tab still shows the previous version.
+**Home and appearance**
 
-To serve the checkout manually, start an HTTP server bound to the loopback address from the repository root. The generated articles, note indexes and Design catalog ship with the site.
+- Select the Chocheetah signature to return home. The home page links to Notes, Design, and recent writing. Its search field opens results in Notes.
+- The muted film plays when the page is visible and the browser permits autoplay. Use the film button to pause or play. With reduced motion enabled, the poster stays visible until you press Play.
+- Open About from the desktop header or the compact Library drawer. It covers my AI engineering practice, career, and education, with links to my AI assets repository and master’s thesis.
+- Home, About, Notes, and Design follow your system appearance on the first visit and remember a manual selection across pages. Cobalt light uses regular display titles and stacked descriptions. Satellite dark uses bold titles. The [design constitution](docs/policies/design/design-constitution.md) defines typography, color roles, spacing, and layouts for both.
+
+**Finding a note**
+
+- Browse by collection. For example, [AI Engineering](https://chochita0311.github.io/archive/note/technology/ai-engineering/) covers workflows for coding agents.
+- Search looks for parts of words in titles, tags, and note text, including Korean. It skips inline code and code blocks. Title matches appear first.
+- Enter at least two characters to match part of a word. A single character can match an indexed tag exactly. If the query is incomplete, you’ll see a typing hint. If nothing matches, edit or clear the query, or broaden the scope when available.
+- Both appearances show a note’s summary below its title. Lists and grids show the same summary and collection. Select a result’s collection to narrow the current search or tag filter. Within a collection, its name appears once, in the heading or above the search title.
+- Collections, **Popular tags**, and **Last opened** scroll together. In the wide sidebar, hover over another category to preview its collections while the current category stays open. On narrow screens, the **Library** button opens the collection drawer, where hovering leaves branches in place. In either layout, select a category name to open its notes or use its arrow to expand or collapse it with a mouse, keyboard, or touch.
+- **Last opened** takes you back to the last note that loaded successfully in this browser. It appears below **Popular tags** while browsing if the note is still in the archive. On a desktop with room to spare, it sits near the bottom of the sidebar.
+- Choose the number of notes per page above the results and turn pages below them. Open **Tags** above the list, even on narrow screens, for suggestions and counts in the current collection or search results. Type a tag name or browse the full list. Selecting a tag in the sidebar or a note opens all notes with that tag.
+
+**Reading a note**
+
+- Each note has its own URL under its category and collection. A direct link such as [Airflow DAG Runs and Task Retries](https://chochita0311.github.io/archive/note/technology/data-engineering/airflow-dag-runs-and-task-retries/) opens an HTML article. Category and collection links open lists. Without JavaScript, follow a category link from [Notes](https://chochita0311.github.io/archive/note/) to read its notes. The reader ignores the `id` query parameter, so `/archive/note/?id=95` opens the list.
+- If a note from a list fails to load, use **Try again** or return to the previous list or article. A direct article link keeps its static text readable if interactive loading fails and offers a way back to its collection.
+- Hover over a source count or activate it to open the links. A single source links directly.
+- **Copy note** copies the Markdown body without frontmatter or leading whitespace. After you copy the body or a code block, the button shows a check for two seconds. Moving away or pressing Escape dismisses the “Copied!” label immediately.
+- Code blocks use the JetBrains One Dark palette in both appearances. A Markdown fence label such as `rust`, `js`, `go`, or `sql` selects the syntax. Unlabeled examples keep their original text on the same dark background.
+
+**Exploring Design**
+
+- Browse the directory on the left or search by pattern name. The workspace on the right shows category indexes, palettes, live variants, and source code. Use the breadcrumb or browser Back to return to a collection.
+- Search waits for you to finish composing text such as Korean input. If nothing matches, edit the term, widen the search when available, or clear the term within the same scope. When **Saved** is empty, it explains how to bookmark a specimen and links to all items.
+
+</details>
+
+## Run locally
+
+The articles, note indexes, and Design catalog are prebuilt. Run this from the repository root with Python 3.
 
 ```bash
-python3 -m http.server --bind 127.0.0.1 8000
+python3 -m http.server --bind 127.0.0.1 4173
 ```
 
-Open a local page in your browser. [Home](http://127.0.0.1:8000/) · [Note library](http://127.0.0.1:8000/archive/) · [Design collection](http://127.0.0.1:8000/archive/design/) · [About](http://127.0.0.1:8000/about/)
+Open [Home](http://127.0.0.1:4173/), [Notes](http://127.0.0.1:4173/archive/note/), [Design](http://127.0.0.1:4173/archive/design/), or [About](http://127.0.0.1:4173/about/).
+
+On macOS, you can also double-click [preview-archive.command](scripts/preview-archive.command) in Finder to open Notes at `/archive/`. The launcher uses port 4173 by default. If the port is busy, it reuses a matching preview or picks a free port. Keep the server’s Terminal window open.
+
+<details>
+<summary>Site maintenance, checks, and documentation</summary>
+
+Reload the page after editing HTML, CSS, or JavaScript. If you still see the previous version, try a hard reload.
+
+GitHub Pages must serve the repository as static files. The interactive reader uses the browse index and fetches the original Markdown from `NOTES/<category>/<collection>/<note>.md`.
 
 ### Refresh the design library
 
@@ -41,56 +71,53 @@ node scripts/check-design-loading.mjs
 
 The importer copies the catalog, specimens, code and notices, then builds the files used to open individual categories and examples. The check compares the generated data with the imported catalog. The desktop directory and right workspace share the site header and appearance. On small screens the Library button opens the same directory. Previously shared atlas and element links resolve in the library.
 
-### Lint And Format
-This repo uses lightweight frontend tooling for the site source:
+### Lint and format
 
-- `Prettier` formats the frontend source files and utility scripts
-- `ESLint` checks the site JavaScript and local `.mjs` scripts for common mistakes
-- The default check also validates generated Notes HTML and classic shell scripts. [Verification guide](docs/policies/project/developer-guide.md#verification)
-- Lint and format config is stored under `configs/lint/`
-
-Install local dev dependencies:
+Install the development dependencies and run the checks.
 
 ```bash
 npm install
-```
-
-Run checks:
-
-```bash
 npm run lint
 ```
 
-Auto-format files:
+The [checks](docs/policies/project/developer-guide.md#verification) cover Prettier formatting, ESLint for site JavaScript and local `.mjs` scripts, and validation of generated Notes HTML and classic shell scripts.
+
+This command applies Prettier to the frontend source and utility scripts.
 
 ```bash
 npm run format
 ```
 
-Notes:
-
-- This setup is local development tooling only and does not affect GitHub Pages runtime output
-- `node_modules/` is ignored and should not be committed
+- The tools run locally and do not affect the GitHub Pages runtime. Git ignores `node_modules/`, which should stay out of commits.
 - Generated index files and note Markdown are outside the formatting and JavaScript lint scopes. The shell check reads the browse index and note frontmatter to verify published pages and redirects.
-- Because config lives under `configs/lint/`, npm scripts pass explicit config paths instead of relying on root autodiscovery
+- The npm scripts pass explicit paths to the configuration files in `configs/lint/`.
 
-## Note Maintenance
-- Add or reorganize Markdown files under `NOTES/`.
-- For writing and reviewing notes under `NOTES/Technology/`, use the [technical note writing standard](docs/policies/archive/note/technical-note-writing-standard.md).
-- Keep category and collection names searchable and understandable.
-- Follow the [note maintenance workflow](docs/policies/archive/note/note-maintenance-workflow.md#core-workflow) after adding, editing, importing, or moving a note. After installing dependencies with `npm ci`, run `npm run generate:notes` to rebuild the articles, both indexes and the sitemap. Run `node scripts/check-note-urls.mjs` to verify the published paths and article metadata.
-- Use the [note data contract](docs/policies/archive/note/note-data-contract.md) for frontmatter and generated data. In the [local preview](#run-locally), open the revised note from its listing and check its Contents and References.
-- Keep `robots.txt` aligned to the published sitemap location so crawlers can discover `sitemap.xml`.
-- Update the UI or supporting docs in the same turn when the visible archive structure changes.
+### Note maintenance
 
-## Documentation Entry Points
-- `AGENTS.md`: operational entrance doc for repo-local rules and source-of-truth routing
-- `docs/README.md`: documentation map for policies, plans, and agent-package docs
-- `docs/policies/project/policy.md`: product direction and scope
-- `docs/policies/project/developer-guide.md`: maintenance, verification, and documentation-update workflow
-- `docs/policies/archive/note/`: note workflow, note contract, and Markdown rendering rules
-- `docs/plans/project/roadmap.md`: current and future direction
-- [Library Pair adoption](docs/plans/design/design-plan.md#library-pair-adoption): the December rollout and its verification scope
-- [October Design collection study](docs/plans/design/design-collection-session-summary.md): the earlier constellation implementation and its verification
+Follow the [note maintenance workflow](docs/policies/archive/note/note-maintenance-workflow.md#core-workflow) to add, edit, import, or move Markdown under `NOTES/`. Use the [data contract](docs/policies/archive/note/note-data-contract.md) for frontmatter and generated data, and the [writing standard](docs/policies/archive/note/technical-note-writing-standard.md) when writing or reviewing `NOTES/Technology/` notes.
 
-For deeper policy ownership, use `docs/README.md` instead of treating this file as the full docs index.
+On a fresh checkout, install dependencies with `npm ci`. After each change, rebuild the articles, both indexes, and the sitemap, then check the published paths and article metadata.
+
+```bash
+npm run generate:notes
+node scripts/check-note-urls.mjs
+```
+
+Open the note from its listing in the [local preview](#run-locally) and check Contents and References. Follow the [verification steps](docs/policies/archive/note/note-maintenance-workflow.md#verify-changes) for search, redirects, and the sitemap location in `robots.txt`.
+
+Use clear, searchable category and collection names. When the visible archive structure changes, [update the relevant UI or documentation](docs/policies/project/developer-guide.md#note-content-updates) in the same change.
+
+### Documentation entry points
+
+- [Documentation map](docs/README.md) · policies, plans, agent guides, and design studies
+- [Project scope](docs/policies/project/policy.md) and [roadmap](docs/plans/project/roadmap.md) · what the site covers and what’s planned
+- [Developer guide](docs/policies/project/developer-guide.md) and [repository instructions](AGENTS.md) · maintenance, checks, and where to document changes
+- [Notes reference](docs/policies/archive/note/) · writing, search, and Markdown rendering
+
+</details>
+
+## Feedback and reuse
+
+Found a typo or a broken link? [Open an issue](https://github.com/chochita0311/chochita0311.github.io/issues) with the page URL.
+
+This repository has no project-wide license. See the individual notices and sources for the [site fonts](assets/fonts/README.md), [highlight.js](assets/vendor/highlight/11.12.0/LICENSE), [One Dark palette](assets/vendor/one-dark-LICENSE), [Design library](archive/design/elements/library/notices/), and [About page logos](assets/about/README.md).
