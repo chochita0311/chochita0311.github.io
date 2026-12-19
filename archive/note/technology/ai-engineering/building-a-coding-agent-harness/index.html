@@ -1,0 +1,215 @@
+<!doctype html>
+<!-- Generated from the Notes shell and Markdown. Edit the source, then run scripts/generate-archives-index.mjs. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>How Refactoring Led to My First Agent Skill | Chocheetah</title>
+    <meta content="A developer's account of a ten-day refactor made me try upgrading a legacy Kotlin and Java codebase in place. The questions I kept asking between edits shaped refactor-plan." name="description">
+    <meta content="Iihv-_r8hEfOZ_YFBbO7BxDTrLmGeOe9yaZqTDRqEAU" name="google-site-verification">
+    <meta content="How Refactoring Led to My First Agent Skill | Chocheetah" property="og:title">
+    <meta content="A developer's account of a ten-day refactor made me try upgrading a legacy Kotlin and Java codebase in place. The questions I kept asking between edits shaped refactor-plan." property="og:description">
+    <meta content="article" property="og:type">
+    <meta content="https://chochita0311.github.io/archive/note/technology/ai-engineering/building-a-coding-agent-harness/" property="og:url">
+    <meta content="https://chochita0311.github.io/assets/og-cheetah.jpg" property="og:image">
+    <meta content="1920" property="og:image:width">
+    <meta content="1280" property="og:image:height">
+    <meta content="summary_large_image" name="twitter:card">
+    <meta content="How Refactoring Led to My First Agent Skill | Chocheetah" name="twitter:title">
+    <meta content="A developer's account of a ten-day refactor made me try upgrading a legacy Kotlin and Java codebase in place. The questions I kept asking between edits shaped refactor-plan." name="twitter:description">
+    <meta content="https://chochita0311.github.io/assets/og-cheetah.jpg" name="twitter:image">
+    <link href="/assets/cheetah-mark.svg" rel="icon" type="image/svg+xml">
+    <meta name="color-scheme" content="light dark">
+    <script src="/assets/js/shell/bootstrap.js?v=reading-3"></script>
+    <link href="/assets/css/app.css?v=library-5" rel="stylesheet">
+    <link href="/assets/css/note/detail.css?v=svg-figures-2" rel="stylesheet">
+    <link href="/assets/css/code-one-dark.css" rel="stylesheet">
+  <link href="https://chochita0311.github.io/archive/note/technology/ai-engineering/building-a-coding-agent-harness/" rel="canonical"></head>
+  <body>
+    <a href="#main" class="skip-link">Skip to content</a>
+    <nav class="topbar" aria-label="Primary">
+      <a class="brand-title" href="/" aria-label="Chocheetah home"><img src="/assets/cheetah-mark.svg" alt="" width="25" height="25"><span>Chocheetah<span class="brand-dot">.</span></span></a>
+      <div class="topbar__nav">
+        <div class="nav-dropdown" id="topbar-categories">
+          <a class="nav-link" id="topbar-categories-trigger" aria-current="location" data-notes-route="/archive/note/" href="/archive/note/">Notes</a>
+          <button class="nav-dropdown__trigger" id="topbar-collections-toggle" aria-controls="topbar-categories-panel" aria-expanded="false" aria-label="Browse note collections" type="button">
+            <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌄</span>
+          </button>
+          <div id="topbar-categories-panel" class="nav-dropdown__panel" hidden></div>
+        </div>
+        <a class="nav-link" data-design-route="" href="/archive/design/">Design</a>
+        <a class="nav-link" href="/about/">About</a>
+      </div>
+      <div class="topbar__end">
+        <button class="icon-button library-trigger" type="button" aria-haspopup="dialog" aria-controls="library-dialog" aria-label="Open library">
+          <span aria-hidden="true" class="icon icon--material material-symbols-outlined">◧</span>
+        </button>
+        <button class="icon-button mobile-search" type="button" aria-controls="shell-search" aria-expanded="false" aria-label="Search notes">
+          <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌕</span>
+        </button>
+        <label class="search-field search-field--topbar" id="shell-search"><span aria-hidden="true" class="icon icon--material material-symbols-outlined search-field__icon">⌕</span><input id="archive-search-input" class="search-field__input" type="search" placeholder="Search notes" aria-label="Search notes"></label>
+        <div class="appearance" role="group" aria-label="Appearance">
+          <button data-appearance="light" type="button" aria-pressed="false" aria-label="Light mode" title="Light mode">
+            <span aria-hidden="true" class="icon icon--material material-symbols-outlined">☀</span>
+          </button>
+          <button data-appearance="dark" type="button" aria-pressed="false" aria-label="Dark mode" title="Dark mode">
+            <span aria-hidden="true" class="icon icon--material material-symbols-outlined">☾</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+    <dialog class="library-drawer" id="library-dialog" aria-labelledby="library-title">
+      <header class="drawer-head">
+        <h2 id="library-title">Library</h2>
+        <button class="icon-button" type="button" data-close-library="" aria-label="Close library">
+          <span aria-hidden="true" class="icon icon--material material-symbols-outlined">×</span>
+        </button>
+      </header>
+      <nav class="drawer-routes" aria-label="Sections">
+        <a class="nav-link" href="/archive/note/" aria-current="location">Notes</a>
+        <a class="nav-link" href="/archive/design/">Design</a>
+        <a class="nav-link" href="/about/">About</a>
+      </nav>
+    </dialog>
+    <aside class="sidebar note-library" data-library-panel="" aria-label="Note library">
+      <a href="/archive/" class="sidebar-link all-notes"><span aria-hidden="true" class="icon icon--material material-symbols-outlined">▤</span>
+        All notes <span class="library-count" id="all-notes-count"></span></a>
+      <nav class="sidebar__section" aria-labelledby="collections-label">
+        <h2 class="section-label" id="collections-label">Collections</h2>
+        <ul class="sidebar__category-list" id="sidebar-categories"></ul>
+      </nav>
+      <section class="sidebar__section sidebar__tags" aria-labelledby="popular-tags-label">
+        <h2 id="popular-tags-label" class="section-label">Popular tags</h2>
+        <div class="tag-cloud" id="popular-tags"></div>
+      </section>
+      <a id="last-opened-note" class="last-opened-note" hidden>
+        <span class="section-label">Last opened</span>
+        <strong></strong>
+      </a>
+    </aside>
+    <!-- Main Content Canvas -->
+    <main id="main" tabindex="-1" class="archive-main">
+      <p hidden class="archive-load-status" id="archive-load-status" role="status">Loading notes…</p>
+      <div class="archive-content-view" id="archive-list-view" hidden>
+        <header class="archive-hero">
+          <div class="archive-scope">
+            <a id="archive-scope-parent" hidden></a>
+            <div>
+              <h1 id="archive-scope-title" tabindex="-1">All notes</h1>
+              <span id="archive-scope-count" aria-live="polite" aria-atomic="true"></span>
+            </div>
+            <p id="archive-query" hidden></p>
+          </div>
+          <div class="archive-hero__controls">
+            <div class="archive-tag-filter">
+              <button id="archive-tag-filter" type="button" aria-label="Filter by tag" aria-expanded="false" aria-controls="archive-tag-panel" disabled>
+                <span id="archive-tag-label">Tags</span>
+                <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌄</span>
+              </button>
+              <div id="archive-tag-panel" class="tag-panel" role="group" aria-label="Tag filters" hidden>
+                <label class="tag-panel__search">
+                  <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌕</span>
+                  <input id="archive-tag-query" type="search" autocomplete="off" placeholder="Find a tag" aria-label="Find a tag">
+                </label>
+                <button type="button" class="tag-panel__action" data-clear-tag="" hidden>
+                  Clear tag
+                </button>
+                <p class="tag-panel__caption" id="archive-tag-caption" role="status"></p>
+                <div class="tag-panel__options" aria-labelledby="archive-tag-caption"></div>
+                <button type="button" class="tag-panel__action" data-show-tags="" hidden></button>
+              </div>
+            </div>
+            <div class="archive-page-size" id="archive-page-size-root">
+              <button id="archive-page-size-trigger" class="archive-page-size__trigger" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="archive-page-size-menu" aria-label="Notes per page">
+                <span><span id="archive-page-size-current">10</span> per page</span>
+                <span class="icon icon--material material-symbols-outlined archive-page-size__icon" aria-hidden="true">⌄</span>
+              </button>
+              <div id="archive-page-size-menu" class="archive-page-size__menu" role="menu" aria-label="Notes per page" hidden></div>
+            </div>
+            <div aria-label="Archive view mode" class="archive-view-toggle" role="group">
+              <button aria-label="List view" aria-pressed="true" class="archive-view-toggle__button archive-view-toggle__button--active" data-archive-view="list" title="List view" type="button">
+                <span aria-hidden="true" class="icon icon--material material-symbols-outlined">≡</span>
+              </button>
+              <button aria-label="Grid view" aria-pressed="false" class="archive-view-toggle__button" data-archive-view="grid" title="Grid view" type="button">
+                <span aria-hidden="true" class="icon icon--material material-symbols-outlined">▦</span>
+              </button>
+            </div>
+          </div>
+        </header>
+        <!-- Archive Note List -->
+        <section class="note-list" id="archive-note-list" aria-labelledby="archive-scope-title"></section>
+      </div>
+      <section data-prerendered="/archive/note/technology/ai-engineering/building-a-coding-agent-harness/" class="archive-content-view note-detail note-detail--inline" id="archive-detail-view">
+        <header class="note-detail__utility">
+          <a class="reader-back" href="/archive/" id="reader-back"><span class="icon icon--material material-symbols-outlined" aria-hidden="true">←</span><span>All notes</span></a>
+          <div class="note-detail__actions" aria-label="Note actions">
+            <button aria-label="Copy note" class="note-detail__action" data-note-action="copy" type="button">
+              <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⧉</span>
+            </button>
+          </div>
+        </header>
+        <article class="note-detail">
+          <header class="note-detail__header">
+            <nav aria-label="Breadcrumb" class="note-detail__breadcrumbs"><a href="/archive/note/technology/">Technology</a> › <a href="/archive/note/technology/ai-engineering/">AI Engineering</a></nav>
+            <div class="note-detail__headline">
+              <h1 lang="en" class="note-detail__title" id="note-title" tabindex="-1">How Refactoring Led to My First Agent Skill</h1>
+              <p lang="en" class="note-detail__summary" id="note-summary">A developer's account of a ten-day refactor made me try upgrading a legacy Kotlin and Java codebase in place. The questions I kept asking between edits shaped refactor-plan.</p>
+            </div>
+          </header>
+          <div class="note-detail__layout">
+            <aside class="note-detail__rail" aria-label="Table of contents">
+              <details class="outline-disclosure" open>
+                <summary>
+                  Contents <span id="outline-count">6</span><span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌄</span>
+                </summary>
+                <div id="note-outline"><a data-note-outline-level="2" href="#planning-one-piece-of-the-upgrade">Planning one piece of the upgrade</a><a data-note-outline-level="2" href="#checking-between-edits">Checking between edits</a><a data-note-outline-level="3" href="#the-loop-i-ran-by-hand">The loop I ran by hand</a><a data-note-outline-level="2" href="#writing-refactor-plan">Writing refactor-plan</a><a data-note-outline-level="3" href="#what-i-could-decide-from-the-plan">What I could decide from the plan</a><a data-note-outline-level="2" href="#references">References</a></div>
+              </details>
+            </aside>
+            <div class="note-detail__column">
+              <dl class="note-detail__facts">
+                <div>
+                  <dt>Published</dt>
+                  <dd id="note-published">2026-12-18</dd>
+                </div>
+                <div>
+                  <dt>Tags</dt>
+                  <dd class="note-detail__tag-list" id="note-tags"><a class="note-tag" href="/archive/note/?tag=agent-skills">agent-skills</a><a class="note-tag" href="/archive/note/?tag=refactoring">refactoring</a><a class="note-tag" href="/archive/note/?tag=behavioral-parity">behavioral-parity</a><a class="note-tag" href="/archive/note/?tag=workflow">workflow</a></dd>
+                </div>
+                <div>
+                  <dt>References</dt>
+                  <dd class="note-detail__references" id="note-references"><details><summary>2 sources</summary><a class="note-detail__reference-link" href="https://enragedcamel.dev/2026/01/11/how-opus-4-5-saved-us-100k-worth-of-dev-work/">enragedcamel.dev/2026/01</a> <a class="note-detail__reference-link" href="https://github.com/chochita0311/ai-assets/blob/232adc3a032f84da5bb1fb3bb261a0c0fde26d3f/refactor-plan/SKILL.md">github.com/chochita0311/ai-assets</a> </details></dd>
+                </div>
+              </dl>
+              <div lang="en" class="note-detail__content" id="note-content"><section class="note-detail__section"><p>I remember hearing a story in a developer community in January 2026. The only developer at a startup had used Opus 4.5 to refactor a backend with more than 200,000 lines of Elixir, one domain at a time. The refactoring took about ten days, and the full migration took about two and a half weeks. That account made me take seriously how much a coding agent might help with an old codebase.</p><p>Our team had a tangle of Kotlin and Java. It was hard to tell what a change would break, which made people reluctant to touch it. The advice I heard was that starting over would be faster.</p><p>I trusted the agent tools enough to try reworking the code in place. I could give the agent the repository’s history and check each change against how the code already behaved. I thought that would give me more control over a large upgrade.</p><p>In early 2026, I started working through the upgrade locally, one part at a time. I checked the results and decided when to move on. The idea of a harness came later.</p></section><section class="note-detail__section"><h2 id="planning-one-piece-of-the-upgrade">Planning one piece of the upgrade</h2><p>“Upgrade this part of the code” gave me a direction. I looked at how the existing code behaved and chose a change small enough that I could trace its effects and verify the result. I wrote that down locally so I could keep my place as I worked through the upgrade.</p><p>I set the criteria myself. For a change that was supposed to preserve behavior, I needed the same inputs and starting state to produce the same observable outcome. That is what I mean by <strong>behavioral parity</strong>. Depending on the code, the behavior I cared about might be a return value, the fallback when data was missing, or the effect of a write. When the upgrade intentionally changed an outcome, I wrote down the new expectation and compared the surrounding behavior with the old version.</p><p>The size of a useful step depended on what I could inspect afterward. Some changes fit within a small part of the code. When a step reached several callers, I had to account for the behavior each one used. That gave a practical purpose to the plan. It told me which part of the upgrade I would take on next and what I would need to see before moving past it.</p></section><section class="note-detail__section"><h2 id="checking-between-edits">Checking between edits</h2><p>A few lines in the diff could affect code far from the file I edited. I used the search results to trace where a value was set, where it was read, and what each caller did with it. That gave me specific behavior to review at the end of the step.</p><p>I made those checks as I went. If I had a path left to understand, I paused there before editing again. When I saw a difference in behavior, I had a small set of changes to investigate.</p><p>I kept coming back to the same questions when I planned another slice. What is my reference point? Which parts of the behavior do I need to preserve? What can I change together and still check afterward? The answers belonged to each project. The questions and the order in which I asked them were something I could reuse.</p></section><section class="note-detail__section"><h3 id="the-loop-i-ran-by-hand">The loop I ran by hand</h3>
+    <figure class="note-detail__figure">
+      <img src="/assets/notes/first-agent-skill/manual-refactoring-loop.svg" alt="Manual loop for a behavior-preserving refactor. Set a baseline, make one edit, trace its effects, and check the behavior. A match leads to the next change. Investigate a difference or inspect an unclear path. Dashed arrows show the inferred rechecks.">
+    </figure></section><section class="note-detail__section"><h2 id="writing-refactor-plan">Writing refactor-plan</h2><p>I put those recurring questions into <code class="note-detail__inline-code">refactor-plan</code>, the first skill I wrote, so a coding agent could help me draft the next plan. The plan had to name a baseline for comparison, the behavior to preserve, and phases small enough to review. Each phase needed a validation step and a condition for completion. Any deliberate behavior change had to be spelled out so I could check the result against the new expectation.</p><p>The first commit that records <code class="note-detail__inline-code">refactor-plan</code> in <code class="note-detail__inline-code">ai-assets</code> is dated April 1, 2026. By then I had already been working out the routine locally, one refactoring plan and one checked change at a time.</p></section><section class="note-detail__section"><h3 id="what-i-could-decide-from-the-plan">What I could decide from the plan</h3>
+    <figure class="note-detail__figure">
+      <img src="/assets/notes/first-agent-skill/refactor-plan-controls.svg" alt="The plan records a baseline, expected behavior, a phase’s scope, its checks, and its exit condition. I review the evidence and finish the phase when the condition is met. If the condition is unmet or unclear, I stay on that phase.">
+    </figure><p>With <code class="note-detail__inline-code">refactor-plan</code>, I could give the agent a new request and the repository context, then review its proposed scope and checks before the first edit. In the next codebase, I could start with the same question I’d been asking between edits. What would I need to see before I could move on?</p></section><section class="note-detail__section"><h2 id="references">References</h2><ul class="note-detail__list"><li><a href="https://enragedcamel.dev/2026/01/11/how-opus-4-5-saved-us-100k-worth-of-dev-work/" target="_blank" rel="noreferrer">The January 2026 account of refactoring an Elixir backend with Opus 4.5</a></li><li><a href="https://github.com/chochita0311/ai-assets/blob/232adc3a032f84da5bb1fb3bb261a0c0fde26d3f/refactor-plan/SKILL.md" target="_blank" rel="noreferrer">The first committed version of refactor-plan</a></li></ul></section></div>
+            </div>
+          </div>
+          <div class="note-detail__footer-layer">
+            <footer class="note-detail__footer" id="note-detail-nav"><div class="note-detail__nav note-detail__nav--previous note-detail__nav--disabled"><span class="note-detail__nav-label">Previous</span><span class="note-detail__nav-title">None</span></div><div class="note-detail__nav note-detail__nav--next note-detail__nav--disabled"><span class="note-detail__nav-label">Next</span><span class="note-detail__nav-title">None</span></div></footer>
+          </div>
+        </article>
+      </section>
+      <footer class="archive-footer" hidden>
+        <div class="archive-footer__controls" id="archive-footer-panel"></div>
+      </footer>
+    </main>
+    <script defer src="/assets/js/shared/icons.js?v=reading-6"></script>
+    <script defer src="/assets/js/archive/route.js?v=note-folders-2"></script>
+    <script defer src="/assets/js/shell/sidebar.js?v=drawer-1"></script>
+    <script defer src="/assets/js/shell/topbar.js?v=reading-5"></script>
+    <script defer src="/assets/js/shell/library.js?v=notes-navigation-1"></script>
+    <script defer src="/assets/js/shell/handoff.js?v=note-folders-2"></script>
+    <script defer src="/assets/js/note/detail-renderer.js?v=svg-figures-2"></script>
+    <script defer src="/assets/js/note/detail-controller.js?v=permalinks-1"></script>
+    <script defer src="/assets/js/note/search.js?v=reading-8"></script>
+    <script defer src="/assets/js/note/view-controls.js?v=browse-8"></script>
+    <script defer src="/assets/js/note/list-renderer.js?v=note-folders-1"></script>
+    <script defer src="/assets/js/note/popular-tags.js?v=browse-7"></script>
+    <script defer src="/assets/js/note/archive-controller.js?v=prose-1"></script>
+  </body>
+</html>

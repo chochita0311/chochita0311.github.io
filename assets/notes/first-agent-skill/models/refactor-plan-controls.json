@@ -1,0 +1,108 @@
+{
+  "version": 1,
+  "view": "flowchart",
+  "lang": "en",
+  "title": "What refactor-plan controlled",
+  "summary": "The first skill put these decisions in a plan for a person to review one phase at a time.",
+  "nodes": [
+    {
+      "id": "reference",
+      "label": "Choose a baseline",
+      "kind": "start",
+      "source": "refactor-plan · original SKILL.md at 232adc3 · Workflow 2 and 4",
+      "detail": "Identify the old version and behavior against which the change will be compared."
+    },
+    {
+      "id": "expected",
+      "label": "Name expected behavior",
+      "kind": "process",
+      "source": "refactor-plan · original SKILL.md at 232adc3 · Workflow 2 and 4",
+      "detail": "Record which behavior has to match and any explicitly intended behavior change."
+    },
+    {
+      "id": "phase",
+      "label": "Scope a reviewable phase",
+      "kind": "process",
+      "source": "refactor-plan · original SKILL.md at 232adc3 · Workflow 2 and 4",
+      "detail": "Give the phase a purpose and boundary so the effects can be reviewed together."
+    },
+    {
+      "id": "checks",
+      "label": "Write the checks and exit condition",
+      "kind": "process",
+      "source": "refactor-plan · original SKILL.md at 232adc3 · Workflow 2 and 4",
+      "detail": "Specify how to validate this phase and which evidence makes it complete."
+    },
+    {
+      "id": "review",
+      "label": "Exit condition met?",
+      "kind": "decision",
+      "source": "How Refactoring Led to My First Agent Skill · Writing refactor-plan",
+      "detail": "The person compares the observations with the checks in the plan."
+    },
+    {
+      "id": "ready",
+      "label": "Finish the phase",
+      "kind": "end",
+      "source": "How Refactoring Led to My First Agent Skill · Writing refactor-plan",
+      "detail": "The stated exit condition supports moving to the next part of the plan."
+    },
+    {
+      "id": "hold",
+      "label": "Stay on this phase",
+      "kind": "end",
+      "source": "How Refactoring Led to My First Agent Skill · Writing refactor-plan",
+      "detail": "Resolve a difference or collect missing evidence before closing the phase."
+    }
+  ],
+  "edges": [
+    {
+      "from": "reference",
+      "to": "expected",
+      "label": "Set the target",
+      "source": "refactor-plan · original SKILL.md at 232adc3 · Workflow 2 and 4",
+      "detail": "Anchor the expected behavior in the baseline and name planned differences.",
+      "status": "confirmed"
+    },
+    {
+      "from": "expected",
+      "to": "phase",
+      "label": "Choose scope",
+      "source": "refactor-plan · original SKILL.md at 232adc3 · Workflow 2 and 4",
+      "detail": "Use the required behavior to choose the work in this phase.",
+      "status": "confirmed"
+    },
+    {
+      "from": "phase",
+      "to": "checks",
+      "label": "Define exit",
+      "source": "refactor-plan · original SKILL.md at 232adc3 · Workflow 2 and 4",
+      "detail": "Each phase has associated validation and an exit condition.",
+      "status": "confirmed"
+    },
+    {
+      "from": "checks",
+      "to": "review",
+      "label": "Review evidence",
+      "source": "How Refactoring Led to My First Agent Skill · Writing refactor-plan",
+      "detail": "Review the outcome against the checks when making a completion decision.",
+      "status": "confirmed"
+    },
+    {
+      "from": "review",
+      "to": "ready",
+      "label": "Met",
+      "source": "refactor-plan · original SKILL.md at 232adc3 · Workflow 2 and 4",
+      "detail": "Finish the phase when the condition in its plan has been met.",
+      "status": "confirmed"
+    },
+    {
+      "from": "review",
+      "to": "hold",
+      "label": "Unmet or unclear",
+      "source": "refactor-plan · original SKILL.md at 232adc3 · Workflow 2 and 4",
+      "detail": "The current phase remains open while its exit condition is unverified or unmet.",
+      "status": "confirmed"
+    }
+  ]
+}

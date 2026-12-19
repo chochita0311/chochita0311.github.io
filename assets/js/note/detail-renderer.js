@@ -289,6 +289,22 @@ function renderCodeBlock(lines, label = "") {
     </figure>`;
 }
 
+function renderSvgFigure(line) {
+  const match = line
+    .trim()
+    .match(/^!\[([^\]]+)\]\((\/assets\/(?:[\w-][\w.-]*\/)*[\w-][\w.-]*\.svg)\)$/u);
+  if (!match || !match[1].trim()) {
+    return "";
+  }
+
+  const alt = escapeHtml(match[1].trim());
+  const src = escapeHtml(match[2]);
+  return `
+    <figure class="note-detail__figure">
+      <img src="${src}" alt="${alt}">
+    </figure>`;
+}
+
 function renderList(items, ordered) {
   const tag = ordered ? "ol" : "ul";
   const orderedClass = ordered ? " note-detail__list--ordered" : "";
@@ -540,6 +556,15 @@ function renderMarkdown(markdown, options = {}) {
 
     if (inCodeBlock) {
       codeLines.push(line);
+      continue;
+    }
+
+    const figure = renderSvgFigure(normalizedLine);
+    if (figure) {
+      flushParagraph();
+      flushLists();
+      flushTable();
+      pushBlock(figure);
       continue;
     }
 

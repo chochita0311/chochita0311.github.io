@@ -45,4 +45,28 @@ assert.ok(
     '<strong><code class="note-detail__inline-code">retry_exponential_backoff</code></strong>',
   ),
 );
-console.log("Note body and References preserve Markdown link destinations.");
+
+const svgPath = "/assets/notes/first-agent-skill/example.svg";
+const externalSvg = "https://example.org/figure.svg";
+const figureMarkdown = [
+  "Before the figure.",
+  `![Compare "before" & after](${svgPath})`,
+  "After the figure.",
+  `![External figure](${externalSvg})`,
+  "![Outside the assets folder](/notes/figure.svg)",
+  "![Outside the assets folder](/assets/../figure.svg)",
+  "![Another format](/assets/notes/example.png)",
+  `![ ](${svgPath})`,
+  `Inline ![image](${svgPath})`,
+].join("\n");
+const renderer = context.window.NoteDetailRenderer;
+const figureHtml = renderer.renderMarkdown(figureMarkdown).html;
+assert.equal(Array.from(figureHtml.matchAll(/<img\b/g)).length, 1);
+assert.ok(
+  figureHtml.includes(`<img src="${svgPath}" alt="Compare &quot;before&quot; &amp; after">`),
+);
+assert.doesNotMatch(figureHtml, /<figcaption\b|View full size/);
+assert.match(figureHtml, /<p>Before the figure\.<\/p>\s*<figure class="note-detail__figure">/);
+assert.match(figureHtml, /<\/figure><p>After the figure\./);
+assert.deepEqual(Array.from(renderer.extractReferences(figureMarkdown)), [externalSvg]);
+console.log("Note body and References preserve Markdown links and local SVG figures.");

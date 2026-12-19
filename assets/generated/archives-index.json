@@ -360,6 +360,23 @@
     "path": "NOTES/English/Langs Studio/Chores and Cleaning.md"
   },
   {
+    "id": 99,
+    "slug": "building-a-coding-agent-harness",
+    "title": "How Refactoring Led to My First Agent Skill",
+    "summary": "A developer's account of a ten-day refactor made me try upgrading a legacy Kotlin and Java codebase in place. The questions I kept asking between edits shaped refactor-plan.",
+    "tags": [
+      "agent-skills",
+      "refactoring",
+      "behavioral-parity",
+      "workflow"
+    ],
+    "created": "2026-12-18",
+    "updated": "2026-12-19",
+    "category": "Technology",
+    "collection": "AI Engineering",
+    "path": "NOTES/Technology/AI Engineering/How Refactoring Led to My First Agent Skill.md"
+  },
+  {
     "id": 95,
     "slug": "airflow-dag-runs-and-task-retries",
     "title": "Airflow DAG Runs and Task Retries",

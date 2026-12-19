@@ -1,0 +1,117 @@
+{
+  "version": 1,
+  "view": "flowchart",
+  "lang": "en",
+  "title": "The manual refactoring loop",
+  "summary": "A reconstruction of the checks I made by hand between small edits in early 2026.",
+  "nodes": [
+    {
+      "id": "baseline",
+      "label": "Set a behavior baseline",
+      "kind": "start",
+      "source": "How Refactoring Led to My First Agent Skill · Planning one piece of the upgrade",
+      "detail": "Choose the old behavior that needs to survive the upgrade."
+    },
+    {
+      "id": "edit",
+      "label": "Make one small change",
+      "kind": "process",
+      "source": "How Refactoring Led to My First Agent Skill · Checking between edits",
+      "detail": "Pick a small enough edit that a behavior difference can be investigated before moving forward."
+    },
+    {
+      "id": "trace",
+      "label": "Search and trace the effects",
+      "kind": "process",
+      "source": "How Refactoring Led to My First Agent Skill · Checking between edits",
+      "detail": "Search the repository and follow the value from where it is set through its callers."
+    },
+    {
+      "id": "compare",
+      "label": "Does behavior match?",
+      "kind": "decision",
+      "source": "How Refactoring Led to My First Agent Skill · Checking between edits",
+      "detail": "Check actual behavior against what the old path did for the relevant inputs and starting state."
+    },
+    {
+      "id": "investigate",
+      "label": "Investigate the difference",
+      "kind": "process",
+      "source": "How Refactoring Led to My First Agent Skill · Checking between edits",
+      "detail": "Keep the edit small while finding why behavior differs."
+    },
+    {
+      "id": "inspect",
+      "label": "Inspect the unclear path",
+      "kind": "process",
+      "source": "How Refactoring Led to My First Agent Skill · Checking between edits",
+      "detail": "Pause before the next edit and understand the remaining path."
+    }
+  ],
+  "edges": [
+    {
+      "from": "baseline",
+      "to": "edit",
+      "label": "Choose a slice",
+      "source": "How Refactoring Led to My First Agent Skill · Planning one piece of the upgrade",
+      "detail": "Make the first edit against the chosen comparison.",
+      "status": "confirmed"
+    },
+    {
+      "from": "edit",
+      "to": "trace",
+      "label": "After the edit",
+      "source": "How Refactoring Led to My First Agent Skill · Checking between edits",
+      "detail": "Find relevant uses across the repository before further edits.",
+      "status": "confirmed"
+    },
+    {
+      "from": "trace",
+      "to": "compare",
+      "label": "Check behavior",
+      "source": "How Refactoring Led to My First Agent Skill · Checking between edits",
+      "detail": "Use the trace to decide which behavior to evaluate.",
+      "status": "confirmed"
+    },
+    {
+      "from": "compare",
+      "to": "edit",
+      "label": "Matches",
+      "source": "How Refactoring Led to My First Agent Skill · Checking between edits",
+      "detail": "Move to the next small change when the behavior under review matches.",
+      "status": "confirmed"
+    },
+    {
+      "from": "compare",
+      "to": "investigate",
+      "label": "Differs",
+      "source": "How Refactoring Led to My First Agent Skill · Checking between edits",
+      "detail": "Look for what produced the difference while the set of edits is small.",
+      "status": "confirmed"
+    },
+    {
+      "from": "compare",
+      "to": "inspect",
+      "label": "Unclear",
+      "source": "How Refactoring Led to My First Agent Skill · Checking between edits",
+      "detail": "Pause the edit loop until the unclear path has been investigated.",
+      "status": "confirmed"
+    },
+    {
+      "from": "investigate",
+      "to": "compare",
+      "label": "Recheck",
+      "source": "How Refactoring Led to My First Agent Skill · Checking between edits",
+      "detail": "Reassess the same behavior before moving on.",
+      "status": "inferred"
+    },
+    {
+      "from": "inspect",
+      "to": "compare",
+      "label": "Recheck",
+      "source": "How Refactoring Led to My First Agent Skill · Checking between edits",
+      "detail": "Use the newly inspected path to complete the comparison.",
+      "status": "inferred"
+    }
+  ]
+}

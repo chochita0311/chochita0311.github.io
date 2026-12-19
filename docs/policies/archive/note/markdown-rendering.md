@@ -105,6 +105,12 @@ System.out.println("hello");
 - Prefer asterisk-based emphasis when compatibility matters.
 - Combined emphasis such as bold-plus-italic is supported in the basic triple-marker form shown above.
 
+### SVG Figures
+
+- Put `![Description](/assets/notes/example.svg)` on its own line to display a repository SVG in the article. Use nonblank plain-text alt text. The first closing bracket ends the description.
+- Use a root-relative path under `/assets/` and a lowercase `.svg` extension. Start each path segment with an ASCII letter, digit, hyphen, or underscore. Periods can appear after the first character.
+- The figure fits the reading column. Write any visible caption in the surrounding prose. The figure path stays separate from the article's References.
+
 ### Tables
 - Supported basic pipe tables:
 
@@ -148,7 +154,7 @@ tags:
 - The renderer currently does not support:
   - nested lists with reliable indentation semantics
   - task lists like `- [ ] item`
-  - images
+  - inline image syntax within paragraphs and image sources outside the SVG figure format above
   - HTML blocks
   - footnotes
   - definition lists
@@ -170,7 +176,7 @@ tags:
 | After changing | Run from the repository root | Check |
 | --- | --- | --- |
 | Fenced code or syntax colors | `node scripts/check-note-code.mjs` | The Notes-only palette link, token classes in language fixtures and a comparison of every indexed note’s fenced examples with its Markdown, including quotes and HTML-sensitive characters |
-| Inline links or References | `node scripts/check-note-links.mjs` | Fixtures for body and References destinations, including punctuation, nested brackets and fragment identifiers |
+| Inline links, SVG figures or References | `node scripts/check-note-links.mjs` | Fixtures for body links, figure sources and alt text, and References destinations |
 | Heading or table parsing | `node scripts/check-note-tables.mjs` | Fixtures for heading wording and targets, column alignment attributes and explicit row and column header associations |
 
 ### Note reading tasks

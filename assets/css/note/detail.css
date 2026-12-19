@@ -304,6 +304,15 @@
   text-underline-offset: 0.16em;
   overflow-wrap: anywhere;
 }
+.note-detail__figure {
+  margin: var(--space-4) 0;
+}
+.note-detail__figure img {
+  display: block;
+  max-inline-size: 100%;
+  block-size: auto;
+  margin-inline: auto;
+}
 .note-detail__list {
   margin: var(--space-1) 0 var(--space-3);
   padding-inline-start: 1.45em;
