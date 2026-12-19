@@ -33,4 +33,4 @@ On 2026-12-20 the owner reviewed processing conditions and possible internationa
 - Neither automatic nor manual requests disclose search text in parameters, locations, referrers, titles or request headers. Check scrolls and outbound clicks, including `link_url`, after a search. No advertising, personalization, custom user identifiers or search events.
 - Blocking the tag or delaying the network leaves the static article, search, navigation, appearance and copying usable. An authorized live check must distinguish actual GA4 receipt from local test results.
 
-**Trace** · The [local simulation](../spec/spec-0014-ga4-preview.md) and [isolated check](../spec/spec-0015-ga4-preflight.md) preceded the separate deployment decision. Neither test can grant permission for a visitor on the published site.
+**Trace** · The [local simulation](../spec/spec-0014-ga4-preview.md) and [isolated check](../spec/spec-0015-ga4-preflight.md) preceded the separate deployment decision. Neither test can grant permission for a visitor on the published site. The [production check](../evaluation/eval-0035-ga4-live.md) confirmed a Home page view in Realtime on 2026-12-20.
