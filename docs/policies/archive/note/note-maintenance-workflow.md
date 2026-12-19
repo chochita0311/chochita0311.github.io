@@ -48,7 +48,7 @@
    ```bash
    npm run generate:notes
    node scripts/check-note-urls.mjs
-   node scripts/check-readership-api.mjs
+   node scripts/check-analytics-api.mjs
    ```
 
 7. Check the generated records and open the note in the local preview. [Verify changes](#verify-changes)
@@ -101,8 +101,8 @@
   - browse metadata for sidebar, archive lists, and note lookup
 - `assets/generated/archives-search-index.json`
   - reverse search index derived from title, tags, and body text
-- `assets/generated/readership-routes.json`
-  - eligible public pages and article IDs for the [readership job](../../project/developer-guide.md#readership-display). Former article paths share the current ID. There are no counts in this file.
+- `assets/generated/analytics-routes.json`
+  - eligible public pages and article IDs for the [analytics refresh](../../project/developer-guide.md#analytics-totals). Former article paths share the current ID. There are no counts in this file.
 - `sitemap.xml`
   - include the canonical URL for each page readers can enter directly from search. These are Home, About, the archive entrances, every Notes category and collection, and each article. Design contributes `/archive/design/` because specimens, filters and previews use fragments within that page. A future design case study can qualify when it has its own URL and standalone HTML.
   - an article uses its own `updated` date, or its creation date when `updated` is absent. If the selected date is unusable, the entry omits `lastmod`. Home, About, browse pages and the Design entrance omit it because their own revision dates are untracked.

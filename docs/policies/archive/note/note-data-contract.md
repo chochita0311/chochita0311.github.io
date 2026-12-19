@@ -117,7 +117,7 @@ updated: 2026-12-07
 - `archives-index.json` owns archive browse metadata derived from the frontmatter and path-based taxonomy. New and normalized notes supply a summary. For legacy notes without one, the generator derives it from the body. Alias declarations stay in Markdown and supply standalone redirect pages rather than entries in the browse index.
 - The browse index groups notes by category and collection, then orders each group by descending `updated`, descending `created` and title. That within-collection order sets the previous and next links for static articles and direct-entry browser reading. Static category and collection lists and ordinary browser browse lists put the same date comparison first, followed by category, collection and title.
 - `archives-search-index.json` owns generated search lookup data derived from note source content.
-- The separate [readership route map](../../project/architecture.md#generated-runtime-data) includes each current and former article URL under the same stable ID. Pages without article counts have null IDs. The map is regenerated with the indexes.
+- The separate [analytics route map](../../project/architecture.md#generated-runtime-data) includes each current and former article URL under the same stable ID. Pages without article counts have null IDs. The map is regenerated with the indexes.
 - Search index behavior, filtering, and token rules are defined in [archive-search-contract.md](./archive-search-contract.md).
 
 ## Generated Index Shape

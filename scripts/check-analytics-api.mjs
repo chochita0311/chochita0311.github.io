@@ -2,19 +2,19 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { runInNewContext } from "node:vm";
 import routes from "../assets/js/archive/route.js";
-import { validReadership } from "../assets/js/shell/readership.mjs";
+import { validAnalyticsTotals } from "../assets/js/shell/analytics-totals.mjs";
 import { parseFrontmatter, previousArticlePath } from "./note-metadata.mjs";
 
 const read = (file) => readFile(new URL("../" + file, import.meta.url), "utf8");
-const manifest = JSON.parse(await read("scripts/readership/appsscript.json"));
-const mapUrl = routes.canonicalUrl("/assets/generated/readership-routes.json");
+const manifest = JSON.parse(await read("scripts/analytics/appsscript.json"));
+const mapUrl = routes.canonicalUrl("/assets/generated/analytics-routes.json");
 assert.deepEqual(manifest.urlFetchWhitelist, [mapUrl]);
 assert.deepEqual(manifest.oauthScopes.map((scope) => scope.split("/").at(-1)).sort(), [
   "analytics.readonly",
   "script.external_request",
   "script.scriptapp",
 ]);
-const map = JSON.parse(await read("assets/generated/readership-routes.json"));
+const map = JSON.parse(await read("assets/generated/analytics-routes.json"));
 const notes = JSON.parse(await read("assets/generated/archives-index.json"));
 const expected = {
   "/": null,
@@ -143,7 +143,7 @@ const context = {
     },
   },
 };
-runInNewContext(await read("scripts/readership/Code.gs"), context);
+runInNewContext(await read("scripts/analytics/Code.gs"), context);
 assert.equal(context.doGet(), null);
 assert.equal(context.doPost, undefined);
 context.install();
@@ -154,6 +154,7 @@ assert.throws(() => context.reportPaths_({ ...map, [article.replace("note", "%6E
 context.refresh();
 const good = context.doGet({ parameter: { key: "STREAM_ID", path: "/privacy/", refresh: "1" } });
 assert.equal(requests, 1);
+assert.deepEqual(JSON.parse(values.get("ANALYTICS_TOTALS")), good);
 const scheduled = { triggerUid: "scheduled" };
 context.refresh(scheduled);
 now += 2 * 3600000;
@@ -162,7 +163,7 @@ assert.equal(requests, 2);
 now += 3600000;
 context.refresh(scheduled);
 assert.equal(requests, 3);
-assert.ok(validReadership(good));
+assert.ok(validAnalyticsTotals(good));
 assert.deepEqual(good, {
   from: "2026-12-20",
   through: "2026-12-22",
@@ -198,11 +199,11 @@ for (const fail of [
   assert.throws(() => context.refresh());
   assert.deepEqual(context.doGet(), good);
 }
-values.set("READERSHIP", JSON.stringify({ ...good, secret: "must never be served" }));
+values.set("ANALYTICS_TOTALS", JSON.stringify({ ...good, secret: "must never be served" }));
 assert.deepEqual(context.doGet(), good);
-values.set("READERSHIP", JSON.stringify({ ...good, views: { clientId: 2 } }));
+values.set("ANALYTICS_TOTALS", JSON.stringify({ ...good, views: { clientId: 2 } }));
 assert.equal(context.doGet(), null);
-values.set("READERSHIP", "broken");
+values.set("ANALYTICS_TOTALS", "broken");
 assert.equal(context.doGet(), null);
 console.log(
   `Verified ${Object.keys(map).length} public paths, full-period reports, scheduling, aliases, failure retention and fixed anonymous output.`,

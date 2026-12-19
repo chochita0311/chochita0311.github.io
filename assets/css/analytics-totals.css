@@ -1,4 +1,4 @@
-.readership {
+.analytics-totals {
   display: inline-flex;
   align-items: center;
   gap: var(--space-1);
@@ -8,7 +8,7 @@
   color: var(--page-text-muted);
   white-space: nowrap;
 }
-.readership svg {
+.analytics-totals svg {
   width: 1.1em;
   height: 1.1em;
   fill: none;
@@ -17,40 +17,40 @@
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.home-intro > .readership {
+.home-intro > .analytics-totals {
   display: flex;
   width: fit-content;
   gap: var(--space-1h);
   min-block-size: clamp(2.25rem, 3vw, 2.75rem);
   padding-block: var(--space-1h) var(--space-2);
 }
-.home-intro .readership svg {
+.home-intro .analytics-totals svg {
   width: 1rem;
   height: 1rem;
 }
-.readership + .home-sections {
+.analytics-totals + .home-sections {
   margin-block-start: 0;
 }
 @container (max-width: 19rem) {
-  .home-intro .readership {
+  .home-intro .analytics-totals {
     font-size: var(--text-micro);
   }
 }
 
-.note-detail__header:has(> .readership) {
+.note-detail__header:has(> .analytics-totals) {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   column-gap: var(--space-3);
 }
-.note-detail__header:has(> .readership) .note-detail__headline {
+.note-detail__header:has(> .analytics-totals) .note-detail__headline {
   min-width: 0;
   flex: 0 0 100%;
 }
-.note-detail__header > .readership {
+.note-detail__header > .analytics-totals {
   margin-bottom: var(--space-2);
 }
-.note-detail__header > .readership::before {
+.note-detail__header > .analytics-totals::before {
   content: "";
   width: 2px;
   height: 2px;
@@ -58,53 +58,53 @@
   border-radius: 50%;
   background: currentColor;
 }
-.note-detail__header.compact-path:has(> .readership) {
+.note-detail__header.compact-path:has(> .analytics-totals) {
   column-gap: var(--space-2);
 }
 .compact-path .note-detail__breadcrumbs {
   gap: var(--space-1);
 }
-.compact-path :is(.note-detail__breadcrumbs, .readership) {
+.compact-path :is(.note-detail__breadcrumbs, .analytics-totals) {
   font-size: var(--text-micro);
 }
-.compact-path > .readership::before {
+.compact-path > .analytics-totals::before {
   margin-inline-end: var(--space-1);
 }
-.note-detail__utility > .readership {
+.note-detail__utility > .analytics-totals {
   margin-inline-start: auto;
 }
 
 /* Only narrow list rows and grid cards receive a count. Keep the existing links in place. */
-.note-card .readership {
+.note-card .analytics-totals {
   font-size: var(--text-micro);
 }
-:is(.note-card--list, .note-card__surface):has(> .readership),
-.note-card__link:has(> .readership) {
+:is(.note-card--list, .note-card__surface):has(> .analytics-totals),
+.note-card__link:has(> .analytics-totals) {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   column-gap: var(--space-3);
   align-items: center;
 }
-:is(.note-card--list, .note-card__surface):has(> .readership) > .note-card__link,
-.note-card__link:has(> .readership) > .note-card__summary {
+:is(.note-card--list, .note-card__surface):has(> .analytics-totals) > .note-card__link,
+.note-card__link:has(> .analytics-totals) > .note-card__summary {
   grid-column: 1 / -1;
 }
-.note-card--list .note-card__context + .readership {
+.note-card--list .note-card__context + .analytics-totals {
   margin-top: var(--space-1);
 }
-.note-card__surface:has(> .readership) {
+.note-card__surface:has(> .analytics-totals) {
   grid-template-rows: 1fr auto;
 }
-.note-card__surface:has(> .readership) > .note-card__link {
+.note-card__surface:has(> .analytics-totals) > .note-card__link {
   align-self: stretch;
 }
-.note-card__surface:has(> .readership) > .note-card__context {
+.note-card__surface:has(> .analytics-totals) > .note-card__context {
   margin-right: 0;
   max-width: calc(100% - var(--space-4));
 }
-.note-card__surface > .readership {
+.note-card__surface > .analytics-totals {
   margin: 0 var(--space-4) var(--space-3) 0;
 }
-.note-card__link:has(> .readership) {
+.note-card__link:has(> .analytics-totals) {
   align-items: baseline;
 }

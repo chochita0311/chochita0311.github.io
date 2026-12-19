@@ -288,13 +288,13 @@ async function main() {
     "/about/",
     ...listings,
   ];
-  const readershipRoutes = Object.fromEntries([
+  const analyticsRoutes = Object.fromEntries([
     ...sitePages.map((url) => [url, null]),
     ...articleIds,
   ]);
   await writeFile(
-    path.join(path.dirname(OUTPUT_PATH), "readership-routes.json"),
-    `${JSON.stringify(readershipRoutes, null, 2)}\n`,
+    path.join(path.dirname(OUTPUT_PATH), "analytics-routes.json"),
+    `${JSON.stringify(analyticsRoutes, null, 2)}\n`,
     "utf8",
   );
   await writeFile(OUTPUT_PATH, `${JSON.stringify(runtimeNotesIndex, null, 2)}\n`, "utf8");

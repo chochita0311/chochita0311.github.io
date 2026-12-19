@@ -2,10 +2,10 @@
 const HOST = "chochita0311.github.io";
 const FROM = "2026-12-20";
 const TIME_ZONE = "Asia/Seoul";
-const SNAPSHOT = "READERSHIP";
+const TOTALS_KEY = "ANALYTICS_TOTALS";
 
 function doGet() {
-  const value = PropertiesService.getScriptProperties().getProperty(SNAPSHOT);
+  const value = PropertiesService.getScriptProperties().getProperty(TOTALS_KEY);
   let output = "null";
   try {
     if (value) output = serialize_(JSON.parse(value));
@@ -42,7 +42,7 @@ function refresh(event) {
 
 function update_(store) {
   const response = UrlFetchApp.fetch(
-    "https://" + HOST + "/assets/generated/readership-routes.json",
+    "https://" + HOST + "/assets/generated/analytics-routes.json",
     {
       followRedirects: false,
       muteHttpExceptions: true,
@@ -94,7 +94,7 @@ function update_(store) {
     return;
   }
   // Only a complete, validated report replaces the last good public snapshot.
-  store.setProperty(SNAPSHOT, serialize_(data));
+  store.setProperty(TOTALS_KEY, serialize_(data));
   console.log("Saved verified totals through " + through + " KST.");
 }
 

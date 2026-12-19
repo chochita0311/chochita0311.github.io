@@ -12,7 +12,7 @@ function validDay(day) {
   return Number.isFinite(time) && new Date(time).toISOString().startsWith(day);
 }
 
-export function validReadership(data) {
+export function validAnalyticsTotals(data) {
   const validCount = (value) => Number.isSafeInteger(value) && value >= 0;
   return Boolean(
     data &&
@@ -33,7 +33,7 @@ export function validReadership(data) {
 
 function counter(unit, total, data, compact = false) {
   const count = document.createElement("span");
-  count.className = "readership";
+  count.className = "analytics-totals";
   count.lang = "en";
   const label = number.format(total);
   const suffix = " " + unit + (total === 1 ? "" : "s");
@@ -63,7 +63,7 @@ function placeArticleCount(article, count) {
 }
 
 function showArticle(article, data) {
-  article.querySelector(".readership")?.remove();
+  article.querySelector(".analytics-totals")?.remove();
   const total = data.views[article.dataset.noteId];
   if (!article.hidden && total !== undefined) {
     placeArticleCount(article, counter("view", total, data));
@@ -77,7 +77,7 @@ function showCards(list, data, mobile) {
     const id = card.dataset.noteId;
     const total = data.views[id];
     const visible = total !== undefined && (mobile || card.classList.contains("note-card--grid"));
-    const current = card.querySelector(".readership");
+    const current = card.querySelector(".analytics-totals");
     if (visible === Boolean(current)) continue;
     const link = card.querySelector(".note-card__link");
     const context = card.querySelector(".note-card__context");
@@ -88,14 +88,14 @@ function showCards(list, data, mobile) {
       continue;
     }
     const count = counter("view", total, data, true);
-    count.id = "readership-" + id;
+    count.id = "analytics-totals-" + id;
     (context || card.querySelector(".note-card__title")).after(count);
     link.setAttribute("aria-describedby", context ? context.id + " " + count.id : count.id);
   }
 }
 
-export function mountReadership(data) {
-  if (!validReadership(data)) return;
+export function mountAnalyticsTotals(data) {
+  if (!validAnalyticsTotals(data)) return;
   const sections = document.querySelector(".home-sections");
   if (sections) {
     sections.before(counter("visitor", data.visitors, data));
@@ -108,7 +108,7 @@ export function mountReadership(data) {
   const refreshCards = () => showCards(list, data, mobile.matches);
   const refreshArticle = () => showArticle(article, data);
   function fit() {
-    const count = article.querySelector(".readership");
+    const count = article.querySelector(".analytics-totals");
     if (count && !article.hidden) placeArticleCount(article, count);
   }
   // Pagination and filtering replace the direct children, even without a route change.
@@ -125,7 +125,7 @@ export function mountReadership(data) {
 const reportUrl =
   "https://script.google.com/macros/s/AKfycbwkgPgTo1EPDM2vgIrw_3GnHqGjRJx2Y1WAy8MPzwFMRsOWWb3YHx1SXG3fxTMewkxx/exec";
 
-export async function loadReadership(page) {
+export async function loadAnalyticsTotals(page) {
   if (page !== page.top || page.location.origin !== "https://chochita0311.github.io") {
     return null;
   }
@@ -140,4 +140,4 @@ export async function loadReadership(page) {
   }
 }
 
-if (typeof window !== "undefined") loadReadership(window).then(mountReadership);
+if (typeof window !== "undefined") loadAnalyticsTotals(window).then(mountAnalyticsTotals);

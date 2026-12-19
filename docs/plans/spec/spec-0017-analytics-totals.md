@@ -1,6 +1,6 @@
-# SPEC-0017 · Readership counts
+# SPEC-0017 · Analytics totals
 
-[FEAT-0037](../feature/feat-0037-readership-display.md) · [PRD-0012](../prd/prd-0012-site-visitors-and-note-views.md) · [run-20261220-06](../run/run-20261220-06-readership-display.md)
+[FEAT-0037](../feature/feat-0037-analytics-totals.md) · [PRD-0012](../prd/prd-0012-site-visitors-and-note-views.md) · [run-20261220-06](../run/run-20261220-06-analytics-totals.md)
 
 Display one aggregate snapshot with inclusive dates, a cumulative visitor count and view counts keyed by stable note ID. Use the same snapshot across mounted navigation. Only nonnegative safe integers qualify. A missing note has no counter. A failed, unavailable or invalid snapshot leaves the original pages usable and free of placeholders. No lookup or display depends on a reader's analytics choice.
 

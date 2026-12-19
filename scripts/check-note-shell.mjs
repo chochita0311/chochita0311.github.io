@@ -13,7 +13,7 @@ const site = "https://chocheetah.test";
 const indexBootstrap = "/assets/js/note/index-bootstrap.js";
 const sidebar = "/assets/js/shell/sidebar.js";
 const recent = "/assets/js/landing/recent-notes.mjs";
-const readership = "/assets/js/shell/readership.mjs";
+const analyticsTotals = "/assets/js/shell/analytics-totals.mjs";
 const film = "/assets/js/landing/film.js";
 const icons = "/assets/js/shared/icons.js";
 const routes = "/assets/js/archive/route.js";
@@ -115,7 +115,7 @@ async function checkShell(file, entry, pathname = file) {
   const urls = scripts.map((script) => new URL(script.getAttribute("src"), base));
   const showsCounts = file === "index.html" || entry === sidebar;
   assert.equal(
-    urls.filter((url) => url.origin === site && url.pathname === readership).length,
+    urls.filter((url) => url.origin === site && url.pathname === analyticsTotals).length,
     showsCounts ? 1 : 0,
     file + " loads the optional counts only on Home and Notes",
   );
@@ -201,7 +201,7 @@ async function checkShell(file, entry, pathname = file) {
     await access(new URL(url.pathname.slice(1), root));
     if (script === theme || !url.pathname.startsWith("/assets/js/")) continue;
     // The independent counter is optional. It must never delay the ordered shell.
-    if (url.pathname === readership) {
+    if (url.pathname === analyticsTotals) {
       assert.equal(script.getAttribute("type"), "module", file);
       assert.ok(script.hasAttribute("async") && script.parentElement === document.body, file);
       assert.ok(script.matches("main ~ script"), file + " must parse the content before counts");

@@ -1,4 +1,4 @@
-# FEAT-0036 · Public readership totals
+# FEAT-0036 · Public analytics API
 
 | Status | Type | Surface | Execution profile | Evaluators | Parent |
 | --- | --- | --- | --- | --- | --- |
@@ -6,7 +6,7 @@
 
 ## Approved boundary
 
-One validated snapshot in Apps Script supplies the [counter display](feat-0037-readership-display.md). It contains the reporting period, one site total and article totals keyed by [stable note ID](../../policies/archive/note/note-data-contract.md#id-rules). Keep the reporting process private and independent of note Markdown, browse and search indexes. No public credentials, individual events or browser calls to the GA4 reporting API.
+One validated snapshot in Apps Script supplies the [counter display](feat-0037-analytics-totals.md). It contains the reporting period, one site total and article totals keyed by [stable note ID](../../policies/archive/note/note-data-contract.md#id-rules). Keep the reporting process private and independent of note Markdown, browse and search indexes. No public credentials, individual events or browser calls to the GA4 reporting API.
 
 ## Dependencies
 
@@ -18,4 +18,4 @@ Use the verified [collection scope](feat-0035-ga4-collection.md). The owner appr
 - Match current and former article paths to the same ID exactly once. Lists, redirects and unrelated paths add no note views. Ambiguous identity prevents publication of a misleading count.
 - Only verified nonnegative integer values reach the display. Distinguish a known zero from an unavailable value. Incomplete, failed or invalid refreshes preserve the last valid snapshot and cutoff. Before the first successful report there are no public numbers.
 
-**Trace** · Approved 2026-12-20. [Reporting spec](../spec/spec-0018-readership-api.md) · [Run](../run/run-20261220-07-readership-api.md)
+**Trace** · Approved 2026-12-20. [Reporting spec](../spec/spec-0018-analytics-api.md) · [Run](../run/run-20261220-07-analytics-api.md)

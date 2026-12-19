@@ -15,5 +15,5 @@
     "https://www.googleapis.com/auth/script.external_request",
     "https://www.googleapis.com/auth/script.scriptapp"
   ],
-  "urlFetchWhitelist": ["https://chochita0311.github.io/assets/generated/readership-routes.json"]
+  "urlFetchWhitelist": ["https://chochita0311.github.io/assets/generated/analytics-routes.json"]
 }
