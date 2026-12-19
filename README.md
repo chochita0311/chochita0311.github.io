@@ -37,6 +37,7 @@ I keep my study notes and interactive design examples at [chochita0311.github.io
 **Exploring Design**
 
 - Browse the directory on the left or search by pattern name. The workspace on the right shows category indexes, palettes, live variants, and source code. Use the breadcrumb or browser Back to return to a collection.
+- The directory and workspace share the site header and appearance. On small screens, **Library** opens the same directory. Previously shared atlas and element links still open in the library.
 - Search waits for you to finish composing text such as Korean input. If nothing matches, edit the term, widen the search when available, or clear the term within the same scope. When **Saved** is empty, it explains how to bookmark a specimen and links to all items.
 
 </details>
@@ -53,23 +54,23 @@ Open [Home](http://127.0.0.1:4173/), [Notes](http://127.0.0.1:4173/archive/note/
 
 On macOS, you can also double-click [preview-archive.command](scripts/preview-archive.command) in Finder to open Notes at `/archive/`. The launcher uses port 4173 by default. If the port is busy, it reuses a matching preview or picks a free port. Keep the server’s Terminal window open.
 
-<details>
-<summary>Site maintenance, checks, and documentation</summary>
-
-Reload the page after editing HTML, CSS, or JavaScript. If you still see the previous version, try a hard reload.
-
-GitHub Pages must serve the repository as static files. The interactive reader uses the browse index and fetches the original Markdown from `NOTES/<category>/<collection>/<note>.md`.
-
 ### Refresh the design library
 
-The [design library](archive/design/index.html) ships with its examples, code and dependency notices. A normal preview uses the files in this checkout. To refresh them after building the sibling Form Archive project, run the importer from this repository.
+The [design library](archive/design/index.html) includes the examples, code, and dependency notices, so you can skip this step for a normal preview. To update the library, build the sibling Form Archive project first, then run these commands from this repository.
 
 ```sh
 node scripts/import-design-catalog.mjs ../form-archive/dist
 node scripts/check-design-loading.mjs
 ```
 
-The importer copies the catalog, specimens, code and notices, then builds the files used to open individual categories and examples. The check compares the generated data with the imported catalog. The desktop directory and right workspace share the site header and appearance. On small screens the Library button opens the same directory. Previously shared atlas and element links resolve in the library.
+<details>
+<summary>Site maintenance, checks, and documentation</summary>
+
+The importer copies the catalog, specimens, code, and notices, then builds the files used to open individual categories and examples. The check compares the generated data with the imported catalog.
+
+Reload the page after editing HTML, CSS, or JavaScript. If you still see the previous version, try a hard reload.
+
+GitHub Pages must serve the repository as static files. The interactive reader uses the browse index and fetches the original Markdown from `NOTES/<category>/<collection>/<note>.md`.
 
 ### Lint and format
 
