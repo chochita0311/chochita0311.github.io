@@ -15,7 +15,7 @@ Follow the [local preview instructions](../../../README.md#run-locally).
 
 ## Shared styles
 
-When a shared CSS URL or its version changes, update the imports in [app.css](../../../assets/css/app.css) and the corresponding links in [Home](../../../index.html), [About](../../../about/index.html), [Archive](../../../archive/index.html), [Design](../../../archive/design/index.html) and the [Notes template](../../../scripts/templates/notes.html). Keep the [cascade order](architecture.md#css-ownership) and [rebuild Notes](../archive/note/note-maintenance-workflow.md#core-workflow). Run `node scripts/check-note-shell.mjs` to compare the links with the imports used by cached HTML. Check both appearances at narrow and wide widths in the local preview.
+When a shared CSS URL or its version changes, update the imports in [app.css](../../../assets/css/app.css) and the corresponding links in [Home](../../../index.html), [About](../../../about/index.html), [Privacy](../../../privacy/index.html), [Archive](../../../archive/index.html), [Design](../../../archive/design/index.html) and the [Notes template](../../../scripts/templates/notes.html). Keep the [cascade order](architecture.md#css-ownership) and [rebuild Notes](../archive/note/note-maintenance-workflow.md#core-workflow). Run `node scripts/check-note-shell.mjs` to compare the links with the imports used by cached HTML. Check both appearances at narrow and wide widths in the local preview.
 
 ## Icon Changes
 Follow the shared icon workflow from registry update and font subset regeneration through markup, accessibility and verification. The policy defines its scope for site-owned controls and imported Design specimens. [Icon change workflow](../system/icon.md#change-workflow) · [Approved source and scope](../system/icon.md#approved-source)
@@ -33,8 +33,40 @@ Follow the shared icon workflow from registry update and font subset regeneratio
 
 Use the project’s sitemap procedure to deploy and submit the file, diagnose fetch failures, and check article indexing. [Sitemap operations](sitemap-operations.md#deployment-and-submission)
 
+## Published analytics
+
+The [production entry](../../../assets/js/shell/google-tag.mjs) contains the public web stream ID. Keep reporting credentials and downloaded tag files out of the checkout. Only top-level library pages on the canonical HTTPS origin can start live collection. The [notice](../../../privacy/index.html) must match the data collected. Keep automatic browser-history views, site search, form interactions, video engagement and downloads off. Scrolls and outbound clicks are enabled. External click events can include the full destination URL, so never copy reader input into external links.
+
+Before a release, check the [consent and navigation rules](architecture.md#javascript-ownership) offline and use the isolated check below when changing tag behavior. For an authorized live check, verify the deployed revision and served scripts, then confirm that a fresh browser has no Google tag request or analytics cookies before Allow. After Allow, check for one view of the current public path and verify reception separately in [Realtime](https://support.google.com/analytics/answer/9271392?hl=en). A test visit can remain in reports.
+
+## Local analytics preview
+
+Use a fresh loopback port and open a note. In the browser console, attach a listener before selecting **Allow**.
+
+```js
+window.addEventListener("library:ga4-preview", (event) => console.log(event.detail));
+```
+
+Allowing on a note emits one local `page_view` for that note. Follow a note link and return to check repeated opens. A listener lasts only for the current document. No events are queued for later inspection. The preview provides the shared page-view settings and sanitized parameters. It does not contact Google, load a tag or write aggregate counts.
+
+To test withdrawal, open Home on the same local origin in another tab, select **Privacy** below Recently updated and turn analytics off. Opening the next article in the original tab should produce no event. Allowing from Privacy should leave existing tabs silent until the next opening. Run `node scripts/check-library-privacy.mjs` for saved choices on fresh loads, the exact payload, grant timing and expiry.
+
+## Isolated Google tag check
+
+The [test server](../../../scripts/serve-ga4-preflight.mjs) takes an authorized copy of the stream's tag and a plain text file containing its measurement ID. Keep both outside the checkout. The command does not download either file. The standard checks use an inert script element and need neither file.
+
+```sh
+node scripts/serve-ga4-preflight.mjs "$TAG_FILE" "$MEASUREMENT_ID_FILE"
+```
+
+Open the printed preview address in a browser that resolves `*.localhost` to loopback. Check the response policy before allowing analytics. Scripts must load only from the preview origin, and connections must be limited to the preview and its loopback collector. The server uses a fresh host and separate ports. It routes [tag requests](https://developers.google.com/tag-platform/tag-manager/server-side/intro) to the collector and prevents ordinary outbound clicks from leaving the page. Use synthetic data only.
+
+Search for `probeprivate`, navigate to another page, scroll and select a reference. Check the console summaries for recognized paths, matching titles, no referrer values, safe HTTP headers and no search marker. Compare opening two notes directly with moving between them. Withdraw from Privacy in another tab, then check for new requests and test cookies. See the [observed limitations](../../plans/evaluation/eval-0035-ga4-preflight.md). Close the isolated pages, remove their test data, stop the server and discard temporary inputs after the check.
+
 ## Verification
 - Run the simplest verification that matches the change.
+- Run `node scripts/check-library-privacy.mjs` for offline checks of the production and preview choices, expiry, storage failures, withdrawal and delayed loading. Use a fresh loopback port to check a first visit. Try both answers and a later change through Privacy below Recently updated on Home. Verify that other pages have no persistent link. Check reading position, list navigation, both themes and narrow screens. Verify that no analytics requests or cookies appear on loopback.
+- Run `node scripts/check-library-page-views.mjs` when changing [page-view observation](architecture.md#javascript-ownership), public URL metadata or the reader's route commit. It uses local HTML and simulated origins. For reader changes, also verify a direct article, an in-page switch, Back, a failed load and a superseded request in the local browser.
 - For Notes search changes, run `node scripts/check-note-search.mjs` to check [matching and ranking](../archive/note/archive-search-contract.md#runtime-matching), scoped tag options, replacement indexes and superseded searches. In the local preview, search from Notes, open a result and return to it. Check the query, selected tag and focus.
 - For a Technology revision, open the chapter from the local listing and test its Contents, cited passages and promised reader task. [Verify note changes](../archive/note/note-maintenance-workflow.md#verify-changes) · [Reviewing learning depth](../archive/note/technical-note-writing-standard.md#reviewing-learning-depth)
 - For reader rendering changes, use the code, link and heading/table checks in the [Markdown rendering rules](../archive/note/markdown-rendering.md#renderer-checks). Exercise the affected [reading tasks](../archive/note/markdown-rendering.md#note-reading-tasks) in the local preview.

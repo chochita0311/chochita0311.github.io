@@ -6,6 +6,8 @@ I keep my study notes and interactive design examples at [chochita0311.github.io
 - **[Design](https://chochita0311.github.io/archive/design/)** · Try different versions of a component, inspect the code, and bookmark examples in your browser.
 - **[About](https://chochita0311.github.io/about/)** · My work on backend systems and the tools I build for coding agents.
 
+You can use the whole library with analytics off. If you select **Allow**, Google Analytics measures visits, note views, scrolling and external link clicks starting with the current page. Either choice lasts 180 days in this browser. To change it, open **[Privacy](https://chochita0311.github.io/privacy/)** below **Recently updated** on Home.
+
 <details>
 <summary>Browsing and search tips</summary>
 
@@ -51,6 +53,8 @@ python3 -m http.server --bind 127.0.0.1 4173
 ```
 
 Open [Home](http://127.0.0.1:4173/), [Notes](http://127.0.0.1:4173/archive/note/), [Design](http://127.0.0.1:4173/archive/design/), or [About](http://127.0.0.1:4173/about/).
+
+In a local preview, **Allow** starts a [page-view simulation](docs/policies/project/developer-guide.md#local-analytics-preview) with the current page. The preview never loads Google Analytics or sends visit data. Its [Privacy choice](http://127.0.0.1:4173/privacy/) is separate from the published site and applies only to the same local address and port.
 
 On macOS, you can also double-click [preview-archive.command](scripts/preview-archive.command) in Finder to open Notes at `/archive/`. The launcher uses port 4173 by default. If the port is busy, it reuses a matching preview or picks a free port. Keep the server’s Terminal window open.
 

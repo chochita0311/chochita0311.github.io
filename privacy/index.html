@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Privacy | Chocheetah</title>
+    <meta name="robots" content="noindex" />
+    <meta
+      name="description"
+      content="How this library measures visits, note views, scrolling and link clicks, and how to change your choice."
+    />
+    <link href="/assets/cheetah-mark.svg" rel="icon" type="image/svg+xml" />
+    <meta name="color-scheme" content="light dark" />
+    <script src="/assets/js/shell/bootstrap.js?v=reading-3"></script>
+    <link href="/assets/css/tokens.css?v=shell-fonts-3" rel="stylesheet" />
+    <link href="/assets/css/semantic.css?v=reading-5" rel="stylesheet" />
+    <link href="/assets/css/base.css?v=reading-6" rel="stylesheet" />
+    <link href="/assets/css/layouts.css?v=library-5" rel="stylesheet" />
+    <link href="/assets/css/components.css?v=library-5" rel="stylesheet" />
+    <link href="/assets/css/privacy.css?v=choice-2" rel="stylesheet" />
+  </head>
+  <body>
+    <a href="#main" class="skip-link">Skip to content</a>
+    <nav class="topbar" aria-label="Primary">
+      <a class="brand-title" href="/" aria-label="Chocheetah home"
+        ><img src="/assets/cheetah-mark.svg" alt="" width="25" height="25" /><span
+          >Chocheetah<span class="brand-dot">.</span></span
+        ></a
+      >
+      <div class="topbar__nav">
+        <div class="nav-dropdown" id="topbar-categories">
+          <a
+            class="nav-link"
+            id="topbar-categories-trigger"
+            data-notes-route="/archive/note/"
+            href="/archive/note/"
+            >Notes</a
+          >
+          <button
+            class="nav-dropdown__trigger"
+            id="topbar-collections-toggle"
+            aria-controls="topbar-categories-panel"
+            aria-expanded="false"
+            aria-label="Browse note collections"
+            type="button"
+          >
+            <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌄</span>
+          </button>
+          <div id="topbar-categories-panel" class="nav-dropdown__panel" hidden></div>
+        </div>
+        <a class="nav-link" data-design-route href="/archive/design/">Design</a>
+        <a class="nav-link" href="/about/">About</a>
+      </div>
+      <div class="topbar__end">
+        <button
+          class="icon-button library-trigger"
+          type="button"
+          aria-haspopup="dialog"
+          aria-controls="library-dialog"
+          aria-label="Open library"
+        >
+          <span aria-hidden="true" class="icon icon--material material-symbols-outlined">◧</span>
+        </button>
+        <button
+          class="icon-button mobile-search"
+          type="button"
+          aria-controls="shell-search"
+          aria-expanded="false"
+          aria-label="Search notes"
+        >
+          <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌕</span>
+        </button>
+        <form
+          action="/archive/note/"
+          method="get"
+          role="search"
+          class="search-field search-field--topbar"
+          id="shell-search"
+        >
+          <span
+            aria-hidden="true"
+            class="icon icon--material material-symbols-outlined search-field__icon"
+            >⌕</span
+          ><input
+            name="q"
+            class="search-field__input"
+            type="search"
+            placeholder="Search notes"
+            aria-label="Search notes"
+          />
+        </form>
+        <div class="appearance" role="group" aria-label="Appearance">
+          <button
+            data-appearance="light"
+            type="button"
+            aria-pressed="false"
+            aria-label="Light mode"
+            title="Light mode"
+          >
+            <span aria-hidden="true" class="icon icon--material material-symbols-outlined">☀</span>
+          </button>
+          <button
+            data-appearance="dark"
+            type="button"
+            aria-pressed="false"
+            aria-label="Dark mode"
+            title="Dark mode"
+          >
+            <span aria-hidden="true" class="icon icon--material material-symbols-outlined">☾</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+    <dialog class="library-drawer" id="library-dialog" aria-labelledby="library-title">
+      <header class="drawer-head">
+        <h2 id="library-title">Library</h2>
+        <button class="icon-button" type="button" data-close-library aria-label="Close library">
+          <span aria-hidden="true" class="icon icon--material material-symbols-outlined">×</span>
+        </button>
+      </header>
+      <nav class="drawer-routes" aria-label="Sections">
+        <a class="nav-link" href="/archive/note/">Notes</a>
+        <a class="nav-link" href="/archive/design/">Design</a>
+        <a class="nav-link" href="/about/">About</a>
+      </nav>
+      <details class="drawer-notes">
+        <summary>Note collections</summary>
+        <nav data-mobile-note-menu aria-label="Note collections"></nav>
+      </details>
+    </dialog>
+    <main id="main" class="privacy-page" tabindex="-1">
+      <a href="/" id="privacy-back">
+        <span aria-hidden="true" class="icon icon--material material-symbols-outlined">←</span>
+        <span>Home</span>
+      </a>
+      <h1>Privacy</h1>
+      <p>You can browse, search and read without analytics.</p>
+      <section>
+        <h2>Analytics cookies</h2>
+        <p>
+          With your permission, we use Google Analytics cookies to estimate visitor numbers, count
+          note views and understand how people use this library.
+        </p>
+        <p id="privacy-memory" hidden>
+          This preview stores your choice in this browser for 180 days and sends no data to Google.
+          You can turn off analytics anytime from the home page’s Privacy link.
+        </p>
+        <p id="privacy-live" hidden>
+          This browser remembers your choice for 180 days. You can change it anytime from the home
+          page’s Privacy link. Turning analytics off stops future measurement in this browser.
+        </p>
+        <p id="privacy-inactive">Analytics is currently off. No visit data is sent to Google.</p>
+        <div class="privacy-choice" hidden>
+          <span class="privacy-status" role="status"></span>
+          <div class="privacy-actions"></div>
+        </div>
+      </section>
+      <section>
+        <h2>What Google receives</h2>
+        <p>
+          Google receives a cookie ID, your IP address, the page path and details about your browser
+          and device. It can also see when you reach 90% of a page and the URLs of external links
+          you click. Google may process this data outside your country. We exclude site search terms
+          and use analytics only for statistics, never for ads.
+        </p>
+        <p>
+          <a
+            href="https://policies.google.com/technologies/partner-sites"
+            target="_blank"
+            rel="noopener noreferrer"
+            >How Google uses this information</a
+          >
+        </p>
+      </section>
+      <section>
+        <h2>What readers see</h2>
+        <p>Visitor and note view counts are not public yet. Only totals would be shown.</p>
+      </section>
+    </main>
+    <script defer src="/assets/js/shared/icons.js?v=reading-6"></script>
+    <script defer src="/assets/js/archive/route.js?v=note-folders-2"></script>
+    <script defer src="/assets/js/note/index-bootstrap.js"></script>
+    <script defer src="/assets/js/shell/topbar.js?v=reading-5"></script>
+    <script defer src="/assets/js/shell/library.js?v=privacy-1"></script>
+  </body>
+</html>

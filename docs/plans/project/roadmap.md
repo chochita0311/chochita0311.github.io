@@ -7,6 +7,7 @@
 
 ## Near-Term Priorities
 
+- [GA4 measurement](../run/run-20261220-05-ga4-live.md) starts with the eligible page open at permission. The [180-day choice](../run/run-20261220-02-privacy-placement.md) remains accessible on Home. Before displaying [site visitors and note views](../prd/prd-0012-site-visitors-and-note-views.md), agree on the reporting period and refresh process and verify the [totals](../feature/feat-0036-readership-totals.md) against GA4.
 - Recheck the [December 9 sitemap submission](sitemap-verification.md#december-9-2026-submission), the representative article’s index status and [About indexing](sitemap-verification.md#december-9-2026-about-deployment). December 16, 2026 was the suggested follow-up date. No later result is recorded here. Follow [sitemap operations](../../policies/project/sitemap-operations.md#processing-and-troubleshooting) and, if needed, request indexing once each for Home, the Notes entrance and a representative article. Compare with December 9 and add the new dates and findings to the verification history.
 - Reduce ambiguity between Markdown archive content and UI preview data.
 - Keep the generated note index simple for now while preparing the runtime for future archive growth.
@@ -20,7 +21,6 @@
 - Route-boot stabilization remains deferred without a scheduled date. The draft records the original reproduction and the prerequisites for a new pass. [Route-boot PRD](../prd/prd-0008-initial-route-render-flash-elimination.md)
 - Defer the custom GitHub Pages 404 page to a future design pass. A mistyped path such as `/archive/not/technology` currently shows the default server error. When picking this up, design a way back to the library and verify that the missing path still returns HTTP 404.
 - Defer the guestbook. GitHub Pages serves static files, so a shared guestbook needs somewhere to store submissions. Decide where messages will live, how the owner will moderate them and whether individual notes should accept comments. The reference post embeds the giscus client in its HTML. That service stores comments in GitHub Discussions. [Reference post](https://adonaiohesed.github.io/posts/waybackurls/) · [giscus](https://giscus.app/)
-- Defer visitor statistics and public counters. The Tistory example displays a site-wide visitor total. The reference GitHub Pages post includes a Busuanzi page-view element and a GA4 tag in its HTML. On this site, decide whether to count visitors or page views, whether to use GA4 for owner reports, and which totals, if any, to display on Home or individual notes. [Tistory example](https://inpa.tistory.com/) · [GitHub Pages example](https://adonaiohesed.github.io/posts/waybackurls/)
 
 ## Longer-Term Direction
 - Improve the connection between `NOTES/` content and the browser runtime.

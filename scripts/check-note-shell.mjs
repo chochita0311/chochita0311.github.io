@@ -260,6 +260,7 @@ async function checkNoteRedirect(file, target) {
 for (const [file, entry] of [
   ["index.html", indexBootstrap],
   ["about/index.html", indexBootstrap],
+  ["privacy/index.html", indexBootstrap],
   ["archive/index.html", sidebar],
   ["archive/design/index.html", indexBootstrap],
 ]) {

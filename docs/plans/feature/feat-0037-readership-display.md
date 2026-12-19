@@ -1,0 +1,18 @@
+# FEAT-0037 · Display verified readership counts
+
+| Status | Type | Surface | Execution profile | Evaluators | Parent |
+| --- | --- | --- | --- | --- | --- |
+| `draft` | product | frontend | frontend-product | design, functional, UX heuristic, contract | [PRD-0012](../prd/prd-0012-site-visitors-and-note-views.md) |
+
+## Boundary for review
+
+Show the [verified totals](feat-0036-readership-totals.md) in the [chosen locations](../prd/prd-0012-site-visitors-and-note-views.md#confirmed-placements-and-exclusions). This covers Home, the note reader, mobile rows and desktop cards. No live tracking, date or tag changes, extra rankings, sorting changes or desktop list counts.
+
+## Pass or fail
+
+- In both themes Home has only its cumulative visitor figure. An article's count matches its mobile row and desktop card for the same reporting period. Verify the collection and title variants, long labels, large numbers and singular units.
+- Preserve category links, Copy, Published, Tags, References and the heading hierarchy. Test narrow widths down to 320px. Screen readers can identify each unit without hearing the icon separately.
+- Desktop list rows retain their existing geometry, hover, focus and keyboard order. Search, filters, pagination, grid changes, history and responsive resizing never show a previous note's total on a different note.
+- No valid value means no count, separator or gap. A slow or failed fetch never blocks navigation or static reading. Readers declining analytics have equal access to the aggregate figures.
+
+**Trace** · Proposed 2026-12-19. No spec, run, evaluation or fix yet.

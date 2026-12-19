@@ -11,6 +11,7 @@
 - The site is a static web app built with HTML, CSS, and JavaScript.
 - `index.html` is the responsive site home with Notes and Design entrances and recent writing. Its shared navigation links to About.
 - `about/index.html` owns the English author profile and its page metadata at `/about/`. It shares the site's appearance, primary navigation, Library drawer and Notes search.
+- [Privacy](../../../privacy/index.html) is a static notice with controls for this browser’s analytics preference. It uses the same header and reading measure. This utility page is marked `noindex` and excluded from the content sitemap and page-view observer.
 - `archive/index.html` is the canonical archive browse shell.
 - [Notes template](../../../scripts/templates/notes.html) supplies the shell for the generated Notes entrance, category, collection and article pages. The entrance at `archive/note/index.html` links to each category in its initial HTML. Each category, collection and article has its own HTML, canonical URL and Open Graph URL. The Notes and Archive entrances share the same reader controls. The [note data contract](../archive/note/note-data-contract.md#runtime-use) describes how the reader handles incoming URLs.
 - `archive/design/index.html` owns the `Design` collection archive surface at `/archive/design/`.
@@ -39,7 +40,12 @@
   - `assets/js/shell/notes-rail.mjs` renders the Notes rail from the generated index, opens the current category, and coordinates category previews with the disclosure buttons. Visiting a new scope or successfully opening a different note reveals its category. Exploring another branch preserves the current selection.
   - `assets/js/shell/topbar.js` builds the header’s Notes menu from the generated note index. It also fills the Notes collection links in the Home, About and Design drawers.
   - `assets/js/shell/library.js` places the current section’s directory in the mobile Library dialog and manages the compact search control.
+  - On top-level published and loopback pages, the shell imports [Privacy](../../../assets/js/shell/privacy.mjs). It shows the prompt until a choice is saved and keeps the settings link only on Home. It synchronizes choices across tabs and browser history. Local storage holds the answer and selection time in `chocheetah:analytics:v1` on the published site and `chocheetah:analytics-preview:v1` on loopback. Either answer expires after 180 days. Browsing never extends it. An unavailable or invalid value grants nothing.
   - `assets/js/shell/handoff.js` routes Notes links through the mounted archive, resets the Design index when reselected and leaves cross-document navigation to the browser.
+  - [Page views](../../../assets/js/shell/page-views.mjs) checks the displayed view and the public URL declared in `og:url`. The Notes controller emits `archive:page-shown` without a payload after committing a route. A new document, restored page or newly opened article qualifies once. Returning to a list ends the current article. A grant from another tab applies to future openings only.
+  - The [Google tag](../../../assets/js/shell/google-tag.mjs) loads after permission on an eligible opening on `https://chochita0311.github.io`. Manual views and automatic events use the public URL and path, with an empty referrer. The tag rechecks consent before delivering queued views. Withdrawal or expiry disables measurement, discards the queue and expires the site's prefixed analytics cookies. The Privacy page can clear cookies without loading the external script.
+  - The [local simulation](developer-guide.md#local-analytics-preview) reuses the opening rules with a loopback guard. The browser emits a transient event without storing views, loading a tag or sending requests.
+  - Only the [isolated test server](developer-guide.md#isolated-google-tag-check) supplies a [test adapter](../../../scripts/ga4-probe.mjs) to the same consent and navigation code. A list transition updates the page context for automatic events without counting another view. The normal site and preview have no import of that adapter.
 - Landing:
   - Home imports `assets/js/landing/recent-notes.mjs` from `DOMContentLoaded` so a late or failed recent writing import leaves Library, appearance and menu initialization independent. The module reads the same Notes index cache as the menu, including a successful retry that finished before recent writing loads.
   - `assets/js/landing/film.js` starts the independent film controls and manages muted playback, visibility, reduced motion and the pause control. The home serves `assets/home-nebula.mp4`, a 1280 × 720 web encode of `assets/landing-entry-main.mp4`, with `assets/home-nebula.jpg` as its poster. The home search submits a GET request to Notes with the query in the URL.
@@ -69,6 +75,7 @@
 - The Notes entry points load `assets/css/code-one-dark.css` for fenced code blocks in both appearances. It maps highlight.js classes such as `hljs-keyword` and `hljs-string` to the JetBrains One Dark palette. Ship the [One Dark ISC license](../../../assets/vendor/one-dark-LICENSE) with the palette. Design source views use the catalog’s appearance styles.
 - `assets/css/layouts.css` owns shell, page, and responsive layout structure, including shared archive canvas sizing and sticky shell regions.
 - `assets/css/components.css` owns reusable UI selectors and shared component typography behavior.
+- [Privacy styles](../../../assets/css/privacy.css) apply to the notice and the choice controls. The prompt’s measured height reserves room below the content, navigation rail and outline.
 - `assets/css/note/detail.css` owns note-detail-specific presentation and should not redefine shared archive shell layout.
 - `assets/css/design/elements.css` maps the catalog’s controls, surfaces, type and navigation to site tokens. The importer scopes the original library styles to the Design workspace and keeps the shared navigation independent.
 - `assets/css/design/cards.css` and `assets/js/design/cards.js` retain the historical orbital-card study. The [May implementation record](../../plans/run/run-20260502-02-rollable-design-card-browse.md) describes that browser.
@@ -100,6 +107,7 @@
 - Entry shells:
   - `index.html`
   - `about/index.html`
+  - `privacy/index.html`
   - `archive/`
   - `archive/note/`
   - `archive/design/`
@@ -126,6 +134,9 @@
   - `assets/js/shell/notes-rail.mjs`
   - `assets/js/shell/topbar.js`
   - `assets/js/shell/library.js`
+  - `assets/js/shell/privacy.mjs`
+  - `assets/js/shell/page-views.mjs`
+  - `assets/js/shell/google-tag.mjs`
   - `assets/js/shell/handoff.js`
 - CSS:
   - `assets/css/app.css`
@@ -139,6 +150,7 @@
   - `assets/css/code-one-dark.css`
   - `assets/css/home.css`
   - `assets/css/about.css`
+  - `assets/css/privacy.css`
 - Content and owner docs:
   - `NOTES/`
   - `docs/policies/archive/note/note-data-contract.md`

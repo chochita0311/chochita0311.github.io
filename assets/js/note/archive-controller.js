@@ -526,6 +526,7 @@
       path,
       label: note?.title ?? document.getElementById("archive-scope-title").textContent,
     };
+    window.dispatchEvent(new Event("archive:page-shown"));
   }
 
   function atMountedEntry() {

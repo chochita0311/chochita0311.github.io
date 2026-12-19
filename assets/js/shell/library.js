@@ -78,4 +78,12 @@
       searchToggle.focus();
     }
   });
+
+  const preview = ["127.0.0.1", "localhost", "[::1]"].includes(location.hostname);
+  const published = location.origin + "/" === window.ArchiveRoutes?.canonicalUrl("/");
+  if (window === window.top && (published || preview)) {
+    import("./privacy.mjs")
+      .then(({ mountPrivacy }) => mountPrivacy())
+      .catch((error) => console.warn("Analytics choices unavailable", error));
+  }
 })();
