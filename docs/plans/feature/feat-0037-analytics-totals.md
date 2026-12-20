@@ -1,8 +1,10 @@
 # FEAT-0037 · Display verified analytics totals
 
-| Status | Type | Surface | Execution profile | Evaluators | Parent |
+| Recorded lifecycle status | Type | Surface | Execution profile | Evaluators | Parent |
 | --- | --- | --- | --- | --- | --- |
-| `in-loop` | product | frontend | frontend-product | design, functional, UX heuristic, contract | [PRD-0012](../prd/prd-0012-site-visitors-and-note-views.md) |
+| `in-loop` at execution | product | frontend | frontend-product | design, functional, UX heuristic, contract | [PRD-0012](../prd/prd-0012-site-visitors-and-note-views.md) |
+
+Deployed December 20, 2026. [Local display checks](../evaluation/eval-0037-analytics-totals.md) used synthetic totals. The [integration release](../run/run-20261220-07-analytics-api.md) connected the public endpoint. Final owner acceptance is unrecorded.
 
 ## Display boundary
 

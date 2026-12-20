@@ -214,7 +214,25 @@ export async function writeNotePages(notes, root) {
     }
   }
   await syncPages(directory, pages);
-  return { listings: [...scopes.keys()], articleIds };
+  return buildAnalyticsRoutes(articleIds);
+}
+
+export function buildAnalyticsRoutes(articleIds) {
+  const pages = new Set([
+    routes.buildLandingPath(),
+    routes.buildArchiveHomePath(),
+    routes.buildDesignPath(),
+    "/about/",
+    routes.buildNoteListPath(),
+  ]);
+  // A visitor may have opened only the listing before its last article moved.
+  // Retain those paths for reporting without generating retired pages or sitemap entries.
+  for (const url of articleIds.keys()) {
+    const collection = path.posix.dirname(url);
+    pages.add(path.posix.dirname(collection) + "/");
+    pages.add(collection + "/");
+  }
+  return Object.fromEntries([...Array.from(pages, (url) => [url, null]), ...articleIds]);
 }
 
 async function syncPages(directory, pages) {

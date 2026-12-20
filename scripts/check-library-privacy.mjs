@@ -82,7 +82,12 @@ function click(label) {
 }
 
 const previews = [];
-function open(html, path = html === settings ? "/privacy/" : "/", measurement) {
+function open(
+  html,
+  path = html === settings ? "/privacy/" : "/",
+  measurement,
+  start = mountPrivacy,
+) {
   const window = new EventTarget();
   const { document } = parseHTML(html);
   const location = new URL(path, origin);
@@ -95,7 +100,7 @@ function open(html, path = html === settings ? "/privacy/" : "/", measurement) {
   Object.assign(globalThis, { window, document, location });
   previews.length = 0;
   window.addEventListener("library:ga4-preview", (event) => previews.push(event.detail));
-  mountPrivacy({ measurement });
+  return start({ measurement });
 }
 
 function expectViews(...paths) {
@@ -331,6 +336,40 @@ const liveChange = () =>
 const livePaths = () => liveViews().map((args) => args[2].page_title);
 const stylesheet = () => get('link[href^="/assets/css/privacy.css"]');
 
+// Exercise the deferred entry with a slow import and an independently active reader.
+function delayPrivacy() {
+  const { promise, resolve } = Promise.withResolvers();
+  runInNewContext(library.replace(/\bimport(?=\s*\()/g, "load"), {
+    document: globalThis.document,
+    window: globalThis.window,
+    location: globalThis.location,
+    matchMedia: () => new EventTarget(),
+    Date,
+    load: () => promise,
+  });
+  return async () => {
+    resolve({ mountPrivacy });
+    await promise;
+  };
+}
+for (const grant of ["saved", "renewed", "new"]) {
+  values.clear();
+  if (grant !== "new") values.set(liveKey, JSON.stringify({ choice: "allow", at: now }));
+  const resume = open(article, routes.canonicalUrl(first), undefined, delayPrivacy);
+  display(second);
+  if (grant !== "saved") values.set(liveKey, JSON.stringify({ choice: "allow", at: ++now }));
+  await resume();
+  if (grant === "saved") {
+    tag().onload();
+    assert.deepEqual(livePaths(), [first, second]);
+  } else {
+    assert.equal(tag(), null);
+    display(first);
+    tag().onload();
+    assert.deepEqual(livePaths(), [first]);
+  }
+}
+
 // The choice and the first opening must work before the stylesheet finishes or if it fails.
 values.clear();
 open(home, routes.canonicalUrl("/"));
@@ -361,6 +400,15 @@ for (const destination of [second, routes.buildNoteListPath()]) {
   display(first);
   assert.deepEqual(livePaths(), [destination, first]);
 }
+values.clear();
+open(article, routes.canonicalUrl(first));
+globalThis.location.pathname = second;
+click("Allow");
+globalThis.location.pathname = first;
+commit();
+tag().onload();
+commit();
+assert.deepEqual(livePaths(), [first]);
 // The module itself can also arrive while the URL and visible article disagree.
 open(article, routes.canonicalUrl(second));
 assert.equal(tag(), null);
@@ -472,10 +520,15 @@ assert.equal(liveViews().length, 2);
 blocked = false;
 
 // A delayed timer or storage event must not leave a previously enabled tag running.
-for (const invalidate of [
-  () => (now += lifetime),
-  () => values.set(liveKey, JSON.stringify({ choice: "decline", at: now })),
-  () => (blocked = true),
+for (const [invalidate, trigger] of [
+  [() => (now += lifetime), () => display(second)],
+  [
+    () => values.set(liveKey, JSON.stringify({ choice: "decline", at: now })),
+    () => display(second),
+  ],
+  [() => (blocked = true), () => display(second)],
+  [() => (now += lifetime), () => globalThis.window.dispatchEvent(new Event("scroll"))],
+  [() => values.clear(), () => globalThis.window.dispatchEvent(new Event("click"))],
 ]) {
   values.clear();
   open(article, routes.canonicalUrl(first));
@@ -484,12 +537,28 @@ for (const invalidate of [
   assert.equal(globalThis.window[disable], false);
   globalThis.document.cookie = "chocheetah_ga=test";
   invalidate();
-  display(second);
+  trigger();
   assert.equal(globalThis.window[disable], true);
   assert.equal(globalThis.window.dataLayer.at(-1)[2].analytics_storage, "denied");
   assert.equal(globalThis.document.cookie, "chocheetah_ga=; Max-Age=0; Path=/");
   assert.deepEqual(livePaths(), [first]);
   blocked = false;
+}
+// Two cross-tab writes may both be visible before either notification arrives.
+for (const notifyBeforeLoad of [false, true]) {
+  values.clear();
+  open(article, routes.canonicalUrl(first));
+  click("Allow");
+  const script = tag();
+  values.set(liveKey, JSON.stringify({ choice: "decline", at: ++now }));
+  values.set(liveKey, JSON.stringify({ choice: "allow", at: ++now }));
+  if (notifyBeforeLoad) liveChange();
+  script.onload();
+  liveChange();
+  commit();
+  assert.deepEqual(livePaths(), []);
+  display(second);
+  assert.deepEqual(livePaths(), [second]);
 }
 values.clear();
 open(article, routes.canonicalUrl(first));

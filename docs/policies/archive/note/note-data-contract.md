@@ -117,7 +117,7 @@ updated: 2026-12-07
 - `archives-index.json` owns archive browse metadata derived from the frontmatter and path-based taxonomy. New and normalized notes supply a summary. For legacy notes without one, the generator derives it from the body. Alias declarations stay in Markdown and supply standalone redirect pages rather than entries in the browse index.
 - The browse index groups notes by category and collection, then orders each group by descending `updated`, descending `created` and title. That within-collection order sets the previous and next links for static articles and direct-entry browser reading. Static category and collection lists and ordinary browser browse lists put the same date comparison first, followed by category, collection and title.
 - `archives-search-index.json` owns generated search lookup data derived from note source content.
-- The separate [analytics route map](../../project/architecture.md#generated-runtime-data) includes each current and former article URL under the same stable ID. Pages without article counts have null IDs. The map is regenerated with the indexes.
+- The separate [analytics route map](../../project/architecture.md#generated-runtime-data) includes each current and former article URL under the same stable ID. Every article has a positive ID even when it has no reported views. Eligible non-article paths have null IDs, including the former category and collection paths derived from aliases. The map is regenerated with the indexes.
 - Search index behavior, filtering, and token rules are defined in [archive-search-contract.md](./archive-search-contract.md).
 
 ## Generated Index Shape
@@ -191,7 +191,7 @@ updated: 2026-12-07
 - During the initial migration, notes received IDs in the order they appeared in the menu at the time.
 - Assign each new note the next integer after the current maximum `id`.
 - Adding a parallel identifier such as `legacy_id` requires an explicitly approved plan.
-- Record any previous published article path under `aliases` when changing its category, collection or slug.
+- Record any previous published article path under `aliases` when changing its category, collection or slug. [Check reporting continuity](../../project/developer-guide.md#checking-the-path-map) before retiring a counted ID or its last path.
 
 ## Working Guidance
 

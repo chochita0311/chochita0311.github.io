@@ -96,6 +96,13 @@ await excluded(first, (page) => (page.top = {}), "Embedded article");
 await excluded("/privacy/", () => {}, "Privacy settings");
 await excluded("/", (page) => delete page.ArchiveRoutes, "Missing routing script");
 await excluded(
+  "/",
+  (page) => {
+    page.ArchiveRoutes = { ...routes, displayedPage: undefined };
+  },
+  "Cached routing script without display verification",
+);
+await excluded(
   first,
   (page) => (page.document.getElementById("archive-detail-view").hidden = true),
   "Hidden article",

@@ -14,7 +14,7 @@ function readChoice(key) {
       localStorage.removeItem(key);
       return null;
     }
-    return { choice: stored.choice, expires };
+    return { choice: stored.choice, at: stored.at, expires };
   } catch {
     // Malformed data and blocked storage never count as permission.
     return null;
@@ -82,7 +82,7 @@ function libraryPrompt() {
   return prompt;
 }
 
-export function mountPrivacy({ measurement } = {}) {
+export function mountPrivacy({ measurement, entry } = {}) {
   if (window !== window.top) return;
   const panel = document.querySelector(".privacy-choice");
   const live = location.origin + "/" === window.ArchiveRoutes?.canonicalUrl("/");
@@ -92,7 +92,9 @@ export function mountPrivacy({ measurement } = {}) {
     } else if (!isPublishedPage(window)) {
       // The module can arrive mid-traversal. Wait for the reader to commit its page.
       if (document.getElementById("archive-detail-view")) {
-        window.addEventListener("archive:page-shown", () => mountPrivacy(), { once: true });
+        window.addEventListener("archive:page-shown", () => mountPrivacy({ entry }), {
+          once: true,
+        });
       }
       return;
     }
@@ -105,28 +107,29 @@ export function mountPrivacy({ measurement } = {}) {
     style.rel = "stylesheet";
     style.href = "/assets/css/privacy.css?v=choice-2";
     document.head.append(style);
-    setup(libraryPrompt(), measurement, key);
+    setup(libraryPrompt(), measurement, key, entry);
   }
 }
 
-function setup(surface, measurement, key) {
+function setup(surface, measurement, key, entry) {
   const isPrompt = surface.classList.contains("privacy-prompt");
   const foot = document.querySelector(".privacy-foot");
   const actions = surface.querySelector(".privacy-actions");
   const status = surface.querySelector(".privacy-status");
   let timer;
   let displayed;
+  let grantedAt;
   let stopObserving;
 
   function checkPermission() {
     const saved = readChoice(key);
-    if (saved?.choice === "allow") return true;
+    if (saved?.choice === "allow" && saved.at === grantedAt) return true;
     // A delivery check can detect loss of consent before the timer or storage event.
     applyChoice(saved);
     return false;
   }
 
-  function applyChoice(saved, { failed = false, includeCurrent = false } = {}) {
+  function applyChoice(saved, { failed = false, includeCurrent = false, initialPage } = {}) {
     clearTimeout(timer);
     if (saved) {
       // The browser's maximum timer delay is shorter than 180 days.
@@ -134,18 +137,28 @@ function setup(surface, measurement, key) {
     }
     // Keep focus on the same button when the reader returns to an unchanged tab.
     const next = failed ? "failed" : (saved?.choice ?? "pending");
-    if (displayed === next) return;
+    // Withdrawal and a new grant may both precede the first storage notification.
+    // Use the selection time to discard the queue from the previous grant.
+    const grant = next === "allow" ? saved.at : undefined;
+    if (displayed === next && grantedAt === grant) return;
+    const wasAllowed = displayed === "allow";
     displayed = next;
-    if (next !== "allow") {
+    grantedAt = grant;
+    if (next !== "allow" || wasAllowed) {
       stopObserving?.();
       stopObserving = undefined;
       measurement?.stop();
     }
     renderChoice(saved, failed);
     if (next === "allow" && isPrompt) {
-      const stop = observeAnalytics({ includeCurrent, measurement, isAllowed: checkPermission });
+      const stop = observeAnalytics({
+        includeCurrent,
+        initialPage,
+        measurement,
+        isAllowed: checkPermission,
+      });
       // The synchronous first opening also checks the stored choice.
-      if (displayed === "allow") stopObserving = stop;
+      if (grantedAt === grant) stopObserving = stop;
       else stop();
     }
   }
@@ -206,8 +219,20 @@ function setup(surface, measurement, key) {
     if (event.key === key || event.key === null) refresh();
   });
   window.addEventListener("pageshow", (event) => refresh(event.persisted));
+  if (isPrompt && measurement) {
+    // Run before the tag's automatic click and page scroll listeners.
+    const beforeInteraction = () => {
+      if (grantedAt) checkPermission();
+    };
+    window.addEventListener("click", beforeInteraction, { capture: true });
+    window.addEventListener("scroll", beforeInteraction, { capture: true, passive: true });
+  }
   document.addEventListener("visibilitychange", () => {
     if (!document.hidden) refresh();
   });
-  refresh(true);
+  const saved = readChoice(key);
+  // Only a grant already in force at entry covers that page. A later cross-tab
+  // grant starts with the next opening, even when the import was slow.
+  const includeCurrent = !entry || saved?.at <= entry.at;
+  applyChoice(saved, { includeCurrent, initialPage: includeCurrent ? entry?.page : null });
 }

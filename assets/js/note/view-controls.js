@@ -58,15 +58,14 @@
       return;
     }
 
-    const nextAnchor = document.getElementById(anchorElement.id);
-
-    if (!nextAnchor) {
-      return;
-    }
-
-    const afterTop = nextAnchor.getBoundingClientRect().top;
-    nextAnchor.focus({ preventScroll: true });
-    window.scrollBy(0, afterTop - beforeTop);
+    // Count labels can wrap titles. Measure after list observers finish, before paint.
+    queueMicrotask(() => {
+      const nextAnchor = document.getElementById(anchorElement.id);
+      if (!nextAnchor) return;
+      const afterTop = nextAnchor.getBoundingClientRect().top;
+      nextAnchor.focus({ preventScroll: true });
+      window.scrollBy(0, afterTop - beforeTop);
+    });
   }
 
   function createController({ state, elements, renderArchivePage, updateViewMode }) {

@@ -120,14 +120,14 @@ const origin = await listen(async (req, res) => {
   }
   if (file === "/assets/js/shell/library.js") {
     content = content.replace(
-      "({ mountPrivacy }) => mountPrivacy()",
+      "({ mountPrivacy }) => mountPrivacy({ entry })",
       `async ({ mountPrivacy }) => {
       const { makeProbe } = await import("/probe.mjs");
       window.addEventListener("click", event => {
         const link = event.target.closest("a[href]");
         if (link && link.origin !== location.origin) event.preventDefault();
       });
-      mountPrivacy({measurement:makeProbe(window, "${id}", "${collector}")});
+      mountPrivacy({entry, measurement:makeProbe(window, "${id}", "${collector}")});
     }`,
     );
   }

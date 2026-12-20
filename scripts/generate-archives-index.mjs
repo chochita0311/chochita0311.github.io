@@ -280,18 +280,7 @@ async function main() {
   } finally {
     await shell.discard();
   }
-  const { listings, articleIds } = await writeNotePages(notesIndex, ROOT_DIR);
-  const sitePages = [
-    routes.buildLandingPath(),
-    routes.buildArchiveHomePath(),
-    routes.buildDesignPath(),
-    "/about/",
-    ...listings,
-  ];
-  const analyticsRoutes = Object.fromEntries([
-    ...sitePages.map((url) => [url, null]),
-    ...articleIds,
-  ]);
+  const analyticsRoutes = await writeNotePages(notesIndex, ROOT_DIR);
   await writeFile(
     path.join(path.dirname(OUTPUT_PATH), "analytics-routes.json"),
     `${JSON.stringify(analyticsRoutes, null, 2)}\n`,

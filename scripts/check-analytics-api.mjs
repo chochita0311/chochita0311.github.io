@@ -4,6 +4,7 @@ import { runInNewContext } from "node:vm";
 import routes from "../assets/js/archive/route.js";
 import { validAnalyticsTotals } from "../assets/js/shell/analytics-totals.mjs";
 import { parseFrontmatter, previousArticlePath } from "./note-metadata.mjs";
+import { buildAnalyticsRoutes } from "./generate-note-pages.mjs";
 
 const read = (file) => readFile(new URL("../" + file, import.meta.url), "utf8");
 const manifest = JSON.parse(await read("scripts/analytics/appsscript.json"));
@@ -28,13 +29,27 @@ for (const note of notes) {
   expected[routes.buildCollectionPath(note.category, note.collection)] = null;
   expected[routes.buildNoteDetailPath(note)] = note.id;
   const { attributes } = parseFrontmatter(await read(note.path));
-  for (const alias of attributes.aliases ?? [])
-    expected[previousArticlePath(alias, note.path)] = note.id;
+  for (const alias of attributes.aliases ?? []) {
+    const path = previousArticlePath(alias, note.path);
+    const { categorySlug, collectionSlug } = routes.parsePathname(path);
+    expected[routes.buildCategoryPath(categorySlug)] = null;
+    expected[routes.buildCollectionPath(categorySlug, collectionSlug)] = null;
+    expected[path] = note.id;
+  }
 }
 assert.deepEqual(map, expected);
 
 const oldPath = "/archive/note/old/folder/old-title/";
 const article = routes.buildNoteDetailPath(notes[0]);
+const movedRoutes = buildAnalyticsRoutes(
+  new Map([
+    [article, notes[0].id],
+    [oldPath, notes[0].id],
+  ]),
+);
+assert.equal(movedRoutes["/archive/note/old/"], null);
+assert.equal(movedRoutes["/archive/note/old/folder/"], null);
+assert.equal(movedRoutes[oldPath], movedRoutes[article]);
 const second = routes.buildNoteDetailPath(notes[1]);
 const payload = { ...map, [oldPath]: notes[0].id };
 const metadata = { timeZone: "Asia/Seoul" };

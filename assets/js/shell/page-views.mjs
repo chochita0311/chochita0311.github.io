@@ -1,37 +1,14 @@
-// Generated pages and the mounted reader both declare the public URL in og:url.
-// During history traversal the address can change before the article does.
-function displayedPage({ ArchiveRoutes: routes, document, location }) {
-  const path = location.pathname.replace(/\/index\.html$/, "/");
-  const published = document.head.querySelector('meta[property="og:url"]')?.getAttribute("content");
-  if (published !== routes.canonicalUrl("/") + path.slice(1)) return null;
-
-  if (
-    path === routes.buildLandingPath() ||
-    path === "/about/" ||
-    path === routes.buildArchiveHomePath() ||
-    path === routes.buildDesignPath()
-  ) {
-    return { path, article: false };
-  }
-
-  const route = routes.parsePathname(path);
-  // The legacy category query hands off to a different document.
-  if (route.type === "note-list" && new URLSearchParams(location.search).get("category")) {
-    return null;
-  }
-  const article = route.type === "note-detail";
-  if (!article && !route.noteList) return null;
-  const view = document.getElementById(article ? "archive-detail-view" : "archive-list-view");
-  if (!view || view.hidden) return null;
-  return { path, article };
-}
-
 function isPublishedOrigin(page) {
-  return page.location.origin + "/" === page.ArchiveRoutes?.canonicalUrl("/");
+  return (
+    typeof page.ArchiveRoutes?.displayedPage === "function" &&
+    page.location.origin + "/" === page.ArchiveRoutes.canonicalUrl("/")
+  );
 }
 
 export function isPublishedPage(page) {
-  return page === page.top && isPublishedOrigin(page) && Boolean(displayedPage(page));
+  return (
+    page === page.top && isPublishedOrigin(page) && Boolean(page.ArchiveRoutes.displayedPage(page))
+  );
 }
 
 // Start explicitly after the shell is parsed. Nothing is stored or sent by this module.
@@ -40,11 +17,14 @@ export function observeLibraryPageViews(onView, page = window) {
   return observeOpenings(page, onView);
 }
 
-export function observeAnalytics({ includeCurrent, isAllowed, measurement }, page = window) {
+export function observeAnalytics(
+  { includeCurrent, initialPage, isAllowed, measurement },
+  page = window,
+) {
   const preview = ["127.0.0.1", "localhost", "[::1]"].includes(page.location.hostname);
   if (
     page !== page.top ||
-    !page.ArchiveRoutes ||
+    typeof page.ArchiveRoutes?.displayedPage !== "function" ||
     typeof isAllowed !== "function" ||
     (!preview && (!measurement || !isPublishedOrigin(page)))
   ) {
@@ -75,19 +55,23 @@ export function observeAnalytics({ includeCurrent, isAllowed, measurement }, pag
 
   return observeOpenings(page, reportView, {
     includeCurrent,
+    initialPage,
     isAllowed,
     // Returning to a list changes the context of automatic events without a new view.
     onBrowse: (path) => measurement?.page(parameters(path)),
   });
 }
 
-function observeOpenings(page, onView, { includeCurrent = true, isAllowed, onBrowse } = {}) {
+function observeOpenings(
+  page,
+  onView,
+  { includeCurrent = true, initialPage, isAllowed, onBrowse } = {},
+) {
   let currentArticle = null;
   // During Back or Forward, the first eligible page may arrive after permission.
   let awaitingEntry = includeCurrent;
-  function observe(report = true) {
+  function observe(report = true, shown = page.ArchiveRoutes.displayedPage(page)) {
     if (isAllowed && !isAllowed()) return;
-    const shown = displayedPage(page);
     if (!shown) return;
     const opened = awaitingEntry || (shown.article && shown.path !== currentArticle);
     awaitingEntry = false;
@@ -103,7 +87,10 @@ function observeOpenings(page, onView, { includeCurrent = true, isAllowed, onBro
     observe();
   };
   // A grant in another tab establishes a baseline without replaying this page.
-  observe(includeCurrent);
+  const current = page.ArchiveRoutes.displayedPage(page);
+  if (includeCurrent && initialPage && initialPage.path !== current?.path)
+    observe(true, initialPage);
+  observe(includeCurrent, current);
   page.addEventListener("archive:page-shown", onNavigation);
   page.addEventListener("pageshow", onPageShow);
   return () => {

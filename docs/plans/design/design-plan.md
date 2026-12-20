@@ -6,6 +6,8 @@ The December rollout and reader refinements below record delivered work. The Des
 
 The English About profile is implemented at `/about/` and opens from the shared desktop navigation and compact Library drawer. Its plan owns the design rationale, changes from the first proposal, verification and deferred work. [About profile plan](about-profile-plan.md#implementation-and-verification)
 
+On December 20, the [visitor and note totals](../../policies/design/design-constitution.md#visitor-and-note-view-totals) and [privacy choice](../../policies/design/design-constitution.md#privacy-choice) shipped. The owner kept desktop lists unchanged and chose the category line for article views. Published, Tags and References retained their original layout. [Display checks](../evaluation/eval-0037-analytics-totals.md) · [Reporting evidence](../evaluation/eval-0036-analytics-api.md#production-verification)
+
 ## December 17 Notes drawer
 
 The owner compared the narrow Library with the desktop header and sidebar. Hovering About originally gave it a second underline beside the current Notes link. Drawer links inherited weight 400 and heading ink. The header used weight 550 and link ink for the current and hovered sections. Home, Notes, Design and About now share the header’s section link style and 20px gap. Only the current section stays underlined. [Navigation and tag rules](../../policies/design/design-constitution.md#layout-and-component-roles)

@@ -51,7 +51,11 @@ Use the same display-weight role for site-owned page titles on Home, About, Note
 
 ### Visitor and note view totals
 
-Show the [selected figures](../../plans/prd/prd-0012-site-visitors-and-note-views.md#confirmed-placements-and-exclusions) only when a valid aggregate is available. Use muted, tabular numbers and the approved thin people and eye outlines as decorative metadata. Keep the unit visible on Home and in the reader, and available to screen readers on cards. The reader first reduces spacing, then moves the count beside Copy if it still wraps. The narrow list treatment ends at 679px. Leave desktop list rows and Recently updated unchanged.
+Use muted, tabular figures and thin decorative outlines. Display only valid aggregates. A reported zero is a value. Omit a missing figure, its separator and any space they would occupy. Keep the [approved placements](../../plans/prd/prd-0012-site-visitors-and-note-views.md#confirmed-placements-and-exclusions) independent of sorting and filters.
+
+- On Home, place the people icon, cumulative visitor count and unit between the introduction and the Notes and Design links. Leave Recently updated unchanged.
+- In the reader, place the eye, count and unit beside the category and collection, outside the breadcrumb landmark. Keep the title on its own line, aligned with the body. Tighten the path first, then move the count immediately before Copy if it still wraps. Preserve Published, Tags and References.
+- In list rows when the viewport is at most 679px wide, and in desktop grids, place the eye and count at the right of the collection line, or beside the title where the collection is omitted. Keep the unit available to screen readers. Desktop lists reserve no space for counts and show none on hover or focus.
 
 ### Privacy choice
 

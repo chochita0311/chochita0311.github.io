@@ -252,6 +252,36 @@
     return new URL(path, "https://chochita0311.github.io/").href;
   }
 
+  // Generated pages and the mounted reader both declare the public URL in og:url.
+  // During history traversal the address can change before the article does.
+  function displayedPage({ document, location }) {
+    const path = location.pathname.replace(/\/index\.html$/, "/");
+    const published = document.head
+      .querySelector('meta[property="og:url"]')
+      ?.getAttribute("content");
+    if (published !== canonicalUrl("/") + path.slice(1)) return null;
+
+    if (
+      path === buildLandingPath() ||
+      path === "/about/" ||
+      path === buildArchiveHomePath() ||
+      path === buildDesignPath()
+    ) {
+      return { path, article: false };
+    }
+
+    const route = parsePathname(path);
+    // The legacy category query hands off to a different document.
+    if (route.type === "note-list" && new URLSearchParams(location.search).get("category")) {
+      return null;
+    }
+    const article = route.type === "note-detail";
+    if (!article && !route.noteList) return null;
+    const view = document.getElementById(article ? "archive-detail-view" : "archive-list-view");
+    if (!view || view.hidden) return null;
+    return { path, article };
+  }
+
   const routes = {
     appendViewQuery,
     buildArchiveHomePath,
@@ -263,6 +293,7 @@
     buildNoteListPath,
     buildPathForState,
     canonicalUrl,
+    displayedPage,
     folderSlug,
     isUrlSlug,
     normalizePathname,

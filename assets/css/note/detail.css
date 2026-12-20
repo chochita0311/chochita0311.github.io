@@ -130,7 +130,8 @@
 }
 @media (min-width: 1190px) {
   .note-detail--inline:has(.outline-disclosure:not([hidden])) .note-detail__headline {
-    max-inline-size: calc(100% - var(--outline-width) - var(--outline-gap));
+    /* Keep the full row when a short path and view count precede the title. */
+    padding-inline-end: calc(var(--outline-width) + var(--outline-gap));
   }
 }
 .note-detail__layout {

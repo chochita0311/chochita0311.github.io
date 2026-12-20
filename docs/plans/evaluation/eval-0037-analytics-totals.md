@@ -9,3 +9,9 @@
 - **Interaction.** During in-page navigation the reader changed from one view to a four-digit plural value. Grid pagination and a subsequent search reused a single file and showed the matching note IDs. Returning to desktop list width removed the numbers. The local browser made no external requests.
 
 This check cannot establish the accuracy or freshness of GA4 reports. Those depend on the [reporting process](../feature/feat-0036-analytics-api.md) and a separate live comparison.
+
+## Local closeout checks
+
+On December 20, 2026, review of `8308d2ab` led to two browser reproductions with synthetic totals. At 1280px a short Java path and a single-digit view count let the title share the breadcrumb row, shifting it about 239 CSS pixels to the right. At 320px a wrapped title pushed the replacement Next button below a 760px viewport after the position check.
+
+In the updated loopback build, adding a view count preserved the sampled article title’s position and size at widths of 320, 390, 1190, 1280 and 1440 CSS pixels. It remained below the path, aligned with the body, with no horizontal overflow. After two Next and two Previous actions at 320px and 390px, the replacement buttons stayed within one CSS pixel of their preceding positions. The 1280px grid controls stayed visible as card heights changed.

@@ -526,6 +526,10 @@
       path,
       label: note?.title ?? document.getElementById("archive-scope-title").textContent,
     };
+    notifyPageShown();
+  }
+
+  function notifyPageShown() {
     window.dispatchEvent(new Event("archive:page-shown"));
   }
 
@@ -974,8 +978,11 @@
       document.getElementById("archive-load-status").hidden = true;
       if (!archiveState.activeNotePath && route.viewMode !== archiveState.viewMode) {
         updateArchiveLocation({ replace: true, entryState });
+      } else {
+        // Cancelling a traversal can restore the mounted page without another render.
+        syncPageMetadata(mountedEntry.path.split("#")[0], noteForRoute(route));
+        notifyPageShown();
       }
-      syncPageMetadata(mountedEntry.path.split("#")[0], noteForRoute(route));
       if (archiveState.activeNotePath) {
         document.getElementById("note-title").focus({ preventScroll: true });
       } else if (entryState.libraryList) restoreListPosition(entryState.libraryList);

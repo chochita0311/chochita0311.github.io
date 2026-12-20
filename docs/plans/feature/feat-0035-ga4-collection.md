@@ -1,8 +1,10 @@
 # FEAT-0035 · GA4 collection for eligible page opens
 
-| Status | Type | Surface | Execution profile | Evaluators | Parent |
+| Recorded lifecycle status | Type | Surface | Execution profile | Evaluators | Parent |
 | --- | --- | --- | --- | --- | --- |
-| `in-loop` | foundation | frontend | foundation-contract | contract, functional | [PRD-0012](../prd/prd-0012-site-visitors-and-note-views.md) |
+| `in-loop` at execution | foundation | frontend | foundation-contract | contract, functional | [PRD-0012](../prd/prd-0012-site-visitors-and-note-views.md) |
+
+Deployed December 20, 2026. [Production collection](../evaluation/eval-0035-ga4-live.md) was verified with a consenting Home visit. Final owner acceptance is unrecorded.
 
 ## Approved local boundary
 

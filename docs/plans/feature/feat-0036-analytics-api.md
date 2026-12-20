@@ -1,8 +1,10 @@
 # FEAT-0036 · Public analytics API
 
-| Status | Type | Surface | Execution profile | Evaluators | Parent |
+| Recorded lifecycle status | Type | Surface | Execution profile | Evaluators | Parent |
 | --- | --- | --- | --- | --- | --- |
-| `in-loop` | foundation | data | foundation-contract | contract, functional | [PRD-0012](../prd/prd-0012-site-visitors-and-note-views.md) |
+| `in-loop` at execution | foundation | data | foundation-contract | contract, functional | [PRD-0012](../prd/prd-0012-site-visitors-and-note-views.md) |
+
+Deployed December 20, 2026. [Production checks](../evaluation/eval-0036-analytics-api.md#production-verification) covered the API and a Home-only report. The reporting run tracks the remaining comparisons. Final owner acceptance is unrecorded.
 
 ## Approved boundary
 

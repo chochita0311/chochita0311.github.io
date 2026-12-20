@@ -43,7 +43,7 @@
    - `updated`
 4. Keep the Markdown body as the durable reading source. For a revision, preserve the ID and slug and set `updated` to the date of the meaningful change. For a Technology note, check the title, summary and technical sources against what the reader came to do. A short lookup can give the fact and its scope. When a claim depends on an example, check that the example shows the result. For a revised chapter, follow the original topics through Contents to their explanations, examples and qualifications. [Technical Note Writing Standard](./technical-note-writing-standard.md)
 5. If the note has source links, move them into a final `## References` section instead of leaving them scattered through the draft body.
-6. Install the development dependencies with `npm ci` on a fresh checkout. Rebuild the static articles and both indexes, then generate the sitemap. The same command refreshes article HTML after a Notes template or Markdown renderer change. [Shell-only changes](../../project/developer-guide.md#verification)
+6. Install the development dependencies with `npm ci` on a fresh checkout. Rebuild the static articles, both indexes and the analytics route map, then generate the sitemap. The same command refreshes article HTML after a Notes template or Markdown renderer change. [Shell-only changes](../../project/developer-guide.md#verification)
 
    ```bash
    npm run generate:notes
@@ -102,7 +102,7 @@
 - `assets/generated/archives-search-index.json`
   - reverse search index derived from title, tags, and body text
 - `assets/generated/analytics-routes.json`
-  - eligible public pages and article IDs for the [analytics refresh](../../project/developer-guide.md#analytics-totals). Former article paths share the current ID. There are no counts in this file.
+  - reporting paths for the [analytics refresh](../../project/developer-guide.md#analytics-totals). Former article paths share the current ID. Former parent listings remain eligible for site totals even after their pages are retired. There are no counts in this file.
 - `sitemap.xml`
   - include the canonical URL for each page readers can enter directly from search. These are Home, About, the archive entrances, every Notes category and collection, and each article. Design contributes `/archive/design/` because specimens, filters and previews use fragments within that page. A future design case study can qualify when it has its own URL and standalone HTML.
   - an article uses its own `updated` date, or its creation date when `updated` is absent. If the selected date is unusable, the entry omits `lastmod`. Home, About, browse pages and the Design entrance omit it because their own revision dates are untracked.

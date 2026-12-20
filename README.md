@@ -6,9 +6,9 @@ I keep my study notes and interactive design examples at [chochita0311.github.io
 - **[Design](https://chochita0311.github.io/archive/design/)** · Try different versions of a component, inspect the code, and bookmark examples in your browser.
 - **[About](https://chochita0311.github.io/about/)** · My work on backend systems and the tools I build for coding agents.
 
-You can use the whole library with analytics off. If you select **Allow**, Google Analytics measures visits, note views, scrolling and external link clicks starting with the current page. Either choice lasts 180 days in this browser. To change it, open **[Privacy](https://chochita0311.github.io/privacy/)** below **Recently updated** on Home.
+You can use the whole library with analytics off. Selecting **Allow** in the prompt starts Google Analytics with the page you’re viewing. It measures visits, note views, scrolling and external link clicks. Either choice lasts 180 days in this browser. To change it, open **[Privacy](https://chochita0311.github.io/privacy/)** below **Recently updated** on Home. Privacy itself is excluded from measurement.
 
-Home shows the estimated number of visitors since December 20, 2026. Note views include repeat openings. These totals depend on permission and can lag behind visits. Home and Notes request public totals from Google even when analytics is off, without sending cookies, article addresses or search terms.
+Home shows the estimated number of visitors since December 20, 2026. Note views include repeat openings and appear on articles, mobile lists and desktop grids. A missing count stays hidden. Only consenting visits contribute to these figures. The scheduled check runs every three hours, and reported figures can lag behind visits. Home and Notes (including the [Archive entry](https://chochita0311.github.io/archive/)) request public totals from Google even when analytics is off, without sending cookies, article addresses or search terms.
 
 <details>
 <summary>Browsing and search tips</summary>
@@ -103,11 +103,12 @@ npm run format
 
 Follow the [note maintenance workflow](docs/policies/archive/note/note-maintenance-workflow.md#core-workflow) to add, edit, import, or move Markdown under `NOTES/`. Use the [data contract](docs/policies/archive/note/note-data-contract.md) for frontmatter and generated data, and the [writing standard](docs/policies/archive/note/technical-note-writing-standard.md) when writing or reviewing `NOTES/Technology/` notes.
 
-On a fresh checkout, install dependencies with `npm ci`. After each change, rebuild the articles, both indexes, and the sitemap, then check the published paths and article metadata.
+On a fresh checkout, install dependencies with `npm ci`. After each change, rebuild the articles, both indexes, the analytics route map and the sitemap, then check the published paths and article metadata.
 
 ```bash
 npm run generate:notes
 node scripts/check-note-urls.mjs
+node scripts/check-analytics-api.mjs
 ```
 
 Open the note from its listing in the [local preview](#run-locally) and check Contents and References. Follow the [verification steps](docs/policies/archive/note/note-maintenance-workflow.md#verify-changes) for search, redirects, and the sitemap location in `robots.txt`.

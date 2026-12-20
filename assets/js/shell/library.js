@@ -82,8 +82,13 @@
   const preview = ["127.0.0.1", "localhost", "[::1]"].includes(location.hostname);
   const published = location.origin + "/" === window.ArchiveRoutes?.canonicalUrl("/");
   if (window === window.top && (published || preview)) {
+    // The reader can replace the generated entry before the optional import finishes.
+    const entry = {
+      at: Date.now(),
+      page: window.ArchiveRoutes?.displayedPage?.({ document, location }),
+    };
     import("./privacy.mjs")
-      .then(({ mountPrivacy }) => mountPrivacy())
+      .then(({ mountPrivacy }) => mountPrivacy({ entry }))
       .catch((error) => console.warn("Analytics choices unavailable", error));
   }
 })();

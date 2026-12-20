@@ -7,7 +7,7 @@
 
 ## Near-Term Priorities
 
-- [GA4 measurement](../run/run-20261220-05-ga4-live.md) starts with the eligible page open at permission. The [180-day choice](../run/run-20261220-02-privacy-placement.md) remains accessible on Home. [Analytics API verification](../run/run-20261220-07-analytics-api.md) covers the private three-hour refresh, the anonymous API and the [display](../run/run-20261220-06-analytics-totals.md).
+- [Opt-in measurement](../run/run-20261220-05-ga4-live.md) and [public totals](../run/run-20261220-07-analytics-api.md) are live. The first populated GA4 screen comparison covered Home only. [Match the full reporting filters](../../policies/project/developer-guide.md#verifying-a-published-count) for visitors and, once an article has a processed view, compare that note’s ID, value and [display locations](../../policies/design/design-constitution.md#visitor-and-note-view-totals).
 - Recheck the [December 9 sitemap submission](sitemap-verification.md#december-9-2026-submission), the representative article’s index status and [About indexing](sitemap-verification.md#december-9-2026-about-deployment). December 16, 2026 was the suggested follow-up date. No later result is recorded here. Follow [sitemap operations](../../policies/project/sitemap-operations.md#processing-and-troubleshooting) and, if needed, request indexing once each for Home, the Notes entrance and a representative article. Compare with December 9 and add the new dates and findings to the verification history.
 - Reduce ambiguity between Markdown archive content and UI preview data.
 - Keep the generated note index simple for now while preparing the runtime for future archive growth.
