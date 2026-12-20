@@ -53,3 +53,9 @@ The [Pages deployment](https://github.com/chochita0311/chochita0311.github.io/ac
 - The [sitemap](https://chochita0311.github.io/sitemap.xml) parsed as XML with **114 unique absolute site URLs** and 99 article modification dates. The Kafka article declared its listed URL as canonical. [robots.txt](https://chochita0311.github.io/robots.txt) allowed crawling and pointed to the same sitemap.
 
 The check verified delivery of the sampled files. It did not measure visitor latency or establish whether Google had processed the sitemap or indexed the articles. The [Search Console follow-up](roadmap.md#near-term-priorities) remains open.
+
+## December 20, 2026 AI Engineering article deployment
+
+GitHub reported success for `f88f8634` and last updated the completed Pages run at 17:04:36 KST. Between 17:04:42 and 17:04:44 KST, the 12 site paths changed by that commit and `robots.txt` returned HTTP 200 without redirects. All 13 response bodies matched the committed files byte for byte, and the article declared its listed URL as canonical. The managed build warned that `actions/upload-artifact@v4` targets deprecated Node.js 20 and was forced to run on Node.js 24. [Pages deployment](https://github.com/chochita0311/chochita0311.github.io/actions/runs/50599642527) · [Reinforcing My First Agent Skill](https://chochita0311.github.io/archive/note/technology/ai-engineering/reinforcing-my-first-agent-skill/)
+
+The public sitemap grew from 115 URLs observed at 16:58:56 KST on `c41c4c0b` to 116 unique absolute URLs. It contained 101 article modification dates, including `2026-12-20` for the new article. `robots.txt` allowed crawling and pointed to the same sitemap. Google’s sitemap processing and article indexing remain unverified. [Sitemap](https://chochita0311.github.io/sitemap.xml) · [robots.txt](https://chochita0311.github.io/robots.txt) · [Search Console follow-up](roadmap.md#near-term-priorities)
