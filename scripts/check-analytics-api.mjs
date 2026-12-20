@@ -55,6 +55,7 @@ const values = new Map([
 let response = reports;
 let status = 200;
 let requests = 0;
+const warnings = [];
 const triggers = [];
 let now = Date.parse("2026-12-22T00:01:00+09:00");
 class TestDate extends Date {
@@ -64,6 +65,7 @@ class TestDate extends Date {
 }
 const context = {
   Date: TestDate,
+  console: { log() {}, warn: (...args) => warnings.push(args) },
   AnalyticsData: {
     Properties: {
       batchRunReports(batch, resource) {
@@ -170,6 +172,64 @@ assert.deepEqual(good, {
   visitors: 2,
   views: { [notes[0].id]: 3, [notes[1].id]: 0 },
 });
+
+// Both GA4 reports can agree on a truncated set of paths. Reject it before querying GA4.
+const smallerReport = [
+  { metadata, rowCount: 1, rows: [{ metricValues: metrics(1, 1) }] },
+  { metadata, rowCount: 1, rows: [row("/", 1)] },
+];
+response = smallerReport;
+const previousRequests = requests;
+for (const missing of [
+  ["/"],
+  ["/about/"],
+  ["/archive/"],
+  ["/archive/design/"],
+  ["/archive/note/"],
+  [routes.buildCategoryPath(notes[1].category)],
+  [routes.buildCollectionPath(notes[1].category, notes[1].collection)],
+  [article], // An alias outside the current listings cannot replace the article.
+  [article, oldPath],
+  [second], // A reported zero is still a known ID.
+]) {
+  for (const path of missing) delete payload[path];
+  assert.throws(() => context.refresh(), /Missing/, missing.join(", "));
+  assert.equal(requests, previousRequests);
+  assert.deepEqual(context.doGet(), good);
+  for (const path of missing) payload[path] = path === oldPath ? notes[0].id : map[path];
+}
+
+// A failed property read has no public error body, and a later GET can recover.
+const properties = context.PropertiesService.getScriptProperties;
+for (const fail of [
+  () => {
+    throw new Error("private service detail");
+  },
+  () => ({
+    getProperty() {
+      throw new Error("private property detail");
+    },
+  }),
+]) {
+  context.PropertiesService.getScriptProperties = fail;
+  assert.equal(context.doGet({ parameter: { key: "PROPERTY_ID" } }), null);
+}
+assert.equal(warnings.length, 2);
+assert.doesNotMatch(JSON.stringify(warnings), /private/);
+context.PropertiesService.getScriptProperties = properties;
+assert.deepEqual(context.doGet(), good);
+context.PropertiesService.getScriptProperties = () => ({
+  ...properties(),
+  getProperty(key) {
+    if (key === "ANALYTICS_TOTALS") throw new Error("temporary read failure");
+    return values.get(key);
+  },
+});
+assert.throws(() => context.refresh(), /temporary read failure/);
+assert.equal(requests, previousRequests);
+context.PropertiesService.getScriptProperties = properties;
+assert.deepEqual(context.doGet(), good);
+
 status = 404;
 assert.throws(() => context.refresh());
 status = 200;
@@ -205,6 +265,18 @@ values.set("ANALYTICS_TOTALS", JSON.stringify({ ...good, views: { clientId: 2 } 
 assert.equal(context.doGet(), null);
 values.set("ANALYTICS_TOTALS", "broken");
 assert.equal(context.doGet(), null);
+response = reports;
+context.refresh();
+assert.deepEqual(context.doGet(), good, "A valid report can repair corrupt storage");
+
+// Accept moves with stable identity, additions and GA4 corrections, including lower values.
+const moved = second.replace(/[^/]+\/$/, "moved-note/");
+payload[moved] = payload[second];
+delete payload[second];
+payload[article.replace(/[^/]+\/$/, "new-note/")] = Math.max(...notes.map((note) => note.id)) + 1;
+response = smallerReport;
+context.refresh();
+assert.deepEqual(context.doGet(), { ...good, visitors: 1, views: {} });
 console.log(
-  `Verified ${Object.keys(map).length} public paths, full-period reports, scheduling, aliases, failure retention and fixed anonymous output.`,
+  `Verified ${Object.keys(map).length} public paths, route continuity, full-period reports, scheduling, aliases, failure retention and anonymous GET recovery.`,
 );

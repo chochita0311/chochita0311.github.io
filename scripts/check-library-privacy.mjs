@@ -96,7 +96,6 @@ function open(html, path = html === settings ? "/privacy/" : "/", measurement) {
   previews.length = 0;
   window.addEventListener("library:ga4-preview", (event) => previews.push(event.detail));
   mountPrivacy({ measurement });
-  if (html !== settings) get('link[href^="/assets/css/privacy.css"]')?.onload();
 }
 
 function expectViews(...paths) {
@@ -270,9 +269,9 @@ display(second);
 expectViews(first, first, second);
 now += lifetime;
 display(first);
-timer.run();
 expectViews(first, first, second);
 assert.equal(get(".privacy-prompt").hidden, false);
+assert.equal(timer, null);
 click("Allow");
 expectViews(first, first, second, first);
 blocked = true;
@@ -329,6 +328,70 @@ const tag = () => get('script[src^="https://www.googletagmanager.com/gtag/js?"]'
 const liveViews = () => (globalThis.window.dataLayer ?? []).filter((args) => args[0] === "event");
 const liveChange = () =>
   globalThis.window.dispatchEvent(Object.assign(new Event("storage"), { key: liveKey }));
+const livePaths = () => liveViews().map((args) => args[2].page_title);
+const stylesheet = () => get('link[href^="/assets/css/privacy.css"]');
+
+// The choice and the first opening must work before the stylesheet finishes or if it fails.
+values.clear();
+open(home, routes.canonicalUrl("/"));
+stylesheet().dispatchEvent(new globalThis.document.defaultView.Event("error"));
+assert.equal(tag(), null);
+click("Decline");
+assert.equal(get(".privacy-foot").hidden, false);
+assert.equal(tag(), null);
+values.set(liveKey, JSON.stringify({ choice: "allow", at: now }));
+open(article, routes.canonicalUrl(first));
+display(second);
+stylesheet().dispatchEvent(new globalThis.document.defaultView.Event("load"));
+tag().onload();
+assert.deepEqual(livePaths(), [first, second]);
+
+// Back can change the address before the reader has finished rendering the destination.
+for (const destination of [second, routes.buildNoteListPath()]) {
+  values.clear();
+  open(article, routes.canonicalUrl(first));
+  globalThis.location.pathname = destination;
+  globalThis.window.dispatchEvent(new Event("popstate"));
+  click("Allow");
+  commit();
+  assert.equal(tag(), null);
+  display(destination);
+  tag().onload();
+  commit();
+  display(first);
+  assert.deepEqual(livePaths(), [destination, first]);
+}
+// The module itself can also arrive while the URL and visible article disagree.
+open(article, routes.canonicalUrl(second));
+assert.equal(tag(), null);
+display(second);
+tag().onload();
+assert.deepEqual(livePaths(), [second]);
+
+// A grant withdrawn during a pending navigation cannot start the tag at commit.
+values.clear();
+open(article, routes.canonicalUrl(first));
+globalThis.location.pathname = second;
+click("Allow");
+values.clear();
+liveChange();
+display(second);
+assert.equal(tag(), null);
+assert.equal(get(".privacy-prompt").hidden, false);
+
+// Storage can fail between saving a choice and the first synchronous consent check.
+const readStored = globalThis.localStorage.getItem;
+let checks = 0;
+globalThis.localStorage.getItem = (name) => (++checks === 1 ? readStored(name) : null);
+click("Allow");
+globalThis.localStorage.getItem = readStored;
+assert.equal(tag(), null);
+assert.equal(get(".privacy-prompt").hidden, false);
+click("Allow");
+tag().onload();
+display(first);
+assert.deepEqual(livePaths(), [second, first]);
+
 for (const path of paths) {
   values.clear();
   values.set(key, JSON.stringify({ choice: "allow", at: now }));
@@ -407,6 +470,38 @@ click("Allow");
 assert.equal(globalThis.window[disable], true);
 assert.equal(liveViews().length, 2);
 blocked = false;
+
+// A delayed timer or storage event must not leave a previously enabled tag running.
+for (const invalidate of [
+  () => (now += lifetime),
+  () => values.set(liveKey, JSON.stringify({ choice: "decline", at: now })),
+  () => (blocked = true),
+]) {
+  values.clear();
+  open(article, routes.canonicalUrl(first));
+  click("Allow");
+  tag().onload();
+  assert.equal(globalThis.window[disable], false);
+  globalThis.document.cookie = "chocheetah_ga=test";
+  invalidate();
+  display(second);
+  assert.equal(globalThis.window[disable], true);
+  assert.equal(globalThis.window.dataLayer.at(-1)[2].analytics_storage, "denied");
+  assert.equal(globalThis.document.cookie, "chocheetah_ga=; Max-Age=0; Path=/");
+  assert.deepEqual(livePaths(), [first]);
+  blocked = false;
+}
+values.clear();
+open(article, routes.canonicalUrl(first));
+click("Allow");
+now += lifetime;
+tag().onload();
+assert.equal(globalThis.window[disable], true);
+assert.deepEqual(livePaths(), []);
+click("Allow");
+display(second);
+assert.deepEqual(livePaths(), [first, second]);
+
 values.set(liveKey, JSON.stringify({ choice: "allow", at: now }));
 open(article, routes.canonicalUrl("/unlisted/"));
 assert.equal(tag(), null);
@@ -478,5 +573,5 @@ assert.equal(probePage["ga-disable-" + testId], true);
 expectViews();
 
 console.log(
-  `Verified production and local choices on ${paths.length} paths, the Home-only link, grant timing, navigation, withdrawal, expiry and storage failures without network traffic.`,
+  `Verified production and local choices on ${paths.length} paths, the Home-only link, delayed styles, pending navigation, withdrawal, expiry and storage failures without network traffic.`,
 );

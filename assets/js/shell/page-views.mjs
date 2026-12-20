@@ -26,20 +26,18 @@ function displayedPage({ ArchiveRoutes: routes, document, location }) {
   return { path, article };
 }
 
-// Start explicitly after the shell is parsed. Nothing is stored or sent by this module.
-export function observeLibraryPageViews(onView, page = window) {
-  if (page !== page.top || page.location.origin + "/" !== page.ArchiveRoutes?.canonicalUrl("/")) {
-    return () => {};
-  }
-  return observeOpenings(page, onView, true);
+function isPublishedOrigin(page) {
+  return page.location.origin + "/" === page.ArchiveRoutes?.canonicalUrl("/");
 }
 
 export function isPublishedPage(page) {
-  return (
-    page === page.top &&
-    page.location.origin + "/" === page.ArchiveRoutes?.canonicalUrl("/") &&
-    Boolean(displayedPage(page))
-  );
+  return page === page.top && isPublishedOrigin(page) && Boolean(displayedPage(page));
+}
+
+// Start explicitly after the shell is parsed. Nothing is stored or sent by this module.
+export function observeLibraryPageViews(onView, page = window) {
+  if (page !== page.top || !isPublishedOrigin(page)) return () => {};
+  return observeOpenings(page, onView);
 }
 
 export function observeAnalytics({ includeCurrent, isAllowed, measurement }, page = window) {
@@ -47,7 +45,8 @@ export function observeAnalytics({ includeCurrent, isAllowed, measurement }, pag
   if (
     page !== page.top ||
     !page.ArchiveRoutes ||
-    (!preview && (!measurement || !isPublishedPage(page)))
+    typeof isAllowed !== "function" ||
+    (!preview && (!measurement || !isPublishedOrigin(page)))
   ) {
     return () => {};
   }
@@ -61,7 +60,6 @@ export function observeAnalytics({ includeCurrent, isAllowed, measurement }, pag
   }
 
   function reportView(path) {
-    if (!isAllowed()) return;
     const detail = {
       config: {
         send_page_view: false,
@@ -75,29 +73,37 @@ export function observeAnalytics({ includeCurrent, isAllowed, measurement }, pag
     else page.dispatchEvent(new CustomEvent("library:ga4-preview", { detail }));
   }
 
-  // Returning to a list changes the context of automatic events without a new view.
-  return observeOpenings(page, reportView, includeCurrent, (path) => {
-    if (measurement && isAllowed()) measurement.page(parameters(path));
+  return observeOpenings(page, reportView, {
+    includeCurrent,
+    isAllowed,
+    // Returning to a list changes the context of automatic events without a new view.
+    onBrowse: (path) => measurement?.page(parameters(path)),
   });
 }
 
-function observeOpenings(page, onView, includeCurrent, onBrowse) {
+function observeOpenings(page, onView, { includeCurrent = true, isAllowed, onBrowse } = {}) {
   let currentArticle = null;
-  function observe(entry, report = true) {
+  // During Back or Forward, the first eligible page may arrive after permission.
+  let awaitingEntry = includeCurrent;
+  function observe(report = true) {
+    if (isAllowed && !isAllowed()) return;
     const shown = displayedPage(page);
     if (!shown) return;
-    const opened = shown.article && shown.path !== currentArticle;
+    const opened = awaitingEntry || (shown.article && shown.path !== currentArticle);
+    awaitingEntry = false;
     currentArticle = shown.article ? shown.path : null;
-    if (report && (entry || opened)) onView(shown.path);
+    if (report && opened) onView(shown.path);
     else if (!shown.article) onBrowse?.(shown.path);
   }
 
-  const onNavigation = () => observe(false);
+  const onNavigation = () => observe();
   const onPageShow = (event) => {
-    if (event.persisted) observe(true);
+    if (!event.persisted) return;
+    awaitingEntry = true;
+    observe();
   };
   // A grant in another tab establishes a baseline without replaying this page.
-  observe(true, includeCurrent);
+  observe(includeCurrent);
   page.addEventListener("archive:page-shown", onNavigation);
   page.addEventListener("pageshow", onPageShow);
   return () => {

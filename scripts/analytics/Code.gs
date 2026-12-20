@@ -5,14 +5,26 @@ const TIME_ZONE = "Asia/Seoul";
 const TOTALS_KEY = "ANALYTICS_TOTALS";
 
 function doGet() {
-  const value = PropertiesService.getScriptProperties().getProperty(TOTALS_KEY);
   let output = "null";
   try {
-    if (value) output = serialize_(JSON.parse(value));
+    const saved = readSnapshot_(PropertiesService.getScriptProperties());
+    if (saved) output = saved.json;
   } catch {
-    // Even a malformed property must never be returned verbatim.
+    console.warn("Analytics totals unavailable.");
   }
   return ContentService.createTextOutput(output).setMimeType(ContentService.MimeType.JSON);
+}
+
+function readSnapshot_(store) {
+  // Let a read failure stop refresh. A malformed value can be replaced by a verified report.
+  const value = store.getProperty(TOTALS_KEY);
+  if (!value) return null;
+  try {
+    return snapshot_(JSON.parse(value));
+  } catch {
+    console.warn("Invalid stored analytics totals.");
+    return null;
+  }
 }
 
 function install() {
@@ -56,7 +68,7 @@ function update_(store) {
     throw new Error("Configure the GA4 property and web stream");
   }
   const through = Utilities.formatDate(new Date(), TIME_ZONE, "yyyy-MM-dd");
-  const paths = reportPaths_(routes);
+  const paths = reportPaths_(routes, readSnapshot_(store)?.noteIds);
   const exact = (fieldName, value) => ({
     filter: { fieldName, stringFilter: { matchType: "EXACT", value, caseSensitive: true } },
   });
@@ -94,26 +106,36 @@ function update_(store) {
     return;
   }
   // Only a complete, validated report replaces the last good public snapshot.
-  store.setProperty(TOTALS_KEY, serialize_(data));
+  store.setProperty(TOTALS_KEY, snapshot_(data).json);
   console.log("Saved verified totals through " + through + " KST.");
 }
 
-function reportPaths_(routes) {
-  if (routes["/"] !== null || routes["/archive/note/"] !== null) throw new Error("Missing routes");
+function reportPaths_(routes, previousIds) {
+  const required = ["/", "/about/", "/archive/", "/archive/design/", "/archive/note/"];
+  if (required.some((path) => routes[path] !== null)) throw new Error("Missing site route");
   const paths = new Map();
-  let articles = 0;
+  const requiredIds = new Set(previousIds);
   for (const [path, id] of Object.entries(routes)) {
     const decoded = decodeURIComponent(path).normalize("NFC");
     const article = /^\/archive\/note\/(?:[^/?#]+\/){3}$/.test(decoded);
     const other = /^\/(?:about\/|archive\/(?:design\/|note\/(?:[^/?#]+\/){0,2})?)?$/.test(decoded);
-    if (article && Number.isSafeInteger(id) && id > 0) articles++;
+    if (article && Number.isSafeInteger(id) && id > 0) requiredIds.add(id);
     else if (!other || id !== null) throw new Error("Invalid route");
     for (const form of new Set([path, decoded])) {
       if (paths.has(form)) throw new Error("Ambiguous route");
       paths.set(form, id);
     }
   }
-  if (!articles) throw new Error("Missing articles");
+  // Both reports use the same filter, so matching sums cannot detect a partial map.
+  // Each ID needs one listed article. Old aliases may outlive their collections.
+  if (!requiredIds.size) throw new Error("Missing articles");
+  for (const [path, id] of paths) {
+    if (id === null) continue;
+    const collection = path.replace(/[^/]+\/$/, "");
+    const category = collection.replace(/[^/]+\/$/, "");
+    if (paths.has(collection) && paths.has(category)) requiredIds.delete(id);
+  }
+  if (requiredIds.size) throw new Error("Missing article or listing route");
   return paths;
 }
 
@@ -161,7 +183,7 @@ function summarize_(reports, paths, through) {
   return { from: FROM, through, visitors, views };
 }
 
-function serialize_(data) {
+function snapshot_(data) {
   const { from, through, visitors, views } = data;
   const count = (n) => Number.isSafeInteger(n) && n >= 0;
   if (
@@ -181,5 +203,5 @@ function serialize_(data) {
   }
   const json = JSON.stringify({ from, through, visitors, views });
   if (json.length > 9000) throw new Error("Snapshot exceeds one script property");
-  return json;
+  return { json, noteIds: Object.keys(views).map(Number) };
 }

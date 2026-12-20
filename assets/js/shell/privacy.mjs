@@ -24,7 +24,8 @@ function readChoice(key) {
 function saveChoice(key, choice) {
   try {
     localStorage.setItem(key, JSON.stringify({ choice, at: Date.now() }));
-    return readChoice(key)?.choice === choice;
+    const saved = readChoice(key);
+    return saved?.choice === choice ? saved : null;
   } catch {
     // If a replacement fails (e.g. quota), try to remove any earlier allowance.
     if (choice === "decline") {
@@ -34,7 +35,7 @@ function saveChoice(key, choice) {
         // The notice will report that this browser could not save the change.
       }
     }
-    return false;
+    return null;
   }
 }
 
@@ -86,12 +87,15 @@ export function mountPrivacy({ measurement } = {}) {
   const panel = document.querySelector(".privacy-choice");
   const live = location.origin + "/" === window.ArchiveRoutes?.canonicalUrl("/");
   if (live) {
-    if (
-      panel
-        ? location.pathname.replace(/index\.html$/, "") !== "/privacy/"
-        : !isPublishedPage(window)
-    )
+    if (panel) {
+      if (location.pathname.replace(/index\.html$/, "") !== "/privacy/") return;
+    } else if (!isPublishedPage(window)) {
+      // The module can arrive mid-traversal. Wait for the reader to commit its page.
+      if (document.getElementById("archive-detail-view")) {
+        window.addEventListener("archive:page-shown", () => mountPrivacy(), { once: true });
+      }
       return;
+    }
     measurement = createGoogleTag(window);
   }
   const key = live ? "chocheetah:analytics:v1" : "chocheetah:analytics-preview:v1";
@@ -100,8 +104,8 @@ export function mountPrivacy({ measurement } = {}) {
     const style = document.createElement("link");
     style.rel = "stylesheet";
     style.href = "/assets/css/privacy.css?v=choice-2";
-    style.onload = () => setup(libraryPrompt(), measurement, key);
     document.head.append(style);
+    setup(libraryPrompt(), measurement, key);
   }
 }
 
@@ -114,9 +118,16 @@ function setup(surface, measurement, key) {
   let displayed;
   let stopObserving;
 
-  function render({ failed = false, includeCurrent = false } = {}) {
+  function checkPermission() {
+    const saved = readChoice(key);
+    if (saved?.choice === "allow") return true;
+    // A delivery check can detect loss of consent before the timer or storage event.
+    applyChoice(saved);
+    return false;
+  }
+
+  function applyChoice(saved, { failed = false, includeCurrent = false } = {}) {
     clearTimeout(timer);
-    const saved = failed ? null : readChoice(key);
     if (saved) {
       // The browser's maximum timer delay is shorter than 180 days.
       timer = setTimeout(refresh, Math.min(saved.expires - Date.now(), 2 ** 31 - 1));
@@ -125,20 +136,24 @@ function setup(surface, measurement, key) {
     const next = failed ? "failed" : (saved?.choice ?? "pending");
     if (displayed === next) return;
     displayed = next;
-    if (next !== "allow") measurement?.stop();
+    if (next !== "allow") {
+      stopObserving?.();
+      stopObserving = undefined;
+      measurement?.stop();
+    }
+    renderChoice(saved, failed);
+    if (next === "allow" && isPrompt) {
+      const stop = observeAnalytics({ includeCurrent, measurement, isAllowed: checkPermission });
+      // The synchronous first opening also checks the stored choice.
+      if (displayed === "allow") stopObserving = stop;
+      else stop();
+    }
+  }
+
+  function renderChoice(saved, failed) {
     if (isPrompt) {
       surface.hidden = Boolean(saved);
       if (foot) foot.hidden = !saved;
-      stopObserving?.();
-      stopObserving = undefined;
-      if (next === "allow") {
-        stopObserving = observeAnalytics({
-          includeCurrent,
-          measurement,
-          // Expiry and cross-tab updates can precede their timer or storage event.
-          isAllowed: () => readChoice(key)?.choice === "allow",
-        });
-      }
       if (saved) return;
     }
 
@@ -180,18 +195,19 @@ function setup(surface, measurement, key) {
   }
 
   function choose(choice) {
-    render({ failed: !saveChoice(key, choice), includeCurrent: true });
+    const saved = saveChoice(key, choice);
+    applyChoice(saved, { failed: !saved, includeCurrent: true });
   }
 
-  function refresh() {
-    render();
+  function refresh(includeCurrent = false) {
+    applyChoice(readChoice(key), { includeCurrent });
   }
   window.addEventListener("storage", (event) => {
     if (event.key === key || event.key === null) refresh();
   });
-  window.addEventListener("pageshow", (event) => render({ includeCurrent: event.persisted }));
+  window.addEventListener("pageshow", (event) => refresh(event.persisted));
   document.addEventListener("visibilitychange", () => {
     if (!document.hidden) refresh();
   });
-  render({ includeCurrent: true });
+  refresh(true);
 }
