@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="490" viewBox="0 0 440 490" role="img" aria-labelledby="loop-title loop-description" lang="en">
+  <!-- Compact article layout for models/refinement-loop.json. -->
+  <title id="loop-title">Rechecking a skill revision</title>
+  <desc id="loop-description">Use the skill on a real task. Review the plan or log and revise the relevant instruction. Rerun on a comparable task. If the skill repeats the error, review the new output before deciding what to revise. If the issue is absent, record that result for this run. Keep the check open when a comparable rerun is unavailable.</desc>
+  <defs>
+    <marker id="next" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0 8 4 0 8Z" fill="#405d71"/>
+    </marker>
+    <marker id="outcome" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0 8 4 0 8Z" fill="#6341a5"/>
+    </marker>
+  </defs>
+
+  <rect x="1" y="1" width="438" height="488" rx="12" fill="#ffffff" stroke="#d0dadc"/>
+
+  <g fill="none" stroke="#405d71" stroke-width="1.8" marker-end="url(#next)">
+    <path data-from="use" data-to="inspect" d="M184 76V97"/>
+    <path data-from="inspect" data-to="revise" d="M184 146V167"/>
+    <path data-from="revise" data-to="rerun" d="M184 216V237"/>
+    <path data-from="rerun" data-to="check" d="M184 286V305"/>
+  </g>
+  <g fill="none" stroke="#6341a5" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#outcome)">
+    <path data-from="check" data-to="inspect" d="M336 350H387Q397 350 397 340V132Q397 122 387 122H337"/>
+    <path data-from="check" data-to="checked" d="M184 394V419"/>
+  </g>
+
+  <g font-family="system-ui, -apple-system, sans-serif" font-weight="650" text-anchor="middle">
+    <g data-node="use">
+      <rect x="32" y="28" width="304" height="48" rx="24" fill="#006456" stroke="#006456"/>
+      <text x="184" y="58" fill="#ffffff" font-size="18">Use the skill on a real task</text>
+    </g>
+    <g data-node="inspect">
+      <rect x="32" y="98" width="304" height="48" rx="5" fill="#e2edff" stroke="#174bad"/>
+      <text x="184" y="128" fill="#112735" font-size="18">Review the plan or log</text>
+    </g>
+    <g data-node="revise">
+      <rect x="32" y="168" width="304" height="48" rx="5" fill="#e2edff" stroke="#174bad"/>
+      <text x="184" y="198" fill="#112735" font-size="18">Revise the instruction</text>
+    </g>
+    <g data-node="rerun">
+      <rect x="32" y="238" width="304" height="48" rx="5" fill="#e2edff" stroke="#174bad"/>
+      <text x="184" y="268" fill="#112735" font-size="18">Rerun on a comparable task</text>
+    </g>
+    <g data-node="check">
+      <path d="M184 306 336 350 184 394 32 350Z" fill="#ffe39a" stroke="#78410d"/>
+      <text x="184" y="346" fill="#112735" font-size="18"><tspan x="184">Did the skill</tspan> <tspan x="184" dy="21">repeat the error?</tspan></text>
+    </g>
+    <g data-node="checked">
+      <rect x="32" y="420" width="304" height="48" rx="24" fill="#cbf3e5" stroke="#006456"/>
+      <text x="184" y="450" fill="#112735" font-size="18">Issue absent in this run</text>
+    </g>
+    <text x="364" y="339" fill="#6341a5" font-size="16">Yes</text>
+    <text x="209" y="414" fill="#6341a5" font-size="16">No</text>
+  </g>
+</svg>

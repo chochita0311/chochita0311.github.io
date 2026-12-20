@@ -1,0 +1,218 @@
+<!doctype html>
+<!-- Generated from the Notes shell and Markdown. Edit the source, then run scripts/generate-archives-index.mjs. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Reinforcing My First Agent Skill | Chocheetah</title>
+    <meta content="I generalized refactor-plan beyond Java, Kotlin, Spring, and MySQL and used plans and logs from real work to revise its instructions." name="description">
+    <meta content="Iihv-_r8hEfOZ_YFBbO7BxDTrLmGeOe9yaZqTDRqEAU" name="google-site-verification">
+    <meta content="Reinforcing My First Agent Skill | Chocheetah" property="og:title">
+    <meta content="I generalized refactor-plan beyond Java, Kotlin, Spring, and MySQL and used plans and logs from real work to revise its instructions." property="og:description">
+    <meta content="article" property="og:type">
+    <meta content="https://chochita0311.github.io/archive/note/technology/ai-engineering/reinforcing-my-first-agent-skill/" property="og:url">
+    <meta content="https://chochita0311.github.io/assets/og-cheetah.jpg" property="og:image">
+    <meta content="1920" property="og:image:width">
+    <meta content="1280" property="og:image:height">
+    <meta content="summary_large_image" name="twitter:card">
+    <meta content="Reinforcing My First Agent Skill | Chocheetah" name="twitter:title">
+    <meta content="I generalized refactor-plan beyond Java, Kotlin, Spring, and MySQL and used plans and logs from real work to revise its instructions." name="twitter:description">
+    <meta content="https://chochita0311.github.io/assets/og-cheetah.jpg" name="twitter:image">
+    <link href="/assets/cheetah-mark.svg" rel="icon" type="image/svg+xml">
+    <meta name="color-scheme" content="light dark">
+    <script src="/assets/js/shell/bootstrap.js?v=reading-3"></script>
+    <link href="/assets/css/tokens.css?v=shell-fonts-3" rel="stylesheet">
+    <link href="/assets/css/semantic.css?v=reading-5" rel="stylesheet">
+    <link href="/assets/css/base.css?v=reading-6" rel="stylesheet">
+    <link href="/assets/css/layouts.css?v=library-5" rel="stylesheet">
+    <link href="/assets/css/components.css?v=library-5" rel="stylesheet">
+    <link href="/assets/css/note/detail.css?v=outline-3" rel="stylesheet">
+    <link href="/assets/css/analytics-totals.css?v=1" rel="stylesheet">
+    <link href="/assets/css/code-one-dark.css" rel="stylesheet">
+  <link href="https://chochita0311.github.io/archive/note/technology/ai-engineering/reinforcing-my-first-agent-skill/" rel="canonical"></head>
+  <body>
+    <a href="#main" class="skip-link">Skip to content</a>
+    <nav class="topbar" aria-label="Primary">
+      <a class="brand-title" href="/" aria-label="Chocheetah home"><img src="/assets/cheetah-mark.svg" alt="" width="25" height="25"><span>Chocheetah<span class="brand-dot">.</span></span></a>
+      <div class="topbar__nav">
+        <div class="nav-dropdown" id="topbar-categories">
+          <a class="nav-link" id="topbar-categories-trigger" aria-current="location" data-notes-route="/archive/note/" href="/archive/note/">Notes</a>
+          <button class="nav-dropdown__trigger" id="topbar-collections-toggle" aria-controls="topbar-categories-panel" aria-expanded="false" aria-label="Browse note collections" type="button">
+            <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌄</span>
+          </button>
+          <div id="topbar-categories-panel" class="nav-dropdown__panel" hidden></div>
+        </div>
+        <a class="nav-link" data-design-route="" href="/archive/design/">Design</a>
+        <a class="nav-link" href="/about/">About</a>
+      </div>
+      <div class="topbar__end">
+        <button class="icon-button library-trigger" type="button" aria-haspopup="dialog" aria-controls="library-dialog" aria-label="Open library">
+          <span aria-hidden="true" class="icon icon--material material-symbols-outlined">◧</span>
+        </button>
+        <button class="icon-button mobile-search" type="button" aria-controls="shell-search" aria-expanded="false" aria-label="Search notes">
+          <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌕</span>
+        </button>
+        <label class="search-field search-field--topbar" id="shell-search"><span aria-hidden="true" class="icon icon--material material-symbols-outlined search-field__icon">⌕</span><input id="archive-search-input" class="search-field__input" type="search" placeholder="Search notes" aria-label="Search notes"></label>
+        <div class="appearance" role="group" aria-label="Appearance">
+          <button data-appearance="light" type="button" aria-pressed="false" aria-label="Light mode" title="Light mode">
+            <span aria-hidden="true" class="icon icon--material material-symbols-outlined">☀</span>
+          </button>
+          <button data-appearance="dark" type="button" aria-pressed="false" aria-label="Dark mode" title="Dark mode">
+            <span aria-hidden="true" class="icon icon--material material-symbols-outlined">☾</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+    <dialog class="library-drawer" id="library-dialog" aria-labelledby="library-title">
+      <header class="drawer-head">
+        <h2 id="library-title">Library</h2>
+        <button class="icon-button" type="button" data-close-library="" aria-label="Close library">
+          <span aria-hidden="true" class="icon icon--material material-symbols-outlined">×</span>
+        </button>
+      </header>
+      <nav class="drawer-routes" aria-label="Sections">
+        <a class="nav-link" href="/archive/note/" aria-current="location">Notes</a>
+        <a class="nav-link" href="/archive/design/">Design</a>
+        <a class="nav-link" href="/about/">About</a>
+      </nav>
+    </dialog>
+    <aside class="sidebar note-library" data-library-panel="" aria-label="Note library">
+      <a href="/archive/" class="sidebar-link all-notes"><span aria-hidden="true" class="icon icon--material material-symbols-outlined">▤</span>
+        All notes <span class="library-count" id="all-notes-count"></span></a>
+      <nav class="sidebar__section" aria-labelledby="collections-label">
+        <h2 class="section-label" id="collections-label">Collections</h2>
+        <ul class="sidebar__category-list" id="sidebar-categories"></ul>
+      </nav>
+      <section class="sidebar__section sidebar__tags" aria-labelledby="popular-tags-label">
+        <h2 id="popular-tags-label" class="section-label">Popular tags</h2>
+        <div class="tag-cloud" id="popular-tags"></div>
+      </section>
+      <a id="last-opened-note" class="last-opened-note" hidden>
+        <span class="section-label">Last opened</span>
+        <strong></strong>
+      </a>
+    </aside>
+    <!-- Main Content Canvas -->
+    <main id="main" tabindex="-1" class="archive-main">
+      <p hidden class="archive-load-status" id="archive-load-status" role="status">Loading notes…</p>
+      <div class="archive-content-view" id="archive-list-view" hidden>
+        <header class="archive-hero">
+          <div class="archive-scope">
+            <a id="archive-scope-parent" hidden></a>
+            <div>
+              <h1 id="archive-scope-title" tabindex="-1">All notes</h1>
+              <span id="archive-scope-count" aria-live="polite" aria-atomic="true"></span>
+            </div>
+            <p id="archive-query" hidden></p>
+          </div>
+          <div class="archive-hero__controls">
+            <div class="archive-tag-filter">
+              <button id="archive-tag-filter" type="button" aria-label="Filter by tag" aria-expanded="false" aria-controls="archive-tag-panel" disabled>
+                <span id="archive-tag-label">Tags</span>
+                <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌄</span>
+              </button>
+              <div id="archive-tag-panel" class="tag-panel" role="group" aria-label="Tag filters" hidden>
+                <label class="tag-panel__search">
+                  <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌕</span>
+                  <input id="archive-tag-query" type="search" autocomplete="off" placeholder="Find a tag" aria-label="Find a tag">
+                </label>
+                <button type="button" class="tag-panel__action" data-clear-tag="" hidden>
+                  Clear tag
+                </button>
+                <p class="tag-panel__caption" id="archive-tag-caption" role="status"></p>
+                <div class="tag-panel__options" aria-labelledby="archive-tag-caption"></div>
+                <button type="button" class="tag-panel__action" data-show-tags="" hidden></button>
+              </div>
+            </div>
+            <div class="archive-page-size" id="archive-page-size-root">
+              <button id="archive-page-size-trigger" class="archive-page-size__trigger" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="archive-page-size-menu" aria-label="Notes per page">
+                <span><span id="archive-page-size-current">10</span> per page</span>
+                <span class="icon icon--material material-symbols-outlined archive-page-size__icon" aria-hidden="true">⌄</span>
+              </button>
+              <div id="archive-page-size-menu" class="archive-page-size__menu" role="menu" aria-label="Notes per page" hidden></div>
+            </div>
+            <div aria-label="Archive view mode" class="archive-view-toggle" role="group">
+              <button aria-label="List view" aria-pressed="true" class="archive-view-toggle__button archive-view-toggle__button--active" data-archive-view="list" title="List view" type="button">
+                <span aria-hidden="true" class="icon icon--material material-symbols-outlined">≡</span>
+              </button>
+              <button aria-label="Grid view" aria-pressed="false" class="archive-view-toggle__button" data-archive-view="grid" title="Grid view" type="button">
+                <span aria-hidden="true" class="icon icon--material material-symbols-outlined">▦</span>
+              </button>
+            </div>
+          </div>
+        </header>
+        <!-- Archive Note List -->
+        <section class="note-list" id="archive-note-list" aria-labelledby="archive-scope-title"></section>
+      </div>
+      <section data-prerendered="/archive/note/technology/ai-engineering/reinforcing-my-first-agent-skill/" data-note-id="101" class="archive-content-view note-detail note-detail--inline" id="archive-detail-view">
+        <header class="note-detail__utility">
+          <a class="reader-back" href="/archive/" id="reader-back"><span class="icon icon--material material-symbols-outlined" aria-hidden="true">←</span><span>All notes</span></a>
+          <div class="note-detail__actions" aria-label="Note actions">
+            <button aria-label="Copy note" class="note-detail__action" data-note-action="copy" type="button">
+              <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⧉</span>
+            </button>
+          </div>
+        </header>
+        <article class="note-detail">
+          <header class="note-detail__header">
+            <nav aria-label="Breadcrumb" class="note-detail__breadcrumbs"><a href="/archive/note/technology/">Technology</a> › <a href="/archive/note/technology/ai-engineering/">AI Engineering</a></nav>
+            <div class="note-detail__headline">
+              <h1 lang="en" class="note-detail__title" id="note-title" tabindex="-1">Reinforcing My First Agent Skill</h1>
+              <p lang="en" class="note-detail__summary" id="note-summary">I generalized refactor-plan beyond Java, Kotlin, Spring, and MySQL and used plans and logs from real work to revise its instructions.</p>
+            </div>
+          </header>
+          <div class="note-detail__layout">
+            <aside class="note-detail__rail" aria-label="Table of contents">
+              <details class="outline-disclosure" open>
+                <summary>
+                  Contents <span id="outline-count">4</span><span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌄</span>
+                </summary>
+                <div id="note-outline"><a data-note-outline-level="2" href="#making-the-checks-travel">Making the checks travel</a><a data-note-outline-level="2" href="#what-the-evidence-let-me-conclude">What the evidence let me conclude</a><a data-note-outline-level="2" href="#revising-the-skill-after-a-run">Revising the skill after a run</a><a data-note-outline-level="2" href="#references">References</a></div>
+              </details>
+            </aside>
+            <div class="note-detail__column">
+              <dl class="note-detail__facts">
+                <div>
+                  <dt>Published</dt>
+                  <dd id="note-published">2026-12-20</dd>
+                </div>
+                <div>
+                  <dt>Tags</dt>
+                  <dd class="note-detail__tag-list" id="note-tags"><a class="note-tag" href="/archive/note/?tag=agent-skills">agent-skills</a><a class="note-tag" href="/archive/note/?tag=refactoring">refactoring</a><a class="note-tag" href="/archive/note/?tag=skill-evaluation">skill-evaluation</a><a class="note-tag" href="/archive/note/?tag=behavioral-parity">behavioral-parity</a></dd>
+                </div>
+                <div>
+                  <dt>References</dt>
+                  <dd class="note-detail__references" id="note-references"><a class="note-detail__reference-link" href="https://agentskills.io/skill-creation/best-practices#refine-with-real-execution">agentskills.io/skill-creation/best-practices</a> </dd>
+                </div>
+              </dl>
+              <div lang="en" class="note-detail__content" id="note-content"><section class="note-detail__section"><p>My first coding-agent skill, <code class="note-detail__inline-code">refactor-plan</code>, grew out of work in a Java and Kotlin codebase. When I planned a change, I knew to check how Spring wired the pieces together and what the MySQL queries read or wrote. To use the same skill in a different stack, I had to describe what I was checking in terms that would still make sense there. As I used the skill, its plans and logs gave me a way to see where the instructions needed work.</p></section><section class="note-detail__section"><h2 id="making-the-checks-travel">Making the checks travel</h2><p>Take a report that includes records even when some related data is missing. In the Spring and MySQL version of this example, I would look at the join and the code that maps its result. In a command-line program that reads files, I would trace the filter and the code that formats each row. If the old report kept an unmatched record and filled in a default value, a refactor that drops the record changes the report in either program. The repository tells the agent where to look. The plan tells it which outcome to check.</p><p>I kept the same requirements for the plan across stacks. It needed a baseline for comparison, the behavior to preserve, any deliberate changes, and steps small enough that I could check each one before moving on. I wanted each step to say how I would know it was done. The agent could choose checks for the affected paths and follow the repository’s convention for where to keep the plan. The first committed version of <code class="note-detail__inline-code">refactor-plan</code>, dated April 1, 2026, already calls itself general-purpose. I remember the stack-specific starting point from the local work that led to it.</p></section><section class="note-detail__section"><h2 id="what-the-evidence-let-me-conclude">What the evidence let me conclude</h2><p>The April 3 and 4 revisions made one rule especially clear. When the question was whether behavior matched or the change was safe to merge, the agent had to pin a baseline, down to the exact commit when available, and trace the affected paths from the old code to the new code. Where applicable, that meant comparing reads and writes, output mappings, side effects, and what happened on failure. Any relevant path left unchecked kept the parity judgment provisional, even with a passing build. If I was only exploring options without a merge decision, parity stayed provisional by default. If a later check found a difference, the agent had to report it and correct any earlier claim that the behavior matched.</p><p>By April 19, the instructions gave the records distinct jobs. The plan held the expectations and checks. When tracked work changed code, a step or batch log was the default place to record what happened and what was verified. An existing record could serve that purpose if it covered the same event in an equivalent, durable form. The log also kept confirmed blockers, runtime checks, and handoffs. A merge check recorded the judgment about parity or merge safety. After a run, I could use those records to ask two questions. Did the code still do what I expected? Did the skill lead the agent to record what it had checked and give a verdict the evidence supported?</p></section><section class="note-detail__section"><h2 id="revising-the-skill-after-a-run">Revising the skill after a run</h2><p>A line in the Agent Skills guide helped me see that second question as part of a short loop I kept running by hand.</p><blockquote class="note-detail__lead-quote"><p>Even a single pass of execute-then-revise noticeably improves quality, and complex domains often benefit from several.</p></blockquote><p>The guide asks you to try real tasks, look at successful results as well as failures, and read the steps the agent took alongside its final output. I could start with what one task had already left behind.</p><p>Suppose a merge check calls the report refactor safe, and the evidence it presents covers only records with matches. If the instruction leaves that decision unclear, I can spell out in the skill when a verdict should stay provisional. On the next comparable run, I can see how the agent handles the unmatched record. If it checked that case, the merge check should say whether the record and its default value were preserved. If the case is still unchecked, the merge check should name the gap and keep the verdict provisional.</p>
+    <figure class="note-detail__figure">
+      <img src="/assets/notes/reinforcing-agent-skill/refinement-loop.svg" alt="Use the skill on a real task, review the plan or log, revise the instruction, and rerun on a comparable task. If the skill repeats the error, review the new output. Otherwise, record that the issue was absent in this run.">
+    </figure><p><em>A comparable rerun checks the original error on one task.</em></p><p>The first committed <code class="note-detail__inline-code">refine-skill</code> instructions, from April 1, describe the same kind of comparison. A previous output or a realistic transcript can serve as the baseline. I can check which files the agent produced and whether each held the information it was supposed to. The skill’s own files can serve as evidence when the problem is visible in their structure. Find the part of the skill that owns the missing requirement, revise it, and use a comparable rerun to see whether the problem still appears. If a rerun is unavailable, record what still needs to be checked.</p><p>In the first article, I was following what a code change did to its callers. I began doing something similar with the skill, a task at a time. A correction I had made in the middle of one job could now help shape the plan for the next one.</p></section><section class="note-detail__section"><h2 id="references">References</h2><ul class="note-detail__list"><li><a href="https://agentskills.io/skill-creation/best-practices#refine-with-real-execution" target="_blank" rel="noreferrer">Agent Skills guide on refining with real execution</a></li></ul></section></div>
+            </div>
+          </div>
+          <div class="note-detail__footer-layer">
+            <footer class="note-detail__footer" id="note-detail-nav"><div class="note-detail__nav note-detail__nav--previous note-detail__nav--disabled"><span class="note-detail__nav-label">Previous</span><span class="note-detail__nav-title">None</span></div><a class="note-detail__nav note-detail__nav--next" href="/archive/note/technology/ai-engineering/building-a-coding-agent-harness/" data-note-nav="99"><span class="note-detail__nav-label">Next</span><span class="note-detail__nav-title">How Refactoring Led to My First Agent Skill</span></a></footer>
+          </div>
+        </article>
+      </section>
+      <footer class="archive-footer" hidden>
+        <div class="archive-footer__controls" id="archive-footer-panel"></div>
+      </footer>
+    </main>
+    <script defer src="/assets/js/shared/icons.js?v=reading-6"></script>
+    <script defer src="/assets/js/archive/route.js?v=published-1"></script>
+    <script defer src="/assets/js/shell/sidebar.js?v=drawer-1"></script>
+    <script defer src="/assets/js/shell/topbar.js?v=reading-5"></script>
+    <script defer src="/assets/js/shell/library.js?v=privacy-2"></script>
+    <script defer src="/assets/js/shell/handoff.js?v=note-folders-2"></script>
+    <script defer src="/assets/js/note/detail-renderer.js?v=svg-figures-2"></script>
+    <script defer src="/assets/js/note/detail-controller.js?v=permalinks-1"></script>
+    <script defer src="/assets/js/note/search.js?v=reading-8"></script>
+    <script defer src="/assets/js/note/view-controls.js?v=browse-9"></script>
+    <script defer src="/assets/js/note/list-renderer.js?v=note-folders-1"></script>
+    <script defer src="/assets/js/note/popular-tags.js?v=browse-7"></script>
+    <script defer src="/assets/js/note/archive-controller.js?v=analytics-totals-2"></script>
+    <script async type="module" src="/assets/js/shell/analytics-totals.mjs"></script>
+  </body>
+</html>

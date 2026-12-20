@@ -1,0 +1,101 @@
+{
+  "version": 1,
+  "view": "flowchart",
+  "lang": "en",
+  "title": "Rechecking a skill revision",
+  "summary": "A manual refinement pass when a comparable task is available. If it is unavailable, record what still needs to be checked.",
+  "nodes": [
+    {
+      "id": "use",
+      "kind": "start",
+      "label": "Use the skill on a real task",
+      "source": "Agent Skills · Best practices for skill creators · Refine with real execution",
+      "detail": "Use the current skill on a real task and keep what the run leaves behind."
+    },
+    {
+      "id": "inspect",
+      "kind": "process",
+      "label": "Review the plan or log",
+      "source": "refine-skill/references/method.md at 5370e40 · Confirm A Baseline; Agent Skills · Refine with real execution",
+      "detail": "Use the delivered output or a realistic transcript as evidence. Inspect the artifact and the steps the agent took, including what went well."
+    },
+    {
+      "id": "revise",
+      "kind": "process",
+      "label": "Revise the instruction",
+      "source": "refine-skill/references/method.md at 5370e40 · Assign Each Failure To One Owning File and Tighten The Contract",
+      "detail": "Change the instruction responsible for the observed problem. In the report example, clarify how the agent should handle an unchecked path."
+    },
+    {
+      "id": "rerun",
+      "kind": "process",
+      "label": "Rerun on a comparable task",
+      "source": "refine-skill/references/method.md at 5370e40 · Rerun Or Record The Validation Gap",
+      "detail": "Use the revised target skill on the same class of task. If a comparable run is unavailable, record the validation gap."
+    },
+    {
+      "id": "check",
+      "kind": "decision",
+      "label": "Did the skill repeat the error?",
+      "source": "refine-skill/references/method.md at 5370e40 · Rerun Or Record The Validation Gap and Stop Only When The Failure Stops Reappearing",
+      "detail": "Check the same skill issue in the new output. In the report example, a provisional verdict with the unchecked case named is appropriate when the evidence is still incomplete."
+    },
+    {
+      "id": "checked",
+      "kind": "end",
+      "label": "Issue absent in this run",
+      "source": "refine-skill/references/method.md at 5370e40 · Rerun Or Record The Validation Gap",
+      "detail": "The recheck supports a conclusion about the original issue on this run. Broader stability calls for evidence from comparable runs."
+    }
+  ],
+  "edges": [
+    {
+      "from": "use",
+      "to": "inspect",
+      "label": "Review the trace",
+      "status": "observed",
+      "source": "Agent Skills · Best practices for skill creators · Refine with real execution",
+      "detail": "Review the actual task output and execution trace."
+    },
+    {
+      "from": "inspect",
+      "to": "revise",
+      "label": "Find a gap in the skill",
+      "status": "observed",
+      "source": "refine-skill/references/method.md at 5370e40 · Compare v1 To The Current Pass and Tighten The Contract",
+      "detail": "A concrete shortcoming in the skill gives the reviewer a reason to revise the relevant instruction."
+    },
+    {
+      "from": "revise",
+      "to": "rerun",
+      "label": "Try the revision",
+      "status": "observed",
+      "source": "refine-skill/references/method.md at 5370e40 · Rerun Or Record The Validation Gap",
+      "detail": "Exercise the revised skill on a comparable input when one is available."
+    },
+    {
+      "from": "rerun",
+      "to": "check",
+      "label": "Check the same issue",
+      "status": "observed",
+      "source": "refine-skill/references/method.md at 5370e40 · Rerun Or Record The Validation Gap",
+      "detail": "Use the new output to check the same type of failure before drawing a conclusion about the revision."
+    },
+    {
+      "from": "check",
+      "to": "inspect",
+      "label": "Yes",
+      "status": "inferred",
+      "source": "refine-skill/references/method.md at 5370e40 · Stop Only When The Failure Stops Reappearing",
+      "detail": "If the same issue reappears, inspect the new evidence before choosing another correction."
+    },
+    {
+      "from": "check",
+      "to": "checked",
+      "label": "No",
+      "status": "inferred",
+      "source": "refine-skill/references/method.md at 5370e40 · Rerun Or Record The Validation Gap",
+      "detail": "Record that the issue was absent in this comparable run."
+    }
+  ]
+}
