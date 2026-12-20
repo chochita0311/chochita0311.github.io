@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "view": "map",
+  "lang": "en",
+  "title": "How the site serves GA4 totals",
+  "summary": "Arrows follow static files, events, and response payloads. Apps Script requests the route map and GA4 reports. The browser makes a separate request for the saved totals.",
+  "nodes": [
+    {
+      "id": "repository",
+      "kind": "source",
+      "label": "GitHub repository",
+      "source": "README.md · GitHub Pages and local preview",
+      "detail": "The deployment source for the site's static HTML, JavaScript, and published route map."
+    },
+    {
+      "id": "pages",
+      "kind": "service",
+      "label": "My site on GitHub Pages",
+      "source": "docs/policies/project/architecture.md · Runtime Entry Shells",
+      "detail": "Serves Chocheetah's HTML, JavaScript, and generated analytics-routes.json."
+    },
+    {
+      "id": "reader",
+      "kind": "client",
+      "label": "Reader's browser",
+      "source": "docs/policies/project/architecture.md · Analytics totals module",
+      "detail": "Loads and runs the static site, reads the public totals to render counts, and sends page_view after the reader opts in."
+    },
+    {
+      "id": "ga4",
+      "kind": "service",
+      "label": "GA4",
+      "source": "docs/plans/evaluation/eval-0035-ga4-live.md · Production",
+      "detail": "Receives page_view events and returns report data through the GA4 Data API."
+    },
+    {
+      "id": "apps-script",
+      "kind": "service",
+      "label": "Apps Script",
+      "source": "scripts/analytics/Code.gs · refresh, doGet",
+      "detail": "A private job reads the route map and GA4 reports on a three-hour schedule. It saves validated totals in Script Properties. The public doGet reads the saved snapshot."
+    }
+  ],
+  "edges": [
+    {
+      "from": "repository",
+      "to": "pages",
+      "label": "Deploy static files",
+      "source": "README.md · GitHub Pages",
+      "status": "observed",
+      "detail": "GitHub Pages deploys the site's static files from the repository."
+    },
+    {
+      "from": "pages",
+      "to": "reader",
+      "label": "Serve HTML and JavaScript",
+      "source": "docs/policies/project/architecture.md · Runtime Entry Shells",
+      "status": "observed",
+      "detail": "The browser requests and receives the static HTML and JavaScript from GitHub Pages."
+    },
+    {
+      "from": "reader",
+      "to": "ga4",
+      "label": "Send page_view after consent",
+      "source": "docs/plans/evaluation/eval-0035-ga4-live.md · Production",
+      "status": "observed"
+    },
+    {
+      "from": "pages",
+      "to": "apps-script",
+      "label": "Return the route map JSON",
+      "source": "scripts/analytics/Code.gs · update_",
+      "status": "observed",
+      "detail": "The Apps Script refresh requests the deployed analytics-routes.json. The response maps eligible paths and aliases to stable note IDs, with null IDs for site-level paths."
+    },
+    {
+      "from": "ga4",
+      "to": "apps-script",
+      "label": "Return the Data API reports",
+      "source": "scripts/analytics/Code.gs · update_",
+      "status": "observed",
+      "detail": "GA4 responds to the Apps Script batch request with site-wide visitor and view counts and view counts by path."
+    },
+    {
+      "from": "apps-script",
+      "to": "reader",
+      "label": "Return the saved totals JSON",
+      "source": "docs/policies/project/architecture.md (analytics totals) and docs/plans/evaluation/eval-0036-analytics-api.md (production verification)",
+      "status": "observed",
+      "detail": "The browser makes a public GET independently of analytics consent. The web app serves the saved snapshot without running a refresh."
+    }
+  ]
+}

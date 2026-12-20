@@ -1,0 +1,128 @@
+<!-- Reading-column layout for the Graph Atlas link model in models/analytics-reporting-flow.json. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="454" viewBox="0 0 540 454" role="img" aria-labelledby="title description" lang="en">
+  <title id="title">How the site serves GA4 totals</title>
+  <desc id="description">GitHub Pages deploys files from the GitHub repository and serves HTML and JavaScript to the reader's browser. The browser sends page_view to GA4 after consent. Apps Script requests the route map JSON from the site and reports from GA4 on a three-hour schedule, then saves the validated totals. It returns the saved JSON in response to a separate public GET from the browser.</desc>
+  <defs>
+    <marker id="files-arrow" viewBox="0 0 9 10" refX="9" refY="5" markerWidth="9" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 .5 9 5 0 9.5 2 5Z" fill="#526780"/>
+    </marker>
+    <marker id="event-arrow" viewBox="0 0 9 10" refX="9" refY="5" markerWidth="9" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 .5 9 5 0 9.5 2 5Z" fill="#9b470b"/>
+    </marker>
+    <marker id="report-arrow" viewBox="0 0 9 10" refX="9" refY="5" markerWidth="9" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 .5 9 5 0 9.5 2 5Z" fill="#146757"/>
+    </marker>
+    <style>
+      text { font-family: system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; fill: #152b40; }
+      .canvas { fill: #f8fafc; }
+      .card { fill: #fff; stroke: #c9d5e1; stroke-width: 1.5; }
+      .node { font-size: 22px; font-weight: 680; }
+      .detail { font-size: 17px; font-weight: 520; fill: #455b70; }
+      .edge { font-size: 19px; font-weight: 540; text-anchor: middle; fill: #334a60; }
+      .sublabel { font-size: 17px; text-anchor: middle; fill: #455b70; }
+      .measure { fill: #8c400c; }
+      .report { fill: #135d50; }
+      .path { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+      .files { stroke: #526780; marker-end: url(#files-arrow); }
+      .event { stroke: #9b470b; marker-end: url(#event-arrow); }
+      .data { stroke: #146757; marker-end: url(#report-arrow); }
+      .result { stroke-width: 2.8; }
+      .icon { fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+  </defs>
+  <rect x=".75" y=".75" width="538.5" height="452.5" rx="14" class="canvas" stroke="#d7e1eb" stroke-width="1.5"/>
+
+  <g data-from="repository" data-to="pages">
+    <title>GitHub Pages deploys static files from the repository.</title>
+    <path d="M82 84V144" class="path files"/>
+    <rect x="33" y="101" width="98" height="25" class="canvas"/>
+    <text x="82" y="119" class="edge">Deploy files</text>
+  </g>
+  <g data-from="pages" data-to="reader">
+    <title>The site serves HTML and JavaScript to the browser.</title>
+    <path d="M143 166H208" class="path files"/>
+    <text x="176" y="137" class="edge">HTML + JS</text>
+  </g>
+  <g data-from="reader" data-to="ga4">
+    <title>The browser sends page_view to GA4 after the reader opts in.</title>
+    <path d="M331 166H396" class="path event"/>
+    <text x="364" y="113" class="sublabel measure">After opt-in</text>
+    <text x="364" y="137" class="edge measure">page_view</text>
+  </g>
+  <g data-from="pages" data-to="apps-script">
+    <title>The site returns the route map JSON in response to a GET from Apps Script.</title>
+    <path d="M82 243V374Q82 386 94 386H176" class="path data"/>
+    <rect x="18" y="265" width="128" height="55" class="canvas"/>
+    <text x="82" y="287" class="edge report">Route map</text>
+    <text x="82" y="309" class="sublabel report">JSON response</text>
+  </g>
+  <g data-from="ga4" data-to="apps-script">
+    <title>GA4 returns reports in response to the Apps Script Data API request.</title>
+    <path d="M458 243V374Q458 386 446 386H364" class="path data"/>
+    <rect x="402" y="265" width="112" height="55" class="canvas"/>
+    <text x="458" y="287" class="edge report">Data API</text>
+    <text x="458" y="309" class="edge report">report</text>
+  </g>
+  <g data-from="apps-script" data-to="reader">
+    <title>Apps Script returns the saved totals JSON in response to the browser's public GET.</title>
+    <path d="M270 349V244" class="path data result"/>
+    <rect x="212" y="265" width="116" height="55" class="canvas"/>
+    <text x="270" y="287" class="edge report">Totals JSON</text>
+    <text x="270" y="309" class="sublabel report">GET response</text>
+  </g>
+
+  <g data-resource="repository">
+    <title>GitHub repository</title>
+    <rect x="14" y="18" width="136" height="66" rx="9" class="card"/>
+    <rect x="31" y="32" width="30" height="30" rx="7" fill="#e9eef4"/>
+    <g transform="translate(35 36)" class="icon" stroke="#30465d">
+      <circle cx="4.5" cy="4.5" r="2.1"/>
+      <circle cx="17.5" cy="4.5" r="2.1"/>
+      <circle cx="4.5" cy="17.5" r="2.1"/>
+      <path d="M4.5 6.7v8.6m13-8.6v2c0 4.2-3.6 5-7.5 5H4.5"/>
+    </g>
+    <text x="65" y="46" class="node" style="font-size:19px">GitHub</text>
+    <text x="65" y="67" class="detail" style="font-size:15px">Repository</text>
+  </g>
+
+  <g data-resource="pages">
+    <title>My site on GitHub Pages</title>
+    <rect x="22" y="146" width="120" height="96" rx="9" class="card"/>
+    <g transform="translate(70 156)" class="icon" stroke="#28578e">
+      <circle cx="12" cy="11" r="9"/>
+      <ellipse cx="12" cy="11" rx="4" ry="9"/>
+      <path d="M3.6 8h16.8M3.6 14h16.8"/>
+    </g>
+    <text x="82" y="203" class="node" text-anchor="middle">My site</text>
+    <text x="82" y="225" class="detail" text-anchor="middle">GitHub Pages</text>
+  </g>
+
+  <g data-resource="reader">
+    <title>Reader's browser</title>
+    <rect x="210" y="146" width="120" height="96" rx="9" class="card"/>
+    <g transform="translate(258 157)" class="icon" stroke="#28578e">
+      <rect x="2.5" y="3" width="19" height="16" rx="2"/>
+      <path d="M3 8h18M7 12h7m-7 4h10"/>
+    </g>
+    <text x="270" y="213" class="node" text-anchor="middle">Browser</text>
+  </g>
+
+  <g data-resource="ga4">
+    <title>GA4</title>
+    <rect x="398" y="146" width="120" height="96" rx="9" class="card"/>
+    <rect x="448" y="170" width="5" height="8" rx="2" fill="#c57518"/>
+    <rect x="455.5" y="165" width="5" height="13" rx="2" fill="#ae5c12"/>
+    <rect x="463" y="159" width="5" height="19" rx="2" fill="#9b470b"/>
+    <text x="458" y="213" class="node" text-anchor="middle">GA4</text>
+  </g>
+
+  <g data-resource="apps-script">
+    <title>Apps Script</title>
+    <rect x="178" y="351" width="184" height="82" rx="9" fill="#edf6f2" stroke="#a8c8bd" stroke-width="1.5"/>
+    <g transform="translate(198 366)" class="icon" stroke="#146757">
+      <path d="m7.5 5-5 6 5 6m8.5-12 5 6-5 6m-3-13-2.5 14"/>
+    </g>
+    <text x="228" y="384" class="node" style="font-size:21px">Apps Script</text>
+    <text x="270" y="411" class="detail" text-anchor="middle">Refresh every 3 hours</text>
+  </g>
+</svg>

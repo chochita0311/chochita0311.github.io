@@ -1,0 +1,43 @@
+<!-- Reading-column Sankey from models/analytics-note-id.json. One view is 12 SVG units of ribbon height. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="190" viewBox="0 0 512 190" role="img" aria-labelledby="title description" lang="en">
+  <title id="title">Combining view counts after a note moves</title>
+  <desc id="description">When GA4 reports two views for the previous URL and one for the current URL, Apps Script uses the route map to sum both counts under note ID 9001. The browser reads the saved total of three views. Ribbon widths are proportional to view counts.</desc>
+  <style>
+    text { font-family: system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; fill: #152b40; }
+    .heading { font-size: 18px; font-weight: 550; fill: #455b70; }
+    .label { font-size: 21px; font-weight: 610; }
+    .url-label { font-size: 19px; font-weight: 610; }
+    .value { font-size: 25px; font-weight: 710; text-anchor: end; }
+  </style>
+  <rect x=".75" y=".75" width="510.5" height="188.5" rx="14" fill="#f8fafc" stroke="#d7e1eb" stroke-width="1.5"/>
+  <text x="22" y="31" class="heading">GA4 views by path</text>
+  <text x="260" y="31" class="heading" text-anchor="middle">Apps Script</text>
+  <text x="260" y="51" class="heading" style="font-size:15px" text-anchor="middle">Group by note ID</text>
+  <text x="414.5" y="31" class="heading" text-anchor="middle">Browser</text>
+
+  <path data-from="previous-url" data-to="stable-note" data-value="2" d="M190 63C240 63 275 86 310 86V110C275 110 240 87 190 87Z" fill="#84a7d8">
+    <title>Apps Script adds two views for the previous URL to note ID 9001.</title>
+  </path>
+  <path data-from="current-url" data-to="stable-note" data-value="1" d="M190 134C240 134 275 110 310 110V122C275 122 240 146 190 146Z" fill="#6daf9a">
+    <title>Apps Script adds one view for the current URL to note ID 9001.</title>
+  </path>
+  <path data-from="stable-note" data-to="display" data-value="3" d="M310 86H339V122H310Z" fill="#388672">
+    <title>The browser displays the saved total of three views for note ID 9001.</title>
+  </path>
+
+  <g data-resource="previous-url">
+    <rect x="22" y="47" width="168" height="56" rx="9" fill="#fff" stroke="#b9cde8" stroke-width="1.5"/>
+    <text x="34" y="82" class="url-label">Previous URL</text>
+    <text x="177" y="83" class="value" style="fill:#2d5687">2</text>
+  </g>
+  <g data-resource="current-url">
+    <rect x="22" y="112" width="168" height="56" rx="9" fill="#fff" stroke="#b5d3c9" stroke-width="1.5"/>
+    <text x="34" y="147" class="url-label">Current URL</text>
+    <text x="177" y="148" class="value" style="fill:#135d50">1</text>
+  </g>
+  <g data-resource="stable-note display">
+    <rect x="339" y="55" width="151" height="98" rx="10" fill="#edf6f2" stroke="#a8c8bd" stroke-width="1.5"/>
+    <text x="414.5" y="87" class="label" text-anchor="middle">Note ID 9001</text>
+    <text x="414.5" y="129" font-size="30" font-weight="740" text-anchor="middle" style="fill:#135d50">3 views</text>
+  </g>
+</svg>

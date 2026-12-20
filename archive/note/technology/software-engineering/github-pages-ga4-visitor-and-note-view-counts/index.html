@@ -1,0 +1,233 @@
+<!doctype html>
+<!-- Generated from the Notes shell and Markdown. Edit the source, then run scripts/generate-archives-index.mjs. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Adding Visitor and Note View Counts to GitHub Pages with GA4 | Chocheetah</title>
+    <meta content="A static GitHub Pages site uses opt-in GA4 events and Apps Script to display cumulative visitor and per-note view counts." name="description">
+    <meta content="Iihv-_r8hEfOZ_YFBbO7BxDTrLmGeOe9yaZqTDRqEAU" name="google-site-verification">
+    <meta content="Adding Visitor and Note View Counts to GitHub Pages with GA4 | Chocheetah" property="og:title">
+    <meta content="A static GitHub Pages site uses opt-in GA4 events and Apps Script to display cumulative visitor and per-note view counts." property="og:description">
+    <meta content="article" property="og:type">
+    <meta content="https://chochita0311.github.io/archive/note/technology/software-engineering/github-pages-ga4-visitor-and-note-view-counts/" property="og:url">
+    <meta content="https://chochita0311.github.io/assets/og-cheetah.jpg" property="og:image">
+    <meta content="1920" property="og:image:width">
+    <meta content="1280" property="og:image:height">
+    <meta content="summary_large_image" name="twitter:card">
+    <meta content="Adding Visitor and Note View Counts to GitHub Pages with GA4 | Chocheetah" name="twitter:title">
+    <meta content="A static GitHub Pages site uses opt-in GA4 events and Apps Script to display cumulative visitor and per-note view counts." name="twitter:description">
+    <meta content="https://chochita0311.github.io/assets/og-cheetah.jpg" name="twitter:image">
+    <link href="/assets/cheetah-mark.svg" rel="icon" type="image/svg+xml">
+    <meta name="color-scheme" content="light dark">
+    <script src="/assets/js/shell/bootstrap.js?v=reading-3"></script>
+    <link href="/assets/css/tokens.css?v=shell-fonts-3" rel="stylesheet">
+    <link href="/assets/css/semantic.css?v=reading-5" rel="stylesheet">
+    <link href="/assets/css/base.css?v=reading-6" rel="stylesheet">
+    <link href="/assets/css/layouts.css?v=library-5" rel="stylesheet">
+    <link href="/assets/css/components.css?v=library-5" rel="stylesheet">
+    <link href="/assets/css/note/detail.css?v=outline-3" rel="stylesheet">
+    <link href="/assets/css/analytics-totals.css?v=1" rel="stylesheet">
+    <link href="/assets/css/code-one-dark.css" rel="stylesheet">
+  <link href="https://chochita0311.github.io/archive/note/technology/software-engineering/github-pages-ga4-visitor-and-note-view-counts/" rel="canonical"></head>
+  <body>
+    <a href="#main" class="skip-link">Skip to content</a>
+    <nav class="topbar" aria-label="Primary">
+      <a class="brand-title" href="/" aria-label="Chocheetah home"><img src="/assets/cheetah-mark.svg" alt="" width="25" height="25"><span>Chocheetah<span class="brand-dot">.</span></span></a>
+      <div class="topbar__nav">
+        <div class="nav-dropdown" id="topbar-categories">
+          <a class="nav-link" id="topbar-categories-trigger" aria-current="location" data-notes-route="/archive/note/" href="/archive/note/">Notes</a>
+          <button class="nav-dropdown__trigger" id="topbar-collections-toggle" aria-controls="topbar-categories-panel" aria-expanded="false" aria-label="Browse note collections" type="button">
+            <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌄</span>
+          </button>
+          <div id="topbar-categories-panel" class="nav-dropdown__panel" hidden></div>
+        </div>
+        <a class="nav-link" data-design-route="" href="/archive/design/">Design</a>
+        <a class="nav-link" href="/about/">About</a>
+      </div>
+      <div class="topbar__end">
+        <button class="icon-button library-trigger" type="button" aria-haspopup="dialog" aria-controls="library-dialog" aria-label="Open library">
+          <span aria-hidden="true" class="icon icon--material material-symbols-outlined">◧</span>
+        </button>
+        <button class="icon-button mobile-search" type="button" aria-controls="shell-search" aria-expanded="false" aria-label="Search notes">
+          <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌕</span>
+        </button>
+        <label class="search-field search-field--topbar" id="shell-search"><span aria-hidden="true" class="icon icon--material material-symbols-outlined search-field__icon">⌕</span><input id="archive-search-input" class="search-field__input" type="search" placeholder="Search notes" aria-label="Search notes"></label>
+        <div class="appearance" role="group" aria-label="Appearance">
+          <button data-appearance="light" type="button" aria-pressed="false" aria-label="Light mode" title="Light mode">
+            <span aria-hidden="true" class="icon icon--material material-symbols-outlined">☀</span>
+          </button>
+          <button data-appearance="dark" type="button" aria-pressed="false" aria-label="Dark mode" title="Dark mode">
+            <span aria-hidden="true" class="icon icon--material material-symbols-outlined">☾</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+    <dialog class="library-drawer" id="library-dialog" aria-labelledby="library-title">
+      <header class="drawer-head">
+        <h2 id="library-title">Library</h2>
+        <button class="icon-button" type="button" data-close-library="" aria-label="Close library">
+          <span aria-hidden="true" class="icon icon--material material-symbols-outlined">×</span>
+        </button>
+      </header>
+      <nav class="drawer-routes" aria-label="Sections">
+        <a class="nav-link" href="/archive/note/" aria-current="location">Notes</a>
+        <a class="nav-link" href="/archive/design/">Design</a>
+        <a class="nav-link" href="/about/">About</a>
+      </nav>
+    </dialog>
+    <aside class="sidebar note-library" data-library-panel="" aria-label="Note library">
+      <a href="/archive/" class="sidebar-link all-notes"><span aria-hidden="true" class="icon icon--material material-symbols-outlined">▤</span>
+        All notes <span class="library-count" id="all-notes-count"></span></a>
+      <nav class="sidebar__section" aria-labelledby="collections-label">
+        <h2 class="section-label" id="collections-label">Collections</h2>
+        <ul class="sidebar__category-list" id="sidebar-categories"></ul>
+      </nav>
+      <section class="sidebar__section sidebar__tags" aria-labelledby="popular-tags-label">
+        <h2 id="popular-tags-label" class="section-label">Popular tags</h2>
+        <div class="tag-cloud" id="popular-tags"></div>
+      </section>
+      <a id="last-opened-note" class="last-opened-note" hidden>
+        <span class="section-label">Last opened</span>
+        <strong></strong>
+      </a>
+    </aside>
+    <!-- Main Content Canvas -->
+    <main id="main" tabindex="-1" class="archive-main">
+      <p hidden class="archive-load-status" id="archive-load-status" role="status">Loading notes…</p>
+      <div class="archive-content-view" id="archive-list-view" hidden>
+        <header class="archive-hero">
+          <div class="archive-scope">
+            <a id="archive-scope-parent" hidden></a>
+            <div>
+              <h1 id="archive-scope-title" tabindex="-1">All notes</h1>
+              <span id="archive-scope-count" aria-live="polite" aria-atomic="true"></span>
+            </div>
+            <p id="archive-query" hidden></p>
+          </div>
+          <div class="archive-hero__controls">
+            <div class="archive-tag-filter">
+              <button id="archive-tag-filter" type="button" aria-label="Filter by tag" aria-expanded="false" aria-controls="archive-tag-panel" disabled>
+                <span id="archive-tag-label">Tags</span>
+                <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌄</span>
+              </button>
+              <div id="archive-tag-panel" class="tag-panel" role="group" aria-label="Tag filters" hidden>
+                <label class="tag-panel__search">
+                  <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌕</span>
+                  <input id="archive-tag-query" type="search" autocomplete="off" placeholder="Find a tag" aria-label="Find a tag">
+                </label>
+                <button type="button" class="tag-panel__action" data-clear-tag="" hidden>
+                  Clear tag
+                </button>
+                <p class="tag-panel__caption" id="archive-tag-caption" role="status"></p>
+                <div class="tag-panel__options" aria-labelledby="archive-tag-caption"></div>
+                <button type="button" class="tag-panel__action" data-show-tags="" hidden></button>
+              </div>
+            </div>
+            <div class="archive-page-size" id="archive-page-size-root">
+              <button id="archive-page-size-trigger" class="archive-page-size__trigger" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="archive-page-size-menu" aria-label="Notes per page">
+                <span><span id="archive-page-size-current">10</span> per page</span>
+                <span class="icon icon--material material-symbols-outlined archive-page-size__icon" aria-hidden="true">⌄</span>
+              </button>
+              <div id="archive-page-size-menu" class="archive-page-size__menu" role="menu" aria-label="Notes per page" hidden></div>
+            </div>
+            <div aria-label="Archive view mode" class="archive-view-toggle" role="group">
+              <button aria-label="List view" aria-pressed="true" class="archive-view-toggle__button archive-view-toggle__button--active" data-archive-view="list" title="List view" type="button">
+                <span aria-hidden="true" class="icon icon--material material-symbols-outlined">≡</span>
+              </button>
+              <button aria-label="Grid view" aria-pressed="false" class="archive-view-toggle__button" data-archive-view="grid" title="Grid view" type="button">
+                <span aria-hidden="true" class="icon icon--material material-symbols-outlined">▦</span>
+              </button>
+            </div>
+          </div>
+        </header>
+        <!-- Archive Note List -->
+        <section class="note-list" id="archive-note-list" aria-labelledby="archive-scope-title"></section>
+      </div>
+      <section data-prerendered="/archive/note/technology/software-engineering/github-pages-ga4-visitor-and-note-view-counts/" data-note-id="100" class="archive-content-view note-detail note-detail--inline" id="archive-detail-view">
+        <header class="note-detail__utility">
+          <a class="reader-back" href="/archive/" id="reader-back"><span class="icon icon--material material-symbols-outlined" aria-hidden="true">←</span><span>All notes</span></a>
+          <div class="note-detail__actions" aria-label="Note actions">
+            <button aria-label="Copy note" class="note-detail__action" data-note-action="copy" type="button">
+              <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⧉</span>
+            </button>
+          </div>
+        </header>
+        <article class="note-detail">
+          <header class="note-detail__header">
+            <nav aria-label="Breadcrumb" class="note-detail__breadcrumbs"><a href="/archive/note/technology/">Technology</a> › <a href="/archive/note/technology/software-engineering/">Software Engineering</a></nav>
+            <div class="note-detail__headline">
+              <h1 lang="en" class="note-detail__title" id="note-title" tabindex="-1">Adding Visitor and Note View Counts to Git<wbr>Hub Pages with GA4</h1>
+              <p lang="en" class="note-detail__summary" id="note-summary">A static GitHub Pages site uses opt-in GA4 events and Apps Script to display cumulative visitor and per-note view counts.</p>
+            </div>
+          </header>
+          <div class="note-detail__layout">
+            <aside class="note-detail__rail" aria-label="Table of contents">
+              <details class="outline-disclosure" open>
+                <summary>
+                  Contents <span id="outline-count">7</span><span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌄</span>
+                </summary>
+                <div id="note-outline"><a data-note-outline-level="2" href="#how-a-visit-becomes-a-public-count">How a visit becomes a public count</a><a data-note-outline-level="2" href="#counting-each-opening-once">Counting each opening once</a><a data-note-outline-level="2" href="#calculating-site-visitors-and-note-views">Calculating site visitors and note views</a><a data-note-outline-level="2" href="#choosing-how-to-publish-the-totals">Choosing how to publish the totals</a><a data-note-outline-level="2" href="#publishing-validated-totals">Publishing validated totals</a><a data-note-outline-level="2" href="#what-i-verified-after-deployment">What I verified after deployment</a><a data-note-outline-level="2" href="#references">References</a></div>
+              </details>
+            </aside>
+            <div class="note-detail__column">
+              <dl class="note-detail__facts">
+                <div>
+                  <dt>Published</dt>
+                  <dd id="note-published">2026-12-20</dd>
+                </div>
+                <div>
+                  <dt>Tags</dt>
+                  <dd class="note-detail__tag-list" id="note-tags"><a class="note-tag" href="/archive/note/?tag=github-pages">github-pages</a><a class="note-tag" href="/archive/note/?tag=ga4">ga4</a><a class="note-tag" href="/archive/note/?tag=google-apps-script">google-apps-script</a><a class="note-tag" href="/archive/note/?tag=web-analytics">web-analytics</a></dd>
+                </div>
+                <div>
+                  <dt>References</dt>
+                  <dd class="note-detail__references" id="note-references"><details><summary>14 sources</summary><a class="note-detail__reference-link" href="https://github.com/chochita0311/chochita0311.github.io/blob/cc609b197fb476faa3dc465dc9eecc427f12a177/docs/policies/project/developer-guide.md#analytics-totals">github.com/chochita0311/chochita0311.github.io</a> <a class="note-detail__reference-link" href="https://github.com/chochita0311/chochita0311.github.io/blob/cc609b197fb476faa3dc465dc9eecc427f12a177/docs/plans/evaluation/eval-0035-ga4-live.md#production">github.com/chochita0311/chochita0311.github.io</a> <a class="note-detail__reference-link" href="https://github.com/chochita0311/chochita0311.github.io/blob/cc609b197fb476faa3dc465dc9eecc427f12a177/docs/plans/evaluation/eval-0036-analytics-api.md#production-verification">github.com/chochita0311/chochita0311.github.io</a> <a class="note-detail__reference-link" href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">docs.github.com/en/pages</a> <a class="note-detail__reference-link" href="https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule">docs.github.com/en/actions</a> <a class="note-detail__reference-link" href="https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-google-cloud-platform">docs.github.com/en/actions</a> <a class="note-detail__reference-link" href="https://developers.google.com/analytics/devguides/collection/ga4/views">developers.google.com/analytics/devguides</a> <a class="note-detail__reference-link" href="https://developers.google.com/analytics/devguides/reporting/data/v1/api-schema">developers.google.com/analytics/devguides</a> <a class="note-detail__reference-link" href="https://support.google.com/analytics/answer/11198161?hl=en">support.google.com/analytics/answer</a> <a class="note-detail__reference-link" href="https://developers.google.com/apps-script/advanced/analyticsdata">developers.google.com/apps-script/advanced</a> <a class="note-detail__reference-link" href="https://developers.google.com/apps-script/guides/triggers/installable#time-driven_triggers">developers.google.com/apps-script/guides</a> <a class="note-detail__reference-link" href="https://developers.google.com/apps-script/guides/web">developers.google.com/apps-script/guides</a> <a class="note-detail__reference-link" href="https://developers.google.com/apps-script/guides/properties">developers.google.com/apps-script/guides</a> <a class="note-detail__reference-link" href="https://developers.google.com/apps-script/guides/services/quotas">developers.google.com/apps-script/guides</a> </details></dd>
+                </div>
+              </dl>
+              <div lang="en" class="note-detail__content" id="note-content"><section class="note-detail__section"><p>I wanted my notes site to show a cumulative visitor count on the home page and a view count on each note. A Google Analytics 4 (GA4) tag can record when someone opens a page. Turning those events into public counters meant deciding what counts as an opening, where to authorize report access, and when to refresh the numbers.</p><p>GitHub Pages serves the site's HTML and JavaScript. A private Google Apps Script project has permission to read the reports. On a three-hour schedule, it uses the GA4 Data API to recompute visitor and page-view totals from the start of measurement through the current date in Korea. The page reads the saved totals, and notes remain readable while counts are still being calculated or temporarily unavailable.</p></section><section class="note-detail__section"><h2 id="how-a-visit-becomes-a-public-count">How a visit becomes a public count</h2>
+    <figure class="note-detail__figure">
+      <img src="/assets/notes/github-pages-ga4/analytics-reporting-flow.svg" alt="GitHub Pages serves HTML and JavaScript from the repository to the reader's browser. After the reader opts in, the browser sends page_view events to GA4. Apps Script fetches the site's route map and GA4 reports, saves validated totals, and returns the saved JSON when the browser requests it.">
+    </figure><p><em>Arrows follow the files, events, and responses. Apps Script requests the route map from GitHub Pages and the reports from GA4. The browser makes a separate request for the saved totals.</em></p><p>The Google tag starts after the reader opts in. The public totals request is independent of that choice, so readers who decline analytics can still see the counts. The home page and Notes read the same public JSON endpoint once per document. The request omits cookies, the referrer, the note URL, and search terms. The site's privacy notice covers this separate connection to Google.</p></section><section class="note-detail__section"><h2 id="counting-each-opening-once">Counting each opening once</h2><p>Each note has its own static HTML URL. On a direct visit, the HTML is visible first, and JavaScript then handles search and in-page navigation. Counting both rendering stages would record two views for one opening. Counting only document loads would miss openings that happen without a new HTML request.</p><p>I set the tag's <code class="note-detail__inline-code">send_page_view</code> to <code class="note-detail__inline-code">false</code> and turned off automatic history-based views for the GA4 web stream. The site verifies which public page is visible before sending <code class="note-detail__inline-code">page_view</code>. Opening a note directly and letting JavaScript take over counts as one view.</p><p>In-page navigation records a view when a different note becomes visible or a note opens from a listing. Opening A, moving to B, and returning to A counts two views for A and one for B. Returning to the list clears the current note, so opening the same note again counts as a new view. An opted-in reader who opens a list directly can still contribute an entry view. Failed or superseded navigation, list filters, and jumps within the table of contents add no views.</p><p>In the tab where a reader opts in, measurement starts with the first eligible page that is visible. Other open tabs apply the choice to their next eligible opening. In a local preview that simulated view events, I opted in during a Back navigation while the URL and displayed article disagreed. The preview recorded a single event once the destination article appeared. The site sends the canonical public URL with query strings and fragments stripped, keeping search terms out of the event.</p></section><section class="note-detail__section"><h2 id="calculating-site-visitors-and-note-views">Calculating site visitors and note views</h2><p><strong>Site visitors</strong> come from <code class="note-detail__inline-code">totalUsers</code> across the full reporting period. If GA4 recognizes the same reader on Monday and Tuesday, the period-wide report counts one user. Adding daily or per-path user counts can count that reader more than once. The estimate is based on measured, opted-in visits, and tracking blockers or a change of device can affect how closely the count reflects the number of people.</p><p><strong>Note views</strong> come from <code class="note-detail__inline-code">screenPageViews</code> by page path. Opening a note again adds a view. When a note moves to a different collection, GA4 keeps earlier views under the previous path and records later views under the new one. Running <code class="note-detail__inline-code">npm run generate:notes</code> builds <code class="note-detail__inline-code">assets/generated/analytics-routes.json</code> alongside the static pages. It maps public paths to stable note IDs. If the old path is kept in the note's <code class="note-detail__inline-code">aliases</code>, the generated map assigns both paths to the same ID. Apps Script fetches the deployed copy for each refresh. It uses the paths to filter the GA4 reports and the IDs to group the resulting view counts. The home page and listing paths have a <code class="note-detail__inline-code">null</code> ID and contribute only to site-wide reporting, including the view total used for reconciliation.</p>
+    <figure class="note-detail__figure">
+      <img src="/assets/notes/github-pages-ga4/analytics-note-id.svg" alt="If GA4 reports two views for the previous URL and one for the current URL, Apps Script uses the route map to group both rows under note ID 9001. The browser reads the saved total and displays three views. Ribbon widths are proportional to the view counts.">
+    </figure><p><em>If GA4 recognizes the same user across all three openings, those openings contribute one site visitor and three note views.</em></p><p>In a local test, moving the last note out of a collection retired both its listing and its parent category's listing. The build used the note's former URL, preserved as an alias, to keep both listing paths in the map with <code class="note-detail__inline-code">null</code> IDs. Those entries let the site-wide report include readers whose only recorded visit in the reporting period was to one of the retired listings.</p></section><section class="note-detail__section"><h2 id="choosing-how-to-publish-the-totals">Choosing how to publish the totals</h2><p>I first considered reading the reports with GitHub Actions and publishing the results as static JSON. I also saw sites with a counter alongside GA4. For this site, I wanted visitor and view counts to share the GA4 events the site already collects.</p><div class="note-detail__table-wrap"><table class="note-detail__table"><thead><tr><th scope="col"><span class="note-detail__cell note-detail__cell--compact">Approach</span></th><th scope="col"><span class="note-detail__cell">What it simplifies</span></th><th scope="col"><span class="note-detail__cell note-detail__cell--prose">What it takes to operate</span></th></tr></thead><tbody><tr><th scope="row"><span class="note-detail__cell">Dedicated counter service</span></th><td><span class="note-detail__cell note-detail__cell--prose">A tag or widget handles collection and display.</span></td><td><span class="note-detail__cell note-detail__cell--prose">The service has its own measurement scope, consent behavior, and rules for URL changes, independent of the GA4 setup.</span></td></tr><tr><th scope="row"><span class="note-detail__cell note-detail__cell--prose">GitHub Actions + static JSON</span></th><td><span class="note-detail__cell note-detail__cell--prose">The browser reads a static file. Tracking the file in Git also provides a history of the numbers.</span></td><td><span class="note-detail__cell note-detail__cell--prose">The scheduled job needs GA4 authentication and a way to publish the refreshed file. OpenID Connect (OIDC) can avoid storing long-lived Google Cloud keys through a trust relationship between GitHub and Google Cloud.</span></td></tr><tr><th scope="row"><span class="note-detail__cell note-detail__cell--prose">Apps Script + read-only JSON API</span></th><td><span class="note-detail__cell note-detail__cell--prose">One project can run the job under a Google account with permission to read the reports, store the results, and serve the public response.</span></td><td><span class="note-detail__cell note-detail__cell--prose">The web app depends on Apps Script availability and execution quotas. A JSON snapshot in a single property also has a size limit.</span></td></tr></tbody></table></div><p>I chose an Apps Script time-driven trigger and web app. Keeping one small snapshot in the same project as the job spared me from maintaining a publishing branch or a separate file delivery path. Updating the counts takes no Git commit or site build. GitHub Actions remains practical when the numbers need to be served as static files or the site already has report authentication and a deployment pipeline.</p></section><section class="note-detail__section"><h2 id="publishing-validated-totals">Publishing validated totals</h2><p>The private <code class="note-detail__inline-code">refresh</code> job fetches the site's route map, then uses the Apps Script Analytics Data advanced service to request two reports in one batch. Both use the same GA4 web stream, production hostname, <code class="note-detail__inline-code">page_view</code> event, and public path list. The reporting period runs from December 20, 2026, when measurement started on this site, through the job's current date in <code class="note-detail__inline-code">Asia/Seoul</code>. One report returns site-wide visitors and views. The other breaks views down by path.</p><p>The path counts must add up to the site-wide view count. Before saving the totals to Script Properties, the project's key-value store, the job rejects incomplete or sampled results, duplicate rows, and reports that use a time zone other than <code class="note-detail__inline-code">Asia/Seoul</code>. The sums could still agree if both reports omit the same path. A separate predeployment check compares the route map against the note index and the old URLs. If GA4 has yet to return processed rows or validation fails, the last good snapshot stays in use.</p><p>I enabled the Analytics Data advanced service and stored the GA4 property and web stream IDs in Script Properties. Manual runs and the time-driven trigger call the same <code class="note-detail__inline-code">refresh</code> function. The web app runs with the deployer's permissions and serves the aggregates to readers without requiring them to sign in.</p><p>The public web app's <code class="note-detail__inline-code">doGet</code> returns the saved JSON regardless of the request arguments. If the three openings in the example are the only measured visits in the period and GA4 recognizes them as one user, the response contains one visitor and three views for note ID 9001.</p>
+    <figure class="note-detail__code-block">
+      <figcaption class="note-detail__code-header">
+        <span class="note-detail__code-label">JSON</span>
+        <button type="button" class="code-copy" aria-label="Copy code" title="Copy code"><span class="icon icon--material material-symbols-outlined" aria-hidden="true">⧉</span></button>
+      </figcaption>
+      <pre class="note-detail__code"><code data-code-language="json">{
+  "from": "2026-12-20",
+  "through": "2026-12-21",
+  "visitors": 1,
+  "views": { "9001": 3 }
+}</code></pre>
+    </figure><p><code class="note-detail__inline-code">from</code> and <code class="note-detail__inline-code">through</code> are the inclusive dates of the report query. Visits recorded that day appear once GA4 has processed them and a refresh succeeds, so the numbers can change even when <code class="note-detail__inline-code">through</code> stays the same. I use Realtime to confirm that an event arrived. Adding Realtime numbers to the cumulative report can double-count overlapping visits.</p><p>The browser shows <code class="note-detail__inline-code">visitors</code> on the home page. Note pages and cards carry their stable ID in <code class="note-detail__inline-code">data-note-id</code>. For example, the browser uses <code class="note-detail__inline-code">data-note-id="9001"</code> to look up <code class="note-detail__inline-code">views["9001"]</code> and display three views on the note. On an in-page switch to another note, the site updates the displayed article's <code class="note-detail__inline-code">data-note-id</code> and reuses the JSON already fetched for that document.</p><p>Note counts appear on note detail pages, mobile lists, and desktop grids. The page hides the counter when the endpoint returns <code class="note-detail__inline-code">null</code>, including before the first valid refresh. A missing note ID also leaves that note without a count. An explicit zero displays as zero. The server-side implementation is in <code class="note-detail__inline-code">scripts/analytics/Code.gs</code>, and the display code is in <code class="note-detail__inline-code">assets/js/shell/analytics-totals.mjs</code>.</p></section><section class="note-detail__section"><h2 id="what-i-verified-after-deployment">What I verified after deployment</h2><p>I checked event delivery and the published totals separately. When I opted in on the home page, GA4 Realtime showed a <code class="note-detail__inline-code">page_view</code>. Before release, the report filtered by the route map and a separate query for the whole host and stream both returned empty results. In the first populated comparison after deployment, the saved JSON matched the anonymous GET response, and the visitor count matched the <code class="note-detail__inline-code">page_view</code> user count in the GA4 Events report.</p><p>The GA4 Pages and screens report showed only the home page at that point, and the public response had an empty <code class="note-detail__inline-code">views</code> map. I used local sample data to verify positive note counts, explicit zero, and missing entries. When I replayed that first public snapshot locally, the home page displayed its visitor total and the notes displayed their content with the counters hidden. The home page and Notes use one saved snapshot and show the counts it contains for each page.</p></section><section class="note-detail__section"><h2 id="references">References</h2><ul class="note-detail__list"><li><a href="https://github.com/chochita0311/chochita0311.github.io/blob/cc609b197fb476faa3dc465dc9eecc427f12a177/docs/policies/project/developer-guide.md#analytics-totals" target="_blank" rel="noreferrer">This site's analytics implementation guide</a></li><li><a href="https://github.com/chochita0311/chochita0311.github.io/blob/cc609b197fb476faa3dc465dc9eecc427f12a177/docs/plans/evaluation/eval-0035-ga4-live.md#production" target="_blank" rel="noreferrer">Production page-view collection check</a></li><li><a href="https://github.com/chochita0311/chochita0311.github.io/blob/cc609b197fb476faa3dc465dc9eecc427f12a177/docs/plans/evaluation/eval-0036-analytics-api.md#production-verification" target="_blank" rel="noreferrer">Production public totals comparison</a></li><li><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages" target="_blank" rel="noreferrer">Static hosting on GitHub Pages</a></li><li><a href="https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule" target="_blank" rel="noreferrer">Scheduling GitHub Actions workflows</a></li><li><a href="https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-google-cloud-platform" target="_blank" rel="noreferrer">Authenticating GitHub Actions to Google Cloud with OIDC</a></li><li><a href="https://developers.google.com/analytics/devguides/collection/ga4/views" target="_blank" rel="noreferrer">Automatic and manual page views in GA4</a></li><li><a href="https://developers.google.com/analytics/devguides/reporting/data/v1/api-schema" target="_blank" rel="noreferrer">GA4 Data API dimensions and metrics</a></li><li><a href="https://support.google.com/analytics/answer/11198161?hl=en" target="_blank" rel="noreferrer">GA4 report data freshness</a></li><li><a href="https://developers.google.com/apps-script/advanced/analyticsdata" target="_blank" rel="noreferrer">Apps Script Analytics Data advanced service</a></li><li><a href="https://developers.google.com/apps-script/guides/triggers/installable#time-driven_triggers" target="_blank" rel="noreferrer">Time-driven triggers in Apps Script</a></li><li><a href="https://developers.google.com/apps-script/guides/web" target="_blank" rel="noreferrer">Apps Script web app deployment and permissions</a></li><li><a href="https://developers.google.com/apps-script/guides/properties" target="_blank" rel="noreferrer">Apps Script Properties Service</a></li><li><a href="https://developers.google.com/apps-script/guides/services/quotas" target="_blank" rel="noreferrer">Apps Script quotas and limits</a></li></ul></section></div>
+            </div>
+          </div>
+          <div class="note-detail__footer-layer">
+            <footer class="note-detail__footer" id="note-detail-nav"><div class="note-detail__nav note-detail__nav--previous note-detail__nav--disabled"><span class="note-detail__nav-label">Previous</span><span class="note-detail__nav-title">None</span></div><a class="note-detail__nav note-detail__nav--next" href="/archive/note/technology/software-engineering/refactoring-and-the-strangler-fig-pattern/" data-note-nav="97"><span class="note-detail__nav-label">Next</span><span class="note-detail__nav-title">Refactoring and the Strangler Fig Pattern</span></a></footer>
+          </div>
+        </article>
+      </section>
+      <footer class="archive-footer" hidden>
+        <div class="archive-footer__controls" id="archive-footer-panel"></div>
+      </footer>
+    </main>
+    <script defer src="/assets/js/shared/icons.js?v=reading-6"></script>
+    <script defer src="/assets/js/archive/route.js?v=published-1"></script>
+    <script defer src="/assets/js/shell/sidebar.js?v=drawer-1"></script>
+    <script defer src="/assets/js/shell/topbar.js?v=reading-5"></script>
+    <script defer src="/assets/js/shell/library.js?v=privacy-2"></script>
+    <script defer src="/assets/js/shell/handoff.js?v=note-folders-2"></script>
+    <script defer src="/assets/js/note/detail-renderer.js?v=svg-figures-2"></script>
+    <script defer src="/assets/js/note/detail-controller.js?v=permalinks-1"></script>
+    <script defer src="/assets/js/note/search.js?v=reading-8"></script>
+    <script defer src="/assets/js/note/view-controls.js?v=browse-9"></script>
+    <script defer src="/assets/js/note/list-renderer.js?v=note-folders-1"></script>
+    <script defer src="/assets/js/note/popular-tags.js?v=browse-7"></script>
+    <script defer src="/assets/js/note/archive-controller.js?v=analytics-totals-2"></script>
+    <script async type="module" src="/assets/js/shell/analytics-totals.mjs"></script>
+  </body>
+</html>

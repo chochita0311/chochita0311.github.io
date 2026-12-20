@@ -988,6 +988,23 @@
     "path": "NOTES/Technology/Messaging/Kafka.md"
   },
   {
+    "id": 100,
+    "slug": "github-pages-ga4-visitor-and-note-view-counts",
+    "title": "Adding Visitor and Note View Counts to GitHub Pages with GA4",
+    "summary": "A static GitHub Pages site uses opt-in GA4 events and Apps Script to display cumulative visitor and per-note view counts.",
+    "tags": [
+      "github-pages",
+      "ga4",
+      "google-apps-script",
+      "web-analytics"
+    ],
+    "created": "2026-12-20",
+    "updated": "2026-12-20",
+    "category": "Technology",
+    "collection": "Software Engineering",
+    "path": "NOTES/Technology/Software Engineering/Adding Visitor and Note View Counts to GitHub Pages with GA4.md"
+  },
+  {
     "id": 97,
     "slug": "refactoring-and-the-strangler-fig-pattern",
     "title": "Refactoring and the Strangler Fig Pattern",

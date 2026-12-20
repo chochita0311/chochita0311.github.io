@@ -1,0 +1,64 @@
+{
+  "version": 2,
+  "view": "records",
+  "lang": "en",
+  "title": "Combining view counts after a note moves",
+  "summary": "Apps Script uses the route map to combine two GA4 views for the previous URL and one for the current URL under note ID 9001. The browser displays three views from the saved totals. The numbers illustrate the calculation.",
+  "unit": "views",
+  "nodes": [
+    {
+      "id": "previous-url",
+      "kind": "source",
+      "label": "Previous URL",
+      "source": "Worked example in the note · GA4 path report",
+      "detail": "Two views recorded under the previous URL before the note moved."
+    },
+    {
+      "id": "current-url",
+      "kind": "source",
+      "label": "Current URL",
+      "source": "Worked example in the note · GA4 path report",
+      "detail": "One view recorded under the current URL after the note moved."
+    },
+    {
+      "id": "stable-note",
+      "kind": "process",
+      "label": "Apps Script · Note ID 9001",
+      "source": "scripts/analytics/Code.gs · reportPaths_, summarize_ and the worked example",
+      "detail": "Apps Script uses the route map to match both paths to the same note ID, then sums the reported views."
+    },
+    {
+      "id": "display",
+      "kind": "result",
+      "label": "Three views on the note",
+      "source": "assets/js/shell/analytics-totals.mjs and the worked example",
+      "detail": "The browser reads the count keyed by the note ID in the public JSON and displays it on the note."
+    }
+  ],
+  "edges": [
+    {
+      "from": "previous-url",
+      "to": "stable-note",
+      "label": "Add views for the previous path",
+      "value": 2,
+      "source": "Worked example · path mapping and totals in scripts/analytics/Code.gs",
+      "status": "inferred"
+    },
+    {
+      "from": "current-url",
+      "to": "stable-note",
+      "label": "Add views for the current path",
+      "value": 1,
+      "source": "Worked example · path mapping and totals in scripts/analytics/Code.gs",
+      "status": "inferred"
+    },
+    {
+      "from": "stable-note",
+      "to": "display",
+      "label": "Display the saved count for the note ID",
+      "value": 3,
+      "source": "Worked example · assets/js/shell/analytics-totals.mjs",
+      "status": "inferred"
+    }
+  ]
+}
