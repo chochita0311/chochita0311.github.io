@@ -360,6 +360,24 @@
     "path": "NOTES/English/Langs Studio/Chores and Cleaning.md"
   },
   {
+    "id": 102,
+    "slug": "reviewing-the-skill-that-improves-skills",
+    "title": "Reviewing the Skill That Improves Skills",
+    "summary": "I reviewed `refine-skill` and `refactor-plan` in a separate ChatGPT conversation and brought the feedback back to the CLI by hand.",
+    "tags": [
+      "agent-skills",
+      "refine-skill",
+      "skill-evaluation",
+      "context-engineering",
+      "subagents"
+    ],
+    "created": "2026-12-21",
+    "updated": "2026-12-21",
+    "category": "Technology",
+    "collection": "AI Engineering",
+    "path": "NOTES/Technology/AI Engineering/Reviewing the Skill That Improves Skills.md"
+  },
+  {
     "id": 101,
     "slug": "reinforcing-my-first-agent-skill",
     "title": "Reinforcing My First Agent Skill",

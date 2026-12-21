@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "lang": "en",
+  "view": "flowchart",
+  "title": "The manual skill review loop",
+  "summary": "I edited skills locally, uploaded the current files for a separate review in ChatGPT, and took the feedback back to the CLI. I made this round trip two or three times while refining a skill.",
+  "nodes": [
+    {
+      "id": "edit",
+      "label": "Revise in the CLI",
+      "kind": "start",
+      "source": "Author’s account · manual skill review",
+      "detail": "Local edits to refine-skill or refactor-plan, including the next revision after feedback."
+    },
+    {
+      "id": "review",
+      "label": "Review in ChatGPT",
+      "kind": "process",
+      "source": "Author’s account · manual skill review",
+      "detail": "A separate evaluation of the current skill files outside the main editing thread."
+    }
+  ],
+  "edges": [
+    {
+      "from": "edit",
+      "to": "review",
+      "label": "Upload skill files",
+      "status": "observed",
+      "source": "Author’s account · manual skill review",
+      "detail": "The author manually uploaded the current local skill files."
+    },
+    {
+      "from": "review",
+      "to": "edit",
+      "label": "Send review",
+      "status": "observed",
+      "source": "Author’s account · manual skill review",
+      "detail": "The author brought the review back to the CLI and used it to revise the local files."
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="468" height="320" viewBox="49 9 468 320" data-theme="paper" role="img" aria-labelledby="diagram-title diagram-desc" lang="en">
+  <title id="diagram-title">The manual skill review loop</title>
+  <desc id="diagram-desc">After revising the skill in the CLI, I uploaded the current files for a separate review in ChatGPT. I brought the feedback back to the CLI and revised the skill again. I made this round trip two or three times while refining a skill.</desc>
+  <rect x="49" y="9" width="468" height="320" fill="#ffffff" />
+  <g>
+    <g>
+      <path d="M225 124V150Q225 160 225 170L225 202" stroke="#405d71" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none" />
+      <path fill="#405d71" d="M0 0 8 4 0 8 2 4Z" transform="translate(225 202) rotate(90) scale(1.375) translate(-7.5 -4)" />
+    </g>
+    <g>
+      <path d="M225 270V296Q225 306 235 306H464Q474 306 474 296V51Q474 41 464 41H231.3Q225 41 225 47.3L225 56" stroke="#405d71" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="none" />
+      <path fill="#405d71" d="M0 0 8 4 0 8 2 4Z" transform="translate(225 56) rotate(90) scale(1.375) translate(-7.5 -4)" />
+    </g>
+    <g data-edge="0">
+      <title>Revise in the CLI → Review in ChatGPT · Upload skill files · Observed</title>
+      <rect x="156.5" y="148" width="137" height="24" rx="4" fill="#ffffff" stroke="none" stroke-width="1" />
+      <text x="225" y="164" font-family="system-ui, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13" fill="#425768" font-weight="700" text-anchor="middle">Upload skill files</text>
+    </g>
+    <g data-edge="1">
+      <title>Review in ChatGPT → Revise in the CLI · Send review · Observed</title>
+      <rect x="243.5" y="294" width="107" height="24" rx="4" fill="#ffffff" stroke="none" stroke-width="1" />
+      <text x="297" y="310" font-family="system-ui, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13" fill="#425768" font-weight="700" text-anchor="middle">Send review</text>
+    </g>
+    <g data-node="1">
+      <title>Revise in the CLI</title>
+      <rect x="102" y="58" width="246" height="66" rx="33" fill="#006456" stroke="#006456" stroke-width="1.65" />
+      <rect x="192.935" y="66" width="27" height="17" rx="3" fill="#cbf3e5" stroke="none" stroke-width="1" />
+      <text x="206.435" y="78.3" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" fill="#006456" font-weight="710" text-anchor="middle">#1</text>
+      <text x="226.935" y="79" font-family="system-ui, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="11.5" fill="#ffffff" font-weight="700" text-anchor="start">start</text>
+      <text x="225" y="102" font-family="system-ui, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="16" fill="#ffffff" font-weight="720" text-anchor="middle">Revise in the CLI</text>
+    </g>
+    <g data-node="2">
+      <title>Review in ChatGPT</title>
+      <rect x="102" y="204" width="246" height="66" rx="4" fill="#e2edff" stroke="#174bad" stroke-width="1.65" />
+      <rect x="183.04500000000002" y="212" width="27" height="17" rx="3" fill="#174bad" stroke="none" stroke-width="1" />
+      <text x="196.54500000000002" y="224.3" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" fill="#ffffff" font-weight="710" text-anchor="middle">#2</text>
+      <text x="217.04500000000002" y="225" font-family="system-ui, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="11.5" fill="#174bad" font-weight="700" text-anchor="start">process</text>
+      <text x="225" y="248" font-family="system-ui, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="16" fill="#112735" font-weight="720" text-anchor="middle">Review in ChatGPT</text>
+    </g>
+  </g>
+</svg>
