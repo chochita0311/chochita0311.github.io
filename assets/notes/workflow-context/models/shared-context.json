@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "lang": "en",
+  "view": "map",
+  "title": "Shared context across projects",
+  "summary": "Each project has its own notes. From either project, I can consult the same record of the work that connects them.",
+  "nodes": [
+    {
+      "id": "a",
+      "kind": "project",
+      "label": "Project A",
+      "source": "Author’s account · Project context",
+      "detail": "Local notes about the modules and decisions in Project A."
+    },
+    {
+      "id": "shared",
+      "kind": "concept",
+      "label": "Shared context",
+      "source": "Author’s account · Shared workflow context",
+      "detail": "Related changes, decisions and open questions across projects."
+    },
+    {
+      "id": "b",
+      "kind": "project",
+      "label": "Project B",
+      "source": "Author’s account · Project context",
+      "detail": "Local notes about the modules and decisions in Project B."
+    }
+  ],
+  "edges": [
+    {
+      "from": "a",
+      "to": "shared",
+      "directed": false,
+      "label": "shared",
+      "status": "observed",
+      "source": "Author’s account · Work across projects",
+      "detail": "The shared record is available when working in Project A."
+    },
+    {
+      "from": "shared",
+      "to": "b",
+      "directed": false,
+      "label": "shared",
+      "status": "observed",
+      "source": "Author’s account · Work across projects",
+      "detail": "The same record is available when working in Project B."
+    }
+  ]
+}

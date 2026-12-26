@@ -360,6 +360,40 @@
     "path": "NOTES/English/Langs Studio/Chores and Cleaning.md"
   },
   {
+    "id": 103,
+    "slug": "sharing-context-across-repositories",
+    "title": "How I Started Sharing Context Across Repositories",
+    "summary": "I used to keep my working notes inside one repository. I wrote `workflow-context-sync` so I could look up the work that connected several projects from whichever one I had open.",
+    "tags": [
+      "agent-skills",
+      "context-engineering",
+      "workflow-context-sync",
+      "workflow"
+    ],
+    "created": "2026-12-27",
+    "updated": "2026-12-27",
+    "category": "Technology",
+    "collection": "AI Engineering",
+    "path": "NOTES/Technology/AI Engineering/How I Started Sharing Context Across Repositories.md"
+  },
+  {
+    "id": 101,
+    "slug": "reinforcing-my-first-agent-skill",
+    "title": "Reinforcing My First Agent Skill",
+    "summary": "I used plans and logs from real refactors to see where `refactor-plan` left too much for the agent to infer and what I needed to spell out.",
+    "tags": [
+      "agent-skills",
+      "refactoring",
+      "skill-evaluation",
+      "behavioral-parity"
+    ],
+    "created": "2026-12-20",
+    "updated": "2026-12-27",
+    "category": "Technology",
+    "collection": "AI Engineering",
+    "path": "NOTES/Technology/AI Engineering/Reinforcing My First Agent Skill.md"
+  },
+  {
     "id": 102,
     "slug": "reviewing-the-skill-that-improves-skills",
     "title": "Reviewing the Skill That Improves Skills",
@@ -376,23 +410,6 @@
     "category": "Technology",
     "collection": "AI Engineering",
     "path": "NOTES/Technology/AI Engineering/Reviewing the Skill That Improves Skills.md"
-  },
-  {
-    "id": 101,
-    "slug": "reinforcing-my-first-agent-skill",
-    "title": "Reinforcing My First Agent Skill",
-    "summary": "I generalized refactor-plan beyond Java, Kotlin, Spring, and MySQL and used plans and logs from real work to revise its instructions.",
-    "tags": [
-      "agent-skills",
-      "refactoring",
-      "skill-evaluation",
-      "behavioral-parity"
-    ],
-    "created": "2026-12-20",
-    "updated": "2026-12-20",
-    "category": "Technology",
-    "collection": "AI Engineering",
-    "path": "NOTES/Technology/AI Engineering/Reinforcing My First Agent Skill.md"
   },
   {
     "id": 99,

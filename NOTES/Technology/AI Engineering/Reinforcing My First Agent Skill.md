@@ -2,49 +2,65 @@
 id: 101
 slug: reinforcing-my-first-agent-skill
 title: "Reinforcing My First Agent Skill"
-summary: "I generalized refactor-plan beyond Java, Kotlin, Spring, and MySQL and used plans and logs from real work to revise its instructions."
+summary: "I used plans and logs from real refactors to see where `refactor-plan` left too much for the agent to infer and what I needed to spell out."
 tags:
   - agent-skills
   - refactoring
   - skill-evaluation
   - behavioral-parity
 created: 2026-12-20
-updated: 2026-12-20
+updated: 2026-12-27
 ---
 
 # Reinforcing My First Agent Skill
 
-My first coding-agent skill, `refactor-plan`, grew out of work in a Java and Kotlin codebase. When I planned a change, I knew to check how Spring wired the pieces together and what the MySQL queries read or wrote. To use the same skill in a different stack, I had to describe what I was checking in terms that would still make sense there. As I used the skill, its plans and logs gave me a way to see where the instructions needed work.
+In the spring of 2026, I was using my first coding-agent skill, `refactor-plan`, in a Java and Kotlin codebase. I’d been reading the agent’s plans and logs to see whether the code still behaved as I expected. When the agent missed a case I knew to check, I started asking myself another question. Had I told it to look for that?
 
 ## Making the checks travel
 
-Take a report that includes records even when some related data is missing. In the Spring and MySQL version of this example, I would look at the join and the code that maps its result. In a command-line program that reads files, I would trace the filter and the code that formats each row. If the old report kept an unmatched record and filled in a default value, a refactor that drops the record changes the report in either program. The repository tells the agent where to look. The plan tells it which outcome to check.
+I’d worked out the checks locally in a particular stack. I knew to check how Spring wired the pieces together and what the MySQL queries read or wrote. By the time I committed `refactor-plan`, I’d already written it to work across stacks. What would I ask the agent to check in a codebase that used neither Spring nor MySQL?
 
-I kept the same requirements for the plan across stacks. It needed a baseline for comparison, the behavior to preserve, any deliberate changes, and steps small enough that I could check each one before moving on. I wanted each step to say how I would know it was done. The agent could choose checks for the affected paths and follow the repository’s convention for where to keep the plan. The first committed version of `refactor-plan`, dated April 1, 2026, already calls itself general-purpose. I remember the stack-specific starting point from the local work that led to it.
+Take a report that keeps orders even when there’s no matching customer. It fills in a default customer name for each of those orders. In a Spring application backed by MySQL, I’d look at the join and the code that mapped the result. In a command-line program that read files, I’d trace the filter and the code that formatted each row. In either case, a refactor that dropped an unmatched order would change the report.
+
+That was the kind of expectation I wanted the plan to spell out. The repository told the agent where to look. The plan told it which outcome to check.
+
+Across stacks, I wanted each plan to identify a baseline for comparison, name the behavior to preserve and call out any deliberate changes. I also wanted the work split into steps small enough to check individually, each with a clear condition for moving on. The agent could choose checks for the affected paths and follow the repository’s convention for where to keep the plan.
 
 ## What the evidence let me conclude
 
-The April 3 and 4 revisions made one rule especially clear. When the question was whether behavior matched or the change was safe to merge, the agent had to pin a baseline, down to the exact commit when available, and trace the affected paths from the old code to the new code. Where applicable, that meant comparing reads and writes, output mappings, side effects, and what happened on failure. Any relevant path left unchecked kept the parity judgment provisional, even with a passing build. If I was only exploring options without a merge decision, parity stayed provisional by default. If a later check found a difference, the agent had to report it and correct any earlier claim that the behavior matched.
+I wanted to read a plan and a log together and see how the agent had reached its conclusion. The plan laid out what to check. When the agent changed code during a tracked refactor, I asked it to record what it did and what it verified in a log for that step or batch. If the repository already kept a lasting record of the same work with those details, the agent could use it. The log also captured confirmed blockers, runtime checks and handoffs.
 
-By April 19, the instructions gave the records distinct jobs. The plan held the expectations and checks. When tracked work changed code, a step or batch log was the default place to record what happened and what was verified. An existing record could serve that purpose if it covered the same event in an equivalent, durable form. The log also kept confirmed blockers, runtime checks, and handoffs. A merge check recorded the judgment about parity or merge safety. After a run, I could use those records to ask two questions. Did the code still do what I expected? Did the skill lead the agent to record what it had checked and give a verdict the evidence supported?
+When I needed to know whether the behavior matched or a change was safe to merge, I wanted a separate merge check that explained the judgment. I made the evidence requirements explicit in the skill. The agent had to identify the baseline, down to the exact commit when available, and trace the affected paths through the old and new code. Depending on the change, that meant comparing reads and writes, output mappings, side effects and what happened on failure.
+
+Suppose the build passed and the agent checked only orders with a matching customer. What could it conclude about the report? As long as a relevant path remained unchecked, the judgment about whether the behavior matched had to stay provisional. That was also the default when I was just exploring options without a merge decision. If a later check revealed a difference, the agent had to report it and correct any earlier claim that the behavior matched.
 
 ## Revising the skill after a run
 
-A line in the Agent Skills guide helped me see that second question as part of a short loop I kept running by hand.
+I could use those records to ask two questions. Did the code still do what I expected? Did the skill lead the agent to check the right things and draw a conclusion the evidence supported?
+
+I’d already written `refine-skill` to make that second kind of review repeatable. I’d start with a plan or log from a real refactor, find the instruction that left room for the mistake and try the revised skill on a similar task.
+
+A line in the Agent Skills guide helped me recognize the loop I’d been running by hand.
 
 > Even a single pass of execute-then-revise noticeably improves quality, and complex domains often benefit from several.
 
-The guide asks you to try real tasks, look at successful results as well as failures, and read the steps the agent took alongside its final output. I could start with what one task had already left behind.
+The guide asks you to try real tasks, look at successful results as well as failures, and read the steps the agent took alongside its final output.
 
-Suppose a merge check calls the report refactor safe, and the evidence it presents covers only records with matches. If the instruction leaves that decision unclear, I can spell out in the skill when a verdict should stay provisional. On the next comparable run, I can see how the agent handles the unmatched record. If it checked that case, the merge check should say whether the record and its default value were preserved. If the case is still unchecked, the merge check should name the gap and keep the verdict provisional.
+Imagine the merge check called the report refactor safe. I’d start with the plan. Did it mention orders with no matching customer? If the plan left them out, I’d check whether the skill told the agent to look for fallback behavior when planning the work. If that instruction was missing, that’s where I’d add it.
+
+If the plan covered those orders, I’d look for the check in the log and the steps the agent took. Suppose the agent had skipped it. I’d go back to the rule for the merge verdict. Had I made it clear that even one unchecked case was enough to keep the verdict provisional? If the rule was already clear, I’d look at why the agent had missed it before changing the skill.
+
+I’d keep the original verdict and the log together for comparison. On a similar task, would the agent again call the refactor safe while the unmatched orders were still unchecked? If it hadn’t checked them, I’d expect it to name the gap and keep the verdict provisional.
+
+If the agent checked those orders, I’d look for two things in the merge check. Did the report keep them? Did it still fill in the default customer name? If the orders were there but the name was missing, I’d expect the agent to report the difference immediately and retract its earlier claim.
 
 ![Use the skill on a real task, review the plan or log, revise the instruction, and rerun on a comparable task. If the skill repeats the error, review the new output. Otherwise, record that the issue was absent in this run.](/assets/notes/reinforcing-agent-skill/refinement-loop.svg)
 
-*A comparable rerun checks the original error on one task.*
+*A comparable rerun tells me whether the same mistake showed up on that task.*
 
-The first committed `refine-skill` instructions, from April 1, describe the same kind of comparison. A previous output or a realistic transcript can serve as the baseline. I can check which files the agent produced and whether each held the information it was supposed to. The skill’s own files can serve as evidence when the problem is visible in their structure. Find the part of the skill that owns the missing requirement, revise it, and use a comparable rerun to see whether the problem still appears. If a rerun is unavailable, record what still needs to be checked.
+With `refine-skill`, I could also start from a realistic transcript or use the skill’s own files as evidence when the problem was visible in their structure. I’d check which files the agent produced and whether each held the information it was supposed to. If I couldn’t run a comparable task, I’d record what still needed checking.
 
-In the first article, I was following what a code change did to its callers. I began doing something similar with the skill, a task at a time. A correction I had made in the middle of one job could now help shape the plan for the next one.
+In *How Refactoring Led to My First Agent Skill*, I was following what a code change did to its callers. I began doing something similar with the skill, a task at a time. A correction I had made in the middle of one job could now help shape the plan for the next one.
 
 ## References
 
