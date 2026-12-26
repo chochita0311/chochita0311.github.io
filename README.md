@@ -15,7 +15,7 @@ Home shows the estimated number of visitors since December 20, 2026. Note views 
 
 **Home and appearance**
 
-- Select the Chocheetah signature to return home. The home page links to Notes, Design, and recent writing. Its search field opens results in Notes.
+- Select the Chocheetah signature to return home. The home page links to Notes, Design, and the three most recently updated notes. Its search field opens results in Notes.
 - The muted film plays when the page is visible and the browser permits autoplay. Use the film button to pause or play. With reduced motion enabled, the poster stays visible until you press Play.
 - Open About from the desktop header or the compact Library drawer. It covers my AI engineering practice, career, and education, with links to my AI assets repository and master’s thesis.
 - Home, About, Notes, and Design follow your system appearance on the first visit and remember a manual selection across pages. Cobalt light uses regular display titles and stacked descriptions. Satellite dark uses bold titles. The [design constitution](docs/policies/design/design-constitution.md) defines typography, color roles, spacing, and layouts for both.
@@ -34,6 +34,7 @@ Home shows the estimated number of visitors since December 20, 2026. Note views 
 
 - Each note has its own URL under its category and collection. A direct link such as [Airflow DAG Runs and Task Retries](https://chochita0311.github.io/archive/note/technology/data-engineering/airflow-dag-runs-and-task-retries/) opens an HTML article. Category and collection links open lists. Without JavaScript, follow a category link from [Notes](https://chochita0311.github.io/archive/note/) to read its notes. The reader ignores the `id` query parameter, so `/archive/note/?id=95` opens the list.
 - If a note from a list fails to load, use **Try again** or return to the previous list or article. A direct article link keeps its static text readable if interactive loading fails and offers a way back to its collection.
+- After following Previous or Next, use the browser’s Back button to return to your reading position in the same tab. On narrow screens, Contents stays open if you expand it while the article finishes loading.
 - Hover over a source count or activate it to open the links. A single source links directly.
 - **Copy note** copies the Markdown body without frontmatter or leading whitespace. After you copy the body or a code block, the button shows a check for two seconds. Moving away or pressing Escape dismisses the “Copied!” label immediately.
 - Code blocks use the JetBrains One Dark palette in both appearances. A Markdown fence label such as `rust`, `js`, `go`, or `sql` selects the syntax. Unlabeled examples keep their original text on the same dark background.
@@ -56,7 +57,7 @@ python3 -m http.server --bind 127.0.0.1 4173
 
 Open [Home](http://127.0.0.1:4173/), [Notes](http://127.0.0.1:4173/archive/note/), [Design](http://127.0.0.1:4173/archive/design/), or [About](http://127.0.0.1:4173/about/).
 
-In a local preview, **Allow** starts a [page-view simulation](docs/policies/project/developer-guide.md#local-analytics-preview) with the current page. The preview never loads Google Analytics or sends visit data. Its [Privacy choice](http://127.0.0.1:4173/privacy/) is separate from the published site and applies only to the same local address and port.
+In a local preview, **Allow** starts a [page-view simulation](docs/policies/project/developer-guide.md#local-analytics-preview) with the current page. The preview never loads Google Analytics or sends visit data. It skips the public totals request, so visitor and view counts stay hidden locally. Its [Privacy choice](http://127.0.0.1:4173/privacy/) is separate from the published site and applies only to the same local address and port.
 
 On macOS, you can also double-click [preview-archive.command](scripts/preview-archive.command) in Finder to open Notes at `/archive/`. The launcher uses port 4173 by default. If the port is busy, it reuses a matching preview or picks a free port. Keep the server’s Terminal window open.
 
@@ -87,7 +88,7 @@ npm install
 npm run lint
 ```
 
-The [checks](docs/policies/project/developer-guide.md#verification) cover Prettier formatting, ESLint for site JavaScript and local `.mjs` scripts, and validation of generated Notes HTML and classic shell scripts.
+The [checks](docs/policies/project/developer-guide.md#verification) cover Prettier formatting, ESLint for site JavaScript and local `.mjs` scripts, and validation of generated Home and Notes HTML and classic shell scripts.
 
 This command applies Prettier to the frontend source and utility scripts.
 
@@ -103,7 +104,7 @@ npm run format
 
 Follow the [note maintenance workflow](docs/policies/archive/note/note-maintenance-workflow.md#core-workflow) to add, edit, import, or move Markdown under `NOTES/`. Use the [data contract](docs/policies/archive/note/note-data-contract.md) for frontmatter and generated data, and the [writing standard](docs/policies/archive/note/technical-note-writing-standard.md) when writing or reviewing `NOTES/Technology/` notes.
 
-On a fresh checkout, install dependencies with `npm ci`. After each change, rebuild the articles, both indexes, the analytics route map and the sitemap, then check the published paths and article metadata.
+On a fresh checkout, install dependencies with `npm ci`. The build refreshes Home, the articles, both indexes, the analytics route map and the sitemap. Edit [the Home template](scripts/templates/home.html) for changes to the landing page. After changing the template or notes, rebuild and check the published paths and article metadata.
 
 ```bash
 npm run generate:notes

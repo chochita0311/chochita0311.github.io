@@ -18,7 +18,7 @@
 
 ## Deferred Work
 
-- Route-boot stabilization remains deferred without a scheduled date. The draft records the original reproduction and the prerequisites for a new pass. [Route-boot PRD](../prd/prd-0008-initial-route-render-flash-elimination.md)
+- The broader April route-boot draft remains deferred without a scheduled date. It records the original reproduction and prerequisites for a new pass. The [December Notes and Home decisions](../design/design-plan.md#december-27-notes-and-home-loading) cover first display, pending search and placeholders on those pages. [Route-boot PRD](../prd/prd-0008-initial-route-render-flash-elimination.md)
 - Defer the custom GitHub Pages 404 page to a future design pass. A mistyped path such as `/archive/not/technology` currently shows the default server error. When picking this up, design a way back to the library and verify that the missing path still returns HTTP 404.
 - Defer the guestbook. GitHub Pages serves static files, so a shared guestbook needs somewhere to store submissions. Decide where messages will live, how the owner will moderate them and whether individual notes should accept comments. The reference post embeds the giscus client in its HTML. That service stores comments in GitHub Discussions. [Reference post](https://adonaiohesed.github.io/posts/waybackurls/) · [giscus](https://giscus.app/)
 

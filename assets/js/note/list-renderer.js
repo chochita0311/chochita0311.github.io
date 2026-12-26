@@ -1,4 +1,15 @@
 (() => {
+  function ambiguousCollections(notes) {
+    const parents = new Map();
+    const ambiguous = new Set();
+    for (const { category, collection } of notes) {
+      const label = window.ArchiveTaxonomy.displayName(collection);
+      if (parents.has(label) && parents.get(label) !== category) ambiguous.add(label);
+      parents.set(label, category);
+    }
+    return ambiguous;
+  }
+
   function noteCardMarkup(note, state) {
     const routes = window.ArchiveRoutes;
     const detailRenderer = window.NoteDetailRenderer;
@@ -47,6 +58,74 @@
       ${grid ? `<div class="note-card__surface">${links}</div>` : links}</article>`;
   }
 
+  // Optional view counts and spacing adjustments may already decorate a static
+  // card. Compare its actual destinations and editorial content independently.
+  function sameCard(current, row) {
+    if (current.dataset.noteId !== row.dataset.noteId) return false;
+    for (const selector of [".note-card__link", ".note-card__context"]) {
+      if (
+        current.querySelector(selector)?.getAttribute("href") !==
+        row.querySelector(selector)?.getAttribute("href")
+      )
+        return false;
+    }
+    return [".note-card__title", ".note-card__summary", ".note-card__context"].every(
+      (selector) =>
+        current.querySelector(selector)?.innerHTML === row.querySelector(selector)?.innerHTML,
+    );
+  }
+
+  function showScope(selection, count, announcement = "") {
+    const prettifyTag = window.ArchiveTaxonomy.displayName;
+    const heading = document.getElementById("archive-scope-title");
+    const { category, collection, searchQuery, activeTag, viewMode } = selection;
+    const scope = collection || category;
+    heading.textContent = searchQuery ? "Search notes" : prettifyTag(scope || "All notes");
+    const quantity = document.getElementById("archive-scope-count");
+    quantity.classList.toggle("sr-only", count == null);
+    quantity.textContent =
+      count == null ? announcement : `${count} ${count === 1 ? "note" : "notes"}`;
+    const parent = document.getElementById("archive-scope-parent");
+    parent.hidden = !(searchQuery ? scope : category && collection);
+    if (!parent.hidden) {
+      parent.textContent = prettifyTag(searchQuery ? scope : category);
+      if (!window.ArchiveRoutes) parent.removeAttribute("href");
+      else
+        parent.href = window.ArchiveRoutes.buildPathForState({
+          category,
+          collection: searchQuery ? collection : null,
+          tag: activeTag,
+          viewMode,
+        });
+    }
+    const query = document.getElementById("archive-query");
+    query.hidden = !(searchQuery && (count > 0 || count === undefined));
+    query.textContent = query.hidden ? "" : `Results for “${searchQuery}”`;
+    const all = document.querySelector(".all-notes");
+    if (!category && !collection && !searchQuery && !activeTag)
+      all.setAttribute("aria-current", "page");
+    else all.removeAttribute("aria-current");
+  }
+
+  function setListWaiting(waiting) {
+    const view = document.getElementById("archive-list-view");
+    view.removeAttribute("data-entry");
+    view.removeAttribute("data-entry-start");
+    if (waiting) {
+      view.setAttribute("aria-busy", "true");
+      document.querySelector(".archive-footer").hidden = true;
+    } else {
+      view.removeAttribute("aria-busy");
+      // The inline preview can outlive a failed deferred loader.
+      if (!window.NoteListLoading && window.NoteListPreview?.preview) {
+        clearTimeout(window.NoteListPreview.preview.timer);
+        window.NoteListPreview.placeholders.remove();
+      }
+    }
+    view.querySelector(".archive-hero__controls").inert = waiting;
+    document.getElementById("archive-note-list").hidden = waiting;
+  }
+
   function createRenderer({
     beginRenderRequest,
     controls,
@@ -71,35 +150,11 @@
       if (state.searchTokens?.length) input.select();
     });
 
-    function showScope(count, announcement = "") {
-      const heading = document.getElementById("archive-scope-title");
-      const scope = state.collection || state.category;
-      heading.textContent = state.searchQuery ? "Search notes" : prettifyTag(scope || "All notes");
-      const quantity = document.getElementById("archive-scope-count");
-      quantity.classList.toggle("sr-only", count == null);
-      quantity.textContent =
-        count == null ? announcement : `${count} ${count === 1 ? "note" : "notes"}`;
-      const parent = document.getElementById("archive-scope-parent");
-      parent.hidden = !(state.searchQuery ? scope : state.category && state.collection);
-      if (!parent.hidden) {
-        parent.textContent = prettifyTag(state.searchQuery ? scope : state.category);
-        parent.href = routes.buildPathForState({
-          category: state.category,
-          collection: state.searchQuery ? state.collection : null,
-          tag: state.activeTag,
-          viewMode: state.viewMode,
-        });
-      }
-      const query = document.getElementById("archive-query");
-      query.hidden = !(state.searchQuery && count > 0);
-      query.textContent = query.hidden ? "" : `Results for “${state.searchQuery}”`;
-      const all = document.querySelector(".all-notes");
-      if (!state.category && !state.collection && !state.searchQuery && !state.activeTag)
-        all.setAttribute("aria-current", "page");
-      else all.removeAttribute("aria-current");
-    }
-
     function prepareListShell() {
+      if (window.NoteListLoading) window.NoteListLoading.finish();
+      else setListWaiting(false);
+      const status = document.getElementById("archive-load-status");
+      if (elements.listView().contains(status)) elements.listView().before(status);
       state.viewMode = controls.normalizeArchiveViewMode(state.viewMode);
       document.title = detailRenderer.noteListTitle(
         prettifyTag(state.collection || state.category),
@@ -114,8 +169,9 @@
     }
 
     function renderArchivePage() {
+      const firstPage = elements.listView().dataset.entry === "list";
       prepareListShell();
-      showScope(state.notes.length);
+      showScope(state, state.notes.length);
 
       const totalPages = Math.max(1, Math.ceil(state.notes.length / state.pageSize));
       state.page = Math.min(state.page, totalPages);
@@ -125,14 +181,25 @@
       elements.listView().hidden = false;
       elements.pageLabel().textContent = `Page ${state.page} of ${totalPages}`;
       controls.applyViewModeToList();
-      list.innerHTML = visibleNotes.map((note) => noteCardMarkup(note, state)).join("");
+      const markup = visibleNotes.map((note) => noteCardMarkup(note, state)).join("");
+      if (firstPage) {
+        // Reuse matching static links, including a keyboard user's current Tab stop.
+        const page = document.createElement("template");
+        page.innerHTML = markup;
+        for (const [index, row] of [...page.content.children].entries()) {
+          const current = list.children[index];
+          if (!current) list.append(row);
+          else if (!sameCard(current, row)) current.replaceWith(row);
+        }
+        while (list.childElementCount > visibleNotes.length) list.lastElementChild.remove();
+      } else list.innerHTML = markup;
       controls.syncPageSizeControl();
       controls.syncViewToggleButtons();
       controls.setPaginationButtonState(elements.prevButton(), state.page > 1);
       controls.setPaginationButtonState(elements.nextButton(), state.page < totalPages);
     }
 
-    function renderArchiveEmptyState({ error, message } = {}) {
+    function renderArchiveEmptyState({ error, message, retry = false } = {}) {
       beginRenderRequest();
       state.notes = [];
       state.page = 1;
@@ -180,9 +247,10 @@
         body = "Choose another tag or clear this filter.";
         actions.push([scopedPath("", null), "Clear tag"]);
       } else {
+        if (retry) actions.push([scopedPath(state.searchQuery, state.activeTag), "Try again"]);
         actions.push([routes.buildArchiveHomePath(), "Browse all notes"]);
       }
-      showScope(null, heading);
+      showScope(state, null, heading);
       const icon = searching
         ? window.AppIcons.ICONS.navigation.search
         : window.AppIcons.ICONS.navigation.notes;
@@ -201,7 +269,10 @@
   }
 
   window.NoteArchiveListRenderer = {
+    ambiguousCollections,
     createRenderer,
     noteCardMarkup,
+    setListWaiting,
+    showScope,
   };
 })();

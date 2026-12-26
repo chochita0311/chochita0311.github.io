@@ -107,6 +107,13 @@ await excluded(
   (page) => (page.document.getElementById("archive-detail-view").hidden = true),
   "Hidden article",
 );
+for (const path of [first, routes.buildArchiveHomePath()]) {
+  await excluded(
+    path,
+    (page) => page.document.getElementById("archive-detail-view").setAttribute("aria-busy", "true"),
+    "A pending note heading cannot claim the previous URL",
+  );
+}
 await excluded(
   first,
   (page) => (page.location.pathname = first.replace(/[^/]+\/$/, "unknown-note/")),

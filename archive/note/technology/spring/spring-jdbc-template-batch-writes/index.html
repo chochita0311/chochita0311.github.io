@@ -20,15 +20,23 @@
     <meta content="https://chochita0311.github.io/assets/og-cheetah.jpg" name="twitter:image">
     <link href="/assets/cheetah-mark.svg" rel="icon" type="image/svg+xml">
     <meta name="color-scheme" content="light dark">
-    <script src="/assets/js/shell/bootstrap.js?v=reading-3"></script>
+    <script data-static-menus="" src="/assets/js/shell/bootstrap.js?v=reading-4"></script>
+    <link rel="preload" href="/assets/cheetah-mark.svg" as="image">
+    <link rel="preload" href="/assets/fonts/Satoshi-Bold.woff2" as="font" type="font/woff2" crossorigin="">
+    <link rel="preload" href="/assets/fonts/Satoshi-Regular.woff2" as="font" type="font/woff2" crossorigin="">
+    <link rel="preload" href="/assets/fonts/archive-latin.woff2" as="font" type="font/woff2" crossorigin="">
+    <link rel="preload" href="/assets/fonts/shell-symbols.woff2?v=2" as="font" type="font/woff2" crossorigin="">
     <link href="/assets/css/tokens.css?v=shell-fonts-3" rel="stylesheet">
     <link href="/assets/css/semantic.css?v=reading-5" rel="stylesheet">
     <link href="/assets/css/base.css?v=reading-6" rel="stylesheet">
     <link href="/assets/css/layouts.css?v=library-5" rel="stylesheet">
     <link href="/assets/css/components.css?v=library-5" rel="stylesheet">
-    <link href="/assets/css/note/detail.css?v=outline-3" rel="stylesheet">
-    <link href="/assets/css/analytics-totals.css?v=1" rel="stylesheet">
+    <link href="/assets/css/library-fonts.css?v=1" rel="stylesheet">
+    <link href="/assets/css/note/list.css?v=2" rel="stylesheet">
+    <link href="/assets/css/note/detail.css?v=reader-1" rel="stylesheet">
+    <link href="/assets/css/analytics-totals.css?v=2" rel="stylesheet">
     <link href="/assets/css/code-one-dark.css" rel="stylesheet">
+    <link href="/assets/css/privacy.css?v=choice-3" rel="stylesheet">
   <link href="https://chochita0311.github.io/archive/note/technology/spring/spring-jdbc-template-batch-writes/" rel="canonical"></head>
   <body>
     <a href="#main" class="skip-link">Skip to content</a>
@@ -40,7 +48,7 @@
           <button class="nav-dropdown__trigger" id="topbar-collections-toggle" aria-controls="topbar-categories-panel" aria-expanded="false" aria-label="Browse note collections" type="button">
             <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌄</span>
           </button>
-          <div id="topbar-categories-panel" class="nav-dropdown__panel" hidden></div>
+          <div id="topbar-categories-panel" class="nav-dropdown__panel" hidden><a aria-description="102 notes" class="menu-overview" href="/archive/"><span class="icon icon--material material-symbols-outlined" aria-hidden="true">▤</span><span class="menu-label">All notes</span><small aria-hidden="true" class="menu-note-count">102</small></a><div class="menu-scopes"><div data-current="" class="menu-branch"><a data-topbar-category="English" href="/archive/note/english/"><span class="menu-label">English</span></a><button aria-controls="menu-collections-0" aria-expanded="false" aria-label="English collections" type="button"><span class="icon icon--material material-symbols-outlined" aria-hidden="true">›</span></button></div><div class="menu-branch"><a data-topbar-category="Technology" href="/archive/note/technology/"><span class="menu-label">Technology</span></a><button aria-controls="menu-collections-1" aria-expanded="false" aria-label="Technology collections" type="button"><span class="icon icon--material material-symbols-outlined" aria-hidden="true">›</span></button></div></div><div class="menu-directory"><nav data-current="" aria-label="English collections" id="menu-collections-0" class="menu-collections"><a aria-description="20 notes" data-topbar-collection="Langs Studio" data-topbar-category="English" href="/archive/note/english/langs-studio/"><span class="menu-label">Langs Studio</span><small aria-hidden="true" class="menu-note-count">20</small></a></nav><nav inert="" aria-label="Technology collections" id="menu-collections-1" class="menu-collections"><a aria-description="3 notes" data-topbar-collection="AI Engineering" data-topbar-category="Technology" href="/archive/note/technology/ai-engineering/"><span class="menu-label">AI Engineering</span><small aria-hidden="true" class="menu-note-count">3</small></a><a aria-description="2 notes" data-topbar-collection="Data Engineering" data-topbar-category="Technology" href="/archive/note/technology/data-engineering/"><span class="menu-label">Data Engineering</span><small aria-hidden="true" class="menu-note-count">2</small></a><a aria-description="4 notes" data-topbar-collection="DATABASE" data-topbar-category="Technology" href="/archive/note/technology/database/"><span class="menu-label">Database</span><small aria-hidden="true" class="menu-note-count">4</small></a><a aria-description="30 notes" data-topbar-collection="JAVA" data-topbar-category="Technology" href="/archive/note/technology/java/"><span class="menu-label">Java</span><small aria-hidden="true" class="menu-note-count">30</small></a><a aria-description="2 notes" data-topbar-collection="Messaging" data-topbar-category="Technology" href="/archive/note/technology/messaging/"><span class="menu-label">Messaging</span><small aria-hidden="true" class="menu-note-count">2</small></a><a aria-description="3 notes" data-topbar-collection="Software Engineering" data-topbar-category="Technology" href="/archive/note/technology/software-engineering/"><span class="menu-label">Software Engineering</span><small aria-hidden="true" class="menu-note-count">3</small></a><a aria-description="38 notes" data-topbar-collection="Spring" data-topbar-category="Technology" href="/archive/note/technology/spring/"><span class="menu-label">Spring</span><small aria-hidden="true" class="menu-note-count">38</small></a></nav></div></div>
         </div>
         <a class="nav-link" data-design-route="" href="/archive/design/">Design</a>
         <a class="nav-link" href="/about/">About</a>
@@ -63,6 +71,11 @@
         </div>
       </div>
     </nav>
+    <script>
+      document
+        .querySelector(`button[data-appearance="${document.documentElement.dataset.theme}"]`)
+        ?.setAttribute("aria-pressed", "true");
+    </script>
     <dialog class="library-drawer" id="library-dialog" aria-labelledby="library-title">
       <header class="drawer-head">
         <h2 id="library-title">Library</h2>
@@ -78,14 +91,50 @@
     </dialog>
     <aside class="sidebar note-library" data-library-panel="" aria-label="Note library">
       <a href="/archive/" class="sidebar-link all-notes"><span aria-hidden="true" class="icon icon--material material-symbols-outlined">▤</span>
-        All notes <span class="library-count" id="all-notes-count"></span></a>
+        All notes <span class="library-count" id="all-notes-count">102</span></a>
       <nav class="sidebar__section" aria-labelledby="collections-label">
         <h2 class="section-label" id="collections-label">Collections</h2>
-        <ul class="sidebar__category-list" id="sidebar-categories"></ul>
+        <ul class="sidebar__category-list" id="sidebar-categories"><li data-category-name="English" class="sidebar__group"><div class="sidebar-branch-row"><button aria-expanded="false" aria-controls="rail-collections-0" aria-label="English collections" class="sidebar-branch-toggle" type="button"><span class="icon icon--material material-symbols-outlined" aria-hidden="true">›</span></button><a data-category-trigger="true" href="/archive/note/english/" class="sidebar-link"><span class="library-label">English</span><span class="library-count">20</span></a></div><div inert="" id="rail-collections-0" class="sidebar-sublist-reveal"><ul class="sidebar-sublist"><li><a data-collection-name="Langs Studio" href="/archive/note/english/langs-studio/" class="sidebar-sublist__item"><span class="library-label">Langs Studio</span><span class="library-count">20</span></a></li></ul></div></li><li data-current-branch="" data-category-name="Technology" class="sidebar__group"><div class="sidebar-branch-row"><button aria-expanded="true" aria-controls="rail-collections-1" aria-label="Technology collections" class="sidebar-branch-toggle" type="button"><span class="icon icon--material material-symbols-outlined" aria-hidden="true">›</span></button><a data-category-trigger="true" href="/archive/note/technology/" class="sidebar-link"><span class="library-label">Technology</span><span class="library-count">82</span></a></div><div id="rail-collections-1" class="sidebar-sublist-reveal"><ul class="sidebar-sublist"><li><a data-collection-name="AI Engineering" href="/archive/note/technology/ai-engineering/" class="sidebar-sublist__item"><span class="library-label">AI Engineering</span><span class="library-count">3</span></a></li><li><a data-collection-name="Data Engineering" href="/archive/note/technology/data-engineering/" class="sidebar-sublist__item"><span class="library-label">Data Engineering</span><span class="library-count">2</span></a></li><li><a data-collection-name="DATABASE" href="/archive/note/technology/database/" class="sidebar-sublist__item"><span class="library-label">Database</span><span class="library-count">4</span></a></li><li><a data-collection-name="JAVA" href="/archive/note/technology/java/" class="sidebar-sublist__item"><span class="library-label">Java</span><span class="library-count">30</span></a></li><li><a data-collection-name="Messaging" href="/archive/note/technology/messaging/" class="sidebar-sublist__item"><span class="library-label">Messaging</span><span class="library-count">2</span></a></li><li><a data-collection-name="Software Engineering" href="/archive/note/technology/software-engineering/" class="sidebar-sublist__item"><span class="library-label">Software Engineering</span><span class="library-count">3</span></a></li><li><a aria-current="page" data-collection-name="Spring" href="/archive/note/technology/spring/" class="sidebar-sublist__item"><span class="library-label">Spring</span><span class="library-count">38</span></a></li></ul></div></li></ul>
       </nav>
       <section class="sidebar__section sidebar__tags" aria-labelledby="popular-tags-label">
         <h2 id="popular-tags-label" class="section-label">Popular tags</h2>
-        <div class="tag-cloud" id="popular-tags"></div>
+        <div inert="" class="tag-cloud" id="popular-tags">
+<button class="tag-chip" type="button" aria-pressed="false" data-popular-tag="java">
+<span>Java</span>
+<span class="tag-chip__count">67</span>
+</button>
+<button class="tag-chip" type="button" aria-pressed="false" data-popular-tag="technology">
+<span>Technology</span>
+<span class="tag-chip__count">52</span>
+</button>
+<button class="tag-chip" type="button" aria-pressed="false" data-popular-tag="spring">
+<span>Spring</span>
+<span class="tag-chip__count">34</span>
+</button>
+<button class="tag-chip" type="button" aria-pressed="false" data-popular-tag="english">
+<span>English</span>
+<span class="tag-chip__count">20</span>
+</button>
+<button class="tag-chip" type="button" aria-pressed="false" data-popular-tag="langs-studio">
+<span>Langs Studio</span>
+<span class="tag-chip__count">20</span>
+</button>
+<button class="tag-chip" type="button" aria-pressed="false" data-popular-tag="speaking">
+<span>Speaking</span>
+<span class="tag-chip__count">19</span>
+</button>
+<button class="tag-chip" type="button" aria-pressed="false" data-popular-tag="hibernate">
+<span>Hibernate</span>
+<span class="tag-chip__count">6</span>
+</button>
+<button class="tag-chip" type="button" aria-pressed="false" data-popular-tag="jpa">
+<span>JPA</span>
+<span class="tag-chip__count">6</span>
+</button>
+<button class="tag-chip" type="button" aria-pressed="false" data-popular-tag="spring-data-jpa">
+<span>Spring Data JPA</span>
+<span class="tag-chip__count">6</span>
+</button></div>
       </section>
       <a id="last-opened-note" class="last-opened-note" hidden>
         <span class="section-label">Last opened</span>
@@ -94,8 +143,58 @@
     </aside>
     <!-- Main Content Canvas -->
     <main id="main" tabindex="-1" class="archive-main">
-      <p hidden class="archive-load-status" id="archive-load-status" role="status">Loading notes…</p>
+      <p class="archive-recovery" id="archive-load-status" role="status" hidden></p>
+      <span class="sr-only" role="status" id="note-reading-status"></span>
       <div class="archive-content-view" id="archive-list-view" hidden>
+        <script>
+          // Guard the first paint, including HTML streamed before the deferred scripts run.
+          (() => {
+            // The reader and lists use the same delay, with no minimum display time.
+            function afterDelay(show, since = performance.now()) {
+              return setTimeout(show, Math.max(0, 500 - (performance.now() - since)));
+            }
+            const placeholders = document.createElement("div");
+            placeholders.className = "note-list note-placeholders";
+            placeholders.setAttribute("aria-hidden", "true");
+            function draw(pending) {
+              const { size, mode, context } = pending;
+              const lineCount = mode === "grid" ? 4 : 3;
+              const lines = `<div class="note-placeholder-lines">${"<i></i>".repeat(lineCount)}</div>`;
+              const label = context ? '<i class="note-placeholder-context"></i>' : "";
+              const content =
+                mode === "grid" ? `<div class="note-card__surface">${lines}${label}</div>` : lines + label;
+              placeholders.dataset.viewMode = mode;
+              placeholders.innerHTML =
+                `<div class="note-placeholder note-card--${mode}">${content}</div>`.repeat(size);
+              if (!placeholders.isConnected) document.getElementById("archive-note-list").after(placeholders);
+              document.getElementById("archive-scope-count").textContent = pending.announcement;
+            }
+
+            const surface = { afterDelay, draw, placeholders };
+            window.NoteListPreview = surface;
+            const view = document.currentScript.parentElement;
+            if (view.hidden) return;
+            const params = new URLSearchParams(location.search);
+            const grid = params.get("view") === "grid" && innerWidth > 1023;
+            const saved = history.state?.libraryList;
+            // Only the Notes entrance accepts legacy scope queries. Folder paths win.
+            const acceptsScope = view.dataset.prerendered === "/archive/note/";
+            const category = acceptsScope && params.get("category");
+            const collection = acceptsScope && params.get("collection");
+            surface.entry = {
+              category: view.dataset.category || category || null,
+              collection: view.dataset.collection || collection || null,
+              searchQuery: params.get("q")?.trim() || saved?.query || "",
+              activeTag: params.get("tag") || saved?.tag || null,
+              viewMode: grid ? "grid" : "list",
+              pageSize: grid ? 6 : 10,
+            };
+            const differentPage = surface.entry.searchQuery || surface.entry.activeTag ||
+              category || collection || grid || saved;
+            view.dataset.entry = differentPage ? "pending" : "list";
+            view.dataset.entryStart = performance.now();
+          })();
+        </script>
         <header class="archive-hero">
           <div class="archive-scope">
             <a id="archive-scope-parent" hidden></a>
@@ -155,7 +254,11 @@
         </header>
         <article class="note-detail">
           <header class="note-detail__header">
-            <nav aria-label="Breadcrumb" class="note-detail__breadcrumbs"><a href="/archive/note/technology/">Technology</a> › <a href="/archive/note/technology/spring/">Spring</a></nav>
+            <nav aria-label="Breadcrumb" class="note-detail__breadcrumbs">
+<span class="note-detail__breadcrumb-rule" aria-hidden="true"></span>
+<a href="/archive/note/technology/" data-note-breadcrumb="category" data-category="Technology">Technology</a>
+<span class="icon icon--material material-symbols-outlined" aria-hidden="true">›</span>
+<a href="/archive/note/technology/spring/" data-note-breadcrumb="collection" data-category="Technology" data-collection="Spring">Spring</a></nav>
             <div class="note-detail__headline">
               <h1 lang="en" class="note-detail__title" id="note-title" tabindex="-1">Batch Writes with Jdbc<wbr>Template</h1>
               <p lang="ko" class="note-detail__summary" id="note-summary">배치 크기는 묶을 매개변수 세트 수를, 커밋 경계는 실패 뒤 남는 변경을, 풀 크기는 동시에 빌릴 연결 수를 정함</p>
@@ -167,6 +270,10 @@
                 <summary>
                   Contents <span id="outline-count">8</span><span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌄</span>
                 </summary>
+                <script>
+                  // Keep Contents off the first paragraph before the reader scripts arrive.
+                  document.currentScript.parentElement.open = matchMedia("(min-width: 1190px)").matches;
+                </script>
                 <div id="note-outline"><a data-note-outline-level="2" href="#1-jdbctemplatebatchupdate%EA%B0%80-%EB%AC%B6%EB%8A%94-%EB%8B%A8%EC%9C%84">1. `JdbcTemplate.batchUpdate()`가 묶는 단위</a><a data-note-outline-level="3" href="#%EB%91%90-%EB%B2%88%EC%A7%B8-%EB%B0%B0%EC%B9%98%EA%B0%80-%EC%8B%A4%ED%8C%A8%ED%95%98%EB%A9%B4-%EC%B2%AB-%EB%91%90-%ED%96%89%EC%9D%80-%EB%82%A8%EC%9D%84%EA%B9%8C">두 번째 배치가 실패하면 첫 두 행은 남을까?</a><a data-note-outline-level="2" href="#2-%EB%B0%B0%EC%B9%98-%ED%81%AC%EA%B8%B0%EC%99%80-mysql-%EB%93%9C%EB%9D%BC%EC%9D%B4%EB%B2%84%EC%9D%98-sql-%EC%9E%AC%EC%9E%91%EC%84%B1">2. 배치 크기와 MySQL 드라이버의 SQL 재작성</a><a data-note-outline-level="3" href="#update-%EB%B0%B0%EC%B9%98%EC%99%80-where-%EC%A1%B0%EA%B1%B4-%EC%84%A4%EA%B3%84">UPDATE 배치와 WHERE 조건 설계</a><a data-note-outline-level="2" href="#3-%EB%8C%80%EB%9F%89-%EC%93%B0%EA%B8%B0%EC%9D%98-%EB%B3%91%EB%AA%A9%EA%B3%BC-hikaricp-%ED%92%80-%ED%81%AC%EA%B8%B0">3. 대량 쓰기의 병목과 HikariCP 풀 크기</a><a data-note-outline-level="3" href="#hikaricp%EC%99%80-connectorj%EC%97%90%EC%84%9C-%EC%84%A4%EC%A0%95%ED%95%A0-%ED%95%AD%EB%AA%A9">HikariCP와 Connector/J에서 설정할 항목</a><a data-note-outline-level="2" href="#4-mybatisjpa%EC%97%90%EC%84%9C%EB%8F%84-%ED%99%95%EC%9D%B8%ED%95%A0-%EB%B0%B0%EC%B9%98-%EA%B2%BD%EA%B3%84">4. MyBatis·JPA에서도 확인할 배치 경계</a><a data-note-outline-level="2" href="#references">References</a></div>
               </details>
             </aside>
@@ -178,7 +285,7 @@
                 </div>
                 <div>
                   <dt>Tags</dt>
-                  <dd class="note-detail__tag-list" id="note-tags"><a class="note-tag" href="/archive/note/?tag=technology">technology</a><a class="note-tag" href="/archive/note/?tag=spring">spring</a><a class="note-tag" href="/archive/note/?tag=java">java</a></dd>
+                  <dd class="note-detail__tag-list" id="note-tags"><a href="/archive/note/?tag=technology" class="note-tag">Technology</a><a href="/archive/note/?tag=spring" class="note-tag">Spring</a><a href="/archive/note/?tag=java" class="note-tag">Java</a></dd>
                 </div>
                 <div>
                   <dt>References</dt>
@@ -223,19 +330,21 @@ tx.executeWithoutResult(s -&gt; insert(jdbc, List.of(3, 3)));</code></pre>
         <div class="archive-footer__controls" id="archive-footer-panel"></div>
       </footer>
     </main>
+    <script defer src="/assets/js/note/index-bootstrap.js"></script>
+    <script defer src="/assets/js/note/view-controls.js?v=list-2"></script>
+    <script defer src="/assets/js/note/list-renderer.js?v=list-4"></script>
+    <script defer src="/assets/js/note/list-loading.js?v=5"></script>
+    <script defer src="/assets/js/archive/route.js?v=reader-1"></script>
+    <script defer src="/assets/js/shell/topbar.js?v=static-menu-2"></script>
+    <script defer src="/assets/js/shell/library.js?v=privacy-3"></script>
     <script defer src="/assets/js/shared/icons.js?v=reading-6"></script>
-    <script defer src="/assets/js/archive/route.js?v=published-1"></script>
-    <script defer src="/assets/js/shell/sidebar.js?v=drawer-1"></script>
-    <script defer src="/assets/js/shell/topbar.js?v=reading-5"></script>
-    <script defer src="/assets/js/shell/library.js?v=privacy-2"></script>
-    <script defer src="/assets/js/shell/handoff.js?v=note-folders-2"></script>
-    <script defer src="/assets/js/note/detail-renderer.js?v=svg-figures-2"></script>
-    <script defer src="/assets/js/note/detail-controller.js?v=permalinks-1"></script>
-    <script defer src="/assets/js/note/search.js?v=reading-8"></script>
-    <script defer src="/assets/js/note/view-controls.js?v=browse-9"></script>
-    <script defer src="/assets/js/note/list-renderer.js?v=note-folders-1"></script>
-    <script defer src="/assets/js/note/popular-tags.js?v=browse-7"></script>
-    <script defer src="/assets/js/note/archive-controller.js?v=analytics-totals-2"></script>
+    <script defer src="/assets/js/shell/sidebar.js?v=drawer-3"></script>
+    <script defer src="/assets/js/shell/handoff.js?v=note-folders-3"></script>
+    <script defer src="/assets/js/note/detail-renderer.js?v=reader-2"></script>
+    <script defer src="/assets/js/note/detail-controller.js?v=reader-3"></script>
+    <script defer src="/assets/js/note/search.js?v=list-3"></script>
+    <script defer src="/assets/js/note/popular-tags.js?v=browse-8"></script>
+    <script defer src="/assets/js/note/archive-controller.js?v=reader-4"></script>
     <script async type="module" src="/assets/js/shell/analytics-totals.mjs"></script>
   </body>
 </html>

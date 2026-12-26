@@ -1,0 +1,239 @@
+<!doctype html>
+<!-- Generated from scripts/templates/home.html and the Notes index. Run npm run generate:notes. -->
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Chocheetah’s library</title>
+    <meta content="A personal library of study notes and interface design." name="description" />
+    <meta content="Iihv-_r8hEfOZ_YFBbO7BxDTrLmGeOe9yaZqTDRqEAU" name="google-site-verification" />
+    <meta content="Chocheetah’s library" property="og:title" />
+    <meta
+      content="A personal library of study notes and interface design."
+      property="og:description"
+    />
+    <meta content="website" property="og:type" />
+    <meta content="https://chochita0311.github.io/" property="og:url" />
+    <meta content="https://chochita0311.github.io/assets/og-cheetah.jpg" property="og:image" />
+    <meta content="1920" property="og:image:width" />
+    <meta content="1280" property="og:image:height" />
+    <meta content="summary_large_image" name="twitter:card" />
+    <meta content="Chocheetah’s library" name="twitter:title" />
+    <meta
+      content="A personal library of study notes and interface design."
+      name="twitter:description"
+    />
+    <meta content="https://chochita0311.github.io/assets/og-cheetah.jpg" name="twitter:image" />
+    <link href="https://chochita0311.github.io/" rel="canonical" />
+    <link href="/assets/cheetah-mark.svg" rel="icon" type="image/svg+xml" />
+    <meta name="color-scheme" content="light dark" />
+    <script data-static-menus src="/assets/js/shell/bootstrap.js?v=reading-4"></script>
+    <link rel="preload" href="/assets/cheetah-mark.svg" as="image" />
+    <link
+      rel="preload"
+      href="/assets/fonts/Satoshi-Bold.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/assets/fonts/Satoshi-Regular.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/assets/fonts/archive-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link href="/assets/css/tokens.css?v=shell-fonts-3" rel="stylesheet" />
+    <link href="/assets/css/semantic.css?v=reading-5" rel="stylesheet" />
+    <link href="/assets/css/base.css?v=reading-6" rel="stylesheet" />
+    <link href="/assets/css/layouts.css?v=library-5" rel="stylesheet" />
+    <link href="/assets/css/components.css?v=library-5" rel="stylesheet" />
+    <link href="/assets/css/library-fonts.css?v=1" rel="stylesheet" />
+    <link href="/assets/css/home.css?v=first-paint-2" rel="stylesheet" />
+    <link href="/assets/css/analytics-totals.css?v=visitors-2" rel="stylesheet" />
+    <link href="/assets/css/privacy.css?v=choice-3" rel="stylesheet" />
+    <style>
+      @font-face {
+        font-family: "Home Symbols";
+        src: url("data:font/woff2;base64,{{shellSymbols}}") format("woff2");
+        font-display: block;
+      }
+    </style>
+  </head>
+  <body class="home-page">
+    <a href="#main" class="skip-link">Skip to content</a>
+    <nav class="topbar" aria-label="Primary">
+      <a class="brand-title" aria-current="page" href="/" aria-label="Chocheetah home"
+        ><img src="/assets/cheetah-mark.svg" alt="" width="25" height="25" /><span
+          >Chocheetah<span class="brand-dot">.</span></span
+        ></a
+      >
+      <div class="topbar__nav">
+        <div class="nav-dropdown" id="topbar-categories">
+          <a
+            class="nav-link"
+            id="topbar-categories-trigger"
+            data-notes-route="/archive/note/"
+            href="/archive/note/"
+            >Notes</a
+          >
+          <button
+            class="nav-dropdown__trigger"
+            id="topbar-collections-toggle"
+            aria-controls="topbar-categories-panel"
+            aria-expanded="false"
+            aria-label="Browse note collections"
+            type="button"
+          >
+            <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌄</span>
+          </button>
+          <div id="topbar-categories-panel" class="nav-dropdown__panel" hidden></div>
+        </div>
+        <a class="nav-link" data-design-route href="/archive/design/">Design</a>
+        <a class="nav-link" href="/about/">About</a>
+      </div>
+      <div class="topbar__end">
+        <button
+          class="icon-button library-trigger"
+          type="button"
+          aria-haspopup="dialog"
+          aria-controls="library-dialog"
+          aria-label="Open library"
+        >
+          <span aria-hidden="true" class="icon icon--material material-symbols-outlined">◧</span>
+        </button>
+        <button
+          class="icon-button mobile-search"
+          type="button"
+          aria-controls="shell-search"
+          aria-expanded="false"
+          aria-label="Search notes"
+        >
+          <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌕</span>
+        </button>
+        <form
+          action="/archive/note/"
+          method="get"
+          role="search"
+          class="search-field search-field--topbar"
+          id="shell-search"
+        >
+          <span
+            aria-hidden="true"
+            class="icon icon--material material-symbols-outlined search-field__icon"
+            >⌕</span
+          ><input
+            name="q"
+            class="search-field__input"
+            type="search"
+            placeholder="Search notes"
+            aria-label="Search notes"
+          />
+        </form>
+        <div class="appearance" role="group" aria-label="Appearance">
+          <button
+            data-appearance="light"
+            type="button"
+            aria-pressed="false"
+            aria-label="Light mode"
+            title="Light mode"
+          >
+            <span aria-hidden="true" class="icon icon--material material-symbols-outlined">☀</span>
+          </button>
+          <button
+            data-appearance="dark"
+            type="button"
+            aria-pressed="false"
+            aria-label="Dark mode"
+            title="Dark mode"
+          >
+            <span aria-hidden="true" class="icon icon--material material-symbols-outlined">☾</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+    <script>
+      document
+        .querySelector(`button[data-appearance="${document.documentElement.dataset.theme}"]`)
+        ?.setAttribute("aria-pressed", "true");
+    </script>
+    <dialog class="library-drawer" id="library-dialog" aria-labelledby="library-title">
+      <header class="drawer-head">
+        <h2 id="library-title">Library</h2>
+        <button class="icon-button" type="button" data-close-library aria-label="Close library">
+          <span aria-hidden="true" class="icon icon--material material-symbols-outlined">×</span>
+        </button>
+      </header>
+      <nav class="drawer-routes" aria-label="Sections">
+        <a class="nav-link" href="/archive/note/">Notes</a>
+        <a class="nav-link" href="/archive/design/">Design</a>
+        <a class="nav-link" href="/about/">About</a>
+      </nav>
+      <details class="drawer-notes">
+        <summary>Note collections</summary>
+        <nav data-mobile-note-menu aria-label="Note collections"></nav>
+      </details>
+    </dialog>
+    <main id="main" tabindex="-1" class="home-main">
+      <div class="home-spread">
+        <div class="home-intro">
+          <h1>Chocheetah’s<br />library<span class="brand-dot">.</span></h1>
+          <p>A personal collection of study notes and interface design.</p>
+          <nav class="home-sections" aria-label="Explore the library">
+            <a href="/archive/note/"
+              ><span>Notes</span><small>Technology &amp; English</small
+              ><span class="icon icon--material material-symbols-outlined" aria-hidden="true"
+                >→</span
+              ></a
+            >
+            <a href="/archive/design/"
+              ><span>Design</span><small>Components, patterns &amp; motion</small
+              ><span class="icon icon--material material-symbols-outlined" aria-hidden="true"
+                >→</span
+              ></a
+            >
+          </nav>
+        </div>
+        <div class="home-film">
+          <video
+            id="home-film"
+            data-src="/assets/home-nebula.mp4"
+            width="1280"
+            height="720"
+            poster="/assets/home-nebula.jpg"
+            preload="none"
+            muted
+            loop
+            playsinline
+            aria-label="A drifting nebula"
+          ></video>
+          <button id="film-toggle" type="button" aria-label="Play film" title="Play film" hidden>
+            <span class="icon icon--material material-symbols-outlined" aria-hidden="true">▶</span>
+          </button>
+        </div>
+      </div>
+      <section class="home-recent" aria-labelledby="recent-heading" hidden>
+        <header>
+          <h2 id="recent-heading">Recently updated</h2>
+          <a href="/archive/">All notes <span aria-hidden="true">→</span></a>
+        </header>
+        <ul id="recent-notes"></ul>
+      </section>
+    </main>
+    <script defer src="/assets/js/archive/route.js?v=published-1"></script>
+    <script defer src="/assets/js/shell/topbar.js?v=static-menu-2"></script>
+    <script defer src="/assets/js/shell/library.js?v=privacy-3"></script>
+    <script defer src="/assets/js/shared/icons.js?v=reading-6"></script>
+    <script defer src="/assets/js/shell/handoff.js?v=note-folders-3"></script>
+    <script defer src="/assets/js/landing/film.js"></script>
+    <script async type="module" src="/assets/js/shell/analytics-totals.mjs"></script>
+  </body>
+</html>

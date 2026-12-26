@@ -6,7 +6,13 @@ body:has(> .privacy-prompt:not([hidden])) {
   padding-bottom: var(--privacy-inset);
 }
 body:has(> .privacy-prompt:not([hidden])) > .sidebar {
-  bottom: var(--privacy-inset);
+  bottom: var(--privacy-inset, 0px);
+}
+@media (min-width: 861px) {
+  /* Keep the directory's half-height allocation when the prompt shortens the rail. */
+  body:has(> .privacy-prompt:not([hidden])) > .note-library > nav {
+    min-block-size: calc(50% + var(--privacy-inset, 0px) / 2);
+  }
 }
 body:has(> .privacy-prompt:not([hidden])) > .notice {
   bottom: calc(var(--privacy-inset) + var(--space-4));
@@ -113,10 +119,16 @@ body:has(> .privacy-prompt:not([hidden])) > .notice {
 .privacy-page p + p {
   margin-top: var(--space-2);
 }
-.privacy-page p a {
-  color: var(--link-ink);
-  text-decoration: underline;
-  text-underline-offset: 0.18em;
+.privacy-explanation {
+  margin-top: var(--space-2);
+}
+.privacy-page .privacy-explanation p {
+  margin: 0;
+}
+/* Reserve the actions without guessing or exposing a saved choice. */
+.privacy-explanation:has(#privacy-inactive[hidden]) + .privacy-choice[hidden] {
+  display: flex !important;
+  visibility: hidden;
 }
 .privacy-choice {
   display: flex;
@@ -125,6 +137,7 @@ body:has(> .privacy-prompt:not([hidden])) > .notice {
   flex-wrap: wrap;
   justify-content: space-between;
   margin-top: var(--space-4);
+  min-height: var(--control-md);
 }
 .privacy-choice .privacy-status {
   color: var(--page-text-muted);
@@ -160,6 +173,9 @@ body:has(> .privacy-prompt:not([hidden])) > .notice {
   }
 }
 @media (max-width: 600px), (any-pointer: coarse) {
+  .privacy-choice {
+    min-height: var(--control-touch);
+  }
   .privacy-foot a,
   #privacy-back,
   .privacy-actions button {
@@ -167,6 +183,11 @@ body:has(> .privacy-prompt:not([hidden])) > .notice {
   }
 }
 @media (max-width: 600px) {
+  .privacy-choice {
+    min-height: calc(
+      var(--control-touch) + var(--space-3) + var(--text-small) * var(--leading-reading)
+    );
+  }
   .privacy-choice .privacy-actions {
     width: 100%;
   }

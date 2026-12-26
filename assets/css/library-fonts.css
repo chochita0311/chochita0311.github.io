@@ -1,0 +1,35 @@
+/* A slow first visit keeps the face first painted, including the Korean fallback. */
+@font-face {
+  font-family: "Library Satoshi";
+  src: url("../fonts/Satoshi-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: optional;
+}
+@font-face {
+  font-family: "Library Satoshi";
+  src: url("../fonts/Satoshi-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: optional;
+}
+@font-face {
+  font-family: "Library Latin";
+  src: url("../fonts/archive-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: optional;
+}
+@font-face {
+  font-family: "Library Pretendard";
+  src: url("../fonts/PretendardVariable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: optional;
+  /* A delayed Latin font alone must not trigger the full Korean font download. */
+  unicode-range: U+1100-11FF, U+3130-318F, U+A960-A97F, U+AC00-D7FF, U+FFA0-FFDC;
+}
+body {
+  --font-family-base:
+    "Library Latin", "Library Pretendard", "Apple SD Gothic Neo", system-ui, sans-serif;
+  --font-family-display: "Library Satoshi", "Apple SD Gothic Neo", system-ui, sans-serif;
+}
+body:not(.home-page) {
+  --font-family-display: "Library Satoshi", var(--font-family-base);
+}

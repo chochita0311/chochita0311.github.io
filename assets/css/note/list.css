@@ -1,0 +1,137 @@
+/* JavaScript can only reuse the first page when it matches the requested view. */
+#archive-list-view[data-entry="pending"],
+#archive-list-view[data-prerendered]:not([data-entry="list"]) ~ .archive-footer,
+#archive-list-view:has(.archive-recovery:not([hidden]))
+  :is(.archive-hero__controls, .note-category-links),
+#archive-list-view[data-entry="list"] .note-category-links,
+#archive-list-view[data-entry="list"] .note-card:nth-child(n + 11) {
+  display: none;
+}
+#archive-scope-count {
+  /* Keep the count's descenders inside the title line when the quantity arrives. */
+  line-height: 1.15;
+}
+.archive-recovery {
+  max-width: var(--shell-content-max);
+  margin: 0 auto var(--space-3);
+  color: var(--page-text-muted);
+  font-size: var(--text-small);
+}
+.archive-recovery a {
+  color: var(--link-ink);
+  text-decoration: underline;
+}
+.archive-hero .archive-recovery {
+  margin: 0;
+  align-content: center;
+  min-height: var(--control-md);
+}
+@media (max-width: 600px) {
+  .archive-hero .archive-recovery {
+    min-height: var(--control-touch);
+  }
+}
+#archive-list-view:is([data-entry="list"], [aria-busy]) .archive-hero__controls {
+  display: flex;
+}
+
+.note-placeholders {
+  --placeholder: color-mix(in srgb, var(--page-text) 11%, var(--page-background));
+  --glint: color-mix(in srgb, var(--page-text) 2%, var(--page-background));
+  pointer-events: none;
+}
+:root[data-theme="dark"] .note-placeholders {
+  --glint: color-mix(in srgb, var(--page-text) 21%, var(--page-background));
+}
+.note-placeholder {
+  --row-space: var(--space-4);
+  --heading-width: 75%;
+  min-width: 0;
+}
+.note-placeholder:nth-child(even) {
+  --heading-width: 58%;
+}
+.note-placeholder:nth-child(3n) {
+  --heading-width: 67%;
+}
+.note-placeholder-lines {
+  display: grid;
+  gap: var(--space-2);
+  padding-block: var(--space-1);
+}
+.note-placeholder i {
+  display: block;
+  width: 95%;
+  height: 0.75rem;
+  background: var(--placeholder);
+  border-radius: var(--radius-inner);
+  overflow: hidden;
+}
+.note-placeholder-lines i:first-child {
+  width: var(--heading-width);
+  height: 1.1rem;
+  margin-bottom: var(--space-1);
+}
+.note-placeholder-lines i:last-child {
+  width: 55%;
+}
+.note-placeholder .note-placeholder-context {
+  width: 5rem;
+  height: 0.6rem;
+  margin-block: var(--space-2);
+}
+.note-placeholder .note-card__surface {
+  min-height: 8.5rem;
+  padding: var(--space-4);
+  gap: var(--space-3);
+}
+.note-placeholder .note-card__surface:has(.note-placeholder-context) {
+  min-height: 13rem;
+}
+.note-placeholder .note-card__surface .note-placeholder-lines {
+  gap: var(--space-3);
+}
+.note-placeholder .note-card__surface .note-placeholder-context {
+  margin-top: auto;
+}
+.note-placeholder .note-card__surface .note-placeholder-lines i:nth-child(3) {
+  width: 88%;
+}
+@container (min-width: 43rem) {
+  .note-placeholder.note-card--list:has(.note-placeholder-context) {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: var(--space-5);
+  }
+}
+@media (max-width: 860px) {
+  .note-placeholder {
+    --row-space: var(--space-3);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .note-placeholders {
+    animation: notes-appear 160ms ease-in-out both;
+  }
+  .note-placeholder i::before {
+    content: "";
+    display: block;
+    width: 64cqw;
+    height: 100%;
+    background: linear-gradient(102deg, transparent, var(--glint), transparent);
+    animation: notes-shimmer 1.8s linear infinite;
+  }
+  @keyframes notes-appear {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes notes-shimmer {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(112cqw);
+    }
+  }
+}

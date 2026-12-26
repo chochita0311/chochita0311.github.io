@@ -21,7 +21,7 @@
     search.classList.toggle("is-open", open);
     if (open) search.querySelector("input").focus();
   }
-  document.addEventListener("DOMContentLoaded", placeLibrary, { once: true });
+  placeLibrary();
   narrow.addEventListener("change", placeLibrary);
   compactSearch.addEventListener("change", () => showSearch(false));
   trigger.setAttribute("aria-expanded", "false");
@@ -51,6 +51,12 @@
     { capture: true },
   );
   searchToggle?.addEventListener("click", () => showSearch(!search.classList.contains("is-open")));
+  for (const control of [trigger, searchToggle]) {
+    if (!control) continue;
+    control.setAttribute("data-ready", "");
+    if (control.hasAttribute("data-open-on-ready") && control.getClientRects().length)
+      control.click();
+  }
   document.addEventListener("click", (event) => {
     if (
       search?.classList.contains("is-open") &&
@@ -87,8 +93,14 @@
       at: Date.now(),
       page: window.ArchiveRoutes?.displayedPage?.({ document, location }),
     };
+    const settings = document.querySelector(".privacy-choice");
+    settings?.setAttribute("aria-busy", "true");
     import("./privacy.mjs")
       .then(({ mountPrivacy }) => mountPrivacy({ entry }))
-      .catch((error) => console.warn("Analytics choices unavailable", error));
+      .catch((error) => {
+        console.warn("Analytics choices unavailable", error);
+        if (settings) settings.hidden = false;
+      })
+      .finally(() => settings?.removeAttribute("aria-busy"));
   }
 })();

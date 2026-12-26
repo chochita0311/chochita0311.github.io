@@ -33,9 +33,10 @@
     const url = new URL(link.href);
     const route = window.ArchiveRoutes.parseCurrentLocation(url);
     if (!route.noteList) return;
-    event.preventDefault();
-    window.dispatchEvent(
+    // Follow the href normally until an initialized Notes controller accepts the route.
+    const followLink = window.dispatchEvent(
       new CustomEvent("archive:navigate", {
+        cancelable: true,
         detail: {
           ...route,
           focusResults:
@@ -47,5 +48,6 @@
         },
       }),
     );
+    if (!followLink) event.preventDefault();
   });
 })();

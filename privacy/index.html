@@ -11,13 +11,37 @@
     />
     <link href="/assets/cheetah-mark.svg" rel="icon" type="image/svg+xml" />
     <meta name="color-scheme" content="light dark" />
-    <script src="/assets/js/shell/bootstrap.js?v=reading-3"></script>
+    <script data-static-menus src="/assets/js/shell/bootstrap.js?v=reading-4"></script>
+    <link rel="preload" href="/assets/cheetah-mark.svg" as="image" />
+    <link
+      rel="preload"
+      href="/assets/fonts/Satoshi-Bold.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/assets/fonts/Satoshi-Regular.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/assets/fonts/archive-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="preload" href="/assets/fonts/shell-symbols.woff2?v=2" as="font" type="font/woff2" crossorigin />
     <link href="/assets/css/tokens.css?v=shell-fonts-3" rel="stylesheet" />
     <link href="/assets/css/semantic.css?v=reading-5" rel="stylesheet" />
     <link href="/assets/css/base.css?v=reading-6" rel="stylesheet" />
     <link href="/assets/css/layouts.css?v=library-5" rel="stylesheet" />
     <link href="/assets/css/components.css?v=library-5" rel="stylesheet" />
-    <link href="/assets/css/privacy.css?v=choice-2" rel="stylesheet" />
+    <link href="/assets/css/library-fonts.css?v=1" rel="stylesheet" />
+    <link href="/assets/css/privacy.css?v=choice-3" rel="stylesheet" />
   </head>
   <body>
     <a href="#main" class="skip-link">Skip to content</a>
@@ -46,7 +70,7 @@
           >
             <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌄</span>
           </button>
-          <div id="topbar-categories-panel" class="nav-dropdown__panel" hidden></div>
+          <div id="topbar-categories-panel" class="nav-dropdown__panel" hidden><!-- generated:notes-desktop --><a aria-description="102 notes" class="menu-overview" href="/archive/"><span class="icon icon--material material-symbols-outlined" aria-hidden="true">▤</span><span class="menu-label">All notes</span><small aria-hidden="true" class="menu-note-count">102</small></a><div class="menu-scopes"><div data-current="" class="menu-branch"><a data-topbar-category="English" href="/archive/note/english/"><span class="menu-label">English</span></a><button aria-controls="menu-collections-0" aria-expanded="false" aria-label="English collections" type="button"><span class="icon icon--material material-symbols-outlined" aria-hidden="true">›</span></button></div><div class="menu-branch"><a data-topbar-category="Technology" href="/archive/note/technology/"><span class="menu-label">Technology</span></a><button aria-controls="menu-collections-1" aria-expanded="false" aria-label="Technology collections" type="button"><span class="icon icon--material material-symbols-outlined" aria-hidden="true">›</span></button></div></div><div class="menu-directory"><nav data-current="" aria-label="English collections" id="menu-collections-0" class="menu-collections"><a aria-description="20 notes" data-topbar-collection="Langs Studio" data-topbar-category="English" href="/archive/note/english/langs-studio/"><span class="menu-label">Langs Studio</span><small aria-hidden="true" class="menu-note-count">20</small></a></nav><nav inert="" aria-label="Technology collections" id="menu-collections-1" class="menu-collections"><a aria-description="3 notes" data-topbar-collection="AI Engineering" data-topbar-category="Technology" href="/archive/note/technology/ai-engineering/"><span class="menu-label">AI Engineering</span><small aria-hidden="true" class="menu-note-count">3</small></a><a aria-description="2 notes" data-topbar-collection="Data Engineering" data-topbar-category="Technology" href="/archive/note/technology/data-engineering/"><span class="menu-label">Data Engineering</span><small aria-hidden="true" class="menu-note-count">2</small></a><a aria-description="4 notes" data-topbar-collection="DATABASE" data-topbar-category="Technology" href="/archive/note/technology/database/"><span class="menu-label">Database</span><small aria-hidden="true" class="menu-note-count">4</small></a><a aria-description="30 notes" data-topbar-collection="JAVA" data-topbar-category="Technology" href="/archive/note/technology/java/"><span class="menu-label">Java</span><small aria-hidden="true" class="menu-note-count">30</small></a><a aria-description="2 notes" data-topbar-collection="Messaging" data-topbar-category="Technology" href="/archive/note/technology/messaging/"><span class="menu-label">Messaging</span><small aria-hidden="true" class="menu-note-count">2</small></a><a aria-description="3 notes" data-topbar-collection="Software Engineering" data-topbar-category="Technology" href="/archive/note/technology/software-engineering/"><span class="menu-label">Software Engineering</span><small aria-hidden="true" class="menu-note-count">3</small></a><a aria-description="38 notes" data-topbar-collection="Spring" data-topbar-category="Technology" href="/archive/note/technology/spring/"><span class="menu-label">Spring</span><small aria-hidden="true" class="menu-note-count">38</small></a></nav></div><!-- end:notes-desktop --></div>
         </div>
         <a class="nav-link" data-design-route href="/archive/design/">Design</a>
         <a class="nav-link" href="/about/">About</a>
@@ -111,6 +135,11 @@
         </div>
       </div>
     </nav>
+    <script>
+      document
+        .querySelector(`button[data-appearance="${document.documentElement.dataset.theme}"]`)
+        ?.setAttribute("aria-pressed", "true");
+    </script>
     <dialog class="library-drawer" id="library-dialog" aria-labelledby="library-title">
       <header class="drawer-head">
         <h2 id="library-title">Library</h2>
@@ -125,7 +154,7 @@
       </nav>
       <details class="drawer-notes">
         <summary>Note collections</summary>
-        <nav data-mobile-note-menu aria-label="Note collections"></nav>
+        <nav data-mobile-note-menu aria-label="Note collections"><!-- generated:notes-mobile --><div><a data-topbar-category="English" href="/archive/note/english/"><span class="menu-label">English</span></a><a aria-description="20 notes" data-topbar-collection="Langs Studio" data-topbar-category="English" href="/archive/note/english/langs-studio/"><span class="menu-label">Langs Studio</span><small aria-hidden="true" class="menu-note-count">20</small></a></div><div><a data-topbar-category="Technology" href="/archive/note/technology/"><span class="menu-label">Technology</span></a><a aria-description="3 notes" data-topbar-collection="AI Engineering" data-topbar-category="Technology" href="/archive/note/technology/ai-engineering/"><span class="menu-label">AI Engineering</span><small aria-hidden="true" class="menu-note-count">3</small></a><a aria-description="2 notes" data-topbar-collection="Data Engineering" data-topbar-category="Technology" href="/archive/note/technology/data-engineering/"><span class="menu-label">Data Engineering</span><small aria-hidden="true" class="menu-note-count">2</small></a><a aria-description="4 notes" data-topbar-collection="DATABASE" data-topbar-category="Technology" href="/archive/note/technology/database/"><span class="menu-label">Database</span><small aria-hidden="true" class="menu-note-count">4</small></a><a aria-description="30 notes" data-topbar-collection="JAVA" data-topbar-category="Technology" href="/archive/note/technology/java/"><span class="menu-label">Java</span><small aria-hidden="true" class="menu-note-count">30</small></a><a aria-description="2 notes" data-topbar-collection="Messaging" data-topbar-category="Technology" href="/archive/note/technology/messaging/"><span class="menu-label">Messaging</span><small aria-hidden="true" class="menu-note-count">2</small></a><a aria-description="3 notes" data-topbar-collection="Software Engineering" data-topbar-category="Technology" href="/archive/note/technology/software-engineering/"><span class="menu-label">Software Engineering</span><small aria-hidden="true" class="menu-note-count">3</small></a><a aria-description="38 notes" data-topbar-collection="Spring" data-topbar-category="Technology" href="/archive/note/technology/spring/"><span class="menu-label">Spring</span><small aria-hidden="true" class="menu-note-count">38</small></a></div><!-- end:notes-mobile --></nav>
       </details>
     </dialog>
     <main id="main" class="privacy-page" tabindex="-1">
@@ -141,18 +170,36 @@
           With your permission, we use Google Analytics cookies to estimate visitor numbers, count
           note views and understand how people use this library.
         </p>
-        <p id="privacy-memory" hidden>
-          This preview stores your choice in this browser for 180 days and sends no data to Google.
-          You can turn off analytics anytime from the home page’s Privacy link.
-        </p>
-        <p id="privacy-live" hidden>
-          This browser remembers your choice for 180 days. You can change it anytime from the home
-          page’s Privacy link. Turning analytics off stops future measurement in this browser.
-        </p>
-        <p id="privacy-inactive">Analytics is currently off. No visit data is sent to Google.</p>
+        <div class="privacy-explanation">
+          <p id="privacy-memory" hidden>
+            This preview stores your choice in this browser for 180 days and sends no data to Google.
+            You can turn off analytics anytime from the home page’s Privacy link.
+          </p>
+          <p id="privacy-live" hidden>
+            This browser remembers your choice for 180 days. You can change it anytime from the home
+            page’s Privacy link. Turning analytics off stops future measurement in this browser.
+          </p>
+          <p id="privacy-inactive">
+            Analytics requires your permission. You can use the library without it.
+          </p>
+          <script>
+            // Only the explanation depends on the host. The consent module owns the controls.
+            (() => {
+              if (window !== window.top) return;
+              const preview = ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
+              if (!preview && location.origin !== "https://chochita0311.github.io") return;
+              document.getElementById("privacy-inactive").hidden = true;
+              document.getElementById(preview ? "privacy-memory" : "privacy-live").hidden = false;
+              document.addEventListener("DOMContentLoaded", () => {
+                const panel = document.querySelector(".privacy-choice");
+                if (!panel.hasAttribute("aria-busy")) panel.hidden = false;
+              }, { once: true });
+            })();
+          </script>
+        </div>
         <div class="privacy-choice" hidden>
-          <span class="privacy-status" role="status"></span>
-          <div class="privacy-actions"></div>
+          <span class="privacy-status" role="status">The analytics controls could not be loaded.</span>
+          <div class="privacy-actions"><a class="privacy-link" href="/privacy/">Try again</a></div>
         </div>
       </section>
       <section>
@@ -181,10 +228,9 @@
         </p>
       </section>
     </main>
-    <script defer src="/assets/js/shared/icons.js?v=reading-6"></script>
     <script defer src="/assets/js/archive/route.js?v=published-1"></script>
-    <script defer src="/assets/js/note/index-bootstrap.js"></script>
-    <script defer src="/assets/js/shell/topbar.js?v=reading-5"></script>
-    <script defer src="/assets/js/shell/library.js?v=privacy-2"></script>
+    <script defer src="/assets/js/shell/topbar.js?v=static-menu-2"></script>
+    <script defer src="/assets/js/shell/library.js?v=privacy-3"></script>
+    <script defer src="/assets/js/shared/icons.js?v=reading-6"></script>
   </body>
 </html>

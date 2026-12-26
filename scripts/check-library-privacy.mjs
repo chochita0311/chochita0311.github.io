@@ -12,6 +12,34 @@ const settings = await read("privacy/index.html");
 const library = await read("assets/js/shell/library.js");
 const origin = "http://127.0.0.1:4173";
 
+// The explanatory text is safe to show before the asynchronous consent module.
+// At this stage the page cannot read a choice or offer an unbound action.
+for (const [base, notice] of [
+  [origin, "privacy-memory"],
+  [routes.canonicalUrl("/"), "privacy-live"],
+  ["https://example.org", "privacy-inactive"],
+]) {
+  const { document } = parseHTML(settings);
+  const window = {};
+  window.top = window;
+  runInNewContext(document.querySelector(".privacy-explanation script").textContent, {
+    document,
+    window,
+    location: new URL("/privacy/", base),
+  });
+  assert.deepEqual(
+    [...document.querySelectorAll(".privacy-explanation p:not([hidden])")].map((p) => p.id),
+    [notice],
+  );
+  assert.ok(document.querySelector(".privacy-choice").hidden);
+  document.dispatchEvent(new document.defaultView.Event("DOMContentLoaded"));
+  assert.equal(
+    document.querySelector(".privacy-choice").hidden,
+    notice === "privacy-inactive",
+    "A missing entry script offers recovery only on eligible hosts",
+  );
+}
+
 // Exercise the actual classic entry, intercepting imports before any module runs.
 function requests(hostname, embedded = false, protocol = "https:") {
   const window = new EventTarget();
@@ -40,6 +68,26 @@ assert.deepEqual(requests(site, true), []);
 assert.deepEqual(requests(site, false, "http:"), []);
 for (const other of [site + ":4173", "localhost.example", "192.0.2.1"]) {
   assert.deepEqual(requests(other), []);
+}
+
+// A missing module must leave recovery in the reserved settings space.
+{
+  const { document } = parseHTML(settings);
+  const window = new EventTarget();
+  window.top = window;
+  const location = new URL("/privacy/", origin);
+  runInNewContext(library.replace(/\bimport(?=\s*\()/g, "load"), {
+    document,
+    window,
+    location,
+    matchMedia: () => new EventTarget(),
+    load: () => Promise.reject(new Error("Offline")),
+  });
+  await new Promise((done) => setImmediate(done));
+  assert.equal(document.querySelector(".privacy-choice").hidden, false);
+  assert.match(document.querySelector(".privacy-status").textContent, /could not be loaded/);
+  assert.equal(document.querySelector(".privacy-actions a").getAttribute("href"), "/privacy/");
+  assert.equal(document.querySelector(".privacy-actions button"), null);
 }
 
 const key = "chocheetah:analytics-preview:v1";
@@ -373,6 +421,10 @@ for (const grant of ["saved", "renewed", "new"]) {
 // The choice and the first opening must work before the stylesheet finishes or if it fails.
 values.clear();
 open(home, routes.canonicalUrl("/"));
+assert.equal(
+  globalThis.document.querySelectorAll('link[href^="/assets/css/privacy.css"]').length,
+  1,
+);
 stylesheet().dispatchEvent(new globalThis.document.defaultView.Event("error"));
 assert.equal(tag(), null);
 click("Decline");

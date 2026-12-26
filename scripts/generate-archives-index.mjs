@@ -2,9 +2,11 @@ import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import routes from "../assets/js/archive/route.js";
 import { noteIndex } from "../assets/js/note/index-data.mjs";
+import { renderHome, withNoteMenus } from "./generate-home.mjs";
 import { writeNotePages } from "./generate-note-pages.mjs";
 import { stageNoteShellScripts } from "./generate-note-shell.mjs";
 import { noteAliases, parseFrontmatter } from "./note-metadata.mjs";
+import { writeGeneratedFile } from "./write-generated-file.mjs";
 
 const ROOT_DIR = process.cwd();
 const NOTES_DIR = path.join(ROOT_DIR, "NOTES");
@@ -272,6 +274,13 @@ async function main() {
   const notesIndex = await buildNotesIndex();
   const searchIndex = buildSearchIndex(notesIndex);
   const runtimeNotesIndex = notesIndex.map(({ body: _body, aliases: _aliases, ...note }) => note);
+  const home = await renderHome(runtimeNotesIndex);
+  const sections = await Promise.all(
+    ["about", "privacy"].map(async (section) => {
+      const file = path.join(ROOT_DIR, section, "index.html");
+      return [file, withNoteMenus(await readFile(file, "utf8"), home)];
+    }),
+  );
 
   await mkdir(path.dirname(OUTPUT_PATH), { recursive: true });
   const shell = await stageNoteShellScripts(ROOT_DIR);
@@ -280,7 +289,9 @@ async function main() {
   } finally {
     await shell.discard();
   }
-  const analyticsRoutes = await writeNotePages(notesIndex, ROOT_DIR);
+  const analyticsRoutes = await writeNotePages(notesIndex, ROOT_DIR, home.desktop);
+  await writeGeneratedFile(path.join(ROOT_DIR, "index.html"), home.html);
+  for (const [file, html] of sections) await writeGeneratedFile(file, html);
   await writeFile(
     path.join(path.dirname(OUTPUT_PATH), "analytics-routes.json"),
     `${JSON.stringify(analyticsRoutes, null, 2)}\n`,

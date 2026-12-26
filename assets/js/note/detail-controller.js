@@ -114,14 +114,16 @@ const readerCopy = (() => {
   }
 
   function clear() {
-    session?.abort();
+    const previous = session?.getNoteText;
+    session?.controller.abort();
     session = null;
+    return previous;
   }
 
   function bind(getNoteText) {
     clear();
-    session = new AbortController();
-    const { signal } = session;
+    session = { controller: new AbortController(), getNoteText };
+    const { signal } = session.controller;
     const options = { signal };
     let anchor, hoverTimer, lastAnnouncement;
 
@@ -286,14 +288,92 @@ async function highlightCodeBlock(block) {
   }
 }
 
-function renderBody(html) {
+// Compare parsed nodes so entity encoding and attribute order in generated HTML
+// don't discard a reader's selection or keyboard focus on a matching page.
+function updateReaderContent(mount, html) {
+  const next = mount.cloneNode(false);
+  next.innerHTML = html;
+  if (!mount.isEqualNode(next)) mount.replaceChildren(...next.childNodes);
+}
+
+function renderBody(html, sameArticle = false) {
   const content = detailContent();
   scrollableBlocks.disconnect();
-  content.innerHTML = html;
+  if (sameArticle) updateReaderContent(content, html);
+  else content.innerHTML = html;
   content.querySelectorAll("code[data-code-language]").forEach(highlightCodeBlock);
   content
     .querySelectorAll(".note-detail__code, .note-detail__table-wrap, .note-detail__table")
     .forEach((block) => scrollableBlocks.observe(block));
+}
+
+// Keep the mounted article (including its event handlers) available for recovery.
+// Only the small fields supplied by the index change before Markdown arrives.
+function previewNote(note, viewMode, origin) {
+  const article = archiveDetailView();
+  const list = archiveListView();
+  const back = document.getElementById("reader-back");
+  const content = detailContent();
+  const readable = article.dataset.noteId === String(note.id) && content.hasChildNodes();
+  if (readable && !article.hidden) return null;
+
+  // An old clipboard promise must not announce success under a new title.
+  const previousCopy = readerCopy.clear();
+  const previous = [
+    detailTitle(),
+    detailSummary(),
+    detailPublished(),
+    detailTags(),
+    detailBreadcrumbs(),
+  ].map((field) => ({ field, children: [...field.childNodes], lang: field.lang }));
+  const previousBack = { href: back.href, text: back.lastElementChild.textContent };
+  const fromList = !list.hidden;
+  const footerHidden = archiveFooter().hidden;
+  const scroll = window.scrollY;
+  list.hidden = true;
+  archiveFooter().hidden = true;
+  article.hidden = false;
+  article.setAttribute("aria-busy", "true");
+  content.hidden = !readable;
+  back.href = origin?.path || window.ArchiveRoutes.buildArchiveHomePath();
+  back.lastElementChild.textContent = origin?.label || "All notes";
+  detailTags().replaceChildren();
+  window.NoteDetailRenderer.renderReaderMetadata(document, note, viewMode);
+  detailBreadcrumbs().innerHTML = window.NoteDetailRenderer.noteBreadcrumbMarkup(note);
+
+  // Cached Notes pages can predate the reader's live region.
+  const readingStatus = document.getElementById("note-reading-status");
+  let placeholder, timer;
+  if (!readable) {
+    timer = window.NoteListLoading?.afterDelay(() => {
+      placeholder = document.createElement("div");
+      placeholder.className = "note-placeholders note-placeholder note-paragraph";
+      placeholder.setAttribute("aria-hidden", "true");
+      placeholder.innerHTML = "<i></i><i></i><i></i>";
+      content.after(placeholder);
+      if (readingStatus) readingStatus.textContent = `Opening “${note.title}”…`;
+    });
+  }
+
+  return function finish(committed) {
+    clearTimeout(timer);
+    placeholder?.remove();
+    if (readingStatus) readingStatus.textContent = "";
+    article.removeAttribute("aria-busy");
+    content.hidden = false;
+    if (committed) return;
+    for (const { field, children, lang } of previous) {
+      field.replaceChildren(...children);
+      field.lang = lang;
+    }
+    back.href = previousBack.href;
+    back.lastElementChild.textContent = previousBack.text;
+    article.hidden = fromList;
+    list.hidden = !fromList;
+    archiveFooter().hidden = footerHidden;
+    if (previousCopy) readerCopy.bind(previousCopy);
+    window.scrollTo({ top: scroll, behavior: "instant" });
+  };
 }
 
 function setArchiveMode(mode) {
@@ -312,47 +392,38 @@ function setArchiveMode(mode) {
 
 function renderListFooterPanel() {
   archiveFooter().hidden = false;
+  archiveFooter().removeAttribute("inert");
   detailNavMount().innerHTML = "";
-  archiveFooterPanel().innerHTML = `
-<div class="archive-footer__pagination">
-<span class="archive-footer__page" id="archive-page-label"></span>
-<div class="pagination-controls">
-<button class="pagination-button pagination-button--disabled" id="archive-prev-button" aria-label="Previous page" type="button">
-${renderIcon(ICONS.navigation.previous)}
-</button>
-<button class="pagination-button pagination-button--primary" id="archive-next-button" aria-label="Next page" type="button">
-${renderIcon(ICONS.navigation.next)}
-</button>
-</div>
-</div>`;
+  archiveFooterPanel().innerHTML = window.NoteArchiveControls.paginationMarkup();
 }
 
 function renderDetailFooterPanel(previousNote, nextNote, onNavigate) {
   archiveFooter().hidden = true;
-  detailNavMount().innerHTML = window.NoteDetailRenderer.noteNavigationMarkup(
-    previousNote,
-    nextNote,
+  const navigation = detailNavMount();
+  updateReaderContent(
+    navigation,
+    window.NoteDetailRenderer.noteNavigationMarkup(previousNote, nextNote),
   );
 
   archiveFooterPanel().innerHTML = "";
 
-  detailNavMount()
-    .querySelectorAll("[data-note-nav]")
-    .forEach((link) => {
-      link.addEventListener("click", (event) => {
-        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-        event.preventDefault();
-        onNavigate(Number.parseInt(link.dataset.noteNav, 10), link);
-      });
-    });
+  navigation.onclick = (event) => {
+    const link = event.target.closest("[data-note-nav]");
+    if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    onNavigate(Number.parseInt(link.dataset.noteNav, 10), link);
+  };
 }
 
 const outlineDesktop = matchMedia("(min-width:1190px)");
 const outlineDisclosure = document.querySelector(".outline-disclosure");
 let referenceHoverTimer;
-function renderReferences(references) {
+function renderReferences(references, sameArticle = false) {
   clearTimeout(referenceHoverTimer);
   const mount = detailReferences();
+  const expanded = sameArticle && mount.querySelector("details")?.open;
+  const focused =
+    sameArticle && mount.contains(document.activeElement) ? document.activeElement : null;
   mount.replaceChildren();
   if (!references.length) {
     mount.textContent = "No references";
@@ -365,14 +436,12 @@ function renderReferences(references) {
     link.rel = "noreferrer";
     link.className = "note-detail__reference-link";
     link.title = url;
-    link.textContent =
-      references.length === 1 && link.hostname
-        ? link.hostname.replace(/^www\./, "")
-        : window.NoteDetailRenderer.shortenReference(url);
+    link.textContent = window.NoteDetailRenderer.shortenReference(url, references.length === 1);
     return link;
   });
   if (links.length === 1) {
     mount.append(links[0]);
+    if (focused) links[0].focus({ preventScroll: true });
     return;
   }
   const details = document.createElement("details");
@@ -389,7 +458,10 @@ function renderReferences(references) {
     list.append(item);
   }
   details.append(label, list);
+  details.open = Boolean(expanded);
   mount.append(details);
+  if (focused)
+    (links.find((link) => link.href === focused.href) || label).focus({ preventScroll: true });
   let preview = false;
   const cancelHover = () => clearTimeout(referenceHoverTimer);
   details.addEventListener("pointerenter", cancelHover);
@@ -496,10 +568,13 @@ outlineDesktop.addEventListener("change", () => {
   outlineDisclosure.open = outlineDesktop.matches;
   markOutline();
 });
-function renderOutline(items) {
+function renderOutline(items, sameArticle = false) {
   const { escapeHtml, outlineMarkup } = window.NoteDetailRenderer;
   outlineJump = null;
-  outlineDisclosure.open = outlineDesktop.matches;
+  const focusedItem = sameArticle
+    ? [...detailOutline().children].indexOf(document.activeElement)
+    : -1;
+  if (!sameArticle) outlineDisclosure.open = outlineDesktop.matches;
   outlineDisclosure.hidden = items.length === 0;
   document.getElementById("outline-count").textContent = String(items.length);
   detailOutline().innerHTML = items
@@ -508,6 +583,10 @@ function renderOutline(items) {
         `<button type="button" lang="${/[가-힣]/.test(item.text) ? "ko" : "en"}" data-note-outline-target="${escapeHtml(item.id)}" data-note-outline-level="${item.level}">${outlineMarkup(item.text)}</button>`,
     )
     .join("");
+  if (focusedItem >= 0) {
+    outlineDisclosure.open = true;
+    detailOutline().children[focusedItem]?.focus({ preventScroll: true });
+  }
   outlineTargets = [...detailOutline().querySelectorAll("button")]
     .map((button) => ({
       button,
@@ -545,20 +624,6 @@ detailOutline().addEventListener("click", (event) => {
   heading.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "start" });
 });
 
-function updateBreadcrumbs(path) {
-  const segments = path.split("/");
-  const category = segments[1] || "Notes";
-  const collection = segments[2] || "Notes";
-  const categoryHref = window.ArchiveRoutes.buildCategoryPath(category);
-  const collectionHref = window.ArchiveRoutes.buildCollectionPath(category, collection);
-
-  detailBreadcrumbs().innerHTML = `
-<span class="note-detail__breadcrumb-rule" aria-hidden="true"></span>
-<a href="${categoryHref}" data-note-breadcrumb="category" data-category="${window.NoteDetailRenderer.escapeHtml(category)}">${window.NoteDetailRenderer.escapeHtml(category)}</a>
-${renderIcon(ICONS.navigation.breadcrumb)}
-<a href="${collectionHref}" data-note-breadcrumb="collection" data-category="${window.NoteDetailRenderer.escapeHtml(category)}" data-collection="${window.NoteDetailRenderer.escapeHtml(collection)}">${window.NoteDetailRenderer.escapeHtml(window.ArchiveTaxonomy.displayName(collection))}</a>`;
-}
-
 function bindBreadcrumbs(onNavigate) {
   detailBreadcrumbs()
     .querySelectorAll("[data-note-breadcrumb]")
@@ -580,13 +645,13 @@ function bindBreadcrumbs(onNavigate) {
 }
 
 window.IndexNoteDetail = {
+  previewNote,
   renderBody,
   renderListFooterPanel,
   renderDetailFooterPanel,
   renderOutline,
   renderReferences,
   setArchiveMode,
-  updateBreadcrumbs,
   bindBreadcrumbs,
   bindCopyAction: readerCopy.bind,
   elements: {

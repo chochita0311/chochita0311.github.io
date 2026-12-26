@@ -260,6 +260,8 @@
       .querySelector('meta[property="og:url"]')
       ?.getAttribute("content");
     if (published !== canonicalUrl("/") + path.slice(1)) return null;
+    // The destination heading can be visible while the URL still belongs to its source.
+    if (document.getElementById("archive-detail-view")?.hasAttribute("aria-busy")) return null;
 
     if (
       path === buildLandingPath() ||

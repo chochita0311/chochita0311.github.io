@@ -146,7 +146,25 @@
     };
   }
 
+  function popularTagsMarkup(tags, selected, escapeHtml, prettifyTag) {
+    return tags
+      .map(
+        ({ tag, count }) => `
+<button class="tag-chip" type="button" aria-pressed="${selected === tag}" data-popular-tag="${escapeHtml(tag)}">
+<span>${escapeHtml(prettifyTag(tag))}</span>
+<span class="tag-chip__count">${String(count)}</span>
+</button>`,
+      )
+      .join("");
+  }
+
   function createController({ escapeHtml, mount, prettifyTag, selectTag, state }) {
+    mount()?.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-popular-tag]");
+      if (!button) return;
+      const tag = button.getAttribute("aria-pressed") === "true" ? null : button.dataset.popularTag;
+      selectTag(tag, { global: true });
+    });
     const updateTagOptions = tagPicker({ prettifyTag, selectTag, state });
 
     function renderPopularTags() {
@@ -156,6 +174,7 @@
         return;
       }
 
+      mountElement.removeAttribute("inert");
       const tags = buildPopularTags(state.allNotes, state.tagCounts);
 
       if (tags.length === 0) {
@@ -172,23 +191,7 @@
         }
         return;
       }
-      mountElement.innerHTML = tags
-        .map(
-          ({ tag, count }) => `
-<button class="tag-chip" type="button" aria-pressed="${selected === tag}" data-popular-tag="${escapeHtml(tag)}">
-<span>${escapeHtml(prettifyTag(tag))}</span>
-<span class="tag-chip__count">${String(count)}</span>
-</button>`,
-        )
-        .join("");
-
-      mountElement.querySelectorAll("[data-popular-tag]").forEach((button) => {
-        button.addEventListener("click", () => {
-          const tag =
-            button.getAttribute("aria-pressed") === "true" ? null : button.dataset.popularTag;
-          selectTag(tag, { global: true });
-        });
-      });
+      mountElement.innerHTML = popularTagsMarkup(tags, selected, escapeHtml, prettifyTag);
     }
 
     return {
@@ -199,6 +202,7 @@
   }
 
   window.NoteArchivePopularTags = {
+    popularTagsMarkup,
     buildPopularTags,
     countNoteTags,
     createController,

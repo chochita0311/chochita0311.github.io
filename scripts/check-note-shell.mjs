@@ -3,6 +3,8 @@ import { access, readFile, readdir } from "node:fs/promises";
 import { runInNewContext } from "node:vm";
 import { parseHTML } from "linkedom";
 import archiveRoutes from "../assets/js/archive/route.js";
+import { noteIndex } from "../assets/js/note/index-data.mjs";
+import { renderHome } from "./generate-home.mjs";
 import { generatedHeader } from "./generate-note-pages.mjs";
 import { noteShellScripts } from "./generate-note-shell.mjs";
 import { noteAliases, parseFrontmatter, previousArticlePath } from "./note-metadata.mjs";
@@ -19,6 +21,7 @@ const icons = "/assets/js/shared/icons.js";
 const routes = "/assets/js/archive/route.js";
 const topbar = "/assets/js/shell/topbar.js";
 const archive = "/assets/js/note/archive-controller.js";
+const listLoading = "/assets/js/note/list-loading.js";
 const detail = "/assets/js/note/detail-controller.js";
 const library = "/assets/js/shell/library.js";
 const handoff = "/assets/js/shell/handoff.js";
@@ -104,7 +107,7 @@ async function checkShell(file, entry, pathname = file) {
     });
   assert.deepEqual(
     sectionLinks(".drawer-routes a"),
-    sectionLinks(".topbar__nav a"),
+    sectionLinks(".topbar__nav > a, .topbar__nav > .nav-dropdown > a"),
     file + " must show the same sections and current destination in the drawer and header",
   );
 
@@ -139,12 +142,25 @@ async function checkShell(file, entry, pathname = file) {
   );
   checkStylesheets(document, base, file);
 
-  for (const dependency of [icons, routes, entry]) before(dependency, topbar);
-  if (entry === sidebar) {
+  before(routes, topbar);
+  if (theme.hasAttribute("data-static-menus")) {
+    if (file !== notesTemplate) assert.ok(document.querySelector(".menu-overview"), file);
     before(topbar, library);
+    before(library, icons);
+  } else {
+    before(icons, topbar);
+    if (entry) before(entry, topbar);
+  }
+  if (entry === sidebar) {
     before(library, handoff);
     before(icons, sidebar);
-    before(routes, sidebar);
+    before(listLoading, routes);
+    before(indexBootstrap, listLoading);
+    before(listLoading, icons);
+    before(listLoading, sidebar);
+    before("/assets/js/note/view-controls.js", listLoading);
+    before("/assets/js/note/list-renderer.js", listLoading);
+    before(listLoading, archive);
     before(icons, detail);
     for (const dependency of [
       sidebar,
@@ -162,34 +178,15 @@ async function checkShell(file, entry, pathname = file) {
     assert.equal(position(sidebar), -1, file);
   }
   if (file === "index.html") {
-    assert.equal(position(recent), -1, "Recent writing loads outside document initialization");
+    assert.equal(position(indexBootstrap), -1, "Home already includes the directory");
+    assert.equal(position(recent), -1);
+    assert.equal(document.getElementById("home-recent-notes-entry"), null);
     assert.ok(position(film) >= 0, file);
     assert.equal(position("/assets/js/landing/main.js"), -1, file);
-    const loader = scriptNodes.find(
-      (script) => script.id === "home-recent-notes-entry" && !script.hasAttribute("src"),
+    assert.ok(
+      document.head.querySelector('link[rel="stylesheet"][href^="/assets/css/privacy.css"]'),
     );
-    assert.ok(loader && isClassic(loader), file + " recent writing launcher");
-    let startsAfter;
-    let startRecentNotes;
-    const requestedModules = [];
-    // Record the import while executing the launcher in an isolated document.
-    runInNewContext(loader.textContent.replace(/\bimport(?=\s*\()/g, "requestModule"), {
-      document: {
-        addEventListener(event, start, options) {
-          assert.equal(typeof start, "function");
-          assert.ok(options?.once);
-          startsAfter = event;
-          startRecentNotes = start;
-        },
-      },
-      async requestModule(specifier) {
-        requestedModules.push(new URL(specifier, base).href);
-      },
-    });
-    assert.equal(startsAfter, "DOMContentLoaded");
-    assert.deepEqual(requestedModules, []);
-    await startRecentNotes();
-    assert.deepEqual(requestedModules, [new URL(recent, page).href]);
+    // Cached Home pages can still import this module.
     await access(new URL(recent.slice(1), root));
   }
   for (const [index, script] of scripts.entries()) {
@@ -272,19 +269,102 @@ async function checkNoteRedirect(file, target) {
 }
 
 for (const [file, entry] of [
-  ["index.html", indexBootstrap],
-  ["about/index.html", indexBootstrap],
-  ["privacy/index.html", indexBootstrap],
-  ["archive/index.html", sidebar],
+  ["index.html", null],
+  ["about/index.html", null],
+  ["privacy/index.html", null],
   ["archive/design/index.html", indexBootstrap],
 ]) {
   await checkShell(file, entry);
 }
 
 const templateScripts = await checkShell(notesTemplate, sidebar);
+assert.deepEqual(
+  await checkShell("archive/index.html", sidebar),
+  templateScripts,
+  "Both All notes entrances must use the generated Notes shell",
+);
 const notes = JSON.parse(await read("assets/generated/archives-index.json"));
+await checkHome(notes);
+
+async function checkHome(notes) {
+  const html = await read("index.html");
+  const rendered = await renderHome(notes);
+  assert.ok(html === rendered.html, "Regenerate Home with npm run generate:notes");
+  for (const file of ["about/index.html", "privacy/index.html"]) {
+    const section = parseHTML(await read(file)).document;
+    for (const [selector, fragment] of [
+      ["#topbar-categories-panel", rendered.desktop],
+      ["[data-mobile-note-menu]", rendered.mobile],
+    ]) {
+      assert.ok(
+        section.querySelector(selector).innerHTML.includes(fragment),
+        file + " needs updated Notes menus",
+      );
+    }
+  }
+  const { document } = parseHTML(html);
+  for (const theme of ["light", "dark"]) {
+    const { document: firstPaint } = parseHTML(html);
+    firstPaint.documentElement.dataset.theme = theme;
+    const script = firstPaint.querySelector(".topbar + script");
+    runInNewContext(script.textContent, { document: firstPaint });
+    const selected = firstPaint.querySelectorAll('.appearance [aria-pressed="true"]');
+    assert.equal(selected.length, 1);
+    assert.equal(selected[0].dataset.appearance, theme);
+  }
+  const links = (selector) =>
+    Array.from(document.querySelectorAll(selector), (link) => link.getAttribute("href"));
+  assert.deepEqual(
+    links(".home-recent:not([hidden]) #recent-notes a"),
+    noteIndex
+      .sortNotes(notes)
+      .slice(0, 3)
+      .map((note) => archiveRoutes.buildNoteDetailPath(note)),
+  );
+  const categories = noteIndex.buildCategoryArchive(notes);
+  const directory = categories.flatMap((category) => [
+    archiveRoutes.buildCategoryPath(category.name),
+    ...category.collections.map((collection) =>
+      archiveRoutes.buildCollectionPath(category.name, collection.name),
+    ),
+  ]);
+  assert.deepEqual(links("[data-mobile-note-menu] a"), directory);
+  assert.deepEqual(
+    links("#topbar-categories-panel [data-topbar-category]").sort(),
+    [...directory].sort(),
+  );
+  assert.equal(document.querySelector(".menu-overview small").textContent, String(notes.length));
+  // Binding the static menu must not start an index request or add a second set of links.
+  let requests = 0;
+  const window = {
+    ArchiveTaxonomy: {
+      loadNoteIndex() {
+        requests++;
+        return notes;
+      },
+    },
+  };
+  await runInNewContext(await read(topbar.slice(1)), { document, window, clearTimeout });
+  document.getElementById("topbar-collections-toggle").click();
+  assert.equal(requests, 0);
+  assert.equal(document.querySelectorAll(".menu-overview").length, 1);
+  assert.deepEqual(links("[data-mobile-note-menu] a"), directory);
+  for (const button of document.querySelectorAll(".menu-branch button")) {
+    button.click();
+    assert.equal(button.getAttribute("aria-expanded"), "true");
+    const list = document.getElementById(button.getAttribute("aria-controls"));
+    assert.equal(list.hasAttribute("inert"), false);
+    assert.equal(document.querySelectorAll(".menu-collections:not([inert])").length, 1);
+  }
+}
+
 const noteRoot = archiveRoutes.buildNoteListPath();
 const shellPaths = new Set([noteRoot]);
+const articlePaths = new Set();
+const articleScripts = templateScripts.filter(
+  ({ attributes }) => !Object.hasOwn(attributes, "data-list-entry"),
+);
+assert.equal(articleScripts.length, templateScripts.length - 1, "One listing-only preview");
 const redirectPaths = new Map();
 for (const note of notes) {
   const { category, collection } = note;
@@ -292,6 +372,7 @@ for (const note of notes) {
   shellPaths.add(archiveRoutes.buildCategoryPath(category));
   shellPaths.add(archiveRoutes.buildCollectionPath(category, collection));
   shellPaths.add(target);
+  articlePaths.add(target);
   const source = note.path.split("/").map(encodeURIComponent).join("/");
   const { attributes } = parseFrontmatter(await read(source));
   for (const alias of noteAliases(attributes, note.path)) {
@@ -310,8 +391,8 @@ for await (const { file, pathname } of publishedNotePages(noteRoot)) {
   if (shellPaths.delete(pathname)) {
     assert.deepEqual(
       await checkShell(publishedFile, sidebar, pathname),
-      templateScripts,
-      publishedFile + " must use the same scripts and execution attributes as the Notes template",
+      articlePaths.has(pathname) ? articleScripts : templateScripts,
+      publishedFile + " must use the Notes template scripts for its entry type",
     );
     notesPages++;
   } else if (redirectPaths.has(pathname)) {
@@ -377,11 +458,15 @@ runInNewContext(await read("assets/js/note/index-bootstrap.js"), { window: homeW
 globalThis.window = homeWindow;
 try {
   const { noteIndex } = await import(new URL("assets/js/note/index-data.mjs?classic-shell", root));
-  assert.equal(noteIndex, homeWindow.ArchiveTaxonomy, "Home must share the classic index instance");
+  assert.equal(
+    noteIndex,
+    homeWindow.ArchiveTaxonomy,
+    "Cached Home must share the classic index instance",
+  );
 } finally {
   delete globalThis.window;
 }
 
 console.log(
-  `Verified ${notesPages} published Notes shells, ${redirects} redirects, Home's shared index cache, and cached script compatibility.`,
+  `Verified ${notesPages} published Notes shells, ${redirects} redirects, static Home menus and recent notes, and cached script compatibility.`,
 );

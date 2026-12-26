@@ -3,7 +3,7 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { showRecentNotes } from "../assets/js/landing/recent-notes.mjs";
 import { createNoteIndex } from "../assets/js/note/index-data.mjs";
-import { mountNotesRail } from "../assets/js/shell/notes-rail.mjs";
+import { createRailGroups, mountNotesRail } from "../assets/js/shell/notes-rail.mjs";
 import { stageGeneratedFile } from "./write-generated-file.mjs";
 
 export async function noteShellScripts() {
@@ -20,8 +20,8 @@ export async function noteShellScripts() {
       header +
         `(() => {
   const { ICONS, renderIcon } = window.AppIcons;
-  const taxonomy = ${createIndexExpression};
-  window.ArchiveTaxonomy = taxonomy;
+  const taxonomy = window.ArchiveTaxonomy ??= ${createIndexExpression};
+  ${createRailGroups.toString()}
   (${mountNotesRail.toString()})({ ICONS, renderIcon }, taxonomy);
 })();
 `,

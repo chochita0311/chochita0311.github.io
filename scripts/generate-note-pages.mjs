@@ -4,6 +4,7 @@ import vm from "node:vm";
 import { parseHTML } from "linkedom";
 import routes from "../assets/js/archive/route.js";
 import { noteIndex } from "../assets/js/note/index-data.mjs";
+import { createRailGroups } from "../assets/js/shell/notes-rail.mjs";
 import { previousArticlePath } from "./note-metadata.mjs";
 import { writeGeneratedFile } from "./write-generated-file.mjs";
 
@@ -20,7 +21,9 @@ async function loadRenderers() {
   for (const file of [
     "../assets/js/shared/icons.js",
     "../assets/js/note/detail-renderer.js",
+    "../assets/js/note/view-controls.js",
     "../assets/js/note/list-renderer.js",
+    "../assets/js/note/popular-tags.js",
   ]) {
     vm.runInContext(await readFile(new URL(file, import.meta.url), "utf8"), context, {
       filename: file,
@@ -29,8 +32,7 @@ async function loadRenderers() {
   return context.window;
 }
 
-function renderArticle(template, renderer, note, previous, next) {
-  const { document } = parseHTML(template);
+function renderArticle(document, renderer, note, previous, next) {
   const get = (id) => document.getElementById(id);
   const anchor = (label, href) => {
     const link = document.createElement("a");
@@ -38,6 +40,10 @@ function renderArticle(template, renderer, note, previous, next) {
     link.setAttribute("href", href);
     return link;
   };
+  // A direct reader has its own complete body and no initial list to reconcile.
+  const preview = document.querySelector("script[data-list-entry]");
+  if (!preview.previousSibling.textContent.trim()) preview.previousSibling.remove();
+  preview.remove();
   const article = get("archive-detail-view");
   article.dataset.noteId = note.id;
   article.hidden = false;
@@ -47,33 +53,12 @@ function renderArticle(template, renderer, note, previous, next) {
   renderer.setPageMetadata(document, routes.canonicalUrl(articlePath), note);
 
   const rendered = renderer.renderMarkdown(note.body, { primaryTitle: note.title });
-  const title = get("note-title");
-  title.innerHTML = renderer.titleMarkup(note.title);
-  const summary = get("note-summary");
-  summary.innerHTML = renderer.summaryMarkup(note.summary);
+  renderer.renderReaderMetadata(document, note);
   const content = get("note-content");
   content.innerHTML = rendered.html;
-  for (const [element, text] of [
-    [title, note.title],
-    [summary, note.summary],
-    [content, note.body],
-  ]) {
-    element.lang = /[가-힣]/.test(text) ? "ko" : "en";
-  }
-  const crumbs = article.querySelector(".note-detail__breadcrumbs");
-  crumbs.append(
-    anchor(note.category, routes.buildCategoryPath(note.category)),
-    " › ",
-    anchor(note.collection, routes.buildCollectionPath(note.category, note.collection)),
-  );
-
-  get("note-published").textContent = note.created || "Not set";
-  for (const tag of note.tags) {
-    const link = anchor(tag, routes.buildPathForState({ tag }));
-    link.className = "note-tag";
-    get("note-tags").append(link);
-  }
-  if (!note.tags.length) get("note-tags").textContent = "No tags";
+  content.lang = /[가-힣]/.test(note.body) ? "ko" : "en";
+  article.querySelector(".note-detail__breadcrumbs").innerHTML =
+    renderer.noteBreadcrumbMarkup(note);
 
   const urls = renderer.extractReferences(note.body);
   const refs = get("note-references");
@@ -86,7 +71,7 @@ function renderArticle(template, renderer, note, previous, next) {
       refs.append(details);
     }
     for (const url of urls) {
-      const link = anchor(renderer.shortenReference(url), url);
+      const link = anchor(renderer.shortenReference(url, urls.length === 1), url);
       link.className = "note-detail__reference-link";
       (urls.length > 1 ? details : refs).append(link, " ");
     }
@@ -103,15 +88,32 @@ function renderArticle(template, renderer, note, previous, next) {
   return serialize(document, renderer);
 }
 
-function renderListing(template, runtime, url, { category, collection, notes }) {
-  const { document } = parseHTML(template);
+function renderListing(document, runtime, url, { category, collection, notes }) {
   const get = (id) => document.getElementById(id);
   const list = get("archive-list-view");
   list.hidden = false;
   list.dataset.prerendered = url;
   get("archive-load-status").hidden = true;
   get("archive-scope-count").textContent = notes.length + (notes.length === 1 ? " note" : " notes");
+  const renderer = runtime.NoteArchiveListRenderer;
+  const state = { category, collection, viewMode: "list" };
+  const pageSize = runtime.NoteArchiveControls.defaultPageSizeForView("list");
+  const panel = get("archive-footer-panel");
+  panel.innerHTML = runtime.NoteArchiveControls.paginationMarkup();
+  get("archive-page-label").textContent =
+    "Page 1 of " + Math.max(1, Math.ceil(notes.length / pageSize));
+  get("archive-prev-button").disabled = true;
+  get("archive-next-button").disabled = notes.length <= pageSize;
+  panel.parentElement.hidden = false;
+  panel.parentElement.setAttribute("inert", "");
+  const sorted = noteIndex.sortNotes(notes);
+  if (!category) state.ambiguousCollections = renderer.ambiguousCollections(notes);
+  get("archive-note-list").innerHTML = (category ? sorted : sorted.slice(0, pageSize))
+    .map((note) => renderer.noteCardMarkup(note, state))
+    .join("");
   if (!category) {
+    if (url === routes.buildArchiveHomePath())
+      runtime.NoteDetailRenderer.setPageMetadata(document, routes.canonicalUrl(url), null);
     const nav = document.createElement("nav");
     nav.className = "note-category-links";
     nav.setAttribute("aria-label", "Note categories");
@@ -127,6 +129,8 @@ function renderListing(template, runtime, url, { category, collection, notes }) 
   }
 
   const label = noteIndex.displayName(collection || category);
+  list.dataset.category = category;
+  if (collection) list.dataset.collection = collection;
   get("archive-scope-title").textContent = label;
   if (collection) {
     const parent = get("archive-scope-parent");
@@ -134,11 +138,6 @@ function renderListing(template, runtime, url, { category, collection, notes }) 
     parent.setAttribute("href", routes.buildCategoryPath(category));
     parent.hidden = false;
   }
-  const state = { category, collection, viewMode: "list" };
-  get("archive-note-list").innerHTML = noteIndex
-    .sortNotes(notes)
-    .map((note) => runtime.NoteArchiveListRenderer.noteCardMarkup(note, state))
-    .join("");
   runtime.NoteDetailRenderer.setPageMetadata(document, routes.canonicalUrl(url), null, label);
   return serialize(document, runtime.NoteDetailRenderer);
 }
@@ -172,10 +171,38 @@ function renderRedirect(note, renderer) {
   );
 }
 
-export async function writeNotePages(notes, root) {
+export async function writeNotePages(notes, root, desktopMenu) {
   const directory = path.join(root, "archive", "note");
   const template = await readFile(new URL("./templates/notes.html", import.meta.url), "utf8");
   const runtime = await loadRenderers();
+  const categories = noteIndex.buildCategoryArchive(notes);
+  const tags = runtime.NoteArchivePopularTags;
+  const tagMarkup = tags.popularTagsMarkup(
+    tags.buildPopularTags(notes),
+    null,
+    runtime.NoteDetailRenderer.escapeHtml,
+    noteIndex.displayName,
+  );
+  function shell(scope) {
+    const { document } = parseHTML(template);
+    const get = (id) => document.getElementById(id);
+    get("topbar-categories-panel").innerHTML = desktopMenu;
+    get("all-notes-count").textContent = String(notes.length);
+    get("sidebar-categories").append(
+      ...createRailGroups(
+        document,
+        categories,
+        scope,
+        routes,
+        noteIndex.displayName,
+        runtime.AppIcons,
+      ),
+    );
+    if (!scope.category) document.querySelector(".all-notes").setAttribute("aria-current", "page");
+    get("popular-tags").innerHTML = tagMarkup;
+    get("popular-tags").setAttribute("inert", "");
+    return document;
+  }
   const pages = new Map();
   const articleIds = new Map();
   const scopes = new Map([[routes.buildNoteListPath(), { notes }]]);
@@ -201,10 +228,11 @@ export async function writeNotePages(notes, root) {
     articleIds.set(articlePath, note.id);
     pages.set(
       articlePath,
-      renderArticle(template, runtime.NoteDetailRenderer, note, previous, next),
+      renderArticle(shell(note), runtime.NoteDetailRenderer, note, previous, next),
     );
   }
-  for (const [url, scope] of scopes) pages.set(url, renderListing(template, runtime, url, scope));
+  for (const [url, scope] of scopes)
+    pages.set(url, renderListing(shell(scope), runtime, url, scope));
   for (const note of notes) {
     for (const alias of note.aliases) {
       const oldPath = previousArticlePath(alias, note.path);
@@ -214,6 +242,10 @@ export async function writeNotePages(notes, root) {
     }
   }
   await syncPages(directory, pages);
+  await writeGeneratedFile(
+    path.join(root, "archive", "index.html"),
+    renderListing(shell({ notes }), runtime, routes.buildArchiveHomePath(), { notes }),
+  );
   return buildAnalyticsRoutes(articleIds);
 }
 

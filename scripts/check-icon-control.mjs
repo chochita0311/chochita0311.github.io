@@ -8,6 +8,7 @@ const runtimeRoots = [
   "about",
   "archive",
   "assets/js",
+  "scripts/templates/home.html",
   "scripts/templates/notes.html",
 ];
 const rawIconOwners = new Set([
@@ -16,6 +17,7 @@ const rawIconOwners = new Set([
   "about/index.html",
   "archive/index.html",
   "archive/note/index.html",
+  "scripts/templates/home.html",
   "scripts/templates/notes.html",
   "archive/design/index.html",
   "archive/design/elements/index.html",

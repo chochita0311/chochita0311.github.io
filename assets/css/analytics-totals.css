@@ -21,8 +21,18 @@
   display: flex;
   width: fit-content;
   gap: var(--space-1h);
-  min-block-size: clamp(2.25rem, 3vw, 2.75rem);
+  min-block-size: var(--visitor-space);
   padding-block: var(--space-1h) var(--space-2);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .home-intro > .analytics-totals {
+    animation: show-visitors 160ms ease-out;
+  }
+  @keyframes show-visitors {
+    from {
+      opacity: 0;
+    }
+  }
 }
 .home-intro .analytics-totals svg {
   width: 1rem;
@@ -107,4 +117,26 @@
 }
 .note-card__link:has(> .analytics-totals) {
   align-items: baseline;
+}
+
+/* In a collection there is no context link to share the count's line. Give the
+   title the same measure before and after totals arrive. Summaries stay full width. */
+@media (max-width: 679px) {
+  .note-card--list:not(:has(.note-card__context)) .note-card__link {
+    grid-template-columns: minmax(0, 1fr) minmax(3rem, max-content);
+    column-gap: var(--space-3);
+    align-items: baseline;
+  }
+}
+.note-card--grid:not(:has(.note-card__context)) .note-card__link {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(3rem, max-content);
+  column-gap: var(--space-3);
+  align-items: baseline;
+}
+.note-card:not(:has(.note-card__context)) .note-card__summary {
+  grid-column: 1 / -1;
+}
+.note-card__link > .analytics-totals {
+  justify-self: end;
 }

@@ -32,6 +32,22 @@
     );
   }
 
+  function paginationMarkup() {
+    const { ICONS, renderIcon } = window.AppIcons;
+    return `
+<div class="archive-footer__pagination">
+<span class="archive-footer__page" id="archive-page-label"></span>
+<div class="pagination-controls">
+<button class="pagination-button pagination-button--disabled" id="archive-prev-button" aria-label="Previous page" type="button">
+${renderIcon(ICONS.navigation.previous)}
+</button>
+<button class="pagination-button pagination-button--primary" id="archive-next-button" aria-label="Next page" type="button">
+${renderIcon(ICONS.navigation.next)}
+</button>
+</div>
+</div>`;
+  }
+
   function setPaginationButtonState(button, isEnabled) {
     if (!button) {
       return;
@@ -68,7 +84,22 @@
     });
   }
 
-  function createController({ state, elements, renderArchivePage, updateViewMode }) {
+  function markViewButtons(buttons, viewMode) {
+    buttons.forEach((button) => {
+      const isActive = button.dataset.archiveView === normalizeArchiveViewMode(viewMode);
+
+      button.classList.toggle("archive-view-toggle__button--active", isActive);
+      button.setAttribute("aria-pressed", isActive ? "true" : "false");
+    });
+  }
+
+  function createController({
+    state,
+    elements,
+    renderArchivePage,
+    updateViewMode,
+    flushPendingInput,
+  }) {
     let viewToggleBound = false;
     let pageSizeBound = false;
 
@@ -127,12 +158,7 @@
     }
 
     function syncViewToggleButtons() {
-      elements.viewButtons().forEach((button) => {
-        const isActive = button.dataset.archiveView === normalizeArchiveViewMode(state.viewMode);
-
-        button.classList.toggle("archive-view-toggle__button--active", isActive);
-        button.setAttribute("aria-pressed", isActive ? "true" : "false");
-      });
+      markViewButtons(elements.viewButtons(), state.viewMode);
     }
 
     function bindPaginationControls() {
@@ -141,7 +167,7 @@
 
       if (prevButton) {
         prevButton.onclick = (event) => {
-          if (state.page <= 1) {
+          if (state.page <= 1 || flushPendingInput()) {
             return;
           }
 
@@ -156,7 +182,7 @@
         nextButton.onclick = (event) => {
           const totalPages = Math.max(1, Math.ceil(state.notes.length / state.pageSize));
 
-          if (state.page >= totalPages) {
+          if (state.page >= totalPages || flushPendingInput()) {
             return;
           }
 
@@ -219,7 +245,7 @@
           state.pageSize = nextPageSize;
           state.page = 1;
           setPageSizeMenuOpen(false);
-          renderArchivePage();
+          if (!flushPendingInput()) renderArchivePage();
           trigger.focus({ preventScroll: true });
         });
 
@@ -283,6 +309,8 @@
   }
 
   window.NoteArchiveControls = {
+    paginationMarkup,
+    markViewButtons,
     createController,
     defaultPageSizeForView,
     isMobileListOnlyViewport,

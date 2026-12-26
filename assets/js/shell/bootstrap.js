@@ -30,6 +30,35 @@
     });
   }
   apply();
+  // A static header can paint while its deferred menu scripts are still in flight.
+  // Keep only the last activation, and cancel it on dismissal or a different action.
+  if (document.currentScript?.hasAttribute("data-static-menus")) {
+    let pending;
+    function remember(event) {
+      cancel();
+      const control = event.target.closest(
+        ".library-trigger, .mobile-search, #topbar-collections-toggle",
+      );
+      if (!control || control.hasAttribute("data-ready")) return;
+      pending = control;
+      pending.setAttribute("data-open-on-ready", "");
+    }
+    function cancel() {
+      pending?.removeAttribute("data-open-on-ready");
+      pending = null;
+    }
+    document.addEventListener("click", remember, true);
+    document.addEventListener("keydown", cancel);
+    document.addEventListener(
+      "DOMContentLoaded",
+      () => {
+        document.removeEventListener("click", remember, true);
+        document.removeEventListener("keydown", cancel);
+        cancel();
+      },
+      { once: true },
+    );
+  }
   document.addEventListener("DOMContentLoaded", apply, { once: true });
   system.addEventListener("change", apply);
   window.addEventListener("pageshow", apply);

@@ -43,7 +43,7 @@
    - `updated`
 4. Keep the Markdown body as the durable reading source. For a revision, preserve the ID and slug and set `updated` to the date of the meaningful change. For a Technology note, check the title, summary and technical sources against what the reader came to do. A short lookup can give the fact and its scope. When a claim depends on an example, check that the example shows the result. For a revised chapter, follow the original topics through Contents to their explanations, examples and qualifications. [Technical Note Writing Standard](./technical-note-writing-standard.md)
 5. If the note has source links, move them into a final `## References` section instead of leaving them scattered through the draft body.
-6. Install the development dependencies with `npm ci` on a fresh checkout. Rebuild the static articles, both indexes and the analytics route map, then generate the sitemap. The same command refreshes article HTML after a Notes template or Markdown renderer change. [Shell-only changes](../../project/developer-guide.md#verification)
+6. Install the development dependencies with `npm ci` on a fresh checkout. Rebuild Home, the static articles, both indexes and the analytics route map, then generate the sitemap. The same command refreshes article HTML after a Notes template or Markdown renderer change. [Shell-only changes](../../project/developer-guide.md#verification)
 
    ```bash
    npm run generate:notes
@@ -91,8 +91,12 @@
 
 ## Generated Outputs
 
-- `archive/note/index.html`
-  - category links derived from the note folders. Readers can follow them before the interactive list loads or with JavaScript disabled.
+- `index.html`
+  - the three most recently updated notes in browse order and the current categories, collections and counts for both Home menus. Edit the [Home template](../../../../scripts/templates/home.html) and regenerate it with the notes.
+- `about/index.html` and `privacy/index.html`
+  - only the desktop and mobile menu fragments between the paired `generated:notes-*` and `end:notes-*` comments. Keep edits to the surrounding pages outside these markers.
+- `archive/index.html` and `archive/note/index.html`
+  - the first ten notes in browse order and category links derived from the note folders. The fallback links remain available without JavaScript. If the browse request fails, keep a matching unfiltered first page and offer a retry alongside the generated navigation. For a pending filter, search or grid request, keep unrelated rows hidden and show recovery actions. Edit the [shared template](../../../../scripts/templates/notes.html) and regenerate both entrances.
 - `archive/note/<category>/index.html` and `archive/note/<category>/<collection>/index.html`
   - static lists of the notes in each source folder
 - `archive/note/<category>/<collection>/<slug>/index.html`
@@ -109,13 +113,14 @@
 
 ## Verify Changes
 
+- Run `node scripts/check-note-shell.mjs` to compare Home with the generated records. Check Recently updated, the Notes sidebar and page controls, and the desktop and mobile collection links on Home, About and Privacy after changing dates, paths or categories.
 - In `assets/generated/archives-index.json`, find exactly one record for the note’s positive ID. Check its Markdown source path, displayed metadata and the category, collection and slug that form its public URL.
 - If the note contains an eligible search term, look it up in `assets/generated/archives-search-index.json` and check for the note ID. A move alone can leave these term-to-ID entries unchanged. [Archive Search Contract](./archive-search-contract.md)
 - In `sitemap.xml`, check the slug-based note URL, its expected last-modified date when available, and the affected category and collection URLs. A note with no usable date has no `lastmod` element. When the last note leaves a collection, its old collection URL drops out of the sitemap. Check direct Markdown links to the moved file as well.
 - Check the [analytics path map](../../project/developer-guide.md#checking-the-path-map) before retiring an article ID or moving its last listed path.
 - After moving a published note, open each retained alias in the local preview and confirm that it leads directly to the current article.
 - Open the note from its listing in the [local preview](../../../../README.md#run-locally). Check the title and summary in both places, follow the Contents entries to their headings, and open the cited passages from References.
-- When changing Notes entrance routing, open a valid category query with a fragment and verify the destination retains it. Try an unknown category with the index available, then open plain Notes with the index request blocked. The first case should explain the missing selection. The second should leave the category links usable.
+- When changing Notes entrance routing, open a valid category query with a fragment and verify the destination retains it. Try an unknown category with the index available, then open plain Notes with the index request blocked. The first case should explain the missing selection. The second should keep the first ten rows and show a retry. Check the category links in the sidebar or Library drawer. Disable JavaScript separately to check the fallback directory in the list.
 - `robots.txt` still points at the published sitemap location when sitemap ownership changes.
 
 ## Common Failure Modes

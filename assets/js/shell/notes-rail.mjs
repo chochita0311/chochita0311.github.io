@@ -1,3 +1,74 @@
+export function createRailGroups(
+  document,
+  categories,
+  selected,
+  routes,
+  displayName,
+  { ICONS, renderIcon },
+) {
+  function makeLink(className, label, count, href) {
+    const link = document.createElement("a");
+    link.className = className;
+    link.href = href;
+    const name = document.createElement("span");
+    name.className = "library-label";
+    name.textContent = label;
+    const quantity = document.createElement("span");
+    quantity.className = "library-count";
+    quantity.textContent = String(count);
+    link.append(name, quantity);
+    return link;
+  }
+  return categories.map((category, index) => {
+    const group = document.createElement("li");
+    group.className = "sidebar__group";
+    group.dataset.categoryName = category.name;
+    const link = makeLink(
+      "sidebar-link",
+      category.name,
+      category.totalNotes,
+      routes.buildCategoryPath(category.name),
+    );
+    link.dataset.categoryTrigger = "true";
+    const row = document.createElement("div");
+    row.className = "sidebar-branch-row";
+    const toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.className = "sidebar-branch-toggle";
+    toggle.setAttribute("aria-label", category.name + " collections");
+    toggle.setAttribute("aria-controls", "rail-collections-" + index);
+    toggle.innerHTML = renderIcon(ICONS.navigation.next);
+    row.append(toggle, link);
+    const children = document.createElement("ul");
+    children.className = "sidebar-sublist";
+    const reveal = document.createElement("div");
+    reveal.className = "sidebar-sublist-reveal";
+    reveal.id = toggle.getAttribute("aria-controls");
+    const current = category.name === selected.category;
+    group.toggleAttribute("data-current-branch", current);
+    toggle.setAttribute("aria-expanded", String(current));
+    reveal.toggleAttribute("inert", !current);
+    if (current && !selected.collection) link.setAttribute("aria-current", "page");
+    for (const collection of category.collections) {
+      const child = makeLink(
+        "sidebar-sublist__item",
+        displayName(collection.name),
+        collection.noteCount,
+        routes.buildCollectionPath(category.name, collection.name),
+      );
+      child.dataset.collectionName = collection.name;
+      if (current && collection.name === selected.collection)
+        child.setAttribute("aria-current", "page");
+      const item = document.createElement("li");
+      item.append(child);
+      children.append(item);
+    }
+    reveal.append(children);
+    group.append(row, reveal);
+    return group;
+  });
+}
+
 export function mountNotesRail({ ICONS, renderIcon }, taxonomy) {
   const { buildCategoryArchive, displayName, sortNotes, loadNoteIndex } = taxonomy;
   const mount = document.getElementById("sidebar-categories");
@@ -72,60 +143,10 @@ export function mountNotesRail({ ICONS, renderIcon }, taxonomy) {
   document
     .querySelector(".library-trigger")
     .addEventListener("click", () => requestAnimationFrame(revealCurrentLink));
-  function makeLink(className, label, count, href) {
-    const link = document.createElement("a");
-    link.className = className;
-    link.href = href;
-    const name = document.createElement("span");
-    name.className = "library-label";
-    name.textContent = label;
-    const quantity = document.createElement("span");
-    quantity.className = "library-count";
-    quantity.textContent = String(count);
-    link.append(name, quantity);
-    return link;
-  }
-  function renderSidebarCategories(categories) {
-    const groups = categories.map((category, index) => {
-      const group = document.createElement("li");
-      group.className = "sidebar__group";
-      group.dataset.categoryName = category.name;
-      const link = makeLink(
-        "sidebar-link",
-        category.name,
-        category.totalNotes,
-        window.ArchiveRoutes.buildCategoryPath(category.name),
-      );
-      link.dataset.categoryTrigger = "true";
-      const row = document.createElement("div");
-      row.className = "sidebar-branch-row";
-      const toggle = document.createElement("button");
-      toggle.type = "button";
-      toggle.className = "sidebar-branch-toggle";
-      toggle.setAttribute("aria-label", category.name + " collections");
-      toggle.setAttribute("aria-controls", "rail-collections-" + index);
-      toggle.innerHTML = renderIcon(ICONS.navigation.next);
-      row.append(toggle, link);
-      const children = document.createElement("ul");
-      children.className = "sidebar-sublist";
-      const reveal = document.createElement("div");
-      reveal.className = "sidebar-sublist-reveal";
-      reveal.id = toggle.getAttribute("aria-controls");
-      reveal.inert = true;
-      for (const collection of category.collections) {
-        const child = makeLink(
-          "sidebar-sublist__item",
-          displayName(collection.name),
-          collection.noteCount,
-          window.ArchiveRoutes.buildCollectionPath(category.name, collection.name),
-        );
-        child.dataset.collectionName = collection.name;
-        const item = document.createElement("li");
-        item.append(child);
-        children.append(item);
-      }
-      reveal.append(children);
-      group.append(row, reveal);
+  function bindGroups() {
+    for (const group of mount.querySelectorAll(".sidebar__group")) {
+      const toggle = group.querySelector("button");
+      const reveal = group.querySelector(".sidebar-sublist-reveal");
       toggle.addEventListener("click", () => {
         clearTimeout(hoverTimer);
         manualExpansion.set(group, reveal.inert);
@@ -153,17 +174,24 @@ export function mountNotesRail({ ICONS, renderIcon }, taxonomy) {
         toggle.focus({ preventScroll: true });
         syncBranches();
       });
-      return group;
-    });
-    mount.replaceChildren(...groups);
+    }
     markSelection();
   }
   mount.addEventListener("click", (event) => {
     const link = event.target.closest("[data-category-trigger], [data-collection-name]");
-    if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    window.dispatchEvent(
+    // Generated links remain native while the in-page router is still starting.
+    if (
+      !link ||
+      document.querySelector("[data-prerendered]") ||
+      event.ctrlKey ||
+      event.metaKey ||
+      event.shiftKey ||
+      event.altKey
+    )
+      return;
+    const followLink = window.dispatchEvent(
       new CustomEvent("archive:navigate", {
+        cancelable: true,
         detail: {
           category: link.closest("[data-category-name]").dataset.categoryName,
           collection: link.dataset.collectionName || null,
@@ -171,6 +199,7 @@ export function mountNotesRail({ ICONS, renderIcon }, taxonomy) {
         },
       }),
     );
+    if (!followLink) event.preventDefault();
   });
   function selectScope(category, collection, revealCategory) {
     if (selection.category === category && selection.collection === collection) {
@@ -204,12 +233,30 @@ export function mountNotesRail({ ICONS, renderIcon }, taxonomy) {
         notes,
       );
       document.getElementById("all-notes-count").textContent = String(notes.length);
-      renderSidebarCategories(buildCategoryArchive(notes));
+      mount.replaceChildren(
+        ...createRailGroups(
+          document,
+          buildCategoryArchive(notes),
+          selection,
+          window.ArchiveRoutes,
+          displayName,
+          { ICONS, renderIcon },
+        ),
+      );
+      bindGroups();
     } catch {
       mount.innerHTML =
         '<li class="note-detail__rail-empty">Notes are unavailable until the notes index is generated.</li>';
     }
   }
 
-  initializeSidebarCategories();
+  // Keep the generated branches and focus intact. Older cached shells have no branches.
+  if (mount.querySelector(".sidebar__group")) {
+    const branch = mount.querySelector("[data-current-branch]");
+    selection = {
+      category: branch?.dataset.categoryName ?? null,
+      collection: branch?.querySelector('[aria-current="page"]')?.dataset.collectionName ?? null,
+    };
+    bindGroups();
+  } else initializeSidebarCategories();
 }

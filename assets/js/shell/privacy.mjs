@@ -103,10 +103,13 @@ export function mountPrivacy({ measurement, entry } = {}) {
   const key = live ? "chocheetah:analytics:v1" : "chocheetah:analytics-preview:v1";
   if (panel) setup(settingsPage(panel, live), measurement, key);
   else {
-    const style = document.createElement("link");
-    style.rel = "stylesheet";
-    style.href = "/assets/css/privacy.css?v=choice-2";
-    document.head.append(style);
+    const href = "/assets/css/privacy.css?v=choice-3";
+    if (!document.head.querySelector('link[rel="stylesheet"][href^="/assets/css/privacy.css?"]')) {
+      const style = document.createElement("link");
+      style.rel = "stylesheet";
+      style.href = href;
+      document.head.append(style);
+    }
     setup(libraryPrompt(), measurement, key, entry);
   }
 }

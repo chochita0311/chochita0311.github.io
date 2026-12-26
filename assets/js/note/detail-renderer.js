@@ -171,13 +171,13 @@ function extractReferences(markdown) {
   return [...new Set(Array.from(externalLinks(markdown), (link) => link.url))];
 }
 
-function shortenReference(url) {
+function shortenReference(url, hostOnly = false) {
   try {
     const parsed = new URL(url);
     const host = parsed.hostname.replace(/^www\./, "");
     const path = parsed.pathname.replace(/\/+$/, "");
 
-    if (!path || path === "/") {
+    if (hostOnly || !path || path === "/") {
       return host;
     }
 
@@ -794,6 +794,42 @@ function noteListTitle(scope) {
   return scope ? `${scope} notes | Chocheetah` : "Notes | Chocheetah";
 }
 
+// Static entries and in-page openings must wrap the same way before the body is ready.
+function renderReaderMetadata(doc, { title, summary, created, tags }, viewMode) {
+  const heading = doc.getElementById("note-title");
+  const description = doc.getElementById("note-summary");
+  heading.innerHTML = titleMarkup(title);
+  heading.lang = /[가-힣]/.test(title) ? "ko" : "en";
+  description.innerHTML = summaryMarkup(summary);
+  description.lang = /[가-힣]/.test(summary) ? "ko" : "en";
+  doc.getElementById("note-published").textContent = created || "Not set";
+  const labels = doc.getElementById("note-tags");
+  // Keep existing links mounted when Markdown confirms the preview, including keyboard focus.
+  if (!tags.length) {
+    labels.textContent = "No tags";
+    return;
+  }
+  if (labels.childElementCount !== tags.length) labels.replaceChildren();
+  tags.forEach((tag, index) => {
+    const link = labels.children[index] || doc.createElement("a");
+    link.className = "note-tag";
+    if (viewMode) link.dataset.notesRoute = "";
+    link.setAttribute("href", window.ArchiveRoutes.buildPathForState({ tag, viewMode }));
+    link.textContent = window.ArchiveTaxonomy.displayName(tag);
+    if (!link.parentNode) labels.append(link);
+  });
+}
+
+function noteBreadcrumbMarkup({ category, collection }) {
+  const routes = window.ArchiveRoutes;
+  const { ICONS, renderIcon } = window.AppIcons;
+  return `
+<span class="note-detail__breadcrumb-rule" aria-hidden="true"></span>
+<a href="${routes.buildCategoryPath(category)}" data-note-breadcrumb="category" data-category="${escapeHtml(category)}">${escapeHtml(category)}</a>
+${renderIcon(ICONS.navigation.breadcrumb)}
+<a href="${routes.buildCollectionPath(category, collection)}" data-note-breadcrumb="collection" data-category="${escapeHtml(category)}" data-collection="${escapeHtml(collection)}">${escapeHtml(window.ArchiveTaxonomy.displayName(collection))}</a>`;
+}
+
 function noteNavigationMarkup(previous, next) {
   function neighbor(label, note) {
     const className = "note-detail__nav note-detail__nav--" + label.toLowerCase();
@@ -842,6 +878,8 @@ window.NoteDetailRenderer = {
   escapeHtml,
   extractReferences,
   renderMarkdown,
+  renderReaderMetadata,
+  noteBreadcrumbMarkup,
   setPageMetadata,
   noteNavigationMarkup,
   noteListTitle,

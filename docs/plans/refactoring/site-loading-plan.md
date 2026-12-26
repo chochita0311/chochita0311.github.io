@@ -1,6 +1,6 @@
 # Site loading and documentation ownership
 
-The [December 19 comparison](logs/2026-12-19_site-loading-merge-check.md) records the completed experiments and documentation review. The site now links the shared stylesheets directly. Article fetching and text measurement stayed unchanged.
+The [December 19 comparison](logs/2026-12-19_site-loading-merge-check.md) records the completed experiments and documentation review. The site now links the shared stylesheets directly. That experiment left article fetching and text measurement unchanged. See the later [Notes and Home loading review](../design/design-plan.md#december-27-notes-and-home-loading) for changes to article reuse and waiting states.
 
 ## Purpose
 

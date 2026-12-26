@@ -5,7 +5,6 @@
   let active = null;
   let pinned = false;
   let hoverDismissed = false;
-  let menuRequested = false;
   let menuTimer;
   let branchTimer;
   let pendingBranch = null;
@@ -55,19 +54,39 @@
     link.setAttribute("aria-description", count === 1 ? "1 note" : count + " notes");
     link.append(number);
   }
-  const scopeList = document.createElement("div");
-  scopeList.className = "menu-scopes";
   const branches = new Map();
-  const all = menuLink("All notes", window.ArchiveRoutes.buildArchiveHomePath());
-  all.className = "menu-overview";
-  all.insertAdjacentHTML(
-    "afterbegin",
-    window.AppIcons.renderIcon(window.AppIcons.ICONS.navigation.notes),
-  );
+  const overview = panel.querySelector(".menu-overview");
+  let menuRequested = Boolean(overview);
+  const all = overview || menuLink("All notes", window.ArchiveRoutes.buildArchiveHomePath());
+  const scopeList = panel.querySelector(".menu-scopes") || document.createElement("div");
+  const directory = panel.querySelector(".menu-directory") || document.createElement("div");
+  if (!overview) {
+    all.className = "menu-overview";
+    all.insertAdjacentHTML(
+      "afterbegin",
+      window.AppIcons.renderIcon(window.AppIcons.ICONS.navigation.notes),
+    );
+    scopeList.className = "menu-scopes";
+    directory.className = "menu-directory";
+    panel.append(all, scopeList, directory);
+  }
   all.addEventListener("pointerenter", cancelBranch);
-  const directory = document.createElement("div");
-  directory.className = "menu-directory";
-  panel.append(all, scopeList, directory);
+
+  // Generated menus and clients that still build the links on demand share these bindings.
+  function bindBranches() {
+    for (const group of scopeList.querySelectorAll(".menu-branch")) {
+      const button = group.querySelector("button");
+      const list = document.getElementById(button.getAttribute("aria-controls"));
+      const name = group.querySelector("a").dataset.topbarCategory;
+      const branch = { name, group, list, toggle: button };
+      branches.set(group, branch);
+      button.addEventListener("click", () => {
+        choose(branch);
+        list.querySelector("a")?.focus();
+      });
+    }
+    choose(panel.hidden ? null : active);
+  }
 
   function choose(branch) {
     cancelBranch();
@@ -81,70 +100,66 @@
       const selected = entry === active;
       entry.group.toggleAttribute("data-current", selected);
       entry.list.toggleAttribute("data-current", selected);
-      entry.list.inert = !selected;
-      entry.toggle.setAttribute("aria-expanded", String(!panel.hidden && !entry.list.inert));
+      entry.list.toggleAttribute("inert", !selected);
+      entry.toggle.setAttribute("aria-expanded", String(!panel.hidden && selected));
     }
   }
 
   async function fillMenu() {
     if (menuRequested) return;
     menuRequested = true;
+    const taxonomy = window.ArchiveTaxonomy;
+    const mobile = document.querySelector("[data-mobile-note-menu]");
+    let notes;
     try {
-      const taxonomy = window.ArchiveTaxonomy;
-      const mobile = document.querySelector("[data-mobile-note-menu]");
-      const notes = await taxonomy.loadNoteIndex();
-      appendNoteCount(all, notes.length);
-      for (const [index, category] of taxonomy.buildCategoryArchive(notes).entries()) {
-        const group = document.createElement("div");
-        group.className = "menu-branch";
-        const link = menuLink(
-          category.name,
-          window.ArchiveRoutes.buildCategoryPath(category.name),
-          category.name,
-        );
-        const button = document.createElement("button");
-        button.type = "button";
-        button.setAttribute("aria-label", category.name + " collections");
-        button.setAttribute("aria-expanded", "false");
-        button.innerHTML = window.AppIcons.renderIcon(window.AppIcons.ICONS.navigation.next);
-        const list = document.createElement("nav");
-        list.className = "menu-collections";
-        list.id = "menu-collections-" + index;
-        list.setAttribute("aria-label", category.name + " collections");
-        button.setAttribute("aria-controls", list.id);
-        for (const collection of category.collections) {
-          const destination = menuLink(
-            taxonomy.displayName(collection.name),
-            window.ArchiveRoutes.buildCollectionPath(category.name, collection.name),
-            category.name,
-            collection.name,
-          );
-          appendNoteCount(destination, collection.noteCount);
-          list.append(destination);
-        }
-        const branch = { name: category.name, group, list, toggle: button };
-        branches.set(group, branch);
-        group.append(link, button);
-        directory.append(list);
-        scopeList.append(group);
-        button.addEventListener("click", () => {
-          choose(branch);
-          list.querySelector("a")?.focus();
-        });
-        if (mobile) {
-          const section = document.createElement("div");
-          section.append(
-            link.cloneNode(true),
-            ...[...list.querySelectorAll("a")].map((child) => child.cloneNode(true)),
-          );
-          mobile.append(section);
-        }
-      }
-      choose(panel.hidden ? null : active);
+      notes = await taxonomy.loadNoteIndex();
     } catch {
       // All notes remains a usable destination while the index is unavailable.
       menuRequested = false;
+      return;
     }
+    appendNoteCount(all, notes.length);
+    for (const [index, category] of taxonomy.buildCategoryArchive(notes).entries()) {
+      const group = document.createElement("div");
+      group.className = "menu-branch";
+      const link = menuLink(
+        category.name,
+        window.ArchiveRoutes.buildCategoryPath(category.name),
+        category.name,
+      );
+      const button = document.createElement("button");
+      button.type = "button";
+      button.setAttribute("aria-label", category.name + " collections");
+      button.setAttribute("aria-expanded", "false");
+      button.innerHTML = window.AppIcons.renderIcon(window.AppIcons.ICONS.navigation.next);
+      const list = document.createElement("nav");
+      list.className = "menu-collections";
+      list.id = "menu-collections-" + index;
+      list.setAttribute("aria-label", category.name + " collections");
+      button.setAttribute("aria-controls", list.id);
+      for (const collection of category.collections) {
+        const destination = menuLink(
+          taxonomy.displayName(collection.name),
+          window.ArchiveRoutes.buildCollectionPath(category.name, collection.name),
+          category.name,
+          collection.name,
+        );
+        appendNoteCount(destination, collection.noteCount);
+        list.append(destination);
+      }
+      group.append(link, button);
+      directory.append(list);
+      scopeList.append(group);
+      if (mobile) {
+        const section = document.createElement("div");
+        section.append(
+          link.cloneNode(true),
+          ...[...list.querySelectorAll("a")].map((child) => child.cloneNode(true)),
+        );
+        mobile.append(section);
+      }
+    }
+    bindBranches();
   }
   function movingTowardCollections(x, y) {
     if (!departure || x <= travelX) return false;
@@ -266,5 +281,9 @@
     if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     show(false);
   });
-  fillMenu();
+  if (overview) bindBranches();
+  else return fillMenu();
+  toggle.setAttribute("data-ready", "");
+  if (toggle.hasAttribute("data-open-on-ready") && panel.hidden && toggle.getClientRects().length)
+    toggle.click();
 })();

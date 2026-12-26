@@ -1,6 +1,24 @@
 (() => {
   const DEFAULT_SEARCH_DEBOUNCE_MS = 250;
 
+  // Reject a broken dictionary once, before caching it or locking the results in a busy state.
+  function readSearchIndex({ terms, tokenizer }, fallbackPattern, fallbackFilters) {
+    const pattern = tokenizer?.pattern ?? fallbackPattern;
+    const filters = tokenizer?.filters ?? fallbackFilters;
+    if (
+      !terms ||
+      typeof terms !== "object" ||
+      Array.isArray(terms) ||
+      !Object.values(terms).every((ids) => Array.isArray(ids) && ids.every(Number.isInteger)) ||
+      typeof pattern !== "string" ||
+      typeof filters !== "object" ||
+      !Array.isArray(filters.englishStopwords ?? [])
+    ) {
+      throw new Error("Invalid search index.");
+    }
+    return { terms, tokenizer: { pattern: new RegExp(pattern, "g"), filters } };
+  }
+
   function normalizeSearchText(value) {
     return String(value || "")
       .normalize("NFKC")
@@ -37,6 +55,8 @@
     applyTagFilter,
     ensureSearchIndex,
     ensureArchiveReady,
+    waitForList,
+    updatePendingQuery,
     fallbackSearchFilters,
     fallbackSearchPattern,
     state: archiveState,
@@ -115,9 +135,7 @@
         renderArchiveEmptyState();
         return;
       }
-      const status = document.getElementById("archive-load-status");
-      status.textContent = "Searching notes…";
-      status.hidden = false;
+      waitForList(trimmedQuery);
       await ensureSearchIndex();
       if (!isCurrentRequest(requestId)) return false;
       if (archiveState.searchIndexUnavailable) {
@@ -125,6 +143,7 @@
         renderArchiveEmptyState({
           error: "Search unavailable",
           message: "The search index could not be loaded. You can still browse the note library.",
+          retry: true,
         });
         return;
       }
@@ -159,9 +178,6 @@
         return;
       }
 
-      // Starting a search leaves the sidebar's global popular-tag shortcut.
-      if (!archiveState.searchQuery && !archiveState.category) archiveState.activeTag = null;
-
       renderSearchResults(nextQuery).then((applied) => {
         if (applied !== false) updateArchiveLocation({ replace: false });
       });
@@ -169,20 +185,38 @@
 
     function cancelPendingInput() {
       window.clearTimeout(debounceTimer);
+      debounceTimer = null;
+    }
+
+    async function submit() {
+      const request = beginRenderRequest();
+      const input = getTopbarInput();
+      const value = input.value;
+      const query = value.trim();
+      // Decide the scope before the loading preview records the first query.
+      if (query && !archiveState.searchQuery && !archiveState.category)
+        archiveState.activeTag = null;
+      if (!archiveState.allNotes.length) {
+        archiveState.searchQuery = query;
+        waitForList(query);
+      }
+      if ((await ensureArchiveReady(request)) && input.value === value)
+        applySearchInputValue(value);
+    }
+
+    function flushPendingInput() {
+      if (debounceTimer === null) return false;
+      void submit();
+      return true;
     }
 
     function bindControls() {
       if (controlBound) return;
       const input = getTopbarInput();
-      async function submit() {
-        cancelPendingInput();
-        const value = input.value;
-        await ensureArchiveReady();
-        if (input.value === value) applySearchInputValue(value);
-      }
       function schedule(event) {
         beginRenderRequest();
         if (event.isComposing) return;
+        updatePendingQuery(input.value.trim());
         debounceTimer = window.setTimeout(submit, DEFAULT_SEARCH_DEBOUNCE_MS);
       }
       input.addEventListener("input", schedule);
@@ -199,12 +233,15 @@
 
     return {
       bindControls,
+      submit,
       cancelPendingInput,
+      flushPendingInput,
       renderSearchResults,
     };
   }
 
   const noteSearchApi = {
+    readSearchIndex,
     createController,
   };
 

@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- Generated from scripts/templates/home.html and the Notes index. Run npm run generate:notes. -->
 
 <html lang="en">
   <head>
@@ -27,14 +28,46 @@
     <link href="https://chochita0311.github.io/" rel="canonical" />
     <link href="/assets/cheetah-mark.svg" rel="icon" type="image/svg+xml" />
     <meta name="color-scheme" content="light dark" />
-    <script src="/assets/js/shell/bootstrap.js?v=reading-3"></script>
+    <script data-static-menus="" src="/assets/js/shell/bootstrap.js?v=reading-4"></script>
+    <link rel="preload" href="/assets/cheetah-mark.svg" as="image" />
+    <link
+      rel="preload"
+      href="/assets/fonts/Satoshi-Bold.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin=""
+    />
+    <link
+      rel="preload"
+      href="/assets/fonts/Satoshi-Regular.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin=""
+    />
+    <link
+      rel="preload"
+      href="/assets/fonts/archive-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin=""
+    />
     <link href="/assets/css/tokens.css?v=shell-fonts-3" rel="stylesheet" />
     <link href="/assets/css/semantic.css?v=reading-5" rel="stylesheet" />
     <link href="/assets/css/base.css?v=reading-6" rel="stylesheet" />
     <link href="/assets/css/layouts.css?v=library-5" rel="stylesheet" />
     <link href="/assets/css/components.css?v=library-5" rel="stylesheet" />
-    <link href="/assets/css/home.css?v=editions-1" rel="stylesheet" />
-    <link href="/assets/css/analytics-totals.css?v=1" rel="stylesheet" />
+    <link href="/assets/css/library-fonts.css?v=1" rel="stylesheet" />
+    <link href="/assets/css/home.css?v=first-paint-2" rel="stylesheet" />
+    <link href="/assets/css/analytics-totals.css?v=visitors-2" rel="stylesheet" />
+    <link href="/assets/css/privacy.css?v=choice-3" rel="stylesheet" />
+    <style>
+      @font-face {
+        font-family: "Home Symbols";
+        src: url("data:font/woff2;base64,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")
+          format("woff2");
+        font-display: block;
+      }
+    </style>
   </head>
   <body class="home-page">
     <a href="#main" class="skip-link">Skip to content</a>
@@ -63,9 +96,120 @@
           >
             <span aria-hidden="true" class="icon icon--material material-symbols-outlined">⌄</span>
           </button>
-          <div id="topbar-categories-panel" class="nav-dropdown__panel" hidden></div>
+          <div id="topbar-categories-panel" class="nav-dropdown__panel" hidden>
+            <a aria-description="102 notes" class="menu-overview" href="/archive/"
+              ><span class="icon icon--material material-symbols-outlined" aria-hidden="true"
+                >▤</span
+              ><span class="menu-label">All notes</span
+              ><small aria-hidden="true" class="menu-note-count">102</small></a
+            >
+            <div class="menu-scopes">
+              <div data-current="" class="menu-branch">
+                <a data-topbar-category="English" href="/archive/note/english/"
+                  ><span class="menu-label">English</span></a
+                ><button
+                  aria-controls="menu-collections-0"
+                  aria-expanded="false"
+                  aria-label="English collections"
+                  type="button"
+                >
+                  <span class="icon icon--material material-symbols-outlined" aria-hidden="true"
+                    >›</span
+                  >
+                </button>
+              </div>
+              <div class="menu-branch">
+                <a data-topbar-category="Technology" href="/archive/note/technology/"
+                  ><span class="menu-label">Technology</span></a
+                ><button
+                  aria-controls="menu-collections-1"
+                  aria-expanded="false"
+                  aria-label="Technology collections"
+                  type="button"
+                >
+                  <span class="icon icon--material material-symbols-outlined" aria-hidden="true"
+                    >›</span
+                  >
+                </button>
+              </div>
+            </div>
+            <div class="menu-directory">
+              <nav
+                data-current=""
+                aria-label="English collections"
+                id="menu-collections-0"
+                class="menu-collections"
+              >
+                <a
+                  aria-description="20 notes"
+                  data-topbar-collection="Langs Studio"
+                  data-topbar-category="English"
+                  href="/archive/note/english/langs-studio/"
+                  ><span class="menu-label">Langs Studio</span
+                  ><small aria-hidden="true" class="menu-note-count">20</small></a
+                >
+              </nav>
+              <nav
+                inert=""
+                aria-label="Technology collections"
+                id="menu-collections-1"
+                class="menu-collections"
+              >
+                <a
+                  aria-description="3 notes"
+                  data-topbar-collection="AI Engineering"
+                  data-topbar-category="Technology"
+                  href="/archive/note/technology/ai-engineering/"
+                  ><span class="menu-label">AI Engineering</span
+                  ><small aria-hidden="true" class="menu-note-count">3</small></a
+                ><a
+                  aria-description="2 notes"
+                  data-topbar-collection="Data Engineering"
+                  data-topbar-category="Technology"
+                  href="/archive/note/technology/data-engineering/"
+                  ><span class="menu-label">Data Engineering</span
+                  ><small aria-hidden="true" class="menu-note-count">2</small></a
+                ><a
+                  aria-description="4 notes"
+                  data-topbar-collection="DATABASE"
+                  data-topbar-category="Technology"
+                  href="/archive/note/technology/database/"
+                  ><span class="menu-label">Database</span
+                  ><small aria-hidden="true" class="menu-note-count">4</small></a
+                ><a
+                  aria-description="30 notes"
+                  data-topbar-collection="JAVA"
+                  data-topbar-category="Technology"
+                  href="/archive/note/technology/java/"
+                  ><span class="menu-label">Java</span
+                  ><small aria-hidden="true" class="menu-note-count">30</small></a
+                ><a
+                  aria-description="2 notes"
+                  data-topbar-collection="Messaging"
+                  data-topbar-category="Technology"
+                  href="/archive/note/technology/messaging/"
+                  ><span class="menu-label">Messaging</span
+                  ><small aria-hidden="true" class="menu-note-count">2</small></a
+                ><a
+                  aria-description="3 notes"
+                  data-topbar-collection="Software Engineering"
+                  data-topbar-category="Technology"
+                  href="/archive/note/technology/software-engineering/"
+                  ><span class="menu-label">Software Engineering</span
+                  ><small aria-hidden="true" class="menu-note-count">3</small></a
+                ><a
+                  aria-description="38 notes"
+                  data-topbar-collection="Spring"
+                  data-topbar-category="Technology"
+                  href="/archive/note/technology/spring/"
+                  ><span class="menu-label">Spring</span
+                  ><small aria-hidden="true" class="menu-note-count">38</small></a
+                >
+              </nav>
+            </div>
+          </div>
         </div>
-        <a class="nav-link" data-design-route href="/archive/design/">Design</a>
+        <a class="nav-link" data-design-route="" href="/archive/design/">Design</a>
         <a class="nav-link" href="/about/">About</a>
       </div>
       <div class="topbar__end">
@@ -128,10 +272,15 @@
         </div>
       </div>
     </nav>
+    <script>
+      document
+        .querySelector(`button[data-appearance="${document.documentElement.dataset.theme}"]`)
+        ?.setAttribute("aria-pressed", "true");
+    </script>
     <dialog class="library-drawer" id="library-dialog" aria-labelledby="library-title">
       <header class="drawer-head">
         <h2 id="library-title">Library</h2>
-        <button class="icon-button" type="button" data-close-library aria-label="Close library">
+        <button class="icon-button" type="button" data-close-library="" aria-label="Close library">
           <span aria-hidden="true" class="icon icon--material material-symbols-outlined">×</span>
         </button>
       </header>
@@ -142,7 +291,74 @@
       </nav>
       <details class="drawer-notes">
         <summary>Note collections</summary>
-        <nav data-mobile-note-menu aria-label="Note collections"></nav>
+        <nav data-mobile-note-menu="" aria-label="Note collections">
+          <div>
+            <a data-topbar-category="English" href="/archive/note/english/"
+              ><span class="menu-label">English</span></a
+            ><a
+              aria-description="20 notes"
+              data-topbar-collection="Langs Studio"
+              data-topbar-category="English"
+              href="/archive/note/english/langs-studio/"
+              ><span class="menu-label">Langs Studio</span
+              ><small aria-hidden="true" class="menu-note-count">20</small></a
+            >
+          </div>
+          <div>
+            <a data-topbar-category="Technology" href="/archive/note/technology/"
+              ><span class="menu-label">Technology</span></a
+            ><a
+              aria-description="3 notes"
+              data-topbar-collection="AI Engineering"
+              data-topbar-category="Technology"
+              href="/archive/note/technology/ai-engineering/"
+              ><span class="menu-label">AI Engineering</span
+              ><small aria-hidden="true" class="menu-note-count">3</small></a
+            ><a
+              aria-description="2 notes"
+              data-topbar-collection="Data Engineering"
+              data-topbar-category="Technology"
+              href="/archive/note/technology/data-engineering/"
+              ><span class="menu-label">Data Engineering</span
+              ><small aria-hidden="true" class="menu-note-count">2</small></a
+            ><a
+              aria-description="4 notes"
+              data-topbar-collection="DATABASE"
+              data-topbar-category="Technology"
+              href="/archive/note/technology/database/"
+              ><span class="menu-label">Database</span
+              ><small aria-hidden="true" class="menu-note-count">4</small></a
+            ><a
+              aria-description="30 notes"
+              data-topbar-collection="JAVA"
+              data-topbar-category="Technology"
+              href="/archive/note/technology/java/"
+              ><span class="menu-label">Java</span
+              ><small aria-hidden="true" class="menu-note-count">30</small></a
+            ><a
+              aria-description="2 notes"
+              data-topbar-collection="Messaging"
+              data-topbar-category="Technology"
+              href="/archive/note/technology/messaging/"
+              ><span class="menu-label">Messaging</span
+              ><small aria-hidden="true" class="menu-note-count">2</small></a
+            ><a
+              aria-description="3 notes"
+              data-topbar-collection="Software Engineering"
+              data-topbar-category="Technology"
+              href="/archive/note/technology/software-engineering/"
+              ><span class="menu-label">Software Engineering</span
+              ><small aria-hidden="true" class="menu-note-count">3</small></a
+            ><a
+              aria-description="38 notes"
+              data-topbar-collection="Spring"
+              data-topbar-category="Technology"
+              href="/archive/note/technology/spring/"
+              ><span class="menu-label">Spring</span
+              ><small aria-hidden="true" class="menu-note-count">38</small></a
+            >
+          </div>
+        </nav>
       </details>
     </dialog>
     <main id="main" tabindex="-1" class="home-main">
@@ -183,30 +399,41 @@
           </button>
         </div>
       </div>
-      <section class="home-recent" aria-labelledby="recent-heading" hidden>
+      <section class="home-recent" aria-labelledby="recent-heading">
         <header>
           <h2 id="recent-heading">Recently updated</h2>
           <a href="/archive/">All notes <span aria-hidden="true">→</span></a>
         </header>
-        <ul id="recent-notes"></ul>
+        <ul id="recent-notes">
+          <li>
+            <a
+              href="/archive/note/technology/ai-engineering/reviewing-the-skill-that-improves-skills/"
+              ><span lang="en">Reviewing the Skill That Improves Skills</span
+              ><small>AI Engineering</small></a
+            >
+          </li>
+          <li>
+            <a href="/archive/note/technology/ai-engineering/reinforcing-my-first-agent-skill/"
+              ><span lang="en">Reinforcing My First Agent Skill</span
+              ><small>AI Engineering</small></a
+            >
+          </li>
+          <li>
+            <a
+              href="/archive/note/technology/software-engineering/github-pages-ga4-visitor-and-note-view-counts/"
+              ><span lang="en">Adding Visitor and Note View Counts to GitHub Pages with GA4</span
+              ><small>Software Engineering</small></a
+            >
+          </li>
+        </ul>
       </section>
     </main>
-    <script defer src="/assets/js/shared/icons.js?v=reading-6"></script>
     <script defer src="/assets/js/archive/route.js?v=published-1"></script>
-    <script defer src="/assets/js/note/index-bootstrap.js"></script>
-    <script defer src="/assets/js/shell/topbar.js?v=reading-5"></script>
-    <script defer src="/assets/js/shell/library.js?v=privacy-2"></script>
-    <script defer src="/assets/js/shell/handoff.js?v=note-folders-2"></script>
+    <script defer src="/assets/js/shell/topbar.js?v=static-menu-2"></script>
+    <script defer src="/assets/js/shell/library.js?v=privacy-3"></script>
+    <script defer src="/assets/js/shared/icons.js?v=reading-6"></script>
+    <script defer src="/assets/js/shell/handoff.js?v=note-folders-3"></script>
     <script defer src="/assets/js/landing/film.js"></script>
     <script async type="module" src="/assets/js/shell/analytics-totals.mjs"></script>
-    <script id="home-recent-notes-entry">
-      document.addEventListener(
-        "DOMContentLoaded",
-        () => {
-          import("/assets/js/landing/recent-notes.mjs").catch(() => {});
-        },
-        { once: true },
-      );
-    </script>
   </body>
 </html>

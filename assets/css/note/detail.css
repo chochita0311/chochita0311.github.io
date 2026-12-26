@@ -143,6 +143,37 @@
 .note-detail__column {
   grid-area: 1 / 1;
 }
+/* Reserve the reader's geometry without exposing controls or facts from the previous note. */
+.note-detail--inline:is([data-prerendered], [aria-busy]) :is(.note-detail__actions, .code-copy),
+.note-detail--inline[aria-busy]
+  :is(.note-detail__rail, .note-detail__facts > div:has(#note-references)) {
+  visibility: hidden;
+}
+.note-detail--inline[aria-busy] :is(.note-detail__footer-layer, .analytics-totals) {
+  display: none;
+}
+.note-detail--inline[aria-busy] .note-detail__references {
+  height: var(--reference-height);
+  overflow: clip;
+}
+.note-paragraph {
+  display: grid;
+  container-type: inline-size;
+  font-size: var(--text-prose);
+  line-height: var(--leading-reading);
+  gap: calc(1lh - 0.75em);
+  padding-block: calc((1lh - 0.75em) / 2);
+}
+.note-paragraph i {
+  width: 100%;
+  height: 0.75em;
+}
+.note-paragraph i:nth-child(2) {
+  width: 94%;
+}
+.note-paragraph i:last-child {
+  width: 58%;
+}
 .note-load-error {
   grid-column: 1 / -1;
   margin-block: var(--space-4);
@@ -242,7 +273,15 @@
   content: " ↗" / "";
   font-size: 0.85em;
 }
+.note-detail__references {
+  --reference-height: 1.5rem;
+  min-height: var(--reference-height);
+  align-content: center;
+}
 @media (pointer: coarse) {
+  .note-detail__references {
+    --reference-height: var(--control-touch);
+  }
   .reference-picker summary,
   .reference-picker li a {
     min-height: var(--control-touch);
@@ -645,6 +684,9 @@
     grid-template-columns: 4.15rem minmax(0, 1fr);
     gap: var(--space-1);
     align-items: baseline;
+  }
+  .note-detail__facts > div:has(#note-references) {
+    align-items: center;
   }
   .note-detail__facts dt {
     margin: 0;
