@@ -89,3 +89,15 @@ From 03:48:37 to 03:48:43 KST, all 127 public URLs checked returned HTTP 200 wit
 The [public sitemap](https://chochita0311.github.io/sitemap.xml) parsed as XML with 118 unique absolute site URLs and 103 article modification dates. Both articles had `lastmod` set to `2026-12-27`. [robots.txt](https://chochita0311.github.io/robots.txt) allowed crawling and pointed to the same sitemap.
 
 At 03:50:16–17 KST, with JavaScript disabled and external scripts blocked in Ego Lite, the check focused each link programmatically and pressed Enter to follow Home → Notes → Technology → AI Engineering → the new article → the revised article. Both article bodies were visible. This check did not test Tab order. These observations cover delivery from the sampled connection. [Google processing and indexing](roadmap.md#near-term-priorities) remain open.
+
+## December 27, 2026 first harness article
+
+At 23:11:09–10 KST, public Home, the Notes entrance, AI Engineering, the sitemap and `robots.txt` returned HTTP 200 without redirects and matched [the prior revision](https://github.com/chochita0311/chochita0311.github.io/commit/46d7266bbd5011504f457f2c73a6feff909d4a84). Its sitemap contained 118 unique URLs and 103 article dates.
+
+The [Pages run](https://github.com/chochita0311/chochita0311.github.io/actions/runs/52121128310) for [`eea9053c`](https://github.com/chochita0311/chochita0311.github.io/commit/eea9053c71cb1bb2ac0ead01f58602cb0b084297) finished deploying at 23:15:18 KST. This release added [How I Built My First Coding Agent Harness](https://chochita0311.github.io/archive/note/technology/ai-engineering/how-i-built-my-first-coding-agent-harness/).
+
+From 23:15:26 to 23:15:39 KST, all 129 public requests returned HTTP 200 without redirects and matched the committed files byte for byte. The check covered the 128 changed files and [`robots.txt`](https://chochita0311.github.io/robots.txt). The changed files comprised 119 HTML pages, three generated JSON files, two SVGs, two JSON diagram models, the Markdown article and the sitemap. Both SVGs were served as `image/svg+xml`. All 104 articles and ten category or collection pages declared their listed canonical URLs.
+
+The [public sitemap](https://chochita0311.github.io/sitemap.xml) parsed as XML with 119 unique absolute site URLs and 104 article dates. The new article had `lastmod` set to `2026-12-27`. The crawler rules allowed access and named the same sitemap.
+
+The first browser check read the page before navigation finished. A later attempt timed out on a hidden menu link. At 23:17:03–04 KST, with JavaScript disabled in Ego Lite, the check waited for the visible links and focused each one programmatically before pressing Enter. Home → Notes → Technology → AI Engineering → the new article reached the revised body with seven static Contents links. This check covered the sampled connection and did not test Tab order. [Search Console processing and indexing](roadmap.md#near-term-priorities) remain open.
