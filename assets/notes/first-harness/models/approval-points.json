@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "lang": "en",
+  "view": "sequence",
+  "title": "Two decisions before implementation",
+  "summary": "I reviewed the requirements before the agent proposed features. I then chose one feature for the agent to specify.",
+  "nodes": [
+    {
+      "id": "me",
+      "label": "Me",
+      "kind": "owner",
+      "source": "71a2e707 · docs/agents/workflow.md · Role Boundaries"
+    },
+    {
+      "id": "req",
+      "label": "PRD Normalizer",
+      "kind": "role",
+      "source": "71a2e707 · docs/agents/workflow.md · Role Boundaries"
+    },
+    {
+      "id": "plan",
+      "label": "Feature Planner",
+      "kind": "role",
+      "source": "71a2e707 · docs/agents/workflow.md · Role Boundaries"
+    }
+  ],
+  "edges": [
+    {
+      "from": "me",
+      "to": "req",
+      "label": "My request",
+      "status": "observed",
+      "source": "71a2e707 · docs/agents/workflow.md · Steps 1–2"
+    },
+    {
+      "from": "req",
+      "to": "me",
+      "label": "Draft requirements",
+      "status": "observed",
+      "source": "71a2e707 · docs/agents/workflow.md · Steps 3–4"
+    },
+    {
+      "from": "me",
+      "to": "plan",
+      "label": "Approved scope",
+      "status": "observed",
+      "source": "71a2e707 · docs/agents/workflow.md · Steps 5–6"
+    },
+    {
+      "from": "plan",
+      "to": "me",
+      "label": "Proposed features",
+      "status": "observed",
+      "source": "71a2e707 · docs/agents/workflow.md · Steps 7–8"
+    },
+    {
+      "from": "me",
+      "to": "me",
+      "label": "Approve one feature",
+      "status": "observed",
+      "source": "71a2e707 · docs/agents/workflow.md · Steps 9"
+    }
+  ]
+}

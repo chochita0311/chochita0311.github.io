@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "lang": "en",
+  "view": "flowchart",
+  "title": "Where should a failed check go?",
+  "summary": "The April workflow gave the orchestrator three routes for a failed check.",
+  "nodes": [
+    {
+      "id": "failure",
+      "label": "Failed check",
+      "kind": "start",
+      "source": "71a2e707 · docs/agents/orchestrator.md · Decision Rules"
+    },
+    {
+      "id": "kind",
+      "label": "What went wrong?",
+      "kind": "decision",
+      "source": "71a2e707 · docs/agents/orchestrator.md · Decision Rules"
+    },
+    {
+      "id": "code",
+      "label": "Fix the build",
+      "kind": "end",
+      "source": "71a2e707 · docs/agents/orchestrator.md · Decision Rules"
+    },
+    {
+      "id": "spec",
+      "label": "Review the spec",
+      "kind": "end",
+      "source": "71a2e707 · docs/agents/orchestrator.md · Decision Rules"
+    },
+    {
+      "id": "plan",
+      "label": "Review the plan",
+      "kind": "end",
+      "source": "71a2e707 · docs/agents/orchestrator.md · Decision Rules"
+    }
+  ],
+  "edges": [
+    {
+      "from": "failure",
+      "to": "kind",
+      "label": "Classify",
+      "status": "observed",
+      "source": "71a2e707 · docs/agents/orchestrator.md · Core Rules"
+    },
+    {
+      "from": "kind",
+      "to": "code",
+      "label": "Code bug",
+      "status": "observed",
+      "source": "71a2e707 · docs/agents/orchestrator.md · Loop Termination"
+    },
+    {
+      "from": "kind",
+      "to": "spec",
+      "label": "Spec gap",
+      "status": "observed",
+      "source": "71a2e707 · docs/agents/orchestrator.md · Loop Termination"
+    },
+    {
+      "from": "kind",
+      "to": "plan",
+      "label": "Planning gap",
+      "status": "observed",
+      "source": "71a2e707 · docs/agents/orchestrator.md · Loop Termination"
+    }
+  ]
+}

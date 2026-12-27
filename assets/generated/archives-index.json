@@ -360,6 +360,23 @@
     "path": "NOTES/English/Langs Studio/Chores and Cleaning.md"
   },
   {
+    "id": 104,
+    "slug": "how-i-built-my-first-coding-agent-harness",
+    "title": "How I Built My First Coding Agent Harness",
+    "summary": "I gave each coding agent a job, but the work still felt disconnected. I started building my harness around what each agent needed from the one before it.",
+    "tags": [
+      "harness-engineering",
+      "coding-agents",
+      "context-engineering",
+      "workflow"
+    ],
+    "created": "2026-12-27",
+    "updated": "2026-12-27",
+    "category": "Technology",
+    "collection": "AI Engineering",
+    "path": "NOTES/Technology/AI Engineering/How I Built My First Coding Agent Harness.md"
+  },
+  {
     "id": 103,
     "slug": "sharing-context-across-repositories",
     "title": "How I Started Sharing Context Across Repositories",
