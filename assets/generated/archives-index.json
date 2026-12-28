@@ -360,6 +360,24 @@
     "path": "NOTES/English/Langs Studio/Chores and Cleaning.md"
   },
   {
+    "id": 105,
+    "slug": "how-i-learned-design-tokens-while-building-my-notes-site",
+    "title": "How I Learned Design Tokens While Building My GitHub Blog",
+    "summary": "Google Stitch helped me explore ideas for my blog. When the main page and the notes list started to feel like two different sites, I asked ChatGPT how to keep the design consistent.",
+    "tags": [
+      "design-tokens",
+      "design-systems",
+      "agent-skills",
+      "init-design",
+      "google-stitch"
+    ],
+    "created": "2026-12-28",
+    "updated": "2026-12-28",
+    "category": "Technology",
+    "collection": "AI Engineering",
+    "path": "NOTES/Technology/AI Engineering/How I Learned Design Tokens While Building My GitHub Blog.md"
+  },
+  {
     "id": 104,
     "slug": "how-i-built-my-first-coding-agent-harness",
     "title": "How I Built My First Coding Agent Harness",

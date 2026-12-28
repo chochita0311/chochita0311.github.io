@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="768" height="508" viewBox="0 0 768 508" role="img" aria-labelledby="title desc" lang="en">
+  <title id="title">My Private Notes in the March 2026 Play-Talk dashboard</title>
+  <desc id="desc">A reconstruction of the note list with a blue Create Note button, four filters and the first four English lesson titles from October 2025.</desc>
+  <!-- List panel from 93c0dd7a, index.html and assets/js/myboards_list.js. Rows from docs/tables/localdb/mst_post.json. -->
+  <defs>
+    <g id="row">
+      <path d="M1 0H711" stroke="#144bb8" stroke-opacity=".08"/>
+      <g fill="none" stroke="#7595d2" stroke-width="1.6" stroke-linejoin="round">
+        <path d="M25 19h11l6 6v16H25zM36 19v6h6M29 30h9m-9 5h9"/>
+      </g>
+      <rect x="534" y="18" width="74" height="24" rx="6" fill="#f1f5f9"/>
+      <text x="571" y="34.5" text-anchor="middle" fill="#475569" font-size="11" font-weight="700">GENERAL</text>
+      <path d="M656 34l11-11 4 4-11 11h-4zM664 26l4 4" stroke="#8b9bb1" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+      <g fill="#8b9bb1">
+        <circle cx="688" cy="24" r="1.8"/>
+        <circle cx="688" cy="30" r="1.8"/>
+        <circle cx="688" cy="36" r="1.8"/>
+      </g>
+    </g>
+  </defs>
+  <rect width="768" height="508" rx="14" fill="#fdfcf9"/>
+  <g font-family="Manrope, system-ui, -apple-system, Arial, sans-serif" fill="#111827">
+    <g font-size="13" font-weight="500">
+      <text x="28" y="34" fill="#64748b">Personal</text>
+      <path d="M94 25l4 4-4 4" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+      <text x="109" y="34" fill="#144bb8">My Notes</text>
+    </g>
+    <text x="27" y="76" font-size="36" font-weight="800" letter-spacing="-1.1">My Private Notes</text>
+    <text x="28" y="102" font-size="16" font-weight="500" fill="#64748b">Manage and review your personal learning collection.</text>
+    <g transform="translate(487 60)">
+      <rect width="83" height="44" rx="8" fill="#fff" stroke="#e2e8f0"/>
+      <rect x="42" y="4" width="36" height="36" rx="6" fill="#e8eef9"/>
+      <path d="M12 14h6v6h-6zM22 14h6v6h-6zM12 24h6v6h-6zM22 24h6v6h-6z" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+      <path d="M51 16h1m4 0h13M51 22h1m4 0h13M51 28h1m4 0h13" fill="none" stroke="#144bb8" stroke-width="2" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(586 58)">
+      <rect y="5" width="154" height="48" rx="8" fill="#144bb8" opacity=".09"/>
+      <rect width="154" height="48" rx="8" fill="#144bb8"/>
+      <circle cx="28" cy="24" r="9" fill="none" stroke="#fff" stroke-width="1.6"/>
+      <path d="M23 24h10m-5-5v10" stroke="#fff" stroke-width="1.6"/>
+      <text x="49" y="29" fill="#fff" font-size="15" font-weight="700">Create Note</text>
+    </g>
+    <g transform="translate(28 137)" font-size="13" text-anchor="middle">
+      <rect width="94" height="32" rx="16" fill="#144bb8"/>
+      <text x="47" y="21" fill="#fff" font-weight="700">All Notes</text>
+      <g fill="#fff" stroke="#dce4ef">
+        <rect x="106" width="111" height="32" rx="16"/>
+        <rect x="229" width="98" height="32" rx="16"/>
+        <rect x="339" width="126" height="32" rx="16"/>
+      </g>
+      <g fill="#475569" font-weight="600">
+        <text x="161.5" y="21">Vocabulary</text>
+        <text x="278" y="21">Grammar</text>
+        <text x="402" y="21">Conversation</text>
+      </g>
+      <text x="584" y="21" font-size="11" font-weight="700" fill="#728198" letter-spacing=".6">PAGE SIZE:</text>
+      <rect x="654" width="58" height="32" rx="8" fill="#fff" stroke="#dce4ef"/>
+      <text x="673" y="21" font-weight="700">15</text>
+      <path d="M689 14l5 5 5-5" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+    </g>
+    <g transform="translate(28 193)">
+      <rect y="4" width="712" height="288" rx="12" fill="#144bb8" opacity=".035"/>
+      <rect width="712" height="288" rx="12" fill="#fff" stroke="#dce4ef"/>
+      <path d="M1 12Q1 1 12 1H700Q711 1 711 12V48H1Z" fill="#f8fafc"/>
+      <g font-weight="700" font-size="11" letter-spacing="1" fill="#75849a">
+        <text x="24" y="28">NOTE TITLE</text>
+        <text x="384" y="28">DATE CREATED</text>
+        <text x="534" y="28">CATEGORY</text>
+        <text x="688" y="28" text-anchor="end">ACTIONS</text>
+      </g>
+      <g font-size="15" font-weight="700">
+        <g transform="translate(0 48)">
+          <use href="#row"/>
+          <text x="60" y="35">20251030 How Much Can You Handle?</text>
+          <text x="384" y="35" font-weight="400" fill="#64748b">Oct 30, 2025</text>
+        </g>
+        <g transform="translate(0 108)">
+          <use href="#row"/>
+          <text x="60" y="35">20251028 Job Interview</text>
+          <text x="384" y="35" font-weight="400" fill="#64748b">Oct 28, 2025</text>
+        </g>
+        <g transform="translate(0 168)">
+          <use href="#row"/>
+          <text x="60" y="35">20251021 Restaurant</text>
+          <text x="384" y="35" font-weight="400" fill="#64748b">Oct 21, 2025</text>
+        </g>
+        <g transform="translate(0 228)">
+          <use href="#row"/>
+          <text x="60" y="35">20251016 Dealing with Illness</text>
+          <text x="384" y="35" font-weight="400" fill="#64748b">Oct 16, 2025</text>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

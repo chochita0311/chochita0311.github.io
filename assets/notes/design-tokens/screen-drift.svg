@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="734" viewBox="0 0 640 734" role="img" aria-labelledby="title desc" lang="en">
+  <title id="title">A list, a new grid concept and the grid I wanted</title>
+  <desc id="desc">A simplified example of switching to a grid. The original list has a cream background, a left sidebar and blue controls. The new concept also moves the sidebar to the right, makes the background lavender and changes the accent to purple. The intended grid retains the original navigation, colors and page controls.</desc>
+  <!-- Illustrative layouts. The scope comes from 4e510400, docs/plans/prd/prd-0001-archive-grid-view-replacement.md. -->
+  <defs>
+    <g id="navigation" font-size="16">
+      <text x="16" y="28" font-weight="700">Categories</text>
+      <rect x="10" y="42" width="135" height="33" rx="7" fill="currentColor" fill-opacity=".1"/>
+      <text x="20" y="64" font-weight="650" fill="currentColor">English</text>
+      <text x="20" y="99">Technology</text>
+    </g>
+    <g id="page-frame">
+      <rect width="638" height="195" rx="12" fill="#fdfcf9" stroke="#d8e0ee"/>
+      <path d="M0 44H638M155 44V195M155 152H638" stroke="#d8e0ee"/>
+      <text x="17" y="29" font-weight="800" font-size="20">My Notes</text>
+      <rect x="430" y="7" width="189" height="30" rx="8" fill="#fff" stroke="#d8e0ee"/>
+      <g fill="none" stroke="#64748b" stroke-width="1.7">
+        <circle cx="448" cy="21" r="6"/>
+        <path d="M452 25l5 5"/>
+      </g>
+      <text x="466" y="28" font-size="16" fill="#64748b">Search notes</text>
+      <use href="#navigation" y="44"/>
+      <g transform="translate(175 161)" font-size="16" font-weight="600">
+        <text x="0" y="19">Previous</text>
+        <rect x="207" width="30" height="26" rx="6" fill="currentColor"/>
+        <text x="222" y="19" text-anchor="middle" fill="#fff">1</text>
+        <text x="444" y="19" text-anchor="end">Next</text>
+      </g>
+    </g>
+    <g id="grid" font-size="17" font-weight="650">
+      <rect width="214" height="80" rx="10" fill="#fff" stroke="currentColor" stroke-opacity=".22"/>
+      <rect x="230" width="214" height="80" rx="10" fill="#fff" stroke="currentColor" stroke-opacity=".22"/>
+      <text x="14" y="32">Job Interview</text>
+      <text x="244" y="32">Restaurant</text>
+      <g font-weight="500" font-size="15" fill="currentColor">
+        <text x="14" y="59">Oct 28, 2025</text>
+        <text x="244" y="59">Oct 21, 2025</text>
+      </g>
+    </g>
+  </defs>
+  <g font-family="Manrope, system-ui, -apple-system, Arial, sans-serif" fill="#111827" color="#144bb8">
+    <text x="2" y="23" font-size="21" font-weight="700" fill="currentColor">The list I liked</text>
+    <g transform="translate(1 36)">
+      <use href="#page-frame"/>
+      <rect x="175" y="58" width="444" height="80" rx="10" fill="#fff" stroke="#d8e0ee"/>
+      <path d="M175 98H619" stroke="#d8e0ee"/>
+      <g font-size="17" font-weight="650">
+        <text x="189" y="84">Job Interview</text>
+        <text x="189" y="124">Restaurant</text>
+      </g>
+      <g font-size="15" font-weight="500" fill="currentColor" text-anchor="end">
+        <text x="605" y="84">Oct 28, 2025</text>
+        <text x="605" y="124">Oct 21, 2025</text>
+      </g>
+    </g>
+    <g transform="translate(0 250)" color="#7444b5" fill="#332343">
+      <text x="2" y="23" font-size="21" font-weight="700" fill="currentColor">A new concept</text>
+      <g transform="translate(1 36)">
+        <rect width="638" height="195" rx="12" fill="#f0ebfb" stroke="#cfbee7"/>
+        <path d="M0 44H638M483 44V195M0 152H483" stroke="#cdbde7"/>
+        <text x="19" y="30" font-size="22" font-weight="800" fill="currentColor">My Notes</text>
+        <text x="619" y="29" font-size="16" text-anchor="end" fill="currentColor" font-weight="650">Search</text>
+        <use href="#grid" x="19" y="58"/>
+        <use href="#navigation" x="483" y="44"/>
+        <rect x="361" y="159" width="102" height="30" rx="15" fill="currentColor"/>
+        <text x="412" y="180" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">Next</text>
+        <text x="20" y="180" font-size="16" font-weight="600" fill="currentColor">Previous</text>
+      </g>
+    </g>
+    <g transform="translate(0 500)">
+      <text x="2" y="23" font-size="21" font-weight="700" fill="currentColor">The grid I wanted</text>
+      <g transform="translate(1 36)">
+        <use href="#page-frame"/>
+        <use href="#grid" x="175" y="58"/>
+      </g>
+    </g>
+  </g>
+</svg>
