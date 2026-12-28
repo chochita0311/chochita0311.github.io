@@ -101,3 +101,15 @@ From 23:15:26 to 23:15:39 KST, all 129 public requests returned HTTP 200 without
 The [public sitemap](https://chochita0311.github.io/sitemap.xml) parsed as XML with 119 unique absolute site URLs and 104 article dates. The new article had `lastmod` set to `2026-12-27`. The crawler rules allowed access and named the same sitemap.
 
 The first browser check read the page before navigation finished. A later attempt timed out on a hidden menu link. At 23:17:03–04 KST, with JavaScript disabled in Ego Lite, the check waited for the visible links and focused each one programmatically before pressing Enter. Home → Notes → Technology → AI Engineering → the new article reached the revised body with seven static Contents links. This check covered the sampled connection and did not test Tab order. [Search Console processing and indexing](roadmap.md#near-term-priorities) remain open.
+
+## December 28, 2026 design tokens article
+
+At 13:22:12 KST, public Home, Notes, AI Engineering, the sitemap and `robots.txt` returned HTTP 200 at their requested URLs and matched [the previous revision](https://github.com/chochita0311/chochita0311.github.io/commit/159485a66e4fe5c3e95444eaee7bb24e50dd72a5) byte for byte. That sitemap listed 119 URLs and 104 article dates.
+
+The [Pages run](https://github.com/chochita0311/chochita0311.github.io/actions/runs/52224146283) for [`98aeee88`](https://github.com/chochita0311/chochita0311.github.io/commit/98aeee88b18dd9b449e88401d6c9ca09d169114b) finished deploying at 13:27:17 KST. This release added [How I Learned Design Tokens While Building My GitHub Blog](https://chochita0311.github.io/archive/note/technology/ai-engineering/how-i-learned-design-tokens-while-building-my-notes-site/).
+
+From 13:27:31 to 13:27:43 KST, all 128 public requests returned HTTP 200 at their requested URLs. The response bodies matched the committed files byte for byte. The check covered the 127 changed files and [`robots.txt`](https://chochita0311.github.io/robots.txt). The changed files comprised 120 HTML pages, three generated JSON files, two SVGs, one Markdown article and the sitemap. Both SVGs were served as `image/svg+xml`. All 105 articles and ten category or collection pages declared their listed canonical URLs.
+
+The [public sitemap](https://chochita0311.github.io/sitemap.xml) parsed as XML with 120 unique absolute site URLs and 105 article modification dates. The new article had `lastmod` set to `2026-12-28`. The crawler rules allowed access and named the same sitemap.
+
+The first browser check compared public links against the local preview address and stopped before navigation. After correcting the origin, the check followed Home → Notes → Technology → AI Engineering → the new article from 13:28:09 to 13:28:25 KST. With JavaScript disabled in Ego Lite, it selected visible links programmatically and pressed Enter. The article showed the revised text, seven Contents links, two loaded figures and two references. These checks cover the sampled connection. Tab order was outside the check. [Search Console processing and indexing](roadmap.md#near-term-priorities) remain open.
