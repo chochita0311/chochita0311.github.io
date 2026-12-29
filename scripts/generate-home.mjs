@@ -31,15 +31,15 @@ export async function renderHome(notes) {
   };
 }
 
-// Only the marked navigation fragments of the hand-authored pages belong to the generator.
-export function withNoteMenus(source, menus) {
+export async function renderSection(section, menus) {
+  const template = "./templates/" + section + ".html";
+  let source = await read(template);
   for (const key of ["desktop", "mobile"]) {
     const start = `<!-- generated:notes-${key} -->`;
     const end = `<!-- end:notes-${key} -->`;
-    const left = source.indexOf(start);
-    const right = source.indexOf(end);
-    if (left < 0 || right < left) throw new Error("Missing Notes menu markers for " + key);
-    source = source.slice(0, left + start.length) + menus[key] + source.slice(right);
+    const parts = source.split(start + end);
+    if (parts.length !== 2) throw new Error(`Expected one empty ${key} menu in ${template}`);
+    source = parts[0] + start + menus[key] + end + parts[1];
   }
   return source;
 }

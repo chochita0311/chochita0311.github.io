@@ -1,14 +1,12 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { DOMParser, parseHTML } from "linkedom";
+import { parseHTML } from "linkedom";
 import routes from "../assets/js/archive/route.js";
 import { observeLibraryPageViews } from "../assets/js/shell/page-views.mjs";
+import { libraryTestPages } from "./library-test-pages.mjs";
 
 const read = (path) => readFile(new URL(".." + path, import.meta.url), "utf8");
-const sitemap = new DOMParser().parseFromString(await read("/sitemap.xml"), "application/xml");
-const paths = [...sitemap.querySelectorAll("loc")].map((loc) => new URL(loc.textContent).pathname);
-const [first, second] = paths.filter((path) => routes.parsePathname(path).type === "note-detail");
-assert.ok(first && second);
+const { paths, first, second, unlisted } = libraryTestPages(await read("/sitemap.xml"));
 
 async function openPage(path) {
   const page = new EventTarget();
@@ -116,7 +114,7 @@ for (const path of [first, routes.buildArchiveHomePath()]) {
 }
 await excluded(
   first,
-  (page) => (page.location.pathname = first.replace(/[^/]+\/$/, "unknown-note/")),
+  (page) => (page.location.pathname = unlisted),
   "Unknown article in a published collection",
 );
 await excluded(

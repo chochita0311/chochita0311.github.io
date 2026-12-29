@@ -1,6 +1,6 @@
 # About page identity marks
 
-The marks identify the employers and schools named beside them on the [About page](../../about/index.html). The page retains the original mark colors and proportions. The organization names are also written in text.
+The marks identify the employers and schools named beside them on the [About page](https://chochita0311.github.io/about/). The page retains the original mark colors and proportions. The organization names are also written in text.
 
 | File | Source and use |
 | --- | --- |

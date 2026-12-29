@@ -14,7 +14,7 @@ Use this map to find the document that owns a decision, procedure or result.
 | --- | --- |
 | Which rule or procedure applies today? | [Policies](policies/) own project rules, contracts, reusable checks and operating guides. |
 | What is proposed, approved or still open? | [Plans](plans/) record scope, sequencing and decisions. Check the status of the specific feature and the latest dated entry. |
-| What happened in a particular release or review? | [Execution records](#execution-and-history) preserve conditions, outcomes and limits. Older routes, screenshots, counts and targets describe their recorded versions. |
+| What happened in a particular release or review? | [Execution records](#execution-and-history) preserve conditions, outcomes and limits. Older routes, screenshots, counts and targets describe their recorded versions. Links to generated files in historical records resolve locally after a [build](../README.md#run-locally) if the route still exists. |
 | How do I run or maintain a workflow? | The [agent package](agents/README.md) maps roles, flows, operations, profiles, templates and schemas. The [public evidence catalog](evidence/README.md) lists imported references for reviewers. Private experience in that directory stays outside Git. |
 
 ## Package Guide
@@ -28,6 +28,7 @@ Use this map to find the document that owns a decision, procedure or result.
 | Add, revise, import or move a note | [Maintenance workflow](policies/archive/note/note-maintenance-workflow.md) · [Frontmatter, numeric IDs, URLs and generated records](policies/archive/note/note-data-contract.md) |
 | Write or review a Technology chapter in Korean or English | [Writing standard](policies/archive/note/technical-note-writing-standard.md) covers scope, length, titles, summaries, engineering depth and preserving original sections in Contents. |
 | Check reading or search behavior | [Markdown rendering](policies/archive/note/markdown-rendering.md) covers Contents, links, tables and code. [Search contract](policies/archive/note/archive-search-contract.md) covers fields, eligible terms, ranking and filter links. |
+| Build and release the library | [Local preview](../README.md#run-locally) · [Pages build, cutover and recovery](policies/project/developer-guide.md#github-pages) · [Note build plan](plans/refactoring/note-build-plan.md) |
 | Publish and diagnose the sitemap | [File ownership](policies/project/architecture.md#generated-runtime-data) distinguishes generated XML from manually maintained `robots.txt`. [Inclusion and dates](policies/archive/note/note-maintenance-workflow.md#generated-outputs) · [Deployment, submission and indexing checks](policies/project/sitemap-operations.md) |
 | Maintain the site's appearance or catalog | [Creative brief](../DESIGN.md) · [Design constitution](policies/design/design-constitution.md) · [Document governance](policies/design/design-document-governance.md) · [Icon policy](policies/system/icon.md) · [Design library runtime](policies/project/architecture.md#design-collection-runtime) |
 | Review a screen or interaction | [Design evaluation](policies/design/design-evaluation.md) · [Interaction quality, transitions and navigation continuity](policies/experience/interaction-evaluation.md) |

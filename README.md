@@ -49,17 +49,20 @@ Home shows the estimated number of visitors since December 20, 2026. Note views 
 
 ## Run locally
 
-The articles, note indexes, and Design catalog are prebuilt. Run this from the repository root with Python 3.
+Use Node.js 24, npm and Python 3. From the repository root, install dependencies once per fresh checkout, then start the preview.
 
 ```bash
-python3 -m http.server --bind 127.0.0.1 4173
+npm ci
+npm run preview
 ```
+
+The preview rebuilds the pages and data, then serves them on loopback. The Design catalog is already included. While the server is running, use `npm run generate:notes` in another terminal after changing a note or template, then reload. After switching branches, rebuild before relying on local pages.
 
 Open [Home](http://127.0.0.1:4173/), [Notes](http://127.0.0.1:4173/archive/note/), [Design](http://127.0.0.1:4173/archive/design/), or [About](http://127.0.0.1:4173/about/).
 
 In a local preview, **Allow** starts a [page-view simulation](docs/policies/project/developer-guide.md#local-analytics-preview) with the current page. The preview never loads Google Analytics or sends visit data. It skips the public totals request, so visitor and view counts stay hidden locally. Its [Privacy choice](http://127.0.0.1:4173/privacy/) is separate from the published site and applies only to the same local address and port.
 
-On macOS, you can also double-click [preview-archive.command](scripts/preview-archive.command) in Finder to open Notes at `/archive/`. The launcher uses port 4173 by default. If the port is busy, it reuses a matching preview or picks a free port. Keep the server’s Terminal window open.
+On macOS, you can also double-click [preview-archive.command](scripts/preview-archive.command) in Finder to open Notes at `/archive/`. The launcher runs `npm ci` if `node_modules/` is absent or empty and rebuilds before opening the page. If an earlier installation was interrupted, run `npm ci` again. If port 4173 is occupied, the launcher briefly serves a temporary file under `tmp/` to check whether the server uses this checkout. It reuses that server or picks a free port for this checkout. Keep the server’s Terminal window open.
 
 ### Refresh the design library
 
@@ -77,20 +80,21 @@ The importer copies the catalog, specimens, code, and notices, then builds the f
 
 Reload the page after editing HTML, CSS, or JavaScript. If you still see the previous version, try a hard reload.
 
-GitHub Pages must serve the repository as static files. The interactive reader uses the browse index and fetches the original Markdown from `NOTES/<category>/<collection>/<note>.md`.
+[GitHub Pages](docs/policies/project/developer-guide.md#github-pages) needs the static files built by the [Pages workflow](.github/workflows/pages.yml). The interactive reader uses the browse index and fetches the original Markdown from `NOTES/<category>/<collection>/<note>.md`.
 
 ### Lint and format
 
-Install the development dependencies and run the checks.
+After `npm ci`, build and run the local checks.
 
 ```bash
-npm install
+npm run generate:notes
 npm run lint
+npm test
 ```
 
-The [checks](docs/policies/project/developer-guide.md#verification) cover Prettier formatting, ESLint for site JavaScript and local `.mjs` scripts, and validation of generated Home and Notes HTML and classic shell scripts.
+The [checks](docs/policies/project/developer-guide.md#verification) cover Prettier, ESLint, generated pages and scripts, reading, search, Design, privacy and offline analytics.
 
-This command applies Prettier to the frontend source and utility scripts.
+This command formats the editable assets and utility scripts. The generator formats Home during the build and `npm run lint` checks the result.
 
 ```bash
 npm run format
@@ -104,7 +108,7 @@ npm run format
 
 Follow the [note maintenance workflow](docs/policies/archive/note/note-maintenance-workflow.md#core-workflow) to add, edit, import, or move Markdown under `NOTES/`. Use the [data contract](docs/policies/archive/note/note-data-contract.md) for frontmatter and generated data, and the [writing standard](docs/policies/archive/note/technical-note-writing-standard.md) when writing or reviewing `NOTES/Technology/` notes.
 
-On a fresh checkout, install dependencies with `npm ci`. The build refreshes Home, the articles, both indexes, the analytics route map and the sitemap. Edit [the Home template](scripts/templates/home.html) for changes to the landing page. After changing the template or notes, rebuild and check the published paths and article metadata.
+Commit the Markdown and any new assets. The [templates](scripts/templates/) supply Home, About, Privacy and Notes. One build refreshes those pages, Archive, the articles, both indexes, the analytics route map and the sitemap. Git ignores these outputs. After changing a template or note, rebuild and check the public paths and article metadata.
 
 ```bash
 npm run generate:notes

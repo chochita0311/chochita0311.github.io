@@ -4,7 +4,7 @@ import { runInNewContext } from "node:vm";
 import { parseHTML } from "linkedom";
 import archiveRoutes from "../assets/js/archive/route.js";
 import { noteIndex } from "../assets/js/note/index-data.mjs";
-import { renderHome } from "./generate-home.mjs";
+import { renderHome, renderSection } from "./generate-home.mjs";
 import { generatedHeader } from "./generate-note-pages.mjs";
 import { noteShellScripts } from "./generate-note-shell.mjs";
 import { noteAliases, parseFrontmatter, previousArticlePath } from "./note-metadata.mjs";
@@ -290,8 +290,14 @@ async function checkHome(notes) {
   const html = await read("index.html");
   const rendered = await renderHome(notes);
   assert.ok(html === rendered.html, "Regenerate Home with npm run generate:notes");
-  for (const file of ["about/index.html", "privacy/index.html"]) {
-    const section = parseHTML(await read(file)).document;
+  for (const name of ["about", "privacy"]) {
+    const file = name + "/index.html";
+    const page = await read(file);
+    assert.ok(
+      page === (await renderSection(name, rendered)),
+      "Regenerate " + file + " with npm run generate:notes",
+    );
+    const section = parseHTML(page).document;
     for (const [selector, fragment] of [
       ["#topbar-categories-panel", rendered.desktop],
       ["[data-mobile-note-menu]", rendered.mobile],
@@ -312,8 +318,8 @@ async function checkHome(notes) {
     assert.equal(selected.length, 1);
     assert.equal(selected[0].dataset.appearance, theme);
   }
-  const links = (selector) =>
-    Array.from(document.querySelectorAll(selector), (link) => link.getAttribute("href"));
+  // LinkeDOM can serialize a Korean slug literally. Compare the encoded destinations.
+  const links = (selector) => Array.from(document.querySelectorAll(selector), (link) => link.href);
   assert.deepEqual(
     links(".home-recent:not([hidden]) #recent-notes a"),
     noteIndex

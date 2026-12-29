@@ -43,7 +43,7 @@
    - `updated`
 4. Keep the Markdown body as the durable reading source. For a revision, preserve the ID and slug and set `updated` to the date of the meaningful change. For a Technology note, check the title, summary and technical sources against what the reader came to do. A short lookup can give the fact and its scope. When a claim depends on an example, check that the example shows the result. For a revised chapter, follow the original topics through Contents to their explanations, examples and qualifications. [Technical Note Writing Standard](./technical-note-writing-standard.md)
 5. If the note has source links, move them into a final `## References` section instead of leaving them scattered through the draft body.
-6. Install the development dependencies with `npm ci` on a fresh checkout. Rebuild Home, the static articles, both indexes and the analytics route map, then generate the sitemap. The same command refreshes article HTML after a Notes template or Markdown renderer change. [Shell-only changes](../../project/developer-guide.md#verification)
+6. Install the development dependencies with `npm ci` on a fresh checkout. Rebuild Home, About, Privacy, Archive, the static listings and articles, both indexes and the analytics route map, then generate the sitemap. The same command refreshes article HTML after a Notes template or Markdown renderer change. [Shell-only changes](../../project/developer-guide.md#verification)
 
    ```bash
    npm run generate:notes
@@ -52,7 +52,7 @@
    ```
 
 7. Check the generated records and open the note in the local preview. [Verify changes](#verify-changes)
-8. Update owner docs only if the repository structure or workflow changed.
+8. Review `git status --short`. A note added without illustrations or other edits should show only its Markdown source. Include any assets the note needs. Leave the following [generated outputs](#generated-outputs) ignored. [GitHub Pages](../../project/developer-guide.md#github-pages) rebuilds them from the same revision. Update owner docs only if the repository structure or workflow changed.
 
 ## Workflow Variants
 
@@ -91,10 +91,12 @@
 
 ## Generated Outputs
 
+The generator writes these paths under the repository root for preview and release. Each Notes page contains a complete directory, counts and popular tags so it can render before the index arrives. A single addition can still refresh every copy on disk. Rebuild after switching revisions or after an interrupted generation.
+
 - `index.html`
   - the three most recently updated notes in browse order and the current categories, collections and counts for both Home menus. Edit the [Home template](../../../../scripts/templates/home.html) and regenerate it with the notes.
 - `about/index.html` and `privacy/index.html`
-  - only the desktop and mobile menu fragments between the paired `generated:notes-*` and `end:notes-*` comments. Keep edits to the surrounding pages outside these markers.
+  - the [About](../../../../scripts/templates/about.html) and [Privacy](../../../../scripts/templates/privacy.html) templates supply the entire pages. Edit those templates and leave each pair of desktop and mobile menu comments adjacent. The generator fills both slots with the Home directory.
 - `archive/index.html` and `archive/note/index.html`
   - the first ten notes in browse order and category links derived from the note folders. The fallback links remain available without JavaScript. If the browse request fails, keep a matching unfiltered first page and offer a retry alongside the generated navigation. For a pending filter, search or grid request, keep unrelated rows hidden and show recovery actions. Edit the [shared template](../../../../scripts/templates/notes.html) and regenerate both entrances.
 - `archive/note/<category>/index.html` and `archive/note/<category>/<collection>/index.html`

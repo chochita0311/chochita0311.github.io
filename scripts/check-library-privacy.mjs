@@ -1,10 +1,11 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { runInNewContext } from "node:vm";
-import { DOMParser, parseHTML } from "linkedom";
+import { parseHTML } from "linkedom";
 import routes from "../assets/js/archive/route.js";
 import { mountPrivacy } from "../assets/js/shell/privacy.mjs";
 import { makeProbe } from "./ga4-probe.mjs";
+import { libraryTestPages } from "./library-test-pages.mjs";
 
 const read = (file) => readFile(new URL("../" + file, import.meta.url), "utf8");
 const home = await read("index.html");
@@ -130,6 +131,8 @@ function click(label) {
 }
 
 const previews = [];
+// Underscores distinguish the test values from any valid public slug.
+const privateInput = /private_|Results for/;
 function open(
   html,
   path = html === settings ? "/privacy/" : "/",
@@ -139,10 +142,10 @@ function open(
   const window = new EventTarget();
   const { document } = parseHTML(html);
   const location = new URL(path, origin);
-  location.search = "?q=private-query&tag=private-tag";
-  location.hash = "#private-fragment";
-  document.title = "Results for private-query";
-  document.referrer = "https://example.org/?q=private-referrer";
+  location.search = "?q=private_query&tag=private_tag";
+  location.hash = "#private_fragment";
+  document.title = "Results for private_query";
+  document.referrer = "https://example.org/?q=private_referrer";
   document.cookie = "";
   Object.assign(window, { top: window, ArchiveRoutes: routes, document, location });
   Object.assign(globalThis, { window, document, location });
@@ -179,8 +182,7 @@ assert.match(
 assert.match(get(".privacy-page").textContent, /exclude site search terms/);
 assert.equal(get(".privacy-prompt"), null);
 
-const sitemap = new DOMParser().parseFromString(await read("sitemap.xml"), "application/xml");
-const paths = [...sitemap.querySelectorAll("loc")].map((loc) => new URL(loc.textContent).pathname);
+const { paths, first, second, unlisted } = libraryTestPages(await read("sitemap.xml"));
 for (const path of paths) {
   if (path === "/") continue;
   const html = await read(path.slice(1) + "index.html");
@@ -265,7 +267,6 @@ for (const value of [
 
 // No history is replayed. A successful choice starts at the current committed article.
 values.clear();
-const [first, second] = paths.filter((path) => routes.parsePathname(path).type === "note-detail");
 const article = await read(first.slice(1) + "index.html");
 const commit = () => globalThis.window.dispatchEvent(new Event("archive:page-shown"));
 const storage = () => globalThis.window.dispatchEvent(Object.assign(new Event("storage"), { key }));
@@ -296,7 +297,7 @@ commit();
 display(first);
 expectViews(second, first, first);
 
-open(article, first.replace(/[^/]+\/$/, "unknown/"));
+open(article, unlisted);
 expectViews();
 open(article, routes.canonicalUrl(first));
 expectViews();
@@ -524,7 +525,7 @@ for (const path of paths) {
       ],
     ],
   );
-  assert.doesNotMatch(JSON.stringify(globalThis.window.dataLayer), /private-|Results for/);
+  assert.doesNotMatch(JSON.stringify(globalThis.window.dataLayer), privateInput);
   expectViews();
 }
 open(settings, routes.canonicalUrl("/privacy/"));
@@ -679,7 +680,7 @@ assert.deepEqual(
     ["page_view", second],
   ],
 );
-assert.doesNotMatch(JSON.stringify(probePage.dataLayer), /private-|Results for/);
+assert.doesNotMatch(JSON.stringify(probePage.dataLayer), privateInput);
 assert.equal(probePage["ga-disable-" + testId], false);
 assert.equal(probePage.fetch("http://test.localhost/g/collect?a=1"), collector + "/g/collect?a=1");
 assert.equal(probePage.fetch("/assets/app.js"), "/assets/app.js");

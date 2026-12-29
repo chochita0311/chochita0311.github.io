@@ -4,10 +4,12 @@
   "version": "1.0.0",
   "description": "Lightweight static Markdown archive site for GitHub Pages.",
   "scripts": {
+    "preview": "npm run generate:notes && python3 -m http.server --bind 127.0.0.1 4173",
+    "test": "node --test \"scripts/check-*.mjs\"",
     "generate:notes": "node scripts/generate-archives-index.mjs && node scripts/generate-sitemap.mjs",
     "generate:note-shell": "node scripts/generate-note-shell.mjs",
     "generate:sitemap": "node scripts/generate-sitemap.mjs",
-    "format": "prettier \"index.html\" \"assets/**/*.{html,css,js,mjs,json}\" \"scripts/**/*.mjs\" --config configs/lint/prettier.config.json --ignore-path configs/lint/prettier.ignore --write",
+    "format": "prettier \"assets/**/*.{html,css,js,mjs,json}\" \"scripts/**/*.mjs\" --config configs/lint/prettier.config.json --ignore-path configs/lint/prettier.ignore --write",
     "format:check": "prettier \"index.html\" \"assets/**/*.{html,css,js,mjs,json}\" \"scripts/**/*.mjs\" --config configs/lint/prettier.config.json --ignore-path configs/lint/prettier.ignore --check",
     "lint:js": "eslint --config configs/lint/eslint.config.js \"assets/js/**/*.{js,mjs}\" \"scripts/**/*.mjs\"",
     "lint": "npm run format:check && npm run lint:js && node scripts/check-note-shell.mjs"

@@ -10,22 +10,24 @@
 
 - The site is a static web app built with HTML, CSS, and JavaScript.
 - The [Home template](../../../scripts/templates/home.html) supplies `index.html` with Notes and Design entrances, search and recent writing. Its shared navigation links to About.
-- `about/index.html` owns the English author profile and its page metadata at `/about/`. It shares the site's appearance, primary navigation, Library drawer and Notes search.
-- [Privacy](../../../privacy/index.html) is a static notice with controls for this browser’s analytics preference. It uses the same header and reading measure. This utility page is marked `noindex` and excluded from the content sitemap and page-view observer.
+- The [About template](../../../scripts/templates/about.html) owns the English author profile and its page metadata at `/about/`. It shares the site's appearance, primary navigation, Library drawer and Notes search.
+- The [Privacy template](../../../scripts/templates/privacy.html) supplies a static notice with controls for this browser’s analytics preference. It uses the same header and reading measure. This utility page is marked `noindex` and excluded from the content sitemap and page-view observer.
 - The [Notes template](../../../scripts/templates/notes.html) supplies both generated entrances, the canonical archive at `archive/index.html` and Notes at `archive/note/index.html`. They share the first page of notes, category links for static browsing and the same reader controls. Each category, collection and article has its own HTML, canonical URL and Open Graph URL. The [note data contract](../archive/note/note-data-contract.md#runtime-use) describes how the reader handles incoming URLs.
 - `archive/design/index.html` owns the `Design` collection archive surface at `/archive/design/`.
 - The entry pages share a 25-pixel cheetah mark. The served SVG keeps the original 256-pixel photograph, circular crop and geometry, with a quality-88 JPEG inside. The original SVG contains the PNG master. [Served mark](../../../assets/cheetah-mark.svg) · [Image master](../../../assets/favicon.svg)
-- `.nojekyll` keeps GitHub Pages from transforming note Markdown into `.html`, which preserves runtime fetches to `NOTES/**/*.md`.
+- The [Pages workflow](developer-guide.md#github-pages) publishes static files including `.nojekyll` and the original `NOTES/**/*.md` files. The reader fetches those paths directly.
 - The published shell no longer depends on Tailwind runtime output.
 
 ## Generated Runtime Data
 
-- `scripts/generate-archives-index.mjs` builds the browse and search indexes and invokes `scripts/generate-note-pages.mjs` to render each Markdown article using the Notes shell and reader renderer. The same build runs [the Home generator](../../../scripts/generate-home.mjs) with the browse records. Both generators use LinkeDOM.
+The [generated pages and data](../archive/note/note-maintenance-workflow.md#generated-outputs) live at their public paths after a build and stay outside Git. The full directory, counts and tags are available before the first browse request returns. Building a fresh checkout requires only the tracked sources and locked development dependencies. Git still tracks the imported Design catalog and the three classic scripts below, which have no per-note content.
+
+- `scripts/generate-archives-index.mjs` builds the browse and search indexes and invokes `scripts/generate-note-pages.mjs` to render each Markdown article using the Notes shell and reader renderer. The [Home generator](../../../scripts/generate-home.mjs) renders the directory once from the browse records. The About and Privacy templates reuse both menus. The Notes shell uses the desktop menu. Both generators use LinkeDOM.
 - The Notes generator and browser share the comparison functions in `assets/js/note/index-data.mjs`. The [note data contract](../archive/note/note-data-contract.md#generated-data-contract) defines the browse index, article navigation and list orders. Generation and shell validation share `scripts/note-metadata.mjs` for frontmatter and the former article URLs declared in `aliases`.
 - `scripts/generate-note-shell.mjs` writes the classic `assets/js/note/index-bootstrap.js` for Notes, Design and cached pages. It keeps a fallback index with the rail in `assets/js/shell/sidebar.js` and writes `assets/js/landing/main.js` for cached Home HTML. The Sidebar and legacy Home scripts keep the public URLs used by older HTML.
 - Full Notes generation publishes the shell replacements before writing Notes HTML, Home or either index. A shell replacement failure stops the sitemap command and can leave earlier shell replacements in place. Rerunning the generator skips shell files whose contents already match. [Generation and verification commands](developer-guide.md#verification)
 - `assets/generated/archives-index.json` is the generated runtime archive index derived from `NOTES/`.
-- [Analytics routes](../../../assets/generated/analytics-routes.json) map article URLs and aliases to stable positive IDs. Other eligible public pages have a null ID. `generate-note-pages.mjs` builds the map from current and former article paths. It retains both parent listings for historical visitors without regenerating retired HTML or sitemap entries. `generate-archives-index.mjs` writes the JSON. The build has no access to reporting credentials or counts. The [private job](developer-guide.md#analytics-totals) uses this map to query the production stream.
+- Analytics routes in `assets/generated/analytics-routes.json` map article URLs and aliases to stable positive IDs. Other eligible public pages have a null ID. `generate-note-pages.mjs` builds the map from current and former article paths. It retains both parent listings for historical visitors without regenerating retired HTML or sitemap entries. `generate-archives-index.mjs` writes the JSON. The build has no access to reporting credentials or counts. The [private job](developer-guide.md#analytics-totals) uses this map to query the production stream.
 - `assets/generated/archives-search-index.json` is the generated reverse search index derived from Markdown title, tags, and body content.
 - `sitemap.xml` is the generated crawl-discovery file. [URL and modification date rules](../archive/note/note-maintenance-workflow.md#generated-outputs)
 - `robots.txt` is the crawl-entry file that keeps the published sitemap location discoverable to search crawlers.
@@ -175,7 +177,7 @@
 - Keep the visible archive model aligned to `NOTES/<category>/<collection>/<note>.md`.
 - Treat Markdown files as the only durable note content source.
 - Treat `assets/generated/archives-index.json` and `assets/generated/archives-search-index.json` as generated runtime output, not hand-edited source content.
-- Edit the Design entrance in `archive/design/index.html`. For Home and Notes, edit the corresponding template in `scripts/templates/` and rebuild the pages, including Archive, using the [note maintenance workflow](../archive/note/note-maintenance-workflow.md#core-workflow).
+- Edit the Design entrance in `archive/design/index.html`. For Home, About, Privacy and Notes, edit the corresponding template in `scripts/templates/` and rebuild the pages, including Archive, using the [note maintenance workflow](../archive/note/note-maintenance-workflow.md#core-workflow).
 - Treat `sitemap.xml` as generated output aligned to the published URL shape, not hand-edited source content.
 - Keep `robots.txt` minimal and stable unless crawl restrictions or sitemap location change.
 - Keep the same Notes and Design destinations reachable through the desktop rail and the compact Library drawer. The [design constitution](../design/design-constitution.md) defines their responsive layout.

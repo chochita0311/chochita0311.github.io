@@ -39,19 +39,24 @@ for (const note of notes) {
 }
 assert.deepEqual(map, expected);
 
+// A real note can already have listed aliases, even when it is first in the index.
+// Use known paths for the cases that require an ID to lose its last listed route.
+const article = "/archive/note/current/folder/first/";
+const second = "/archive/note/current/folder/" + encodeURIComponent("둘") + "/";
 const oldPath = "/archive/note/old/folder/old-title/";
-const article = routes.buildNoteDetailPath(notes[0]);
 const movedRoutes = buildAnalyticsRoutes(
   new Map([
-    [article, notes[0].id],
-    [oldPath, notes[0].id],
+    [article, 1],
+    [oldPath, 1],
+    [second, 2],
   ]),
 );
 assert.equal(movedRoutes["/archive/note/old/"], null);
 assert.equal(movedRoutes["/archive/note/old/folder/"], null);
 assert.equal(movedRoutes[oldPath], movedRoutes[article]);
-const second = routes.buildNoteDetailPath(notes[1]);
-const payload = { ...map, [oldPath]: notes[0].id };
+let payload = { ...movedRoutes };
+delete payload["/archive/note/old/"];
+delete payload["/archive/note/old/folder/"];
 const metadata = { timeZone: "Asia/Seoul" };
 const metrics = (...counts) => counts.map((value) => ({ value: String(value) }));
 const row = (value, count) => ({ dimensionValues: [{ value }], metricValues: metrics(count) });
@@ -60,7 +65,13 @@ const reports = [
   {
     metadata,
     rowCount: 5,
-    rows: [row("/", 1), row("/archive/note/", 2), row(article, 2), row(oldPath, 1), row(second, 0)],
+    rows: [
+      row("/", 1),
+      row("/archive/note/", 2),
+      row(article, 2),
+      row(oldPath, 1),
+      row(decodeURIComponent(second), 0),
+    ],
   },
 ];
 const values = new Map([
@@ -110,7 +121,11 @@ const context = {
         );
         assert.equal(filters[3].fieldName, "pagePath");
         assert.ok(filters[3].inListFilter.caseSensitive);
-        assert.deepEqual(filters[3].inListFilter.values, Object.keys(payload));
+        const paths = Object.keys(payload).flatMap((path) => [
+          path,
+          decodeURIComponent(path).normalize("NFC"),
+        ]);
+        assert.deepEqual(filters[3].inListFilter.values, [...new Set(paths)]);
         if (response instanceof Error) throw response;
         return { reports: response };
       },
@@ -161,13 +176,16 @@ const context = {
   },
 };
 runInNewContext(await read("scripts/analytics/Code.gs"), context);
+const listedAlias = { ...movedRoutes };
+delete listedAlias[article];
+assert.equal(context.reportPaths_(listedAlias, [1, 2]).get(oldPath), 1);
 assert.equal(context.doGet(), null);
 assert.equal(context.doPost, undefined);
 context.install();
 context.install();
 assert.equal(triggers.length, 1);
 assert.throws(() => context.reportPaths_({ ...map, "/privacy/": 1 }));
-assert.throws(() => context.reportPaths_({ ...map, [article.replace("note", "%6Eote")]: 2 }));
+assert.throws(() => context.reportPaths_({ ...payload, [article.replace("note", "%6Eote")]: 2 }));
 context.refresh();
 const good = context.doGet({ parameter: { key: "STREAM_ID", path: "/privacy/", refresh: "1" } });
 assert.equal(requests, 1);
@@ -185,7 +203,7 @@ assert.deepEqual(good, {
   from: "2026-12-20",
   through: "2026-12-22",
   visitors: 2,
-  views: { [notes[0].id]: 3, [notes[1].id]: 0 },
+  views: { 1: 3, 2: 0 },
 });
 
 // Both GA4 reports can agree on a truncated set of paths. Reject it before querying GA4.
@@ -201,8 +219,8 @@ for (const missing of [
   ["/archive/"],
   ["/archive/design/"],
   ["/archive/note/"],
-  [routes.buildCategoryPath(notes[1].category)],
-  [routes.buildCollectionPath(notes[1].category, notes[1].collection)],
+  ["/archive/note/current/"],
+  ["/archive/note/current/folder/"],
   [article], // An alias outside the current listings cannot replace the article.
   [article, oldPath],
   [second], // A reported zero is still a known ID.
@@ -211,7 +229,7 @@ for (const missing of [
   assert.throws(() => context.refresh(), /Missing/, missing.join(", "));
   assert.equal(requests, previousRequests);
   assert.deepEqual(context.doGet(), good);
-  for (const path of missing) payload[path] = path === oldPath ? notes[0].id : map[path];
+  for (const path of missing) payload[path] = movedRoutes[path];
 }
 
 // A failed property read has no public error body, and a later GET can recover.
@@ -285,12 +303,18 @@ context.refresh();
 assert.deepEqual(context.doGet(), good, "A valid report can repair corrupt storage");
 
 // Accept moves with stable identity, additions and GA4 corrections, including lower values.
-const moved = second.replace(/[^/]+\/$/, "moved-note/");
-payload[moved] = payload[second];
+payload["/archive/note/current/folder/moved-note/"] = payload[second];
 delete payload[second];
-payload[article.replace(/[^/]+\/$/, "new-note/")] = Math.max(...notes.map((note) => note.id)) + 1;
+payload["/archive/note/current/folder/new-note/"] = 3;
 response = smallerReport;
 context.refresh();
+assert.deepEqual(context.doGet(), { ...good, visitors: 1, views: {} });
+
+// Exercise the same report filters with every published path and its decoded form.
+payload = map;
+const beforePublished = requests;
+context.refresh();
+assert.equal(requests, beforePublished + 1);
 assert.deepEqual(context.doGet(), { ...good, visitors: 1, views: {} });
 console.log(
   `Verified ${Object.keys(map).length} public paths, route continuity, full-period reports, scheduling, aliases, failure retention and anonymous GET recovery.`,

@@ -6,7 +6,9 @@ from functools import partial
 from http.client import HTTPConnection, HTTPException
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from subprocess import run
+from shutil import which
+from subprocess import CalledProcessError, run
+from tempfile import NamedTemporaryFile
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -15,12 +17,20 @@ PORT = 4173
 
 
 def archive_is_running():
-    expected = (ROOT / "archive" / "index.html").read_bytes()
+    # Different worktrees can have identical archive HTML. Only this checkout
+    # can serve a file just created here, even with a plain Python HTTP server.
+    scratch = ROOT / "tmp"
     connection = HTTPConnection(HOST, PORT, timeout=1)
     try:
-        connection.request("GET", "/archive/")
-        response = connection.getresponse()
-        return response.status == 200 and response.read(len(expected) + 1) == expected
+        scratch.mkdir(exist_ok=True)
+        with NamedTemporaryFile(dir=scratch, prefix="preview-") as marker:
+            name = Path(marker.name).name
+            expected = name.encode("ascii")
+            marker.write(expected)
+            marker.flush()
+            connection.request("GET", "/tmp/" + name)
+            response = connection.getresponse()
+            return response.status == 200 and response.read(len(expected) + 1) == expected
     except (HTTPException, OSError):
         return False
     finally:
@@ -34,6 +44,18 @@ def open_archive(port):
 
 
 def main():
+    if not which("npm"):
+        raise SystemExit("Install Node.js 24 and make npm available before opening the preview.")
+    packages = ROOT / "node_modules"
+    if not packages.is_dir() or not any(packages.iterdir()):
+        run(["npm", "ci"], cwd=ROOT, check=True)
+    try:
+        run(["npm", "run", "generate:notes"], cwd=ROOT, check=True)
+    except CalledProcessError:
+        raise SystemExit(
+            "Preview build failed. If dependencies are incomplete, run npm ci in the repository."
+        ) from None
+
     handler = partial(SimpleHTTPRequestHandler, directory=str(ROOT))
     try:
         server = ThreadingHTTPServer((HOST, PORT), handler)

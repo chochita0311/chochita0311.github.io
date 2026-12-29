@@ -22,3 +22,14 @@ tmp/
 /docs/evidence/stages/
 /docs/evidence/improvements/
 /docs/evidence/experiments/
+
+# Static pages and data rebuilt from note sources by npm run generate:notes
+/index.html
+/about/index.html
+/privacy/index.html
+/archive/index.html
+/archive/note/**/index.html
+/assets/generated/archives-index.json
+/assets/generated/archives-search-index.json
+/assets/generated/analytics-routes.json
+/sitemap.xml

@@ -28,7 +28,7 @@
 - `NOTES/`: current long-term Markdown archive
 - `assets/`: frontend assets for the static app
 - `docs/`: documentation map, project guides, design docs, and deeper references
-- `index.html`: current static entry page
+- `scripts/templates/`: editable Home, About, Privacy and Notes templates. Run `npm run generate:notes` before serving a fresh checkout.
 
 ## Source Of Truth
 - Keep `AGENTS.md` short and operational
@@ -50,6 +50,7 @@
 - When writing, importing, editing, or reviewing notes under `NOTES/Technology/`, follow the [technical note writing standard](docs/policies/archive/note/technical-note-writing-standard.md).
 - Keep folders and filenames easy to search and understand
 - After changing a note or its path, rebuild and verify the static pages, browse index, search index, analytics route map and sitemap using the [note maintenance workflow](docs/policies/archive/note/note-maintenance-workflow.md#core-workflow).
+- Keep generated pages and data out of Git. [GitHub Pages](docs/policies/project/developer-guide.md#github-pages) needs the built artifact.
 
 ## Documentation Rules
 - When behavior, structure, setup, or workflow changes, update the relevant Markdown docs in the same turn
