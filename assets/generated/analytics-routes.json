@@ -14,6 +14,7 @@
   "/archive/note/technology/messaging/": null,
   "/archive/note/technology/software-engineering/": null,
   "/archive/note/technology/spring/": null,
+  "/archive/note/technology/storage/": null,
   "/archive/note/english/langs-studio/how-much-can-you-handle/": 1,
   "/archive/note/english/langs-studio/job-interview/": 2,
   "/archive/note/english/langs-studio/restaurant/": 3,
@@ -118,5 +119,6 @@
   "/archive/note/technology/spring/hibernate-sql-restriction/": 27,
   "/archive/note/technology/spring/self-invocation-in-spring-aop/": 32,
   "/archive/note/technology/spring/spring-boot-application-runner/": 34,
-  "/archive/note/technology/spring/spring-async-thread-pools/": 21
+  "/archive/note/technology/spring/spring-async-thread-pools/": 21,
+  "/archive/note/technology/storage/data-compression-with-zstandard-and-apfs/": 106
 }

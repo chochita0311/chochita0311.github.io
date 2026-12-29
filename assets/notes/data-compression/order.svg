@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="264" viewBox="0 0 760 264" role="img" aria-labelledby="title description" lang="ko">
+  <title id="title">행 순서에 따른 보관본 크기</title>
+  <desc id="description">같은 20만 행을 Zstandard 레벨 3으로 각각 압축했다. 수집 순서 189,570 B, 무작위 순서 1,620,299 B.</desc>
+  <style>
+    svg {
+      font-family: system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      font-variant-numeric: tabular-nums;
+      --surface: #f4f6fa;
+      --rule: #dce1ea;
+      --ink: #151a24;
+      --muted: #586378;
+      --bar: #2563eb;
+      --base: #8295b3;
+    }
+    @media (prefers-color-scheme: dark) {
+      svg {
+        --surface: #191d25;
+        --rule: #343b49;
+        --ink: #e5e7eb;
+        --muted: #aab4c5;
+        --bar: #52bafa;
+        --base: #74859f;
+      }
+    }
+    text { fill: var(--ink); }
+    .title { font-size: 23px; font-weight: 700; letter-spacing: -0.5px; }
+    .caption { font-size: 16px; font-weight: 500; fill: var(--muted); }
+    .grid { stroke: var(--rule); stroke-width: 1.25; }
+    .tick { fill: var(--muted); font-size: 14px; text-anchor: middle; }
+    .label { font-size: 17px; font-weight: 600; }
+    .amount { font-size: 18px; font-weight: 650; text-anchor: end; }
+    .bar { fill: var(--bar); }
+    .base { fill: var(--base); }
+    @media (max-width: 530px) {
+      .title { font-size: 32px; }
+      .caption { font-size: 24px; }
+      .label, .amount { font-size: 28px; transform: translateY(-19px); }
+      .grid, .tick:not(:first-child, :last-child) { display: none; }
+      .tick { font-size: 22px; }
+      .tick:first-child { text-anchor: start; transform: translateX(-162px); }
+      .tick:last-child { text-anchor: end; transform: translateX(142px); }
+      .plot { transform: translateX(28px) scaleX(1.76); }
+      .bar { transform: translateY(10px); }
+    }
+  </style>
+  <rect width="760" height="264" rx="12" fill="var(--surface)"/>
+  <text class="title" x="28" y="43">행 순서에 따른 보관본 크기</text>
+  <text class="caption" x="28" y="73">시세 20만 행 · Zstandard 레벨 3</text>
+  <g class="grid">
+    <path d="M190 96V210"/>
+    <path d="M290 96V210"/>
+    <path d="M390 96V210"/>
+    <path d="M490 96V210"/>
+    <path d="M590 96V210"/>
+  </g>
+  <g>
+    <text class="tick" x="190" y="239">0</text>
+    <text class="tick" x="290" y="239">500,000</text>
+    <text class="tick" x="390" y="239">1,000,000</text>
+    <text class="tick" x="490" y="239">1,500,000</text>
+    <text class="tick" x="590" y="239">2,000,000</text>
+  </g>
+  <g aria-label="수집 순서 189,570 B">
+    <text class="label" x="28" y="130">수집 순서</text>
+    <g class="plot" transform="translate(190 0)">
+      <rect class="bar base" y="114" width="37.914" height="20" rx="3"/>
+    </g>
+    <text class="amount" x="732" y="130">189,570 B</text>
+  </g>
+  <g aria-label="무작위 순서 1,620,299 B">
+    <text class="label" x="28" y="194">무작위 순서</text>
+    <g class="plot" transform="translate(190 0)">
+      <rect class="bar" y="178" width="324.0598" height="20" rx="3"/>
+    </g>
+    <text class="amount" x="732" y="194">1,620,299 B</text>
+  </g>
+</svg>

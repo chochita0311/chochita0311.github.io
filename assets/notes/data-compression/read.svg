@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="380" viewBox="0 0 760 380" role="img" aria-labelledby="title description" lang="ko">
+  <title id="title">APFS 압축 파일 읽기</title>
+  <desc id="description">macOS가 파일에서 요청한 범위를 읽는 두 가지 경로다. 앱이 파일에서 필요한 범위를 요청하면 macOS가 캐시를 확인한다. 캐시에 요청한 원문이 모두 있으면 해당 바이트를 앱에 돌려준다. macOS가 디스크에서 압축된 조각을 읽어 필요한 부분을 복원하고 요청한 원문을 앱에 돌려준다.</desc>
+  <style>
+    svg {
+      font-family: system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      font-variant-numeric: tabular-nums;
+      --surface: #f4f6fa;
+      --panel: #ffffff;
+      --focus: #e9efff;
+      --rule: #dce1ea;
+      --ink: #151a24;
+      --bar: #2563eb;
+    }
+    @media (prefers-color-scheme: dark) {
+      svg {
+        --surface: #191d25;
+        --panel: #232830;
+        --focus: #20364a;
+        --rule: #343b49;
+        --ink: #e5e7eb;
+        --bar: #52bafa;
+      }
+    }
+    text { fill: var(--ink); }
+    .node { fill: var(--panel); stroke: var(--rule); stroke-width: 1.5; }
+    .label { font-size: 19px; font-weight: 650; text-anchor: middle; }
+    .decision { fill: var(--focus); stroke: var(--bar); stroke-width: 1.6; }
+    .branch { font-size: 17px; font-weight: 600; fill: var(--bar); }
+    .line { fill: none; stroke: var(--bar); stroke-width: 2; stroke-linejoin: round; }
+    .arrow { marker-end: url(#arrow); }
+    @media (max-width: 530px) {
+      .label { font-size: 26px; }
+      .branch { font-size: 24px; }
+      .line { stroke-width: 3; }
+    }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" markerUnits="strokeWidth" orient="auto">
+      <path d="M0 1L9 5L0 9Z" fill="var(--bar)"/>
+    </marker>
+  </defs>
+  <rect width="760" height="380" rx="12" fill="var(--surface)"/>
+  <g id="request">
+    <rect class="node" x="240" y="24" width="280" height="54" rx="27"/>
+    <text class="label" x="380" y="58">앱의 읽기 요청</text>
+  </g>
+  <g>
+    <path class="line arrow" d="M380 78V124"/>
+    <text class="branch" x="398" y="106">캐시 확인</text>
+  </g>
+  <g id="cache">
+    <path class="decision" d="M380 124L600 181L380 238L160 181Z"/>
+    <text class="label" x="380" y="176">요청한 원문이 <tspan x="380" dy="26">캐시에 있나?</tspan></text>
+  </g>
+  <path class="line" d="M380 238V262"/>
+  <g>
+    <path class="line arrow" d="M380 262H200V302"/>
+    <text class="branch" x="182" y="281" text-anchor="end">없음</text>
+  </g>
+  <g>
+    <path class="line arrow" d="M380 262H560V302"/>
+    <text class="branch" x="578" y="281">있음</text>
+  </g>
+  <g id="disk">
+    <rect class="node" x="28" y="302" width="344" height="54" rx="27"/>
+    <text class="label" x="200" y="336">디스크에서 읽고 압축 해제</text>
+  </g>
+  <g id="result">
+    <rect class="node" x="388" y="302" width="344" height="54" rx="27"/>
+    <text class="label" x="560" y="336">캐시에서 바로 반환</text>
+  </g>
+</svg>

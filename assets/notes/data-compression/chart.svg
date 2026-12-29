@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="328" viewBox="0 0 760 328" role="img" aria-labelledby="title description" lang="ko">
+  <title id="title">파일별 디스크 할당량</title>
+  <desc id="description">같은 시세 20만 행을 APFS 볼륨에 저장하고 각 파일의 st_blocks에 512바이트를 곱해 할당량을 구했다. 원본 JSONL 11,220 KiB, APFS 압축 사본 1,656 KiB, Zstandard 보관본 188 KiB.</desc>
+  <style>
+    svg {
+      font-family: system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      font-variant-numeric: tabular-nums;
+      --surface: #f4f6fa;
+      --rule: #dce1ea;
+      --ink: #151a24;
+      --muted: #586378;
+      --bar: #2563eb;
+      --base: #8295b3;
+    }
+    @media (prefers-color-scheme: dark) {
+      svg {
+        --surface: #191d25;
+        --rule: #343b49;
+        --ink: #e5e7eb;
+        --muted: #aab4c5;
+        --bar: #52bafa;
+        --base: #74859f;
+      }
+    }
+    text { fill: var(--ink); }
+    .title { font-size: 23px; font-weight: 700; letter-spacing: -0.5px; }
+    .caption { font-size: 16px; font-weight: 500; fill: var(--muted); }
+    .grid { stroke: var(--rule); stroke-width: 1.25; }
+    .tick { fill: var(--muted); font-size: 14px; text-anchor: middle; }
+    .label { font-size: 17px; font-weight: 600; }
+    .amount { font-size: 18px; font-weight: 650; text-anchor: end; }
+    .bar { fill: var(--bar); }
+    .base { fill: var(--base); }
+    @media (max-width: 530px) {
+      .title { font-size: 32px; }
+      .caption { font-size: 24px; }
+      .label, .amount { font-size: 28px; transform: translateY(-19px); }
+      .grid, .tick:not(:first-child, :last-child) { display: none; }
+      .tick { font-size: 22px; }
+      .tick:first-child { text-anchor: start; transform: translateX(-162px); }
+      .tick:last-child { text-anchor: end; transform: translateX(142px); }
+      .plot { transform: translateX(28px) scaleX(1.76); }
+      .bar { transform: translateY(10px); }
+    }
+  </style>
+  <rect width="760" height="328" rx="12" fill="var(--surface)"/>
+  <text class="title" x="28" y="43">파일별 디스크 할당량</text>
+  <text class="caption" x="28" y="73">시세 20만 행 · APFS 볼륨</text>
+  <g class="grid">
+    <path d="M190 96V274"/>
+    <path d="M323.333 96V274"/>
+    <path d="M456.667 96V274"/>
+    <path d="M590 96V274"/>
+  </g>
+  <g>
+    <text class="tick" x="190" y="303">0</text>
+    <text class="tick" x="323.333" y="303">4,000</text>
+    <text class="tick" x="456.667" y="303">8,000</text>
+    <text class="tick" x="590" y="303">12,000</text>
+  </g>
+  <g aria-label="원본 JSONL 11,220 KiB">
+    <text class="label" x="28" y="130">원본 JSONL</text>
+    <g class="plot" transform="translate(190 0)">
+      <rect class="bar base" y="114" width="374.0" height="20" rx="3"/>
+    </g>
+    <text class="amount" x="732" y="130">11,220 KiB</text>
+  </g>
+  <g aria-label="APFS 압축 사본 1,656 KiB">
+    <text class="label" x="28" y="194">APFS 압축 사본</text>
+    <g class="plot" transform="translate(190 0)">
+      <rect class="bar" y="178" width="55.2" height="20" rx="3"/>
+    </g>
+    <text class="amount" x="732" y="194">1,656 KiB</text>
+  </g>
+  <g aria-label="Zstandard 보관본 188 KiB">
+    <text class="label" x="28" y="258">Zstandard 보관본</text>
+    <g class="plot" transform="translate(190 0)">
+      <rect class="bar" y="242" width="6.2667" height="20" rx="3"/>
+    </g>
+    <text class="amount" x="732" y="258">188 KiB</text>
+  </g>
+</svg>

@@ -1,0 +1,30 @@
+{
+  "version": 2,
+  "lang": "ko",
+  "view": "records",
+  "title": "행 순서에 따른 보관본 크기",
+  "summary": "시세 20만 행 · Zstandard 레벨 3",
+  "unit": "B",
+  "valueLabel": "파일 크기",
+  "nodes": [
+    {
+      "id": "ordered",
+      "label": "수집 순서",
+      "kind": "file",
+      "source": "2. JSONL의 행 순서를 바꾸면 · Zstandard 1.5.7, Python 3.9.6",
+      "data": {
+        "value": 189570
+      }
+    },
+    {
+      "id": "shuffled",
+      "label": "무작위 순서",
+      "kind": "file",
+      "source": "2. JSONL의 행 순서를 바꾸면 · Zstandard 1.5.7, Python 3.9.6",
+      "data": {
+        "value": 1620299
+      }
+    }
+  ],
+  "edges": []
+}

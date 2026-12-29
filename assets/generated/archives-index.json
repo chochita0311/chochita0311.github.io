@@ -1800,5 +1800,25 @@
     "category": "Technology",
     "collection": "Spring",
     "path": "NOTES/Technology/Spring/@Async & Thread Pool.md"
+  },
+  {
+    "id": 106,
+    "slug": "data-compression-with-zstandard-and-apfs",
+    "title": "Data Compression with Zstandard and APFS",
+    "summary": "클라우드에는 Zstandard로 압축한 `.zst`를 보관하고, Mac에서 자주 읽는 파일은 `ditto`로 압축해 둔 채 원본처럼 읽음",
+    "tags": [
+      "data-compression",
+      "zstandard",
+      "zstd",
+      "apfs",
+      "macos",
+      "file-system",
+      "jsonl"
+    ],
+    "created": "2026-12-28",
+    "updated": "2026-12-29",
+    "category": "Technology",
+    "collection": "Storage",
+    "path": "NOTES/Technology/Storage/Data Compression with Zstandard and APFS.md"
   }
 ]

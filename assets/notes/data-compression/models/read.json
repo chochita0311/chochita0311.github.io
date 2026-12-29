@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "view": "flowchart",
+  "lang": "ko",
+  "title": "APFS 압축 파일 읽기",
+  "summary": "macOS가 파일에서 요청한 범위를 읽는 두 가지 경로다.",
+  "nodes": [
+    {
+      "id": "request",
+      "label": "앱의 읽기 요청",
+      "kind": "start",
+      "source": "3. 누가 압축을 풀까? · Apple XNU decmpfs_read_compressed"
+    },
+    {
+      "id": "cache",
+      "label": "요청한 원문이 캐시에 있나?",
+      "kind": "decision",
+      "source": "3. 누가 압축을 풀까? · Apple XNU decmpfs_read_compressed"
+    },
+    {
+      "id": "disk",
+      "label": "디스크에서 읽고 압축 해제",
+      "kind": "end",
+      "source": "3. 누가 압축을 풀까? · Apple XNU decmpfs_read_compressed"
+    },
+    {
+      "id": "result",
+      "label": "캐시에서 바로 반환",
+      "kind": "end",
+      "source": "3. 누가 압축을 풀까? · Apple XNU decmpfs_read_compressed"
+    }
+  ],
+  "edges": [
+    {
+      "from": "request",
+      "to": "cache",
+      "label": "캐시 확인",
+      "status": "confirmed",
+      "source": "3. 누가 압축을 풀까? · Apple XNU decmpfs_read_compressed",
+      "detail": "앱이 파일에서 필요한 범위를 요청하면 macOS가 캐시를 확인한다."
+    },
+    {
+      "from": "cache",
+      "to": "result",
+      "label": "있음",
+      "status": "confirmed",
+      "source": "3. 누가 압축을 풀까? · Apple XNU decmpfs_read_compressed",
+      "detail": "캐시에 요청한 원문이 모두 있으면 해당 바이트를 앱에 돌려준다."
+    },
+    {
+      "from": "cache",
+      "to": "disk",
+      "label": "없음",
+      "status": "confirmed",
+      "source": "3. 누가 압축을 풀까? · Apple XNU decmpfs_read_compressed",
+      "detail": "macOS가 디스크에서 압축된 조각을 읽어 필요한 부분을 복원하고 요청한 원문을 앱에 돌려준다."
+    }
+  ]
+}

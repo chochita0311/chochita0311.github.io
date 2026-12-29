@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "view": "sequence",
+  "lang": "ko",
+  "title": "두 번째 행을 복원하는 순서",
+  "summary": "첫 행을 출력한 뒤 53바이트 전을 두 번 참조한다. 두 번째 행은 복사 49바이트와 리터럴 4바이트로 완성된다.",
+  "nodes": [
+    {
+      "id": "decoder",
+      "label": "디코더",
+      "kind": "service",
+      "source": "2. 두 번째 행을 복원하는 순서 · Zstandard 1.5.7 레벨 3 · JSONL 예제 106바이트"
+    },
+    {
+      "id": "out",
+      "label": "출력 버퍼",
+      "kind": "store",
+      "source": "2. 두 번째 행을 복원하는 순서 · Zstandard 1.5.7 레벨 3 · JSONL 예제 106바이트"
+    }
+  ],
+  "edges": [
+    {
+      "from": "decoder",
+      "to": "out",
+      "label": "53바이트 전부터 43바이트 복사",
+      "status": "observed",
+      "source": "2. 두 번째 행을 복원하는 순서 · Zstandard 1.5.7 레벨 3 · JSONL 예제 106바이트",
+      "detail": "출력 위치 53에서 첫 행의 0~42번 바이트를 복사한다."
+    },
+    {
+      "from": "decoder",
+      "to": "out",
+      "label": "7을 그대로 기록",
+      "status": "observed",
+      "source": "2. 두 번째 행을 복원하는 순서 · Zstandard 1.5.7 레벨 3 · JSONL 예제 106바이트",
+      "detail": "출력 위치 96에 수량의 끝자리 7을 쓴다."
+    },
+    {
+      "from": "decoder",
+      "to": "out",
+      "label": "53바이트 전부터 6바이트 복사",
+      "status": "observed",
+      "source": "2. 두 번째 행을 복원하는 순서 · Zstandard 1.5.7 레벨 3 · JSONL 예제 106바이트",
+      "detail": "출력 위치 97에서 첫 행의 44~49번 바이트인 ,\"ts\":를 복사한다."
+    },
+    {
+      "from": "decoder",
+      "to": "out",
+      "label": "1과 닫는 괄호, 줄바꿈 기록",
+      "status": "observed",
+      "source": "2. 두 번째 행을 복원하는 순서 · Zstandard 1.5.7 레벨 3 · JSONL 예제 106바이트",
+      "detail": "출력 위치 103부터 시각 1, 닫는 중괄호와 줄바꿈을 쓴다."
+    }
+  ]
+}

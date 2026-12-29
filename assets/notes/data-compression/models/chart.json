@@ -1,0 +1,39 @@
+{
+  "version": 2,
+  "lang": "ko",
+  "view": "records",
+  "title": "파일별 디스크 할당량",
+  "summary": "시세 20만 행 · APFS 볼륨",
+  "unit": "KiB",
+  "valueLabel": "할당량",
+  "nodes": [
+    {
+      "id": "raw",
+      "label": "원본 JSONL",
+      "kind": "file",
+      "source": "4. 가상 시세 파일 실험 · macOS 26.7.3",
+      "data": {
+        "value": 11220
+      }
+    },
+    {
+      "id": "local",
+      "label": "APFS 압축 사본",
+      "kind": "file",
+      "source": "4. 가상 시세 파일 실험 · macOS 26.7.3",
+      "data": {
+        "value": 1656
+      }
+    },
+    {
+      "id": "zstd",
+      "label": "Zstandard 보관본",
+      "kind": "file",
+      "source": "4. 가상 시세 파일 실험 · macOS 26.7.3",
+      "data": {
+        "value": 188
+      }
+    }
+  ],
+  "edges": []
+}

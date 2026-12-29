@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="356" viewBox="0 0 760 356" role="img" aria-labelledby="title description" lang="ko">
+  <title id="title">두 번째 행을 복원하는 순서</title>
+  <desc id="description">첫 행을 출력한 뒤 53바이트 전을 두 번 참조한다. 두 번째 행은 복사 49바이트와 리터럴 4바이트로 완성된다. 출력 위치 53에서 첫 행의 0~42번 바이트를 복사한다. 출력 위치 96에 수량의 끝자리 7을 쓴다. 출력 위치 97에서 첫 행의 44~49번 바이트인 ,"ts":를 복사한다. 출력 위치 103부터 시각 1, 닫는 중괄호와 줄바꿈을 쓴다.</desc>
+  <style>
+    svg {
+      font-family: system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      font-variant-numeric: tabular-nums;
+      --surface: #f4f6fa;
+      --panel: #ffffff;
+      --rule: #dce1ea;
+      --ink: #151a24;
+      --bar: #2563eb;
+      --base: #8295b3;
+    }
+    @media (prefers-color-scheme: dark) {
+      svg {
+        --surface: #191d25;
+        --panel: #232830;
+        --rule: #343b49;
+        --ink: #e5e7eb;
+        --bar: #52bafa;
+        --base: #74859f;
+      }
+    }
+    text { fill: var(--ink); }
+    .node { fill: var(--panel); stroke: var(--rule); stroke-width: 1.5; }
+    .actor { font-size: 19px; font-weight: 650; text-anchor: middle; }
+    .guide { stroke: var(--base); stroke-width: 1.5; stroke-dasharray: 5 6; }
+    .arrow { fill: none; stroke: var(--bar); stroke-width: 2; stroke-linejoin: round; marker-end: url(#arrow); }
+    .point { fill: var(--bar); }
+    .message { font-size: 18px; font-weight: 550; text-anchor: middle; }
+    .step { font-size: 15px; font-weight: 700; fill: var(--bar); text-anchor: middle; }
+    @media (max-width: 530px) {
+      .actor { font-size: 27px; }
+      .message { font-size: 25px; }
+      .step { font-size: 23px; }
+      .arrow { stroke-width: 3; }
+    }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" markerUnits="strokeWidth" orient="auto">
+      <path d="M0 1L9 5L0 9Z" fill="var(--bar)"/>
+    </marker>
+  </defs>
+  <rect width="760" height="356" rx="12" fill="var(--surface)"/>
+  <g id="decoder">
+    <path class="guide" d="M116 74V334"/>
+    <rect class="node" x="28" y="24" width="176" height="50" rx="8"/>
+    <text class="actor" x="116" y="56">디코더</text>
+  </g>
+  <g id="out">
+    <path class="guide" d="M644 74V334"/>
+    <rect class="node" x="556" y="24" width="176" height="50" rx="8"/>
+    <text class="actor" x="644" y="56">출력 버퍼</text>
+  </g>
+  <g aria-label="디코더 → 출력 버퍼">
+    <text class="step" x="158" y="118">01</text>
+    <text class="message" x="380" y="118">53 B 전부터 43 B 복사</text>
+    <circle class="point" cx="116" cy="134" r="4"/>
+    <path class="arrow" d="M116 134H644"/>
+  </g>
+  <g aria-label="디코더 → 출력 버퍼">
+    <text class="step" x="158" y="178">02</text>
+    <text class="message" x="380" y="178">7을 그대로 기록</text>
+    <circle class="point" cx="116" cy="194" r="4"/>
+    <path class="arrow" d="M116 194H644"/>
+  </g>
+  <g aria-label="디코더 → 출력 버퍼">
+    <text class="step" x="158" y="238">03</text>
+    <text class="message" x="380" y="238">53 B 전부터 6 B 복사</text>
+    <circle class="point" cx="116" cy="254" r="4"/>
+    <path class="arrow" d="M116 254H644"/>
+  </g>
+  <g aria-label="디코더 → 출력 버퍼">
+    <text class="step" x="158" y="298">04</text>
+    <text class="message" x="380" y="298">1과 닫는 중괄호, 줄바꿈 기록</text>
+    <circle class="point" cx="116" cy="314" r="4"/>
+    <path class="arrow" d="M116 314H644"/>
+  </g>
+</svg>
