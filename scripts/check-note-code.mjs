@@ -76,7 +76,8 @@ const context = vm.createContext({
   window: { AppIcons: { ICONS: { actions: { copy: "copy" } }, renderIcon: () => "" } },
   fetch: async (path) => ({
     ok: true,
-    text: () => (path === "example.md" ? markdown : readFile(join(root, path), "utf8")),
+    text: () =>
+      path === "example.md" ? markdown : readFile(join(root, decodeURIComponent(path)), "utf8"),
   }),
 });
 const source = await readFile(

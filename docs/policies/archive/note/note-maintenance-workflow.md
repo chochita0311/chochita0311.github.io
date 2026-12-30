@@ -52,7 +52,8 @@
    ```
 
 7. Check the generated records and open the note in the local preview. [Verify changes](#verify-changes)
-8. Review `git status --short`. A note added without illustrations or other edits should show only its Markdown source. Include any assets the note needs. Leave the following [generated outputs](#generated-outputs) ignored. [GitHub Pages](../../project/developer-guide.md#github-pages) rebuilds them from the same revision. Update owner docs only if the repository structure or workflow changed.
+8. Review `git status --short --untracked-files=all` to see individual files even in a new collection. A note added without illustrations or other edits should show only its Markdown source. If a new file is missing, use `git check-ignore -v -- "<path>"` to identify the rule. Keep notes out of tool directories such as `.agents/` and `.playwright-mcp/`. Include all required assets, including [SVG figures](markdown-rendering.md#svg-figures) under `assets/`.
+9. The [Pages checks](../../project/developer-guide.md#github-pages) require tracked Markdown in the browse index and reject extra visible files under `NOTES/`. Leave the [generated outputs](#generated-outputs) ignored. Pages rebuilds them from the same revision. Update owner docs only if the repository structure or workflow changed.
 
 ## Workflow Variants
 

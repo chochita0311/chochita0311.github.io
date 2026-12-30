@@ -1,7 +1,6 @@
 **/.git/
 **/.playwright-mcp/
 **/node_modules/
-**/tmp/
 **/assets/generated/**
 **/assets/vendor/highlight/**
 **/assets/js/note/index-bootstrap.js

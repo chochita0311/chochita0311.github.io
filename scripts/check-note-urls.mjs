@@ -1,11 +1,36 @@
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { readFile, stat } from "node:fs/promises";
 import { DOMParser, parseHTML } from "linkedom";
 import routes from "../assets/js/archive/route.js";
 import { noteIndex } from "../assets/js/note/index-data.mjs";
+import { publicRoot } from "./library-test-pages.mjs";
 
-const root = new URL("../", import.meta.url);
-const read = (path) => readFile(new URL(path, root), "utf8");
+const read = (path) => readFile(new URL(path, publicRoot), "utf8");
+const checkedMedia = new Set();
+
+async function readPage(path) {
+  const { document } = parseHTML(await read(path.slice(1) + "index.html"));
+  const page = new URL(routes.canonicalUrl(path));
+  for (const [selector, attribute] of [
+    ["img", "src"],
+    ['link[rel="icon"], link[as="image"]', "href"],
+    ['meta[property="og:image"], meta[name="twitter:image"]', "content"],
+    ["#home-film", "poster"],
+    ["#home-film", "data-src"],
+  ]) {
+    for (const element of document.querySelectorAll(selector)) {
+      const source = element.getAttribute(attribute);
+      assert.ok(source, `${selector} needs ${attribute} on ${path}`);
+      const url = new URL(source, page);
+      if (url.origin !== page.origin || checkedMedia.has(url.pathname)) continue;
+      const file = new URL(url.pathname.slice(1), publicRoot);
+      assert.ok((await stat(file)).isFile(), `Expected a media file at ${source} on ${path}`);
+      checkedMedia.add(url.pathname);
+    }
+  }
+  return document;
+}
+
 const notes = JSON.parse(await read("assets/generated/archives-index.json"));
 const sitemap = new DOMParser().parseFromString(await read("sitemap.xml"), "application/xml");
 const robots = await read("robots.txt");
@@ -81,7 +106,7 @@ for (const note of notes) {
   assert.equal(current.category, note.category);
   assert.equal(current.collection, note.collection);
   assert.equal(current.type, "note-detail");
-  const { document } = parseHTML(await read(path.slice(1) + "index.html"));
+  const document = await readPage(path);
   assert.equal(document.querySelectorAll('link[rel="canonical"]').length, 1, path);
   assert.equal(
     document.querySelector('link[rel="canonical"]').getAttribute("href"),
@@ -127,7 +152,7 @@ const entrances = ["/", aboutPath, "/archive/", "/archive/note/", "/archive/desi
 assert.deepEqual(new Set(urls), new Set([...entrances, ...scopeUrls, ...noteUrls]));
 for (const [path, articles] of scopes) {
   const canonical = routes.canonicalUrl(path);
-  const { document } = parseHTML(await read(path.slice(1) + "index.html"));
+  const document = await readPage(path);
   assert.equal(document.querySelector('link[rel="canonical"]').getAttribute("href"), canonical);
   assert.equal(document.querySelector('meta[property="og:url"]').content, canonical);
   assert.equal(document.getElementById("archive-list-view").hidden, false);
@@ -156,7 +181,9 @@ for (const [path, articles] of scopes) {
   );
 }
 
-const home = parseHTML(await read("index.html")).document;
+const home = await readPage("/");
+assert.ok(home.querySelector("video#home-film"), "Home film");
+assert.ok(home.querySelector("button#film-toggle .icon"), "Home film playback control");
 const noteEntrance = home.querySelector(`.home-sections a[href="${routes.buildNoteListPath()}"]`);
 assert.ok(noteEntrance && !noteEntrance.closest("[hidden], [inert]"), "Notes link on Home");
 assert.ok(
@@ -172,11 +199,12 @@ assert.equal(
   null,
   "About links belong in navigation",
 );
-const about = parseHTML(await read("about/index.html")).document;
+const about = await readPage(aboutPath);
 const aboutUrl = routes.canonicalUrl(aboutPath);
 assert.equal(about.querySelector('link[rel="canonical"]').getAttribute("href"), aboutUrl);
 assert.equal(about.querySelector('meta[property="og:url"]').content, aboutUrl);
-const shared = parseHTML(await read("archive/note/index.html")).document;
+for (const path of ["/archive/", "/archive/design/", "/privacy/"]) await readPage(path);
+const shared = await readPage("/archive/note/");
 const directory = shared.querySelector('main nav[aria-label="Note categories"]');
 assert.ok(directory && !directory.closest("[hidden], [inert]"), "Visible static category links");
 const categories = [...new Set(notes.map((note) => note.category))].sort((a, b) =>
@@ -194,5 +222,5 @@ assert.ok(
   "Category and collection queries share the list HTML",
 );
 console.log(
-  `Verified ${notes.length} articles and ${scopes.size} category/collection pages, their links, metadata, query handling and sitemap entries.`,
+  `Verified ${notes.length} articles, ${scopes.size} category/collection pages and ${checkedMedia.size} local media files, including links, metadata, query handling and sitemap entries.`,
 );

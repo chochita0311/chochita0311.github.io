@@ -20,12 +20,20 @@ const markdown = [
   `- ordinary_identifier followed by ${trailingUnderscore}`,
 ].join("\n");
 
+const sourcePath = "NOTES/Technology/.NET/C# and 100% CPU?.md";
 const context = vm.createContext({
   window: {},
-  fetch: async () => ({ ok: true, text: async () => markdown }),
+  fetch: async (url) => {
+    assert.equal(url, "/NOTES/Technology/.NET/C%23%20and%20100%25%20CPU%3F.md");
+    return { ok: true, text: async () => markdown };
+  },
 });
 vm.runInContext(source, context);
-const { rendered, references } = await context.window.NoteDetailRenderer.loadNoteData("links.md");
+const { rendered, references, path } = await context.window.NoteDetailRenderer.loadNoteData(
+  sourcePath,
+  "/",
+);
+assert.equal(path, sourcePath);
 const hrefs = Array.from(rendered.html.matchAll(/<a href="([^"]*)"/g), ([, href]) =>
   href.replaceAll("&amp;", "&"),
 );

@@ -41,6 +41,8 @@ Use this map to find the document that owns a decision, procedure or result.
 
 ### Execution and history
 
+Some older plans and records link directly to generated HTML, indexes or the sitemap. These files are absent from a fresh checkout. [Build the site locally](../README.md#run-locally) to follow those paths for the checked-out revision. Use the revision named in a record when reproducing a historical result.
+
 - [Runs](plans/run/) track active and completed passes. [Evaluations](plans/evaluation/) record findings, [fix logs](plans/fix/) track corrections and [heuristic backlogs](plans/heuristic/) collect suggestions. The `template-*` files are blank starting points. [Refactoring logs](plans/refactoring/logs/) record checks against specific baselines.
 - [Visitor and note view decisions](plans/prd/prd-0012-site-visitors-and-note-views.md) link to the reading rules and placement choices. Check [GA4 collection](plans/evaluation/eval-0035-ga4-live.md), [counter layout](plans/evaluation/eval-0037-analytics-totals.md) and [scheduled reporting](plans/evaluation/eval-0036-analytics-api.md) separately.
 - Local verification of [Notes search](plans/refactoring/notes-search-plan.md) and [site loading](plans/refactoring/site-loading-plan.md) finished on December 19, 2026. See the [search comparison](plans/refactoring/logs/2026-12-19_notes-search-merge-check.md) for first and repeated queries and the [site loading comparison](plans/refactoring/logs/2026-12-19_site-loading-merge-check.md) for stylesheet loading, the two rejected experiments and the documentation review.

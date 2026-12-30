@@ -20,7 +20,7 @@ Adding a note changes the total, directory and sometimes popular tags on every N
 ## Non-Goals
 
 - No client-side menu migration, new runtime requests, design changes, new framework or change to the note schema.
-- No change to the Design import, visit collection, consent, private reporting job or stored counts. No live deployment or repository settings change in this worktree.
+- No change to the Design import, visit collection, consent, private reporting job or stored counts. The initial worktree excluded deployment and repository settings. The [separately authorized release](logs/2026-12-29_note-build-merge-check.md#release-on-github-actions) covers the cutover.
 
 ## Invariants
 
@@ -82,12 +82,14 @@ Exit gate:
 
 ## Intentional Deltas
 
-The requested change is the Git footprint of note maintenance. A fresh checkout needs a local generation step and the release must come from a built artifact. Full static pages can still change on disk. No reader behavior change is approved.
+The original change isolates the Git footprint of note maintenance. A fresh checkout needs a local generation step and the release must come from a built artifact. Full static pages can still change on disk.
+
+The [follow-up review](logs/2026-12-29_note-build-merge-check.md#media-and-reader-review) covers two further changes. The reader encodes [Markdown filenames](../../policies/archive/note/note-data-contract.md#runtime-use) at request time. The upload omits the Jekyll marker, two Design build records and two [media originals](../../policies/project/architecture.md#media-sources). Preserve the public article URLs, current media and reporting behavior.
 
 ## Risks / Open Questions
 
-A branch-only publication would omit the generated files. Check the [release procedure](../../policies/project/developer-guide.md#github-pages) before integrating this change. GitHub deployment and live GA4 processing cannot be verified by an offline comparison.
+The [switch to GitHub Actions](logs/2026-12-29_note-build-merge-check.md#release-on-github-actions) is complete. Direct branch publishing would omit the generated files. Follow the [release and recovery procedure](../../policies/project/developer-guide.md#github-pages) for later changes. A successful deployment alone cannot confirm live GA4 processing or a private reporting refresh.
 
 ## Exit Goal
 
-An author adds Markdown and any accompanying assets. The same public URLs serve the complete library with static menus, search, navigation, visiting and reading statistics. Keep target-environment acceptance open until it has been observed.
+An author adds Markdown and any accompanying assets. The same library URLs serve static menus, search, navigation, visitor totals and article views. Keep target-environment acceptance open until it has been observed.

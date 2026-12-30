@@ -27,27 +27,20 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run generate:notes
-      - name: Check that rebuilding leaves only ignored outputs
-        run: |
-          tracked=$(git ls-files --cached --ignored --exclude-from=.gitignore)
-          changes=$(git ls-files --modified --others --exclude-standard)
-          if [[ -n "$tracked" || -n "$changes" ]]; then
-            printf '%s\n' "$tracked" "$changes"
-            exit 1
-          fi
       - run: npm run lint
+      - name: Prepare and verify the public site
+        id: package
+        run: node scripts/package-pages.mjs "$RUNNER_TEMP/site"
       - run: npm test
-      - name: Collect public files
-        run: |
-          mkdir "$RUNNER_TEMP/site"
-          cp -R .nojekyll favicon.ico robots.txt sitemap.xml index.html \
-            about privacy archive assets NOTES "$RUNNER_TEMP/site/"
+        env:
+          PAGES_SITE: ${{ runner.temp }}/site
       - name: Upload the checked site
         if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: ${{ runner.temp }}/site
-          include-hidden-files: true
+          # A tracked article may have a name such as .NET.md.
+          include-hidden-files: ${{ steps.package.outputs.hidden_notes == 'true' }}
 
   deploy:
     if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'

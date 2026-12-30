@@ -60,7 +60,7 @@ The preview rebuilds the pages and data, then serves them on loopback. The Desig
 
 Open [Home](http://127.0.0.1:4173/), [Notes](http://127.0.0.1:4173/archive/note/), [Design](http://127.0.0.1:4173/archive/design/), or [About](http://127.0.0.1:4173/about/).
 
-In a local preview, **Allow** starts a [page-view simulation](docs/policies/project/developer-guide.md#local-analytics-preview) with the current page. The preview never loads Google Analytics or sends visit data. It skips the public totals request, so visitor and view counts stay hidden locally. Its [Privacy choice](http://127.0.0.1:4173/privacy/) is separate from the published site and applies only to the same local address and port.
+In a local preview, **Allow** starts a [page-view simulation](docs/policies/project/developer-guide.md#local-analytics-preview) with the current page. The preview never loads Google Analytics or sends visit data. It skips the public totals request, so visitor and view counts stay hidden locally. Use **Privacy** in the open preview to change your choice. It applies only to that local address and port, including when the launcher selects a different port.
 
 On macOS, you can also double-click [preview-archive.command](scripts/preview-archive.command) in Finder to open Notes at `/archive/`. The launcher runs `npm ci` if `node_modules/` is absent or empty and rebuilds before opening the page. If an earlier installation was interrupted, run `npm ci` again. If port 4173 is occupied, the launcher briefly serves a temporary file under `tmp/` to check whether the server uses this checkout. It reuses that server or picks a free port for this checkout. Keep the server’s Terminal window open.
 
@@ -92,7 +92,7 @@ npm run lint
 npm test
 ```
 
-The [checks](docs/policies/project/developer-guide.md#verification) cover Prettier, ESLint, generated pages and scripts, reading, search, Design, privacy and offline analytics.
+`npm run lint` runs Prettier and ESLint. `npm test` checks generated pages and scripts, reading, search, Design, privacy and offline analytics. The [Pages workflow](docs/policies/project/developer-guide.md#github-pages) also verifies the files selected for upload.
 
 This command formats the editable assets and utility scripts. The generator formats Home during the build and `npm run lint` checks the result.
 
@@ -106,15 +106,9 @@ npm run format
 
 ### Note maintenance
 
-Follow the [note maintenance workflow](docs/policies/archive/note/note-maintenance-workflow.md#core-workflow) to add, edit, import, or move Markdown under `NOTES/`. Use the [data contract](docs/policies/archive/note/note-data-contract.md) for frontmatter and generated data, and the [writing standard](docs/policies/archive/note/technical-note-writing-standard.md) when writing or reviewing `NOTES/Technology/` notes.
+For a note change, commit the Markdown under `NOTES/` and any illustrations it needs. The [templates](scripts/templates/) supply Home, About, Privacy and Notes. One build refreshes those pages, Archive, the articles, both indexes, the analytics route map and the sitemap. Git ignores these outputs.
 
-Commit the Markdown and any new assets. The [templates](scripts/templates/) supply Home, About, Privacy and Notes. One build refreshes those pages, Archive, the articles, both indexes, the analytics route map and the sitemap. Git ignores these outputs. After changing a template or note, rebuild and check the public paths and article metadata.
-
-```bash
-npm run generate:notes
-node scripts/check-note-urls.mjs
-node scripts/check-analytics-api.mjs
-```
+Follow the [note maintenance workflow](docs/policies/archive/note/note-maintenance-workflow.md#core-workflow) for additions, edits, imports and moves. It covers rebuilding after a note or template change, checking public URLs and reporting, and confirming which files Git will include. Use the [data contract](docs/policies/archive/note/note-data-contract.md) for frontmatter and generated data, and the [writing standard](docs/policies/archive/note/technical-note-writing-standard.md) when writing or reviewing `NOTES/Technology/` notes.
 
 Open the note from its listing in the [local preview](#run-locally) and check Contents and References. Follow the [verification steps](docs/policies/archive/note/note-maintenance-workflow.md#verify-changes) for search, redirects, and the sitemap location in `robots.txt`.
 

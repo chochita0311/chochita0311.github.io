@@ -1,12 +1,13 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { runInNewContext } from "node:vm";
 import routes from "../assets/js/archive/route.js";
 import { validAnalyticsTotals } from "../assets/js/shell/analytics-totals.mjs";
 import { parseFrontmatter, previousArticlePath } from "./note-metadata.mjs";
 import { buildAnalyticsRoutes } from "./generate-note-pages.mjs";
 
-const read = (file) => readFile(new URL("../" + file, import.meta.url), "utf8");
+const read = (file) => readFile(join(import.meta.dirname, "..", file), "utf8");
 const manifest = JSON.parse(await read("scripts/analytics/appsscript.json"));
 const mapUrl = routes.canonicalUrl("/assets/generated/analytics-routes.json");
 assert.deepEqual(manifest.urlFetchWhitelist, [mapUrl]);

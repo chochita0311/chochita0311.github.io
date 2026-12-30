@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { runInNewContext } from "node:vm";
+import { publicRoot as root } from "./library-test-pages.mjs";
 
-const root = new URL("../", import.meta.url);
 const library = new URL("archive/design/elements/library/", root);
 const read = (url) => readFile(url, "utf8");
 

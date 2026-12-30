@@ -12,7 +12,7 @@
     "format": "prettier \"assets/**/*.{html,css,js,mjs,json}\" \"scripts/**/*.mjs\" --config configs/lint/prettier.config.json --ignore-path configs/lint/prettier.ignore --write",
     "format:check": "prettier \"index.html\" \"assets/**/*.{html,css,js,mjs,json}\" \"scripts/**/*.mjs\" --config configs/lint/prettier.config.json --ignore-path configs/lint/prettier.ignore --check",
     "lint:js": "eslint --config configs/lint/eslint.config.js \"assets/js/**/*.{js,mjs}\" \"scripts/**/*.mjs\"",
-    "lint": "npm run format:check && npm run lint:js && node scripts/check-note-shell.mjs"
+    "lint": "npm run format:check && npm run lint:js"
   },
   "devDependencies": {
     "@eslint/js": "^9.0.0",

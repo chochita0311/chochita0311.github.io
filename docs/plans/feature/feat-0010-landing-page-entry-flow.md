@@ -36,7 +36,7 @@
   - landing hero section inside the current `archive-main` canvas
   - reuse of only the targeted structural pattern from `tmp/sample.html`
   - quiet-archive hero styling aligned to the existing shell
-  - semi-transparent full-background video treatment sourced from [landing-entry-main.mp4](../../../assets/landing-entry-main.mp4)
+  - semi-transparent full-background video treatment sourced from [landing-entry-main.mp4](../../../sources/landing-entry-main.mp4), then served from `assets/landing-entry-main.mp4`. [Current media paths](../../policies/project/architecture.md#media-sources)
   - auto-playing landing motion while the landing is visible
   - landing-to-list handoff at the end of the landing section
   - root-route and brand-title behavior separation

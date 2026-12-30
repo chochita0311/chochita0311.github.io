@@ -27,6 +27,7 @@
 - Scan the project root first before making structural assumptions
 - `NOTES/`: current long-term Markdown archive
 - `assets/`: frontend assets for the static app
+- `sources/`: [original media](docs/policies/project/architecture.md#media-sources) kept in Git and excluded from Pages
 - `docs/`: documentation map, project guides, design docs, and deeper references
 - `scripts/templates/`: editable Home, About, Privacy and Notes templates. Run `npm run generate:notes` before serving a fresh checkout.
 

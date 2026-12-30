@@ -1,6 +1,12 @@
 import assert from "node:assert/strict";
+import { pathToFileURL } from "node:url";
 import { DOMParser } from "linkedom";
 import routes from "../assets/js/archive/route.js";
+
+// A release check must see only the files that Pages receives.
+export const publicRoot = process.env.PAGES_SITE
+  ? pathToFileURL(process.env.PAGES_SITE + "/")
+  : new URL("../", import.meta.url);
 
 export function libraryTestPages(xml) {
   const sitemap = new DOMParser().parseFromString(xml, "application/xml");

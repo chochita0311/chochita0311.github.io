@@ -1,8 +1,6 @@
 # macOS Finder metadata
 .DS_Store
 ._.DS_Store
-**/.DS_Store
-**/._.DS_Store
 
 # Local agent workspace artifacts and repo-specific experiments
 .agents/
@@ -10,12 +8,12 @@
 # Local automation and browser tooling artifacts
 .playwright-mcp/
 
-# Node-based local tooling
-node_modules/
-npm-debug.log*
+# Node-based local tooling at the project root
+/node_modules/
+/npm-debug.log*
 
-# Local scratch output
-tmp/
+# Local preview and Pages verification
+/tmp/
 
 # Private harness experience (public reference snapshots stay separately owned)
 /docs/evidence/STORE.md

@@ -764,9 +764,13 @@ function normalizeNotePath(notePath) {
 
 async function loadNoteData(notePath, fetchPrefix = "") {
   const normalizedNotePath = normalizeNotePath(notePath);
+  // The index stores filenames. Encode each segment only at the fetch boundary.
+  const source = normalizedNotePath.startsWith("NOTES/")
+    ? normalizedNotePath.split("/").map(encodeURIComponent).join("/")
+    : normalizedNotePath;
   const resolvedPath = /^(?:[a-z]+:)?\//i.test(normalizedNotePath)
     ? normalizedNotePath
-    : `${fetchPrefix || window.ArchiveRoutes?.siteRoot?.() || ""}${normalizedNotePath}`;
+    : `${fetchPrefix || window.ArchiveRoutes?.siteRoot?.() || ""}${source}`;
   const response = await fetch(resolvedPath);
 
   if (!response.ok) {
